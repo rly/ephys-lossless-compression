@@ -1,7 +1,8 @@
-"""Print the paper's tables as Markdown from results/summary.json and results/bounds.json.
+"""Write the paper's tables as Markdown to paper/tables.md, from results/summary.json and results/bounds.json.
 
     python scripts/tables.py
 """
+import contextlib
 import json
 from pathlib import Path
 
@@ -10,6 +11,13 @@ GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band"
 
 
 def main():
+    out = REPO / "paper" / "tables.md"
+    with open(out, "w") as f, contextlib.redirect_stdout(f):
+        write_tables()
+    print(f"wrote {out.relative_to(REPO)}")
+
+
+def write_tables():
     s = json.loads((REPO / "results" / "summary.json").read_text())
     chans = {a["recording"]: a["chunk_shape"][1] for a in s["results"]}
     print("Table 1. Recordings.\n")

@@ -10,32 +10,35 @@ Table 1. Recordings.
 | lemerre-147463-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000473 |
 | mohapatra-m509-ap | Neuropixels AP band | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
 | dwiel-np07-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001765 |
-| jazayeri-perle-vprobe | Wideband, other probes | Plexon V-Probe, 64 channels | 64 | 30000 | DANDI 000620 |
-| frank-despereaux-128 | Wideband, other probes | polymer probes (SpikeGadgets), 128 channels | 128 | 30175 | DANDI 000115 |
-| frank-pippin-256 | Wideband, other probes | polymer probes (SpikeGadgets), 256 channels | 256 | 30175 | DANDI 001280 |
-| frank-wilbur-512 | Wideband, other probes | polymer probes (SpikeGadgets), 512 channels | 512 | 29959 | DANDI 001942 |
-| buzsaki-ms21-128 | Wideband, other probes | silicon probes (Intan), 128 channels | 128 | 20000 | DANDI 000059 |
-| buzsaki-yutamouse33-96 | Wideband, other probes | silicon probes, 96 channels | 96 | 20000 | DANDI 000003 |
-| buzsaki-cgm32-128 | Wideband, other probes | silicon probes (Intan), 128 channels | 128 | 20000 | DANDI 000233 |
-| buzsaki-ymv07-64 | Wideband, other probes | silicon probe, 64 channels | 64 | 20000 | DANDI 000166 |
-| buzsaki-e1513f1-128 | Wideband, other probes | silicon probes (Intan), 128 channels | 128 | 30000 | DANDI 000552 |
-| buzsaki-fcamk3-32 | Wideband, other probes | silicon probe (Intan), 32 channels | 32 | 30000 | DANDI 000568 |
-| xiao-ephys77-32 | Wideband, other probes | 32 channels | 32 | 30000 | DANDI 001687 |
-| froemke-v118-16 | Wideband, other probes | 16 channels | 16 | 30000 | DANDI 000114 |
-| ibl-cshl047-lf | LF band and LFP | Neuropixels 1.0 | 384 | 2500 | DANDI 000409 |
-| jazayeri-perle-lf | LF band and LFP | Neuropixels 1.0 NHP | 384 | 2500 | DANDI 000620 |
-| npultra-zye0031-lf | LF band and LFP | Neuropixels Ultra | 384 | 2500 | DANDI 000957 |
-| keyes-ceanpx01-lf | LF band and LFP | Neuropixels 1.0 | 384 | 2500 | DANDI 001203 |
-| allen-vc-715093703-lf | LF band and LFP | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
-| buzsaki-ms21-lfp | LF band and LFP | silicon probes (Intan), 128 channels | 128 | 1250 | DANDI 000059 |
-| allen-vc-715093703-ap | Preprocessed | Neuropixels Phase 3a | 384 | 30000 | Allen Brain Observatory (AWS) |
+| buzsaki-ms21-128 | Wideband, other probes | silicon probes (Intan) | 128 | 20000 | DANDI 000059 |
+| buzsaki-yutamouse33-96 | Wideband, other probes | silicon probes | 96 | 20000 | DANDI 000003 |
+| buzsaki-cgm32-128 | Wideband, other probes | silicon probes (Intan) | 128 | 20000 | DANDI 000233 |
+| buzsaki-ymv07-64 | Wideband, other probes | silicon probe | 64 | 20000 | DANDI 000166 |
+| buzsaki-e1513f1-128 | Wideband, other probes | silicon probes (Intan) | 128 | 30000 | DANDI 000552 |
+| buzsaki-fcamk3-32 | Wideband, other probes | silicon probe (Intan) | 32 | 30000 | DANDI 000568 |
+| xiao-ephys77-32 | Wideband, other probes | not stated (Blackrock CerePlex Direct acquisition) | 32 | 30000 | DANDI 001687 |
+| froemke-v118-16 | Wideband, other probes | not stated | 16 | 30000 | DANDI 000114 |
+| ibl-cshl047-lf | Neuropixels LF band | Neuropixels 1.0 | 384 | 2500 | DANDI 000409 |
+| jazayeri-perle-lf | Neuropixels LF band | Neuropixels 1.0 NHP | 384 | 2500 | DANDI 000620 |
+| npultra-zye0031-lf | Neuropixels LF band | Neuropixels Ultra | 384 | 2500 | DANDI 000957 |
+| keyes-ceanpx01-lf | Neuropixels LF band | Neuropixels 1.0 | 384 | 2500 | DANDI 001203 |
+| buzsaki-ms21-lfp | LFP, other probes | silicon probes (Intan) | 128 | 1250 | DANDI 000059 |
+| allen-vc-715093703-ap | Not as acquired | Neuropixels Phase 3a | 384 | 30000 | Allen Brain Observatory (AWS) |
+| allen-vc-715093703-lf | Not as acquired | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
+| jazayeri-perle-vprobe | Not as acquired | Plexon V-Probe | 64 | 30000 | DANDI 000620 |
+| frank-despereaux-128 | Not as acquired | polymer probes (SpikeGadgets) | 128 | 30175 | DANDI 000115 |
+| frank-pippin-256 | Not as acquired | polymer probes (SpikeGadgets) | 256 | 30175 | DANDI 001280 |
+| frank-wilbur-512 | Not as acquired | polymer probes (SpikeGadgets) | 512 | 29959 | DANDI 001942 |
+| ecephys-000409-ch101 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 000409 |
+| ecephys-000876-ch45 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 000876 |
+| ecephys-001290-ch0 | Single channels (benchcompress) | Neuropixels (subtype not stated) | 1 | 30000 | DANDI 001290 |
 
 Neuropixels AP band (8 recordings).
 
 | Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-np1 | 8 | 3.78 | 3.34 to 4.19 | 18 | 88 |
-| muxpred-perchannel | 8 | 3.48 | 2.12 to 4.14 | 33 | 71 |
+| muxpred-perchannel | 8 | 3.48 | 2.12 to 4.14 | 33 | 70 |
 | wavpack-3 | 8 | 3.41 | 2.56 to 3.85 | 52 | 75 |
 | pcodec-12-cm | 8 | 3.40 | 2.08 to 3.97 | 138 | 770 |
 | pcodec-8-cm | 8 | 3.38 | 2.07 to 3.95 | 140 | 778 |
@@ -51,67 +54,107 @@ Neuropixels AP band (8 recordings).
 | blosc2-zstd1-bytedelta-2000 | 8 | 2.05 | 1.91 to 2.30 | 672 | 904 |
 | gzip-4 | 8 | 1.90 | 1.52 to 2.17 | 68 | 330 |
 
-Wideband, other probes (12 recordings).
+Wideband, other probes (8 recordings).
 
 | Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| muxpred-perchannel | 12 | 2.53 | 1.95 to 3.36 | 29 | 44 |
-| wavpack-3 | 12 | 2.49 | 1.93 to 3.26 | 51 | 79 |
-| pcodec-12-cm | 12 | 2.45 | 1.93 to 3.22 | 57 | 806 |
-| pcodec-8-cm | 12 | 2.44 | 1.93 to 3.20 | 111 | 817 |
-| deltazz-zstd1-1ch | 12 | 2.41 | 1.80 to 3.18 | 438 | 470 |
-| deltazz-zstd1-2000 | 12 | 2.39 | 1.81 to 3.16 | 914 | 1,373 |
-| deltazz-zstd6-2000 | 12 | 2.39 | 1.86 to 3.10 | 237 | 1,459 |
-| blosc2-zstd1-bytedelta-1ch | 12 | 2.16 | 1.68 to 2.78 | 334 | 462 |
-| blosc2-zstd6-bitshuffle-1ch | 12 | 2.00 | 1.67 to 2.66 | 122 | 513 |
-| pcodec-8-tm | 12 | 1.94 | 1.49 to 2.74 | 109 | 1,021 |
-| blosc2-zstd9-bitshuffle | 12 | 1.88 | 1.56 to 2.64 | 22 | 730 |
-| mtscomp | 12 | 1.85 | 1.48 to 2.42 | 15 | 179 |
-| blosc2-zstd1-bytedelta-2000 | 12 | 1.84 | 1.56 to 2.31 | 596 | 1,185 |
-| blosc2-zstd6-bitshuffle | 12 | 1.81 | 1.49 to 2.56 | 233 | 894 |
-| gzip-4 | 12 | 1.45 | 1.24 to 2.21 | 35 | 226 |
+| muxpred-perchannel | 8 | 2.26 | 1.95 to 3.26 | 28 | 43 |
+| pcodec-12-cm | 8 | 2.22 | 1.93 to 3.14 | 52 | 806 |
+| wavpack-3 | 8 | 2.22 | 1.93 to 3.09 | 51 | 81 |
+| pcodec-8-cm | 8 | 2.21 | 1.93 to 3.12 | 108 | 817 |
+| deltazz-zstd6-2000 | 8 | 2.18 | 1.86 to 3.10 | 191 | 1,459 |
+| deltazz-zstd1-1ch | 8 | 2.17 | 1.80 to 3.12 | 438 | 441 |
+| deltazz-zstd1-2000 | 8 | 2.16 | 1.81 to 3.10 | 809 | 1,267 |
+| blosc2-zstd1-bytedelta-1ch | 8 | 1.93 | 1.68 to 2.72 | 334 | 435 |
+| blosc2-zstd6-bitshuffle-1ch | 8 | 1.81 | 1.67 to 2.49 | 122 | 514 |
+| pcodec-8-tm | 8 | 1.76 | 1.49 to 2.19 | 103 | 1,014 |
+| blosc2-zstd1-bytedelta-2000 | 8 | 1.70 | 1.56 to 2.19 | 578 | 1,202 |
+| blosc2-zstd9-bitshuffle | 8 | 1.70 | 1.56 to 2.16 | 22 | 671 |
+| mtscomp | 8 | 1.68 | 1.48 to 2.37 | 17 | 176 |
+| blosc2-zstd6-bitshuffle | 8 | 1.64 | 1.49 to 2.07 | 202 | 843 |
+| gzip-4 | 8 | 1.31 | 1.24 to 1.52 | 34 | 223 |
 
-LF band and LFP (6 recordings).
-
-| Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
-|---|---|---|---|---|---|
-| muxpred-np1 | 5 | 4.38 | 2.00 to 5.63 | 18 | 80 |
-| pcodec-12-cm | 6 | 3.68 | 1.81 to 5.73 | 136 | 841 |
-| pcodec-8-cm | 6 | 3.64 | 1.81 to 5.66 | 141 | 855 |
-| deltazz-zstd6-2000 | 6 | 3.50 | 1.74 to 4.99 | 56 | 799 |
-| wavpack-3 | 6 | 3.42 | 1.83 to 4.79 | 36 | 68 |
-| muxpred-perchannel | 6 | 3.38 | 1.46 to 5.47 | 34 | 70 |
-| deltazz-zstd1-2000 | 6 | 3.38 | 1.71 to 5.13 | 477 | 1,021 |
-| deltazz-zstd1-1ch | 6 | 3.22 | 1.63 to 4.95 | 338 | 426 |
-| blosc2-zstd1-bytedelta-1ch | 6 | 2.92 | 1.55 to 4.34 | 231 | 344 |
-| mtscomp | 6 | 2.76 | 1.41 to 4.26 | 10 | 234 |
-| blosc2-zstd6-bitshuffle-1ch | 6 | 2.48 | 1.41 to 3.84 | 81 | 418 |
-| blosc2-zstd9-bitshuffle | 6 | 2.42 | 1.50 to 3.24 | 25 | 649 |
-| pcodec-8-tm | 6 | 2.28 | 1.50 to 2.74 | 134 | 1,199 |
-| blosc2-zstd6-bitshuffle | 6 | 2.21 | 1.46 to 2.79 | 239 | 949 |
-| blosc2-zstd1-bytedelta-2000 | 6 | 2.03 | 1.50 to 2.33 | 561 | 773 |
-| gzip-4 | 6 | 1.87 | 1.22 to 2.36 | 64 | 304 |
-
-Preprocessed (1 recordings).
+Neuropixels LF band (4 recordings).
 
 | Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| pcodec-12-cm | 1 | 2.65 | 2.65 to 2.65 | 99 | 766 |
-| deltazz-zstd1-1ch | 1 | 2.62 | 2.62 to 2.62 | 475 | 500 |
-| pcodec-8-cm | 1 | 2.59 | 2.59 to 2.59 | 112 | 776 |
-| deltazz-zstd6-2000 | 1 | 2.55 | 2.55 to 2.55 | 185 | 1,541 |
-| deltazz-zstd1-2000 | 1 | 2.54 | 2.54 to 2.54 | 1,049 | 1,414 |
-| blosc2-zstd1-bytedelta-1ch | 1 | 2.29 | 2.29 to 2.29 | 358 | 457 |
-| muxpred-np1 | 1 | 2.16 | 2.16 to 2.16 | 16 | 47 |
-| muxpred-perchannel | 1 | 2.14 | 2.14 to 2.14 | 27 | 43 |
-| wavpack-3 | 1 | 2.10 | 2.10 to 2.10 | 56 | 82 |
-| mtscomp | 1 | 2.03 | 2.03 to 2.03 | 11 | 202 |
-| blosc2-zstd6-bitshuffle-1ch | 1 | 1.97 | 1.97 to 1.97 | 138 | 473 |
-| pcodec-8-tm | 1 | 1.88 | 1.88 to 1.88 | 109 | 1,276 |
-| blosc2-zstd9-bitshuffle | 1 | 1.72 | 1.72 to 1.72 | 28 | 841 |
-| blosc2-zstd1-bytedelta-2000 | 1 | 1.66 | 1.66 to 1.66 | 558 | 1,250 |
-| blosc2-zstd6-bitshuffle | 1 | 1.55 | 1.55 to 1.55 | 538 | 993 |
-| gzip-4 | 1 | 1.53 | 1.53 to 1.53 | 46 | 221 |
+| muxpred-np1 | 4 | 4.98 | 4.43 to 5.63 | 18 | 80 |
+| pcodec-12-cm | 4 | 4.29 | 3.43 to 5.73 | 138 | 844 |
+| muxpred-perchannel | 4 | 4.26 | 3.43 to 5.47 | 34 | 73 |
+| pcodec-8-cm | 4 | 4.26 | 3.41 to 5.66 | 145 | 859 |
+| deltazz-zstd6-2000 | 4 | 4.19 | 3.51 to 4.99 | 65 | 799 |
+| wavpack-3 | 4 | 4.17 | 3.59 to 4.79 | 36 | 65 |
+| deltazz-zstd1-2000 | 4 | 4.04 | 3.40 to 5.13 | 552 | 1,021 |
+| deltazz-zstd1-1ch | 4 | 3.88 | 3.26 to 4.95 | 393 | 443 |
+| blosc2-zstd1-bytedelta-1ch | 4 | 3.47 | 3.08 to 4.34 | 252 | 355 |
+| mtscomp | 4 | 3.21 | 2.56 to 4.26 | 10 | 241 |
+| blosc2-zstd6-bitshuffle-1ch | 4 | 2.94 | 2.45 to 3.84 | 88 | 418 |
+| blosc2-zstd9-bitshuffle | 4 | 2.84 | 2.45 to 3.24 | 28 | 656 |
+| blosc2-zstd6-bitshuffle | 4 | 2.57 | 2.31 to 2.79 | 241 | 980 |
+| pcodec-8-tm | 4 | 2.49 | 2.32 to 2.74 | 138 | 1,199 |
+| blosc2-zstd1-bytedelta-2000 | 4 | 2.25 | 2.16 to 2.33 | 597 | 773 |
+| gzip-4 | 4 | 2.03 | 1.83 to 2.36 | 69 | 317 |
+
+LFP, other probes (1 recordings).
+
+| Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
+|---|---|---|---|---|---|
+| wavpack-3 | 1 | 2.04 | 2.04 to 2.04 | 33 | 77 |
+| muxpred-perchannel | 1 | 2.01 | 2.01 to 2.01 | 26 | 42 |
+| pcodec-12-cm | 1 | 1.81 | 1.81 to 1.81 | 32 | 830 |
+| pcodec-8-cm | 1 | 1.81 | 1.81 to 1.81 | 93 | 851 |
+| deltazz-zstd6-2000 | 1 | 1.74 | 1.74 to 1.74 | 51 | 1,552 |
+| deltazz-zstd1-2000 | 1 | 1.71 | 1.71 to 1.71 | 315 | 1,239 |
+| deltazz-zstd1-1ch | 1 | 1.63 | 1.63 to 1.63 | 169 | 393 |
+| blosc2-zstd1-bytedelta-1ch | 1 | 1.55 | 1.55 to 1.55 | 151 | 337 |
+| blosc2-zstd1-bytedelta-2000 | 1 | 1.50 | 1.50 to 1.50 | 353 | 1,041 |
+| pcodec-8-tm | 1 | 1.50 | 1.50 to 1.50 | 92 | 1,089 |
+| blosc2-zstd9-bitshuffle | 1 | 1.50 | 1.50 to 1.50 | 19 | 408 |
+| blosc2-zstd6-bitshuffle | 1 | 1.46 | 1.46 to 1.46 | 150 | 409 |
+| blosc2-zstd6-bitshuffle-1ch | 1 | 1.41 | 1.41 to 1.41 | 57 | 553 |
+| mtscomp | 1 | 1.41 | 1.41 to 1.41 | 25 | 177 |
+| gzip-4 | 1 | 1.22 | 1.22 to 1.22 | 35 | 226 |
+
+Not as acquired (6 recordings).
+
+| Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
+|---|---|---|---|---|---|
+| pcodec-12-cm | 6 | 2.90 | 2.60 to 3.22 | 110 | 796 |
+| pcodec-8-cm | 6 | 2.87 | 2.59 to 3.20 | 125 | 814 |
+| deltazz-zstd1-1ch | 6 | 2.74 | 2.20 to 3.18 | 414 | 496 |
+| deltazz-zstd1-2000 | 6 | 2.73 | 2.39 to 3.16 | 1,070 | 1,487 |
+| deltazz-zstd6-2000 | 6 | 2.72 | 2.48 to 3.05 | 247 | 1,443 |
+| muxpred-perchannel | 6 | 2.70 | 1.78 to 3.36 | 30 | 60 |
+| wavpack-3 | 6 | 2.67 | 1.83 to 3.26 | 52 | 77 |
+| blosc2-zstd1-bytedelta-1ch | 6 | 2.48 | 2.12 to 2.78 | 335 | 469 |
+| pcodec-8-tm | 6 | 2.20 | 1.88 to 2.74 | 118 | 1,030 |
+| mtscomp | 6 | 2.19 | 1.99 to 2.42 | 10 | 215 |
+| blosc2-zstd6-bitshuffle-1ch | 6 | 2.18 | 1.70 to 2.66 | 126 | 464 |
+| muxpred-np1 | 2 | 2.08 | 2.00 to 2.16 | 15 | 44 |
+| blosc2-zstd9-bitshuffle | 6 | 2.07 | 1.65 to 2.64 | 21 | 863 |
+| blosc2-zstd1-bytedelta-2000 | 6 | 1.98 | 1.66 to 2.31 | 662 | 972 |
+| blosc2-zstd6-bitshuffle | 6 | 1.95 | 1.54 to 2.56 | 282 | 977 |
+| gzip-4 | 6 | 1.72 | 1.49 to 2.21 | 54 | 240 |
+
+Single channels (benchcompress) (3 recordings).
+
+| Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
+|---|---|---|---|---|---|
+| muxpred-perchannel | 3 | 3.58 | 3.19 to 3.94 | 8 | 51 |
+| pcodec-12-cm | 3 | 3.52 | 3.18 to 3.82 | 149 | 1,057 |
+| pcodec-8-tm | 3 | 3.50 | 3.17 to 3.81 | 158 | 1,063 |
+| pcodec-8-cm | 3 | 3.50 | 3.17 to 3.81 | 164 | 1,070 |
+| deltazz-zstd1-1ch | 3 | 3.48 | 3.14 to 3.77 | 920 | 1,009 |
+| wavpack-3 | 3 | 3.42 | 3.12 to 3.67 | 49 | 33 |
+| blosc2-zstd1-bytedelta-1ch | 3 | 3.39 | 3.13 to 3.77 | 694 | 1,301 |
+| deltazz-zstd6-2000 | 3 | 3.29 | 2.99 to 3.56 | 129 | 808 |
+| deltazz-zstd1-2000 | 3 | 3.27 | 2.96 to 3.52 | 554 | 801 |
+| blosc2-zstd1-bytedelta-2000 | 3 | 3.14 | 2.93 to 3.50 | 475 | 797 |
+| blosc2-zstd9-bitshuffle | 3 | 2.87 | 2.60 to 3.19 | 16 | 879 |
+| blosc2-zstd6-bitshuffle | 3 | 2.84 | 2.61 to 3.14 | 151 | 515 |
+| blosc2-zstd6-bitshuffle-1ch | 3 | 2.83 | 2.59 to 3.13 | 179 | 989 |
+| mtscomp | 3 | 2.52 | 2.28 to 2.75 | 9 | 214 |
+| gzip-4 | 3 | 2.48 | 2.22 to 2.88 | 75 | 368 |
 
 Order-0 entropy bounds (compression ratio of an ideal memoryless coder).
 
@@ -144,3 +187,6 @@ Order-0 entropy bounds (compression ratio of an ideal memoryless coder).
 | buzsaki-fcamk3-32 | 1.40 | 2.20 | 2.24 |
 | xiao-ephys77-32 | 1.51 | 2.18 | 2.24 |
 | froemke-v118-16 | 1.53 | 2.24 | 2.30 |
+| ecephys-000409-ch101 | 2.66 | 3.18 | 3.19 |
+| ecephys-000876-ch45 | 2.09 | 3.55 | 3.61 |
+| ecephys-001290-ch0 | 3.62 | 3.83 | 3.95 |

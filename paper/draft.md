@@ -6,21 +6,25 @@ Ryan Ly
 
 ## Abstract
 
-Most raw extracellular recordings in public archives are compressed with gzip, which halves their size, or are not compressed at all. We compared 16 lossless codec configurations on 26 raw recordings from 18 public dandisets and the Allen Brain Observatory, covering Neuropixels 1.0, Ultra and 2.0 probes, silicon and polymer probes with 16 to 512 channels, and LF-band and LFP series, plus one re-referenced recording. Codecs that model each channel's time series compressed the raw recordings about 1.8 times better than gzip: averaged over the raw recordings, pcodec on transposed chunks reached a compression ratio of 3.01, WavPack 2.99, and gzip 1.68. Their speeds differed by more than an order of magnitude. We describe deltazz, a Blosc2 filter that takes each channel's difference between consecutive samples inside the HDF5-Blosc2 filter. With zstd, it reached a mean ratio of 2.92 (97% of pcodec's) while it decoded at a median of 1.5 GB/s on one thread, about six times as fast as gzip, 1.8 times as fast as pcodec and 19 times as fast as WavPack. We also describe muxpred, which predicts each sample from its own channel's past and, for Neuropixels probes, from neighboring channels and from the channels converted just before it by the probe's multiplexed converters. On the AP band of eight Neuropixels recordings it reached a mean ratio of 3.78, 9% more than its own per-channel model and 11% more than WavPack, the best of the other codecs, and on the LF band of five recordings 4.38, at a decoding speed below 100 MB/s. Two recordings showed how much the stored values matter: values written at a coarser step than one, or rescaled into other units, were compressed well only by codecs that detect such structure. The harness and all results are public, and every recording can be downloaded in part from public archives to reproduce them.
+Most raw extracellular recordings in public archives are compressed with gzip, which halves their size, or are not compressed at all. We compared 16 lossless codec configurations on 21 raw recordings from 15 public dandisets, covering Neuropixels 1.0, Ultra and 2.0 probes and silicon probes with 16 to 128 channels, in the AP band, the Neuropixels LF band, and downsampled LFP. Codecs that model each channel's time series compressed these recordings about 1.8 times better than gzip: averaged over the raw recordings, pcodec on transposed chunks reached a compression ratio of 3.03, WavPack 3.04, and gzip 1.67. Their speeds differed by more than an order of magnitude. We describe deltazz, a Blosc2 filter that takes each channel's difference between consecutive samples inside the HDF5-Blosc2 filter. With zstd, it reached a mean ratio of 2.95 (within 3% of pcodec's) and decoded at a median of 1.4 GB/s on one thread, about six times as fast as gzip, 1.8 times as fast as pcodec and 19 times as fast as WavPack. We also describe muxpred, which predicts each sample from its own channel's past and, for Neuropixels probes, from neighboring channels and from the channels converted just before it by the probe's multiplexed converters. On the AP band of eight Neuropixels recordings it reached a mean ratio of 3.78, 9% more than its own per-channel model and 11% more than WavPack, the best of the other codecs, and on the LF band of four recordings 4.98, 16% more than pcodec, at a decoding speed below 100 MB/s. Six further recordings had been rescaled, requantized or re-referenced before they were stored. Lossless rescaling left a grid in the values that only pcodec exploited fully, and requantization to whole microvolts raised every codec's ratio by removing about 2.4 bits of noise per sample. On the three single-channel arrays of the benchcompress benchmark, our WavPack results matched benchcompress's exactly, and muxpred's per-channel model exceeded the best codec listed there. The harness and all results are public, and every recording can be downloaded in part from public archives to reproduce them.
 
 ## 1. Introduction
 
-Raw extracellular recordings are the largest part of most electrophysiology datasets. A one-hour Neuropixels 1.0 recording of the action-potential (AP) band takes about 83 GB as 16-bit integers. Most recordings in the DANDI archive are stored in NWB files on HDF5, which compresses data through HDF5 filters. In a survey of two files from every NWB dandiset in August 2026, every compressed ElectricalSeries used HDF5's built-in deflate (gzip) filter, almost always at level 4, and 45 of the 121 dandisets with ElectricalSeries stored them uncompressed. gzip reduces raw recordings by a factor of about two.
+Raw extracellular recordings are the largest part of most electrophysiology datasets. A one-hour Neuropixels 1.0 recording of the action-potential (AP) band takes about 83 GB as 16-bit integers. Most recordings in the DANDI archive are stored in NWB files on HDF5, which compresses data through HDF5 filters. In a scan of every public dandiset in December 2026, 96 dandisets held an ElectricalSeries sampled at 15 kHz or more with at least two channels. Of these, 72 compressed it with HDF5's built-in deflate (gzip) filter, almost always at level 4, and 24 stored it uncompressed. gzip reduces raw recordings by a factor of about two.
 
-Better codecs exist. The Allen Institute for Neural Dynamics compresses its Neuropixels data with WavPack, an audio codec, after a comparison of lossless and lossy codecs by Buccino et al. (2023). The International Brain Laboratory compresses its raw data with mtscomp, which takes the difference between consecutive samples and compresses the result with zlib. pcodec, a general codec for numerical sequences, also does well on such data. These codecs differ by large factors in their speed, and most of them cannot be used through HDF5. A codec for raw data in a shared archive needs a high compression ratio, a decoding speed that does not slow down analyses that read the raw data, and support in the file formats and libraries that people use.
+Better codecs exist. The Allen Institute for Neural Dynamics compresses its Neuropixels data with WavPack, an audio codec, after a comparison of lossless and lossy codecs by Buccino et al. (2023). The International Brain Laboratory compresses its raw data with mtscomp, which takes the difference between consecutive samples and compresses the result with zlib. pcodec, a general codec for numerical sequences, also does well on such data. These codecs differ by large factors in their speed, and most of them cannot be used through HDF5. For raw data in a shared archive, a codec should have a high compression ratio, a decoding speed that does not slow down analyses that read the raw data, and support in the file formats and libraries that people use.
 
-We compared lossless codecs on a range of public recordings, and we describe two codecs built for this kind of data. The first, deltazz, is a Blosc2 filter that takes each channel's difference between consecutive samples, so that HDF5 files compressed with the HDF5-Blosc2 filter get close to the compression ratio of WavPack and pcodec while they are decoded faster than gzip. The second, muxpred, predicts each sample from its own channel's past and from neighboring channels, using a model of how a Neuropixels 1.0 probe samples its channels. It gives the highest compression ratio we measured on Neuropixels 1.0 data, at a lower speed.
+We compared lossless codecs on a range of public recordings, and we describe two codecs built for this kind of data. The first, deltazz, is a Blosc2 filter that takes each channel's difference between consecutive samples, so that HDF5 files compressed with the HDF5-Blosc2 filter get close to the compression ratio of WavPack and pcodec while they are decoded faster than gzip. The second, muxpred, predicts each sample from its own channel's past and from neighboring channels, using a model of how a Neuropixels 1.0 probe samples its channels. It gives the highest compression ratio we measured on Neuropixels data, at a lower speed.
 
 ## 2. Data
 
-We used 27 series from 18 public dandisets and from the Allen Brain Observatory's Visual Coding Neuropixels raw data on AWS (Table 1, and `datasets.toml` for the asset IDs and series paths). We chose recordings to cover the probes and acquisition systems in common use: Neuropixels 1.0, Neuropixels Ultra and Neuropixels 2.0 probes recorded with SpikeGLX or Open Ephys, and silicon and polymer probes with 16 to 512 channels recorded with Intan- and SpikeGadgets-based systems. We included the Neuropixels LF band and downsampled local field potential (LFP) series as a separate group because of their different spectra. For each recording we used three segments, at 20%, 50% and 80% of its length, each 10 seconds long (20 seconds for LF and LFP series). Only the bytes of these segments were downloaded, by reading the NWB files remotely with h5py and remfile or by HTTP range requests.
+We used 27 multichannel series from 18 public dandisets and from the Allen Brain Observatory's Visual Coding Neuropixels raw data on AWS, and three single-channel arrays from two further dandisets (Table 1, and `datasets.toml` for the asset IDs and series paths). We chose recordings to cover the probes and acquisition systems in common use: Neuropixels 1.0, Neuropixels Ultra and Neuropixels 2.0 probes recorded with SpikeGLX or Open Ephys, and silicon and polymer probes with 16 to 512 channels recorded with Intan- and SpikeGadgets-based systems. For each multichannel recording we used three segments, at 20%, 50% and 80% of its length, each 10 seconds long (20 seconds for LF and LFP series). Only the bytes of these segments were downloaded, by reading the NWB files remotely with h5py and remfile or by HTTP range requests.
 
-The values in these files are not all raw samples of the analog-to-digital converters. The Allen Visual Coding AP-band files were common-median referenced before they were stored: the median across channels is exactly zero at every sample. We report this recording separately. The Allen LF-band values span about 14 bits, more than the probe's 10-bit converter, so they were also processed in some way. The IBL recordings are stored as acquired, without correction of the time offsets between channels that are converted at different times.
+We grouped the recordings by the kind of signal they hold, because the spectrum of the signal and the resolution of the converter determine how well it can be compressed. The groups are the Neuropixels AP band (8 recordings), wideband recordings from other probes (8), the Neuropixels LF band (4), and LFP downsampled from other probes (1). These 21 recordings from 15 dandisets hold the converter's integer codes as acquired, or the codes multiplied by an integer, and we call them the raw recordings.
+
+The values of six other series were processed before they were stored, so that they are not the converter's codes, and we report them as a separate group ("not as acquired"). The Allen Visual Coding AP-band file was common-median referenced: the median across channels is exactly zero at every sample. The values of the Allen LF-band file are close to the 10-bit codes multiplied by about 24, so the rescaling preserved all information, but the values lie on a grid whose step is not an integer. The Frank lab recordings were converted from the Intan codes (steps of 0.195 µV) to whole microvolts and truncated to int16, as the trodes_to_nwb converter does, so that about five codes were merged into each stored value and the value 0 holds the codes from −5 to 5. The values of the Jazayeri lab V-probe recording are also in whole microvolts, rounded rather than truncated. The histograms of these values have a ripple with a period of about 7.8 values, which the merging of a varying number of codes into each value would produce. The requantization removes about log2(1/0.195) = 2.4 bits of noise from every sample, so it raises the compression ratio of every codec, while the information it removes cannot be recovered.
+
+The single-channel arrays are those of benchcompress (Magland), a benchmark of lossless codecs on one-dimensional arrays: the first 500,000 samples of channel 101 of an IBL recording (DANDI 000409), of channel 45 of a recording in DANDI 000876, and of channel 0 of a macaque recording in DANDI 001290, all from Neuropixels probes. Each array is compressed as one chunk, as in benchcompress, so that the results can be compared with those published there.
 
 Table 1. The recordings. Channels and rates are those of the stored series.
 
@@ -34,10 +38,6 @@ Table 1. The recordings. Channels and rates are those of the stored series.
 | lemerre-147463-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000473 |
 | mohapatra-m509-ap | Neuropixels AP band | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
 | dwiel-np07-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001765 |
-| jazayeri-perle-vprobe | Wideband, other probes | Plexon V-Probe | 64 | 30000 | DANDI 000620 |
-| frank-despereaux-128 | Wideband, other probes | polymer probes (SpikeGadgets) | 128 | 30175 | DANDI 000115 |
-| frank-pippin-256 | Wideband, other probes | polymer probes (SpikeGadgets) | 256 | 30175 | DANDI 001280 |
-| frank-wilbur-512 | Wideband, other probes | polymer probes (SpikeGadgets) | 512 | 29959 | DANDI 001942 |
 | buzsaki-ms21-128 | Wideband, other probes | silicon probes (Intan) | 128 | 20000 | DANDI 000059 |
 | buzsaki-yutamouse33-96 | Wideband, other probes | silicon probes | 96 | 20000 | DANDI 000003 |
 | buzsaki-cgm32-128 | Wideband, other probes | silicon probes (Intan) | 128 | 20000 | DANDI 000233 |
@@ -46,13 +46,20 @@ Table 1. The recordings. Channels and rates are those of the stored series.
 | buzsaki-fcamk3-32 | Wideband, other probes | silicon probe (Intan) | 32 | 30000 | DANDI 000568 |
 | xiao-ephys77-32 | Wideband, other probes | not stated (Blackrock CerePlex Direct acquisition) | 32 | 30000 | DANDI 001687 |
 | froemke-v118-16 | Wideband, other probes | not stated | 16 | 30000 | DANDI 000114 |
-| ibl-cshl047-lf | LF band and LFP | Neuropixels 1.0 | 384 | 2500 | DANDI 000409 |
-| jazayeri-perle-lf | LF band and LFP | Neuropixels 1.0 NHP | 384 | 2500 | DANDI 000620 |
-| npultra-zye0031-lf | LF band and LFP | Neuropixels Ultra | 384 | 2500 | DANDI 000957 |
-| keyes-ceanpx01-lf | LF band and LFP | Neuropixels 1.0 | 384 | 2500 | DANDI 001203 |
-| allen-vc-715093703-lf | LF band and LFP | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
-| buzsaki-ms21-lfp | LF band and LFP | silicon probes (Intan), 128 channels | 128 | 1250 | DANDI 000059 |
-| allen-vc-715093703-ap | Preprocessed | Neuropixels Phase 3a | 384 | 30000 | Allen Brain Observatory (AWS) |
+| ibl-cshl047-lf | Neuropixels LF band | Neuropixels 1.0 | 384 | 2500 | DANDI 000409 |
+| jazayeri-perle-lf | Neuropixels LF band | Neuropixels 1.0 NHP | 384 | 2500 | DANDI 000620 |
+| npultra-zye0031-lf | Neuropixels LF band | Neuropixels Ultra | 384 | 2500 | DANDI 000957 |
+| keyes-ceanpx01-lf | Neuropixels LF band | Neuropixels 1.0 | 384 | 2500 | DANDI 001203 |
+| buzsaki-ms21-lfp | LFP, other probes | silicon probes (Intan) | 128 | 1250 | DANDI 000059 |
+| allen-vc-715093703-ap | Not as acquired | Neuropixels Phase 3a | 384 | 30000 | Allen Brain Observatory (AWS) |
+| allen-vc-715093703-lf | Not as acquired | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
+| jazayeri-perle-vprobe | Not as acquired | Plexon V-Probe | 64 | 30000 | DANDI 000620 |
+| frank-despereaux-128 | Not as acquired | polymer probes (SpikeGadgets) | 128 | 30175 | DANDI 000115 |
+| frank-pippin-256 | Not as acquired | polymer probes (SpikeGadgets) | 256 | 30175 | DANDI 001280 |
+| frank-wilbur-512 | Not as acquired | polymer probes (SpikeGadgets) | 512 | 29959 | DANDI 001942 |
+| ecephys-000409-ch101 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 000409 |
+| ecephys-000876-ch45 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 000876 |
+| ecephys-001290-ch0 | Single channels (benchcompress) | Neuropixels (subtype not stated) | 1 | 30000 | DANDI 001290 |
 
 ## 3. Codecs
 
@@ -60,7 +67,7 @@ All codecs compress one chunk at a time, where a chunk holds one second of all c
 
 **gzip.** zlib at level 4 on the time-major chunk, which is what the HDF5 deflate filter stores.
 
-**Blosc2.** Blosc2 splits a chunk into blocks, passes each block through a pipeline of filters, and compresses each block with a codec such as zstd. The HDF5-Blosc2 filter stores each chunk as a B2ND frame, whose blocks are themselves arrays with a shape chosen by the writer. We measured zstd at levels 6 and 9 with bitshuffle and the block shape that the HDF5-Blosc2 filter chooses by default (for one second of a Neuropixels recording, 512 samples by 384 channels), zstd level 6 with bitshuffle and blocks one channel wide, and Blosc2's built-in bytedelta filter (after a byte shuffle) with zstd level 1 and blocks one channel wide. Blocks one channel wide hold one channel's consecutive samples, so filters see each channel's time series. They can be written with HDF5's direct chunk write and are read by the standard HDF5-Blosc2 filter.
+**Blosc2.** Blosc2 splits a chunk into blocks, passes each block through a pipeline of filters, and compresses each block with a codec such as zstd. The HDF5-Blosc2 filter stores each chunk as a B2ND frame, whose blocks are themselves arrays with a shape set by the writer. We measured zstd at levels 6 and 9 with bitshuffle and the default block shape of the HDF5-Blosc2 filter (for one second of a Neuropixels recording, 512 samples by 384 channels), zstd level 6 with bitshuffle and blocks one channel wide, and Blosc2's built-in bytedelta filter (after a byte shuffle) with zstd level 1 and blocks one channel wide. Blocks one channel wide hold one channel's consecutive samples, so filters see each channel's time series. They can be written with HDF5's direct chunk write and are read by the standard HDF5-Blosc2 filter.
 
 **deltazz.** A new Blosc2 filter. For a block of shape (n0, n1, ..., nk), it replaces every value with its difference from the value n1 × ... × nk elements earlier, which in a (samples, channels) block is the same channel's previous sample, and maps the signed difference to an unsigned value by zigzag encoding (0, −1, 1, −2, 2 become 0, 1, 2, 3, 4). A byte shuffle and zstd follow. Differences of either sign that are small then have a high byte of zero, which zstd stores in almost no space. The arithmetic wraps at the width of the type, so the transform is exactly invertible. Because the difference is taken along the first axis of the block, blocks that span all channels work as well as blocks one channel wide, and they are faster to decode, because the inverse transform adds whole rows and the decompressed blocks need no rearrangement. We measured blocks of 2000 samples by all channels with zstd levels 1 and 6, and blocks one channel wide with zstd level 1.
 
@@ -70,7 +77,7 @@ All codecs compress one chunk at a time, where a chunk holds one second of all c
 
 **mtscomp.** mtscomp with the IBL defaults (zlib, difference along time, one-second chunks). mtscomp compresses a whole file, so we ran it on each segment, which it splits into one-second chunks itself.
 
-**muxpred.** A new codec. Each channel is first predicted from its previous 16 samples by a linear predictor with integer coefficients fitted to the chunk. For Neuropixels 1.0 probes, the residual is predicted again from residuals that a decoder already has: the mean residual of the channels converted in the previous time slot of the multiplexed converters, the residuals of channels within two probe rows at the same sample (if they are decoded earlier) and at the three previous samples, and the channel's own three previous residuals. The weights are fitted to each chunk by least squares. Each channel's final residuals are coded with an adaptive range coder whose counts start from a Gaussian of the channel's width. All coefficients and weights are stored in the chunk. On a Neuropixels 1.0 probe, 32 converters each convert 12 channels in turn within each sample period, so noise shared by the channels (from the reference, for example) is sampled at slightly different times by the channels of different slots. The multichannel stage uses this structure, and also the noise shared by neighboring sites. We also ran muxpred's per-channel model alone (without the multichannel stage) on every recording, and the Neuropixels 1.0 model on all 384-channel Neuropixels recordings, including those from probes whose converters may be multiplexed differently.
+**muxpred.** A new codec. Each channel is first predicted from its previous 16 samples by a linear predictor with integer coefficients fitted to the chunk. For Neuropixels 1.0 probes, the residual is predicted again from residuals that a decoder already has: the mean residual of the channels converted in the previous time slot of the multiplexed converters, the residuals of channels within two probe rows at the same sample (if they are decoded earlier) and at the three previous samples, and the channel's own three previous residuals. The weights are fitted to each chunk by least squares. Each channel's final residuals are coded with an adaptive range coder whose counts start from a Gaussian of the channel's width. All coefficients and weights are stored in the chunk. On a Neuropixels 1.0 probe, 32 converters each convert 12 channels in turn within each sample period, so noise shared by the channels (from the reference, for example) is sampled at slightly different times by the channels of different slots. The multichannel stage uses this structure, and also the noise shared by neighboring sites. If all values of a channel in a chunk share a common step (for example, all are multiples of 4), the channel is divided by the step before prediction. We also ran muxpred's per-channel model alone (without the multichannel stage) on every recording, and the Neuropixels 1.0 model on all 384-channel Neuropixels recordings, including those from probes whose converters may be multiplexed differently.
 
 ## 4. Measurements
 
@@ -82,14 +89,14 @@ As reference points, we computed the order-0 entropy of each channel's values in
 
 ### 5.1 Neuropixels AP band
 
-Table 2 shows the results for the AP band of eight Neuropixels recordings (six with Neuropixels 1.0 or its variants, one Neuropixels Ultra, and one Neuropixels 2.0 four-shank probe).
+The results for the AP band of eight Neuropixels recordings (six with Neuropixels 1.0 or its variants, one Neuropixels Ultra, and one Neuropixels 2.0 four-shank probe) are in Table 2.
 
 Table 2. Neuropixels AP band. Ratios are means over recordings, and speeds are medians over recordings, on one thread.
 
 | Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-np1 | 8 | 3.78 | 3.34 to 4.19 | 18 | 88 |
-| muxpred-perchannel | 8 | 3.48 | 2.12 to 4.14 | 33 | 71 |
+| muxpred-perchannel | 8 | 3.48 | 2.12 to 4.14 | 33 | 70 |
 | wavpack-3 | 8 | 3.41 | 2.56 to 3.85 | 52 | 75 |
 | pcodec-12-cm | 8 | 3.40 | 2.08 to 3.97 | 138 | 770 |
 | pcodec-8-cm | 8 | 3.38 | 2.07 to 3.95 | 140 | 778 |
@@ -105,86 +112,115 @@ Table 2. Neuropixels AP band. Ratios are means over recordings, and speeds are m
 | blosc2-zstd1-bytedelta-2000 | 8 | 2.05 | 1.91 to 2.30 | 672 | 904 |
 | gzip-4 | 8 | 1.90 | 1.52 to 2.17 | 68 | 330 |
 
-gzip, the codec of almost all compressed ecephys data on DANDI, gave a ratio of 1.90. Blosc2 with zstd and bitshuffle, with the block shape that the HDF5-Blosc2 filter chooses by default, gave 2.32 to 2.45, and pcodec on time-major chunks 2.44. All of these see each chunk with the channels interleaved. Codecs that model each channel's time series did much better: pcodec on transposed chunks (3.38), WavPack (3.41) and deltazz (3.35 with blocks of 2000 samples by all channels, 3.37 with one-channel blocks) were within 2% of each other. They differed in speed by a factor of 30: deltazz decoded at a median of 2.3 GB/s and encoded at 1.4 GB/s, pcodec decoded at 780 MB/s, and WavPack at 75 MB/s.
+gzip, the codec of almost all compressed ecephys data on DANDI, gave a ratio of 1.90. Blosc2 with zstd and bitshuffle, with the default block shape of the HDF5-Blosc2 filter, gave 2.32 to 2.45, and pcodec on time-major chunks 2.44. All of these see each chunk with the channels interleaved. Codecs that model each channel's time series did much better: pcodec on transposed chunks (3.38), WavPack (3.41) and deltazz (3.35 with blocks of 2000 samples by all channels, 3.37 with one-channel blocks) were within 2% of each other. They differed in speed by a factor of 30: deltazz decoded at a median of 2.3 GB/s and encoded at 1.4 GB/s, pcodec decoded at 780 MB/s, and WavPack at 75 MB/s.
 
 muxpred's per-channel model gave 3.48, 2% more than the best of the other codecs (WavPack), and its Neuropixels 1.0 model gave 3.78, 9% more than its per-channel model and 11% more than WavPack. The gain from the multichannel stage was largest in the noisiest recording (DANDI 001765, rats under anesthesia), where it raised the ratio from 2.12 to 3.34, which suggests that much of that recording's noise is shared across channels. The Neuropixels 1.0 model also helped on the Neuropixels Ultra recording (3.89, compared with 3.77 per channel) and on the Neuropixels 2.0 recording (3.68, compared with 3.49), although the model was built for the multiplexing of the 1.0 probe. Its decoder ran at 88 MB/s, slower than every other codec except WavPack (75 MB/s) and muxpred's per-channel model.
 
 Two Blosc2 settings that need no new filter, and can be read by the HDF5-Blosc2 filter that hdf5plugin distributes today, were in between. One-channel blocks raised the ratio of zstd with bitshuffle from 2.32 to 2.78. Blosc2's built-in bytedelta filter with one-channel blocks gave 3.03 on average, but its ratio depended on the recording: it was within 0.1% of deltazz on one IBL recording and 13% below it on another. bytedelta takes differences of each byte of the shuffled values separately, so its high-byte stream is noisy whenever a channel's values cross a multiple of 256. In the first recording, nearly all values lay between −301 and 16, a range in which the high byte rarely changes, and in the second they spanned zero.
 
-### 5.2 Other probes
+### 5.2 Wideband recordings from other probes
 
-Table 3 shows the results for 12 wideband recordings from silicon and polymer probes. Their ratios were lower than those of Neuropixels data, because the recordings keep the low frequencies and are digitized with 16-bit converters, whose lowest bits hold mostly noise.
+The results for eight wideband recordings from silicon probes are in Table 3. Their ratios were lower than those of Neuropixels data, because the recordings keep the low frequencies and are digitized with 16-bit converters, whose lowest bits hold mostly noise.
 
 Table 3. Wideband recordings from other probes.
 
 | Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| muxpred-perchannel | 12 | 2.53 | 1.95 to 3.36 | 29 | 44 |
-| wavpack-3 | 12 | 2.49 | 1.93 to 3.26 | 51 | 79 |
-| pcodec-12-cm | 12 | 2.45 | 1.93 to 3.22 | 57 | 806 |
-| pcodec-8-cm | 12 | 2.44 | 1.93 to 3.20 | 111 | 817 |
-| deltazz-zstd1-1ch | 12 | 2.41 | 1.80 to 3.18 | 438 | 470 |
-| deltazz-zstd1-2000 | 12 | 2.39 | 1.81 to 3.16 | 914 | 1,373 |
-| deltazz-zstd6-2000 | 12 | 2.39 | 1.86 to 3.10 | 237 | 1,459 |
-| blosc2-zstd1-bytedelta-1ch | 12 | 2.16 | 1.68 to 2.78 | 334 | 462 |
-| blosc2-zstd6-bitshuffle-1ch | 12 | 2.00 | 1.67 to 2.66 | 122 | 513 |
-| pcodec-8-tm | 12 | 1.94 | 1.49 to 2.74 | 109 | 1,021 |
-| blosc2-zstd9-bitshuffle | 12 | 1.88 | 1.56 to 2.64 | 22 | 730 |
-| mtscomp | 12 | 1.85 | 1.48 to 2.42 | 15 | 179 |
-| blosc2-zstd1-bytedelta-2000 | 12 | 1.84 | 1.56 to 2.31 | 596 | 1,185 |
-| blosc2-zstd6-bitshuffle | 12 | 1.81 | 1.49 to 2.56 | 233 | 894 |
-| gzip-4 | 12 | 1.45 | 1.24 to 2.21 | 35 | 226 |
+| muxpred-perchannel | 8 | 2.26 | 1.95 to 3.26 | 28 | 43 |
+| pcodec-12-cm | 8 | 2.22 | 1.93 to 3.14 | 52 | 806 |
+| wavpack-3 | 8 | 2.22 | 1.93 to 3.09 | 51 | 81 |
+| pcodec-8-cm | 8 | 2.21 | 1.93 to 3.12 | 108 | 817 |
+| deltazz-zstd6-2000 | 8 | 2.18 | 1.86 to 3.10 | 191 | 1,459 |
+| deltazz-zstd1-1ch | 8 | 2.17 | 1.80 to 3.12 | 438 | 441 |
+| deltazz-zstd1-2000 | 8 | 2.16 | 1.81 to 3.10 | 809 | 1,267 |
+| blosc2-zstd1-bytedelta-1ch | 8 | 1.93 | 1.68 to 2.72 | 334 | 435 |
+| blosc2-zstd6-bitshuffle-1ch | 8 | 1.81 | 1.67 to 2.49 | 122 | 514 |
+| pcodec-8-tm | 8 | 1.76 | 1.49 to 2.19 | 103 | 1,014 |
+| blosc2-zstd1-bytedelta-2000 | 8 | 1.70 | 1.56 to 2.19 | 578 | 1,202 |
+| blosc2-zstd9-bitshuffle | 8 | 1.70 | 1.56 to 2.16 | 22 | 671 |
+| mtscomp | 8 | 1.68 | 1.48 to 2.37 | 17 | 176 |
+| blosc2-zstd6-bitshuffle | 8 | 1.64 | 1.49 to 2.07 | 202 | 843 |
+| gzip-4 | 8 | 1.31 | 1.24 to 1.52 | 34 | 223 |
 
-The ordering of the codecs was the same as for Neuropixels data, but the per-channel codecs were closer together: muxpred's per-channel model 2.53, WavPack 2.49, pcodec 2.44 and deltazz 2.39, compared with gzip at 1.45. In one recording (DANDI 000003), the values in the segments we checked are all multiples of 4. pcodec and WavPack detect such a step, and zstd compresses the constant low bits that it leaves, while muxpred reached 3.26 on this recording only after we added a stage that divides out a common step per channel (without it, 2.32).
+The ordering of the codecs was the same as for Neuropixels data, but the per-channel codecs were closer together: muxpred's per-channel model 2.26, WavPack 2.22, pcodec 2.21 and deltazz 2.16, compared with gzip at 1.31. In one recording (DANDI 000003), the values in the segments we checked are all multiples of 4, which is a lossless rescaling. pcodec and WavPack detect such a step and muxpred divides it out, and these codecs and deltazz reached 3.09 to 3.26 on this recording.
 
-### 5.3 LF band and LFP
+### 5.3 Neuropixels LF band and LFP
 
-Table 4. Neuropixels LF band (five recordings) and one LFP series downsampled to 1250 Hz (DANDI 000059). muxpred's Neuropixels 1.0 model ran only on the five 384-channel recordings.
+Table 4. Neuropixels LF band (four recordings).
 
 | Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| muxpred-np1 | 5 | 4.38 | 2.00 to 5.63 | 18 | 80 |
-| pcodec-12-cm | 6 | 3.68 | 1.81 to 5.73 | 136 | 841 |
-| pcodec-8-cm | 6 | 3.64 | 1.81 to 5.66 | 141 | 855 |
-| deltazz-zstd6-2000 | 6 | 3.50 | 1.74 to 4.99 | 56 | 799 |
-| wavpack-3 | 6 | 3.42 | 1.83 to 4.79 | 36 | 68 |
-| muxpred-perchannel | 6 | 3.38 | 1.46 to 5.47 | 34 | 70 |
-| deltazz-zstd1-2000 | 6 | 3.38 | 1.71 to 5.13 | 477 | 1,021 |
-| deltazz-zstd1-1ch | 6 | 3.22 | 1.63 to 4.95 | 338 | 426 |
-| blosc2-zstd1-bytedelta-1ch | 6 | 2.92 | 1.55 to 4.34 | 231 | 344 |
-| mtscomp | 6 | 2.76 | 1.41 to 4.26 | 10 | 234 |
-| blosc2-zstd6-bitshuffle-1ch | 6 | 2.48 | 1.41 to 3.84 | 81 | 418 |
-| blosc2-zstd9-bitshuffle | 6 | 2.42 | 1.50 to 3.24 | 25 | 649 |
-| pcodec-8-tm | 6 | 2.28 | 1.50 to 2.74 | 134 | 1,199 |
-| blosc2-zstd6-bitshuffle | 6 | 2.21 | 1.46 to 2.79 | 239 | 949 |
-| blosc2-zstd1-bytedelta-2000 | 6 | 2.03 | 1.50 to 2.33 | 561 | 773 |
-| gzip-4 | 6 | 1.87 | 1.22 to 2.36 | 64 | 304 |
+| muxpred-np1 | 4 | 4.98 | 4.43 to 5.63 | 18 | 80 |
+| pcodec-12-cm | 4 | 4.29 | 3.43 to 5.73 | 138 | 844 |
+| muxpred-perchannel | 4 | 4.26 | 3.43 to 5.47 | 34 | 73 |
+| pcodec-8-cm | 4 | 4.26 | 3.41 to 5.66 | 145 | 859 |
+| deltazz-zstd6-2000 | 4 | 4.19 | 3.51 to 4.99 | 65 | 799 |
+| wavpack-3 | 4 | 4.17 | 3.59 to 4.79 | 36 | 65 |
+| deltazz-zstd1-2000 | 4 | 4.04 | 3.40 to 5.13 | 552 | 1,021 |
+| deltazz-zstd1-1ch | 4 | 3.88 | 3.26 to 4.95 | 393 | 443 |
+| blosc2-zstd1-bytedelta-1ch | 4 | 3.47 | 3.08 to 4.34 | 252 | 355 |
+| mtscomp | 4 | 3.21 | 2.56 to 4.26 | 10 | 241 |
+| blosc2-zstd6-bitshuffle-1ch | 4 | 2.94 | 2.45 to 3.84 | 88 | 418 |
+| blosc2-zstd9-bitshuffle | 4 | 2.84 | 2.45 to 3.24 | 28 | 656 |
+| blosc2-zstd6-bitshuffle | 4 | 2.57 | 2.31 to 2.79 | 241 | 980 |
+| pcodec-8-tm | 4 | 2.49 | 2.32 to 2.74 | 138 | 1,199 |
+| blosc2-zstd1-bytedelta-2000 | 4 | 2.25 | 2.16 to 2.33 | 597 | 773 |
+| gzip-4 | 4 | 2.03 | 1.83 to 2.36 | 69 | 317 |
 
-On the five Neuropixels LF-band recordings, muxpred's Neuropixels 1.0 model gave a mean of 4.38, compared with 4.01 for pcodec on transposed chunks, 3.71 for deltazz and 3.70 for WavPack. Shared signals across channels are strong in the LF band, so the multichannel stage gained more there (from 3.77 per channel). The Allen Visual Coding LF file was the exception. Every value of one of its channels in a one-second chunk lay within a band of 7 consecutive values modulo 24, so the stored values are close to the 10-bit converter codes multiplied by about 24, as when the codes are converted to units of 0.195 µV. pcodec detected this structure and reached 3.02, while the other codecs reached at most 2.48, and muxpred 2.00.
+On the four Neuropixels LF-band recordings, muxpred's Neuropixels 1.0 model gave a mean of 4.98, 16% more than pcodec on transposed chunks (4.29) and 17% more than its own per-channel model (4.26). Signals shared across channels are strong in the LF band, so the multichannel stage gained more there than on the AP band. deltazz gave 4.04 with zstd level 1 and 4.19 with level 6, and WavPack 4.17.
 
-### 5.4 A re-referenced recording
+On the one LFP series from another probe (128 channels downsampled to 1250 Hz, DANDI 000059), WavPack gave the highest ratio (2.04), followed by muxpred's per-channel model (2.01), pcodec (1.81) and deltazz (1.71 to 1.74). These values are smooth, and the order-16 predictor of muxpred has coefficients of magnitude up to about 11 on this series.
 
-The Allen Visual Coding AP-band file was common-median referenced before it was stored. Re-referencing removes the noise shared by all channels, which left the multichannel model of muxpred almost nothing to use (2.16, compared with 2.14 per channel). The best ratios were 2.65 (pcodec) and 2.62 (deltazz with one-channel blocks), below those of the raw Neuropixels recordings, but this recording also differs from them in probe type and in lab.
+### 5.4 Recordings that were not stored as acquired
 
-### 5.5 Entropy after simple predictors
+Table 5. Compression ratios of the six recordings whose stored values are not the converter's codes. The last column is an estimate of WavPack's ratio on the original codes (see text).
 
-For the raw Neuropixels AP recordings, the order-0 entropy after an order-16 linear predictor corresponds to ratios of 2.14 to 4.14 (Table 5 in `paper/tables.md`), and the per-channel codecs came within a few percent of it: for the first IBL recording, 3.59 for the entropy, 3.53 for pcodec and 3.57 for muxpred's per-channel model. muxpred's Neuropixels 1.0 model exceeded this reference in every raw Neuropixels AP-band recording (3.82 for the same IBL recording), because it uses information from other channels, which the per-channel entropy does not. For the recordings whose values lie on a coarse grid (DANDI 000003 and the Allen files), the linear predictor destroys the grid, and its residual has a higher entropy than the first difference.
+| Recording | Processing | gzip-4 | deltazz-zstd1-2000 | pcodec-12-cm | wavpack-3 | muxpred-perchannel | muxpred-np1 | wavpack-3 on codes (estimate) |
+|---|---|---|---|---|---|---|---|---|
+| allen-vc-715093703-ap | common-median referenced | 1.53 | 2.54 | 2.65 | 2.10 | 2.14 | 2.16 |  |
+| allen-vc-715093703-lf | codes × about 24 | 1.88 | 2.39 | 3.09 | 1.83 | 1.78 | 2.00 |  |
+| jazayeri-perle-vprobe | whole µV, rounded | 2.21 | 3.16 | 3.22 | 3.26 | 3.36 |  | 2.20 |
+| frank-despereaux-128 | whole µV, truncated | 1.49 | 2.53 | 2.60 | 2.82 | 2.96 |  | 1.99 |
+| frank-pippin-256 | whole µV, truncated | 1.56 | 2.83 | 2.88 | 2.95 | 2.92 |  | 2.06 |
+| frank-wilbur-512 | whole µV, truncated | 1.63 | 2.90 | 2.98 | 3.07 | 3.02 |  | 2.11 |
 
-### 5.6 Block shape and zstd level for deltazz
+The two Allen files show the two ways in which processing before storage affects compression. Re-referencing the AP band removed the noise shared by all channels, which left the multichannel model of muxpred almost nothing to use (2.16, compared with 2.14 per channel). In the LF band, the values are codes multiplied by about 24. pcodec detected this grid and reached 3.09, while the other codecs reached at most 2.48 (deltazz with zstd level 6), and WavPack 1.83. The rescaling preserved all information, but it lowered the ratio of every codec except pcodec.
 
-Blocks of 2000 samples by all channels gave mean ratios within 1% of one-channel blocks for the AP-band and wideband recordings and 5% higher for the LF band, and they decoded 2.4 to 4 times as fast (group medians), because the inverse transform adds whole rows of the block and the decompressed blocks are already in the chunk's order. zstd level 6 instead of 1 did not help consistently: it changed the ratio by −7% to +16% depending on the recording, and it encoded 4 to 12 times more slowly (group medians). zstd level 1 is therefore our default.
+The four recordings in whole microvolts were compressed better than raw recordings from similar probes (WavPack 2.8 to 3.3, compared with a mean of 2.2 for the wideband recordings), because the requantization removed about 2.4 bits of noise from every sample. If those bits are added back to WavPack's compressed size, its ratio on the original codes would have been about 2.2 for the V-probe and 2.0 to 2.1 for the Frank lab recordings, in the range of the other raw wideband recordings (1.9 to 2.2 for WavPack on Intan and Blackrock codes, excluding DANDI 000003). Among the codecs, muxpred's per-channel model gave the highest ratio on two of these four recordings and WavPack on the other two.
+
+### 5.5 Comparison with benchcompress
+
+Table 6. The three single-channel arrays of benchcompress, each compressed as one chunk. The benchcompress columns are the results published by benchcompress for its own WavPack configuration and for its best codec (ANS with linear prediction, "ANS-lpc"). The last column is the order-0 entropy bound after an order-16 linear predictor.
+
+| Array | wavpack-3 | benchcompress wavpack-3 | benchcompress ANS-lpc | pcodec-8-cm | deltazz-zstd1-1ch | muxpred-perchannel | Entropy bound (LPC 16) |
+|---|---|---|---|---|---|---|---|
+| ecephys-000409-ch101 | 3.116 | 3.116 | 3.161 | 3.174 | 3.142 | 3.193 | 3.191 |
+| ecephys-000876-ch45 | 3.478 | 3.478 | 3.536 | 3.534 | 3.510 | 3.604 | 3.613 |
+| ecephys-001290-ch0 | 3.672 | 3.672 | 3.911 | 3.806 | 3.772 | 3.937 | 3.947 |
+
+Our WavPack ratios matched those of benchcompress to three decimals on all three arrays, so the two harnesses measure the same thing. muxpred's per-channel model exceeded benchcompress's best codec on all three arrays, by 0.7% to 1.9%, and came within 0.3% of the entropy bound. pcodec was within 3% of ANS-lpc, and deltazz with one-channel blocks was 0.6% to 3.6% below it, at about 1 GB/s for encoding and decoding. On these one-channel arrays, deltazz blocks of 2000 samples hold only 4 kB, too little for zstd, so their ratio was 6% lower than with one block per chunk.
+
+### 5.6 Entropy after simple predictors
+
+For the raw Neuropixels AP recordings, the order-0 entropy after an order-16 linear predictor corresponds to ratios of 2.14 to 4.14 (`paper/tables.md`), and the per-channel codecs came within a few percent of it: for the first IBL recording, 3.59 for the entropy, 3.53 for pcodec and 3.57 for muxpred's per-channel model. muxpred's Neuropixels 1.0 model exceeded this reference in every raw Neuropixels AP-band recording (3.82 for the same IBL recording), because it uses information from other channels, which the per-channel entropy does not. For the recordings whose values lie on a coarse grid (DANDI 000003 and the Allen files), the linear predictor destroys the grid, and its residual has a higher entropy than the first difference.
+
+A fixed second-order predictor would be a cheap extension of deltazz. However, the predictor 2x[t−1] − x[t−2] raised the order-0 entropy of the residuals by 0.3 to 0.7 bits per sample compared with the first difference on 25 of 27 multichannel recordings. Three milder fixed predictors ((3x[t−1] − x[t−2])/2, (x[t−1] + x[t−2])/2 and (7x[t−1] − 3x[t−2])/4) saved at most about 0.1 bit, except on the Neuropixels Ultra LF band, where the best of them saved 0.35 bit. We therefore kept the first difference in deltazz.
+
+### 5.7 Block shape and zstd level for deltazz
+
+Blocks of 2000 samples by all channels gave mean ratios within 1% of one-channel blocks for the AP-band and wideband recordings and 4% higher for the Neuropixels LF band, and they decoded 2.3 to 4 times as fast (group medians), because the inverse transform adds whole rows of the block and the decompressed blocks are already in the chunk's order. zstd level 6 instead of 1 did not help consistently: it changed the ratio by −7% to +16% depending on the recording, and it encoded 4 to 12 times more slowly (group medians). zstd level 1 is therefore our default.
 
 ## 6. Discussion
 
-For raw extracellular recordings, the choice of codec matters more than its settings: codecs that see each channel as a time series compressed the raw recordings about 1.8 times better than gzip, and they compressed them to within a few percent of each other. The remaining differences between these codecs are in speed and in where they can be used. WavPack compresses well but decodes at under 100 MB/s on one thread, which is slower than reading a file from a fast disk, so analyses that read raw data many times, such as spike sorting or motion correction, become slower. pcodec decodes at about 800 MB/s but is available in Zarr and not in HDF5. deltazz decodes at about 1.5 GB/s inside the HDF5 filter pipeline, faster than gzip by a factor of six, but it is a new filter that the Blosc developers would have to register and that existing readers would have to include.
+For raw extracellular recordings, the choice of codec matters more than its settings: codecs that see each channel as a time series compressed the raw recordings about 1.8 times better than gzip, and they compressed them to within a few percent of each other. The remaining differences between these codecs are in speed and in where they can be used. WavPack compresses well but decodes at under 100 MB/s on one thread, which is slower than reading a file from a fast disk, so analyses that read raw data many times, such as spike sorting or motion correction, become slower. pcodec decodes at about 800 MB/s but is available in Zarr and not in HDF5. deltazz decodes at about 1.4 GB/s inside the HDF5 filter pipeline, faster than gzip by a factor of six, but it is a new filter that the Blosc developers would have to register and that existing readers would have to include.
 
-For NWB files that are written today, Blosc2 with one-channel blocks and bytedelta is readable by the HDF5-Blosc2 filter that hdf5plugin already distributes, and it reached about 90% of deltazz's ratio, but its ratio depends on the recording's offsets. Writing such files requires direct chunk writes, because the HDF5-Blosc2 filter's settings cannot select a block shape or a filter pipeline. Adding these settings to the filter would let HDMF and PyNWB use one-channel blocks without changes to how files are read.
+For NWB files that are written today, Blosc2 with one-channel blocks and bytedelta is readable by the HDF5-Blosc2 filter that hdf5plugin already distributes, and it reached about 90% of deltazz's ratio, but its ratio depends on the recording's offsets. Writing such files requires direct chunk writes, because the settings of the HDF5-Blosc2 filter cannot select a block shape or a filter pipeline. Adding these settings to the filter would let HDMF and PyNWB use one-channel blocks without changes to how files are read.
 
-muxpred shows that predicting from other channels is worth more than a better per-channel model: its multichannel stage added 9% on the AP band and 16% on the LF band of Neuropixels recordings, while its per-channel model gained only a few percent over WavPack and pcodec. Its speed is a limitation: it decodes at under 100 MB/s on one thread, and its decoder is limited by the adaptive range coder. Its multichannel model also assumes the channel order and converter multiplexing of Neuropixels 1.0. A version for other probes could learn which channels predict each other from the data. Recordings that have already been re-referenced lose most of what the multichannel model can use, which is one more reason for archives to keep raw data as acquired.
+muxpred shows that predicting from other channels is worth more than a better per-channel model: its multichannel stage added 9% on the AP band and 17% on the LF band of Neuropixels recordings, while its per-channel model gained only a few percent over WavPack and pcodec. Its speed is a limitation: it decodes at under 100 MB/s on one thread, and its decoder is limited by the adaptive range coder. Its multichannel model also assumes the channel order and converter multiplexing of Neuropixels 1.0. A version for other probes could learn which channels predict each other from the data. Recordings that have already been re-referenced lose most of what the multichannel model can use, which is one more reason for archives to keep raw data as acquired.
 
-The stored values of two of our recordings were not the converter's integer codes but rescaled versions of them. Codecs that detect a common step or grid (pcodec in both cases, and WavPack, zstd and muxpred for a step that divides all values) recover most of the loss, and others do not. Writers of NWB files can avoid the problem by storing the converter's codes as integers and setting the ElectricalSeries `conversion` attribute, which is what NWB intends.
+The stored values of six of our recordings were not the converter's codes, and the two kinds of processing had opposite effects. Rescaling by an integer, as in DANDI 000003, cost nothing with codecs that detect a common step. Rescaling by a factor that is not an integer, as in the Allen LF file, left a grid that only pcodec exploited, and WavPack's ratio on it was 41% below pcodec's. Requantization to whole microvolts, as in the Frank lab and V-probe files, raised every codec's ratio, but only because it discarded about 2.4 bits per sample of the recorded signal, which is lossy compression. Ratios on such files should not be compared with ratios on raw codes. Writers of NWB files can avoid both problems by storing the converter's codes as integers and setting the ElectricalSeries `conversion` attribute, which is what NWB intends.
 
-This benchmark has limitations. We measured three 10-second segments per recording, so rare events such as large artifacts are not represented in proportion. All timings are from one Apple M1 Pro, on one thread, in memory, and the relative speeds of the codecs may differ on x86 processors and with several threads. We timed Blosc2 codecs through the same c-blosc2 calls as the HDF5-Blosc2 filter, but not through HDF5, whose own overhead per chunk adds to all HDF5 codecs alike. The two new codecs have been tested only on macOS on Apple silicon, and the filter ID of deltazz is not registered.
+This benchmark has limitations. We measured three 10-second segments per recording, so rare events such as large artifacts are not represented in proportion. The recordings come from 20 dandisets and one other source, and many probes, species and acquisition systems are not yet included (`SOURCES.md` lists candidates). All timings are from one Apple M1 Pro, on one thread, in memory, and the relative speeds of the codecs may differ on x86 processors and with several threads. We timed Blosc2 codecs through the same c-blosc2 calls as the HDF5-Blosc2 filter, but not through HDF5, whose own overhead per chunk adds to all HDF5 codecs alike. The two new codecs have been tested only on macOS on Apple silicon, and the filter ID of deltazz is not registered.
 
 ## 7. Code and data availability
 

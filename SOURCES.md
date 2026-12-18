@@ -1,0 +1,86 @@
+# Sources of public raw extracellular recordings
+
+This file lists where more raw recordings (AP band or wideband, sampled at 15 kHz or more, as acquired) can be found for the benchmark. It is a census made in December 2026 from a scan of DANDI and from searches of other repositories, so the counts are estimates and some entries have not been opened. Recordings that are already in `datasets.toml` are not repeated here.
+
+## How many datasets exist
+
+| Source | Datasets with raw high-rate data | Notes |
+|---|---|---|
+| DANDI | 96 dandisets with a candidate series (rate of 15 kHz or more, at least 2 channels); 47 int16 dandisets are not yet in the benchmark | From `scripts/scan_dandi.py`, results in `results/dandi_scan.csv` |
+| AIND `aind-open-data` bucket | about 1,150 raw sessions | See TODO.md |
+| Allen `allen-brain-observatory` bucket | about 150 Visual Behavior Neuropixels and 65 Dynamic Gating raw sessions | Open Ephys 0.6 values are codes multiplied by about 12, as in the Allen Visual Coding LF files |
+| IBL S3 (`ibl-brain-wide-map-public`) | 699 probe insertions in 459 sessions (29.5 TB as mtscomp) | Same recordings as DANDI 000409 |
+| GIN (DOI archive) | 9 confirmed, estimate 14 to 20 | About 55 of 528 DOIs are invasive ephys |
+| Zenodo | about 12 confirmed, estimate 25 to 50 | About 7% of 168 search hits |
+| figshare (with UCL RDR and Janelia) | about 10 confirmed, estimate 15 to 35 | About 8% of search hits |
+| Dryad | 3 confirmed, estimate 5 to 12 | Downloads need a login |
+| EBRAINS | 1 to 3 | "Free access" often means spike-sorted data only |
+| CRCNS and the Buzsaki databank | about 10 CRCNS datasets plus the databank (more than 1,000 sessions) | Need an account or a Globus login; much overlaps DANDI |
+| OSF | 0 found | |
+| Scientific Data descriptors | 6 confirmed and 3 borderline among 24 checked (35 to 45 exist) | Mostly hosted on GIN |
+
+Outside DANDI, about 50 distinct datasets were identified after removing mirrors (Paulk human Neuropixels on Dryad and Zenodo, the Sharf organoids on Zenodo and Dryad, Brochier on GIN and EBRAINS, Horváth on GIN and Hugging Face, SPE-1 on CRCNS and Google Drive, IBL, Buzsaki). Assuming that keyword search finds 40% to 60% of them and that repositories not searched (Harvard Dataverse, Mendeley, ETH, Edmond, ScienceDB, DABI, lab web pages) hold 10 to 50 more, there are about 70 to 180 such datasets outside DANDI, with about 3,000 to 6,000 recording sessions, most of them from AIND, Allen, IBL and the Buzsaki lab. Together with the 96 dandisets, the benchmark could draw on roughly 170 to 280 datasets.
+
+## Access
+
+- **Range requests.** Zenodo, figshare, OSF, the EBRAINS free buckets and the zip archives on `doi.gin.g-node.org` honor HTTP Range requests. Zenodo returns HTTP 429 after many small requests. figshare file URLs redirect to presigned S3 links that expire after about 10 seconds, so the link has to be requested again for each read. Files under `gin.g-node.org/.../raw/` ignore Range and send the whole file.
+- **Zip archives.** The GIN DOI zips store their members uncompressed, so after the central directory is read, any byte of any member can be fetched. Zenodo and figshare zips mostly use deflate, so a member must be decompressed from its start. Zenodo 14363732 uses Deflate64, which Python's `zipfile` cannot read.
+- **Logins.** Dryad (HTTP 401 for anonymous API downloads), CRCNS, the Buzsaki Globus endpoint, ScienceDB and kachery-cloud (SpikeForest recordings outside DANDI 000618) need an account. Licenses of such sources may forbid redistributing stored segments.
+- **Archives without random access.** 7z and rar archives (Dryad hdr7sqvt1, Zenodo 8271239, figshare 11734446) and tar.gz files (Zenodo 1205233) would have to be downloaded whole or segments stored once.
+
+## Readers the extractor would need
+
+- Formats: SpikeGLX `.bin` and `.meta`, mtscomp `.cbin`, Open Ephys binary and `.continuous`, Blackrock `.ns5` and `.ns6` (NSx 2.1, 2.3 and 3.0), TDT tanks, Neuralynx `.ncs`, Intan `.rhd` and `.rhs`, Plexon `.plx` and NeuroExplorer `.nex`, NWB 1.0.6, NIX, 3Brain `.brw`, MaxWell and MCS HDF5, and zarr with WavPack.
+- Containers: zip with ZIP64 (Range into stored members), uncompressed tar (index built from the 512-byte headers with Range reads), and nested zips.
+
+## Candidates that add diversity
+
+Grouped by what they would add. "Raw" was checked from file headers or documentation unless marked unverified.
+
+**Primates and humans**
+
+- TVSD (Papale et al. 2024), GIN 10.12751/g-node.hc7zlv: macaque V1, V4 and IT, 1024 channels of Utah arrays, Blackrock `.ns6` at 30 kHz (NSx 2.3 and 3.0), CC BY 4.0, 3.2 TB in stored zips.
+- Chen et al. 2022, GIN 10.12751/g-node.i20kyh: macaque V1 and V4 resting state, 16 Utah arrays (1024 channels) on 8 Cerebus systems, `.ns6` at 30 kHz, CC BY 4.0.
+- Brochier et al. 2018 reach to grasp, GIN 10.12751/g-node.f83565: macaque motor cortex, 96-channel Utah array, `.ns5` and `.ns6`. The header of monkey N reports a 250 Hz low-pass, which contradicts the paper, so its spectrum should be checked.
+- Studeničová et al. 2026, GIN 10.12751/g-node.xg19b5: macaque and human V1, 2,477 NIX files (raw broadband inferred from file names, unverified).
+- Paulk et al. 2022 human Neuropixels, Zenodo 5899237 (also Dryad and DANDI 000397): SpikeGLX AP at 30 kHz, CC0. The `*_aligned_0.bin` files are motion interpolated and not raw.
+- Chung et al. 2022 human Neuropixels (UCSF), Dryad 10.7272/Q6ST7N3B: 8 participants, 283 GB, Dryad login.
+- Human lateral occipital cortex, Utah arrays, figshare 28319411 (225 GB, deflate zips) and figshare 30311629 (19.5 GB, separate `.ns6` files, license not stated).
+- O'Doherty and Sabes broadband (monkey Indy), Zenodo (for example 1302833): macaque M1, 96-channel Utah array, TDT at 24.4 kHz in NWB 1.0.6. The TDT floats were requantized to 0.305 µV steps, so these values are not as acquired.
+- Schieber lab floating microelectrode arrays, Dryad 10.5061/dryad.cvdncjtfq: macaque, 512 channels across 8 areas, Ripple `.ns5`, Dryad login.
+
+**Other Neuropixels probes and species**
+
+- Steinmetz et al. 2021 imposed motion, figshare 10.6084/m9.figshare.14024495: mouse, Neuropixels 1.0 and 2.0 recorded at the same time, SpikeGLX, 195 GB, no license set.
+- UCL chronic Neuropixels 2.0, figshare 24411841: 86 tar files, 1.5 TB, CC BY-NC-SA 4.0.
+- Stringer et al. 2019 eight probes, UCL RDR 10.5522/04/21828975: Neuropixels 1.0 `.cbin`, 1.6 TB in tar files, CC0.
+- SpikeInterface training dataset, Zenodo 20726062: mouse MEC, Neuropixels 2.0 (NP2013) through Open Ephys, plus tetrodes, CC BY 4.0.
+- Kremkow lab, Zenodo 6850116: mouse superior colliculus, Neuropixels 1.0 through Open Ephys, CC BY 4.0, 3.5 GB.
+- Open Ephys Neuropixels on Zenodo: 15310703 (cerebellum with licking artifacts) and 14449576 (Neuropixels 2.0).
+- FINCHPIX, gin.g-node.org/Colorenz/FINCHPIX: zebra finch LMAN and Area X during song, Neuropixels 1.0, 7 birds, CC BY-NC-SA 4.0. One file may be truncated.
+- Zebra finch sleep, gin.g-node.org/E4-Leblois/npx_sleep_2024: Neuropixels 1.0, CC BY 4.0.
+- Neuroseeker 1440-channel CMOS probe, EBRAINS (search.kg.ebrains.eu/instances/73bb52d7-d217-4da1-98f8-d81e10063499): rat, about 134 GB per session.
+
+**Other probes and acquisition systems**
+
+- Horváth et al. 2021, GIN 10.12751/g-node.arf7ol: rat neocortex, 128-site silicon probe, Intan at 20 kHz, 110 NWB files, CC BY 4.0.
+- Parkinsonian rat with deep brain stimulation, GIN 10.12751/g-node.lzvqb5: 40 kHz wideband in `.nex` files, with stimulation artifacts.
+- Rat auditory cortex, GIN 10.12751/g-node.k9t4b5: TDT tanks, 1,181 blocks.
+- ROSE rolled flexible probe, Zenodo 15498935: rat V1, 128-channel polymer probe, Intan `.rhd` at 20 kHz, CC BY 4.0.
+- Kampff lab paired recordings (Neto et al. 2016; Marques-Smith et al. 2018) and the ultra-dense survey (255 sites at 5 µm), on public Google Drive folders, licenses not stated.
+- Hippocampal sharp-wave ripple disruption, figshare+ 10.25452/figshare.plus.24161064: rat, Neuralynx `.ncs` at 32 kHz, CC BY 4.0.
+- Locust antennal lobe (Pouzat), Zenodo 21589: 16-channel silicon probe at 15 kHz, CC0.
+- Cane toad with flexible mesh electronics, Dryad 10.5061/dryad.np5hqc03s: Intan at 20 kHz, Dryad login.
+
+**In vitro and high-density arrays**
+
+- Sharf et al. 2022 human organoids, Zenodo 6578989: MaxOne (about 1,000 routed electrodes) at 20 kHz, CC0.
+- CASCADE-MEA, Zenodo 19161615: rat cultures on MCS MEA2100 (24-bit), Cortical Labs CL1 and MaxOne organoids, CC BY 4.0.
+- BioCam hippocampal-cortical slices, Zenodo 13284452 and 10620559, and 3Brain cultures, GIN 10.12751/g-node.9sypk7: 4,096 channels at 13.6 kHz (below the 15 kHz cut, but a distinct case of 12-bit data).
+- Mouse retina with electrical stimulation, GIN 10.12751/g-node.0blveb: MCS CMOS-MEA `.cmcr`.
+
+**Rejected**
+
+- Recordings that are filtered or downsampled before storage: Yger et al. 2018 retina (Zenodo 1205233, high-pass at 100 Hz), Bougou et al. 2025 (EBRAINS, multi-unit activity above 750 Hz), Trumpis et al. 2019 (4 kHz), and Steinmetz's Phase 3 sample (UCL RDR 25232962), whose full file is common-average referenced.
+- Datasets with only sorted spikes or derived data: UnitRefine (figshare 28282799), the zebra finch Neuropixels set on GIN (sq844j), and several Zenodo and figshare entries.
+- Datasets whose stated raw files are missing: the linguistic single-neuron dataset (Scientific Data s41597-025-05839-3), whose OSF project 26sgq has no raw folder.
