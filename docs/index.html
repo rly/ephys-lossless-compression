@@ -64,6 +64,7 @@ p, li { max-width: 80ch; }
 .chart .axis text { fill: var(--text-secondary); font-size: 11px; }
 .chart .grid line { stroke: var(--grid); stroke-width: 1; }
 .chart .pt { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
+.chart .pt.in { stroke: var(--surface-2); }
 .chart .pt.out { fill: var(--surface-1); stroke: var(--text-secondary); stroke-width: 1.5; }
 .chart .pt.focus { stroke: var(--accent-ring); stroke-width: 2; }
 .chart .frontier { fill: none; stroke: var(--text-secondary); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
@@ -90,6 +91,8 @@ p, li { max-width: 80ch; }
 table { border-collapse: collapse; font-size: 13px; margin-top: 8px; }
 th, td { padding: 4px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
 td.left, th.left { text-align: left; }
+td.group-start, th.group-start { border-left: 1px solid var(--grid); }
+th.group { text-align: center; }
 thead th { position: sticky; top: 0; background: var(--surface-2); }
 .scroll { overflow-x: auto; }
 td.best, td.on-frontier { font-weight: 700; }
@@ -276,6 +279,7 @@ function frontier(rows) {
 
 function drawScatter(svg, rows) {
   svg.replaceChildren();
+  hovered = null;
   const W = 760, H = 400, L = 64, R = 170, T = 14, B = 44;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const xs = rows.map(s => s.ratio_hmean), ys = rows.map(spd);
@@ -305,7 +309,7 @@ function drawScatter(svg, rows) {
   axis.append(yl);
   svg.append(grid, axis);
   svg.append(el("line", {class: "cut", x1: sx(cut), x2: sx(cut), y1: T, y2: H - B}));
-  scatterGeom = {L, R: W - R, x0, x1, top};
+  scatterGeom = {L, R: W - R, x0, x1, top, points: []};
   svg.append(el("text", {class: "callout", x: sx(cut) + 18, y: T + 12}, `${fmt(cut, 2)} (${Math.round(threshold * 100)}% below ${fmt(top, 2)})`));
   const front = frontier(rows);
   svg.append(el("path", {class: "frontier", d: front.map((s, i) => `${i ? "L" : "M"}${sx(s.ratio_hmean)},${sy(spd(s))}`).join(" ")}));
@@ -316,18 +320,14 @@ function drawScatter(svg, rows) {
   svg.append(labelLayer, pointLayer);
   rows.forEach(s => {
     const cx = sx(s.ratio_hmean), cy = sy(spd(s)), isIn = s.ratio_hmean >= cut - 1e-12;
-    const pt = el("circle", {class: "pt" + (isIn ? "" : " out"), cx, cy, r: isIn ? 5 : 4.5});
-    const hit = el("circle", {class: "hit", cx, cy, r: 12, tabindex: 0, "aria-label": pointLines(s).join(". ")});
-    const on = e => { pt.classList.add("focus"); showTip(e, pointLines(s)); };
-    const off = () => { pt.classList.remove("focus"); hideTip(); };
-    hit.addEventListener("pointermove", on);
-    hit.addEventListener("pointerleave", off);
-    hit.addEventListener("focus", () => { const r = hit.getBoundingClientRect(); on({clientX: r.left + r.width / 2, clientY: r.top}); });
-    hit.addEventListener("blur", off);
-    pointLayer.append(pt, hit);
+    const pt = el("circle", {class: "pt" + (isIn ? " in" : " out"), cx, cy, r: isIn ? 5 : 4.5, tabindex: 0, "aria-label": pointLines(s).join(". ")});
+    pt.addEventListener("focus", () => { const r = pt.getBoundingClientRect(); pt.classList.add("focus"); showTip({clientX: r.left + r.width / 2, clientY: r.top}, pointLines(s)); });
+    pt.addEventListener("blur", () => { pt.classList.remove("focus"); hideTip(); });
+    pointLayer.append(pt);
+    scatterGeom.points.push({cx, cy, s, pt});
     if (labeled.has(s.codec)) labels.push({s, x: cx, y: cy, win: s === winner});
   });
-  // The drag strip lies under the points, so points next to the line keep their tooltips; the grip is on top.
+  // The drag strip lies under the points; a pointer near a point hovers the point, and the grip is on top.
   svg.insertBefore(el("rect", {class: "handle-hit", x: sx(cut) - 8, y: T, width: 16, height: H - B - T}), labelLayer);
   const pct = Math.round(threshold * 100);
   const grip = el("g", {class: "grip handle-hit", transform: `translate(${sx(cut)} ${T + 8})`, tabindex: 0, role: "slider",
@@ -366,18 +366,36 @@ function drawScatter(svg, rows) {
 }
 
 // head: list of column names; a name ending in "<" is a text column, aligned left in the header and the cells.
-function table(t, head, rows) {
+// groups, when given, splits the columns into groups of {span, label} in order. Each group after the first starts
+// with a vertical line, and a labeled group gets a header cell spanning its columns above their own headers.
+// A column in an unlabeled group of one has a single header cell spanning both header rows.
+function table(t, head, rows, groups = []) {
   t.replaceChildren();
   const th = el("thead"), tr = el("tr");
   const left = head.map(h => h.endsWith("<"));
-  head.forEach((h, i) => tr.append(el("th", left[i] ? {class: "left"} : {}, left[i] ? h.slice(0, -1) : h)));
+  const starts = [], spanned = new Set();
+  let col = 0;
+  groups.forEach(g => { if (col > 0) starts.push(col); if (!g.label && g.span === 1) spanned.add(col); col += g.span; });
+  const base = i => [left[i] ? "left" : "", starts.includes(i) ? "group-start" : ""].join(" ").trim();
+  const headCell = (i, attrs = {}) => el("th", {...(base(i) ? {class: base(i)} : {}), ...attrs}, left[i] ? head[i].slice(0, -1) : head[i]);
+  if (groups.length) {
+    const top = el("tr");
+    col = 0;
+    groups.forEach(g => {
+      if (spanned.has(col)) top.append(headCell(col, {rowspan: 2}));
+      else top.append(el("th", {class: ["group", starts.includes(col) ? "group-start" : ""].join(" ").trim(), colspan: g.span}, g.label || ""));
+      col += g.span;
+    });
+    th.append(top);
+  }
+  head.forEach((h, i) => { if (!spanned.has(i)) tr.append(headCell(i)); });
   th.append(tr);
   const tb = el("tbody");
   rows.forEach(r => {
     const row = el("tr");
     r.forEach((c, i) => {
       const cell = c && typeof c === "object" && "text" in c ? c : {text: c};
-      const cls = [left[i] ? "left" : "", cell.cls || ""].join(" ").trim();
+      const cls = [base(i), cell.cls || ""].join(" ").trim();
       const td = el("td", cls ? {class: cls} : {});
       if (cell.href) td.append(el("a", {href: cell.href}, cell.text)); else td.textContent = cell.text;
       row.append(td);
@@ -419,14 +437,14 @@ function fastestTable() {
   const key = speed === "decode" ? "decode_mb_s" : "encode_mb_s";
   document.getElementById("fastest-note").textContent = `For each recording, the codec with the highest ${speed} speed among those whose ratio on that recording is within ${Math.round(threshold * 100)}% of the recording's highest ratio.`;
   table(document.getElementById("fastest-table"),
-    ["Recording<", "Highest ratio", "Codec with highest ratio<", "Fastest codec within threshold<", "Its ratio", `Its ${speed} MB/s`, "Speed-up"],
+    ["Recording<", "Codec<", "Ratio", `${SPEED_LABEL[speed]} MB/s`, "Codec<", "Ratio", `${SPEED_LABEL[speed]} MB/s`, "Speed-up"],
     recs.map(id => {
       const res = DATA.results.filter(a => a.recording === id);
       const top = res.reduce((a, b) => b.ratio > a.ratio ? b : a);
       const ok = res.filter(a => a.ratio >= top.ratio * (1 - threshold) - 1e-12);
       const fast = ok.reduce((a, b) => b[key] > a[key] ? b : a);
-      return [id, fmt(top.ratio, 2), top.codec, fast.codec, fmt(fast.ratio, 2), fmt(fast[key], 0), `${fmt(fast[key] / top[key], 1)}×`];
-    }));
+      return [id, top.codec, fmt(top.ratio, 2), fmt(top[key], 0), fast.codec, fmt(fast.ratio, 2), fmt(fast[key], 0), `${fmt(fast[key] / top[key], 1)}×`];
+    }), [{span: 1}, {span: 3, label: "Highest ratio"}, {span: 3, label: `Fastest within ${Math.round(threshold * 100)}% of the highest ratio`}, {span: 1}]);
 }
 
 
@@ -440,8 +458,29 @@ function dragTo(evt) {
   threshold = Math.min(MAX_T, Math.max(0, Math.round((1 - ratio / g.top) * 100) / 100));
   render();
 }
+// Hovering shows the point nearest the pointer within HOVER_R viewBox units, so points that overlap can each be reached.
+const HOVER_R = 14;
+let hovered = null;
+function setHovered(p, evt) {
+  if (hovered && hovered !== p) hovered.pt.classList.remove("focus");
+  hovered = p;
+  if (p) { p.pt.classList.add("focus"); showTip(evt, pointLines(p.s)); } else hideTip();
+}
+scatter.addEventListener("pointermove", e => {
+  if (dragging || !scatterGeom) return;
+  if (e.target.closest(".grip")) { setHovered(null); return; }
+  const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(scatter.getScreenCTM().inverse());
+  let best = null, bestD = HOVER_R;
+  for (const p of scatterGeom.points) {
+    const d = Math.hypot(p.cx - q.x, p.cy - q.y);
+    if (d <= bestD) { best = p; bestD = d; }
+  }
+  setHovered(best, e);
+  scatter.style.cursor = best ? "default" : "";
+});
+scatter.addEventListener("pointerleave", () => { if (!dragging) setHovered(null); });
 scatter.addEventListener("pointerdown", e => {
-  if (!e.target.closest(".handle-hit")) return;
+  if (!e.target.closest(".handle-hit") || (hovered && !e.target.closest(".grip"))) return;
   dragging = true; scatter.classList.add("dragging"); try { scatter.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events have no active pointer */ } hideTip(); e.preventDefault();
 });
 scatter.addEventListener("pointermove", e => { if (dragging) dragTo(e); });
