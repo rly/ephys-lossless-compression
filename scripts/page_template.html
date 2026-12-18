@@ -66,6 +66,12 @@ p, li { max-width: 80ch; }
 .controls { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin: 8px 0 12px; }
 .controls .filters { margin: 0; align-items: center; }
 .controls .lbl { color: var(--text-secondary); font-size: 13px; }
+.slider { display: flex; align-items: center; gap: 8px; }
+.slider input { width: 220px; accent-color: var(--series-1); }
+.slider output { font-variant-numeric: tabular-nums; min-width: 3.5ch; }
+.chart .handle-hit { fill: transparent; cursor: ew-resize; }
+.chart .handle-hit.handle { fill: var(--text-secondary); }
+#chart-scatter.dragging { cursor: ew-resize; user-select: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-secondary); margin: 4px 0 0; }
 .chart .legend svg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
 #tooltip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--grid); border-radius: 6px; padding: 8px 10px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; max-width: 320px; }
@@ -92,9 +98,9 @@ a { color: var(--series-1); }
 <p class="muted">muxpred-np1 runs only on 384-channel Neuropixels recordings, so in groups with other recordings its mean is over fewer recordings than the other codecs' means (see the Recordings column of the summary).</p>
 
 <h2>Compression ratio and speed</h2>
-<p>Each point is one codec: its mean compression ratio over the group's recordings and its median speed. Filled points are within the chosen distance of the highest mean ratio in the group, and the fastest of them is labeled in bold. The dotted line joins the codecs that no other codec beats on both ratio and speed.</p>
+<p>Each point is one codec: its mean compression ratio over the group's recordings and its median speed. Filled points are within the chosen distance of the highest mean ratio in the group, and the fastest of them is labeled in bold. The distance can be changed with the slider or by dragging the dashed line. The dotted line joins the codecs that no other codec beats on both ratio and speed.</p>
 <div class="controls">
-  <div class="filters" role="group" aria-label="Ratio threshold" id="thresholds"><span class="lbl">Ratio within</span></div>
+  <div class="slider"><label class="lbl" for="threshold">Ratio within</label><input type="range" id="threshold" min="0" max="40" step="1" value="10"><output id="threshold-out" for="threshold">10%</output><span class="lbl">of the highest</span></div>
   <div class="filters" role="group" aria-label="Speed" id="speeds"><span class="lbl">Speed</span></div>
 </div>
 <div class="chart"><h3 id="scatter-title"></h3><svg id="chart-scatter" role="img"></svg>
@@ -160,7 +166,8 @@ function showTip(evt, lines) {
 }
 function hideTip() { tip.style.display = "none"; }
 
-let threshold = 0.10, speed = "decode";
+let threshold = 0.10, speed = "decode", scatterGeom = null;
+const ALWAYS_LABELED = ["gzip-4"];
 const SPEED_LABEL = {decode: "Decode", encode: "Encode"};
 const spd = s => speed === "decode" ? s.decode_mb_s_median : s.encode_mb_s_median;
 
@@ -207,12 +214,13 @@ function drawScatter(svg, rows) {
   axis.append(yl);
   svg.append(grid, axis);
   svg.append(el("line", {class: "cut", x1: sx(cut), x2: sx(cut), y1: T, y2: H - B}));
+  scatterGeom = {L, R: W - R, x0, x1, top};
   svg.append(el("text", {class: "callout", x: sx(cut) + 4, y: T + 12}, `${fmt(cut, 2)} (${Math.round(threshold * 100)}% below ${fmt(top, 2)})`));
   const front = frontier(rows);
   svg.append(el("path", {class: "frontier", d: front.map((s, i) => `${i ? "L" : "M"}${sx(s.ratio_mean)},${sy(spd(s))}`).join(" ")}));
   const inside = rows.filter(s => s.ratio_mean >= cut - 1e-12);
   const winner = inside.reduce((a, b) => spd(b) > spd(a) ? b : a, inside[0]);
-  const labeled = new Set([...front, ...inside].map(s => s.codec));
+  const labeled = new Set([...front, ...inside].map(s => s.codec).concat(ALWAYS_LABELED));
   const labels = [], labelLayer = el("g"), pointLayer = el("g");
   svg.append(labelLayer, pointLayer);
   rows.forEach(s => {
@@ -228,6 +236,9 @@ function drawScatter(svg, rows) {
     pointLayer.append(pt, hit);
     if (labeled.has(s.codec)) labels.push({s, x: cx, y: cy, win: s === winner});
   });
+  // The drag strip lies under the points, so points next to the line keep their tooltips; the grip is on top.
+  svg.insertBefore(el("rect", {class: "handle-hit", x: sx(cut) - 8, y: T, width: 16, height: H - B - T}), labelLayer);
+  svg.append(el("rect", {class: "handle handle-hit", x: sx(cut) - 4, y: H - B - 22, width: 8, height: 22, rx: 3}));
   // Each label goes to the right of its point unless that would cover another point, then to the left.
   // Labels on the same side whose boxes overlap horizontally are pushed apart vertically.
   const pts = rows.map(s => [sx(s.ratio_mean), sy(spd(s))]);
@@ -280,7 +291,8 @@ function render() {
   document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.group === current)));
   document.getElementById("group-note").textContent = NOTES[current] || "";
   const rows = DATA.groups.filter(s => s.group === current).sort((a, b) => b.ratio_mean - a.ratio_mean);
-  document.querySelectorAll("#thresholds button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.t) === threshold)));
+  document.getElementById("threshold").value = Math.round(threshold * 100);
+  document.getElementById("threshold-out").textContent = `${Math.round(threshold * 100)}%`;
   document.querySelectorAll("#speeds button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === speed)));
   document.getElementById("scatter-title").textContent = `${current}: compression ratio and ${speed} speed`;
   drawScatter(document.getElementById("chart-scatter"), rows);
@@ -314,11 +326,25 @@ function fastestTable() {
     }));
 }
 
-[[0.05, "5%"], [0.10, "10%"], [0.20, "20%"]].forEach(([t, label]) => {
-  const b = el("button", {type: "button", "data-t": t}, label);
-  b.addEventListener("click", () => { threshold = t; render(); });
-  document.getElementById("thresholds").append(b);
+const MAX_T = 0.40;
+document.getElementById("threshold").addEventListener("input", e => { threshold = Number(e.target.value) / 100; render(); });
+
+// Dragging the threshold line. The listeners sit on the persistent <svg>, because each render replaces its children.
+const scatter = document.getElementById("chart-scatter");
+let dragging = false;
+function dragTo(evt) {
+  const g = scatterGeom; if (!g) return;
+  const pt = new DOMPoint(evt.clientX, evt.clientY).matrixTransform(scatter.getScreenCTM().inverse());
+  const ratio = g.x0 + (pt.x - g.L) / (g.R - g.L) * (g.x1 - g.x0);
+  threshold = Math.min(MAX_T, Math.max(0, Math.round((1 - ratio / g.top) * 100) / 100));
+  render();
+}
+scatter.addEventListener("pointerdown", e => {
+  if (!e.target.classList.contains("handle-hit")) return;
+  dragging = true; scatter.classList.add("dragging"); try { scatter.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events have no active pointer */ } hideTip(); e.preventDefault();
 });
+scatter.addEventListener("pointermove", e => { if (dragging) dragTo(e); });
+["pointerup", "pointercancel"].forEach(t => scatter.addEventListener(t, () => { dragging = false; scatter.classList.remove("dragging"); }));
 ["decode", "encode"].forEach(k => {
   const b = el("button", {type: "button", "data-s": k}, SPEED_LABEL[k]);
   b.addEventListener("click", () => { speed = k; render(); });
