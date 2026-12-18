@@ -6,7 +6,7 @@ Results are shown on a single page, [docs/index.html](docs/index.html), which ca
 
 This is preliminary work from December 2026 that has not been reviewed by anyone other than the author, and the results will change as recordings and codecs are added. All timings are from one laptop.
 
-The code, the analyses, the results page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.
+The code, the analyses, the results page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the direction of Ryan Ly.
 
 ## What is measured
 
