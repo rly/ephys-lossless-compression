@@ -19,15 +19,14 @@
 - [ ] Zarr v3 codec pipelines (for example `numcodecs` Delta + Blosc2) as they would be written by a Zarr user.
 - [ ] muxpred: replace the adaptive range coder with an rANS coder with static per-chunk tables to speed up decoding; generalize the multichannel stage to other probes (learn neighbor sets from the data instead of the Neuropixels 1.0 layout).
 - [ ] muxpred: detect value grids that are not an exact common step. The Allen LF-band files store 10-bit codes multiplied by about 24.04 and rounded, so all values of a channel fall in a few residues mod 24; pcodec (level 8) reaches 3.02 on them and muxpred 2.00.
-- [ ] muxpred: find why the per-channel model reaches only 1.46 on the 1.25 kHz Buzsaki LFP (DANDI 000059) while WavPack reaches 2.04.
 - [ ] muxpred: an independent check of the format by someone other than its author (a second decoder written from the README).
-- [ ] deltazz: a version that predicts with a fixed short filter (for example 2x[t-1] - x[t-2]) as a cheap gain over the first difference.
 
 ## Measurement
 
 - [ ] Timings on x86-64 hardware (Intel and AMD) and on Linux. All timings so far are from one Apple silicon laptop. Both codecs have been built and tested on Linux with gcc, on arm64 and on x86-64 under emulation, but not timed there. On x86-64, blosc2-deltazz's build compiles Blosc2's SSE2 shuffle only; building its AVX2 kernels would be needed for fair x86-64 timings.
 - [ ] Multithreaded encode and decode.
-- [ ] Read speed through HDF5 (h5py and the plugin) for the chunk shapes used in NWB files, not only in-memory codec speed.
+- [ ] Read speed through HDF5 for other chunk shapes. `scripts/subset_reads.py` measures reads through h5py from one-second chunks of all channels; chunks of fewer channels (for example 7500 samples by 64 channels, or 16384 by 32 as trodes_to_nwb writes) are not yet measured, and they change both the codecs that use all channels (muxpred, the Haar mode) and the cost of reading a few channels.
+- [ ] Rerun all recordings in one session. The stored timings were measured on different days, and an unchanged configuration measured up to 35% faster on one day than on another, so comparisons between groups and medians over all recordings mix sessions.
 - [ ] Repeat each timing several times and report spread; time with the machine otherwise idle and on a fixed CPU frequency where possible.
 
 ## Upstream and community
