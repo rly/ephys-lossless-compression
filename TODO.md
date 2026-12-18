@@ -25,7 +25,7 @@
 
 ## Measurement
 
-- [ ] x86-64 runs (Intel and AMD), and Linux. Both blosc2-deltazz and muxpred have only been built on macOS on Apple silicon; muxpred's range decoder needs a portable path in place of NEON.
+- [ ] Timings on x86-64 hardware (Intel and AMD) and on Linux. All timings so far are from one Apple silicon laptop. Both codecs have been built and tested on Linux with gcc, on arm64 and on x86-64 under emulation, but not timed there. On x86-64, blosc2-deltazz's build compiles Blosc2's SSE2 shuffle only; building its AVX2 kernels would be needed for fair x86-64 timings.
 - [ ] Multithreaded encode and decode.
 - [ ] Read speed through HDF5 (h5py and the plugin) for the chunk shapes used in NWB files, not only in-memory codec speed.
 - [ ] Repeat each timing several times and report spread; time with the machine otherwise idle and on a fixed CPU frequency where possible.
