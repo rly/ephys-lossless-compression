@@ -1,0 +1,650 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazz": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0"
+  }
+ },
+ "rows": [
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 45917392,
+   "encode_s": 1.4265582077205181,
+   "decode_s": 0.30997766740620136
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 35871228,
+   "encode_s": 0.34370087552815676,
+   "decode_s": 0.07640062225982547
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 34025660,
+   "encode_s": 3.4986625420860946,
+   "decode_s": 0.10492929210886359
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 32049158,
+   "encode_s": 0.48427629098296165,
+   "decode_s": 0.1304182498715818
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 29802710,
+   "encode_s": 0.1892706253565848,
+   "decode_s": 0.1511147916316986
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 27717629,
+   "encode_s": 0.07156591769307852,
+   "decode_s": 0.06137575022876263
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 27300514,
+   "encode_s": 0.14592783339321613,
+   "decode_s": 0.14560599904507399
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 27711529,
+   "encode_s": 0.1188062927685678,
+   "decode_s": 0.06256400188431144
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 35274219,
+   "encode_s": 0.6257199151441455,
+   "decode_s": 0.0708805420435965
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 27224005,
+   "encode_s": 0.5428541237488389,
+   "decode_s": 0.08586649922654033
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 27119319,
+   "encode_s": 0.6234785006381571,
+   "decode_s": 0.08641945803537965
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 24799874,
+   "encode_s": 1.2872530003078282,
+   "decode_s": 0.8913584174588323
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 35299393,
+   "encode_s": 5.6838261666707695,
+   "decode_s": 0.32371762534603477
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 46959411,
+   "encode_s": 1.4798252913169563,
+   "decode_s": 0.31970483530312777
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 37182438,
+   "encode_s": 0.39023766992613673,
+   "decode_s": 0.08802983397617936
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 34829542,
+   "encode_s": 4.159841707441956,
+   "decode_s": 0.11516508460044861
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 31593751,
+   "encode_s": 0.49909233348444104,
+   "decode_s": 0.13342808466404676
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 28640579,
+   "encode_s": 0.174322793725878,
+   "decode_s": 0.14242150075733662
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 27120083,
+   "encode_s": 0.0684137474745512,
+   "decode_s": 0.05309383291751146
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 26461263,
+   "encode_s": 0.13525350159034133,
+   "decode_s": 0.13763558445498347
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 27112739,
+   "encode_s": 0.1064527896232903,
+   "decode_s": 0.053818123415112495
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 36959914,
+   "encode_s": 0.5623010001145303,
+   "decode_s": 0.0675496244803071
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 26454411,
+   "encode_s": 0.556569084059447,
+   "decode_s": 0.08737750072032213
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 26346363,
+   "encode_s": 0.6732004163786769,
+   "decode_s": 0.0944556649774313
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 24428914,
+   "encode_s": 1.3988966662436724,
+   "decode_s": 0.9294862085953355
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 34426755,
+   "encode_s": 6.428327874746174,
+   "decode_s": 0.3328114580363035
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 47364885,
+   "encode_s": 1.5085210395045578,
+   "decode_s": 0.31237825099378824
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 36947988,
+   "encode_s": 0.3670531655661762,
+   "decode_s": 0.08159979339689016
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 34784254,
+   "encode_s": 3.5581049593165517,
+   "decode_s": 0.1027503740042448
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 32011258,
+   "encode_s": 0.4927870836108923,
+   "decode_s": 0.12979333335533738
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 29376294,
+   "encode_s": 0.18062008544802666,
+   "decode_s": 0.14483958203345537
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 27463357,
+   "encode_s": 0.06892875116318464,
+   "decode_s": 0.05662241671234369
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 26898155,
+   "encode_s": 0.1414157492108643,
+   "decode_s": 0.14021754264831543
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 27456624,
+   "encode_s": 0.10767670767381787,
+   "decode_s": 0.05535341612994671
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 37429613,
+   "encode_s": 0.597672333009541,
+   "decode_s": 0.0684994556941092
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 26863011,
+   "encode_s": 0.5479081650264561,
+   "decode_s": 0.08772879233583808
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 26751819,
+   "encode_s": 0.6699770842678845,
+   "decode_s": 0.08737041614949703
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 24695838,
+   "encode_s": 1.2810130026191473,
+   "decode_s": 0.8937209588475525
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 34924403,
+   "encode_s": 5.91397637501359,
+   "decode_s": 0.31743008363991976
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 35689046,
+   "encode_s": 0.10443499963730574,
+   "decode_s": 0.07619591522961855
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 35991833,
+   "encode_s": 0.10161879239603877,
+   "decode_s": 0.07418695697560906
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 36276912,
+   "encode_s": 0.10232454165816307,
+   "decode_s": 0.0725772506557405
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 23651020,
+   "encode_s": 2.275539624504745,
+   "decode_s": 1.1526582944206893
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 23279799,
+   "encode_s": 2.24263779213652,
+   "decode_s": 1.1435275836847723
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 9,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "raw_bytes": 69523200,
+   "compressed_bytes": 23596824,
+   "encode_s": 2.2645616247318685,
+   "decode_s": 1.1473197494633496
+  }
+ ]
+}

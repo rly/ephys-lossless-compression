@@ -1,0 +1,692 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazz": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0"
+  }
+ },
+ "rows": [
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 20261316,
+   "encode_s": 0.5642309179529548,
+   "decode_s": 0.1262205382809043
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14738408,
+   "encode_s": 0.16217887587845325,
+   "decode_s": 0.04019541619345546
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13368821,
+   "encode_s": 1.6032824581488967,
+   "decode_s": 0.05977345909923315
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15391840,
+   "encode_s": 0.44949370715767145,
+   "decode_s": 0.1038093320094049
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12361586,
+   "encode_s": 0.15735912322998047,
+   "decode_s": 0.11482737772166729
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 10271509,
+   "encode_s": 0.07519066613167524,
+   "decode_s": 0.039284830912947655
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 10760576,
+   "encode_s": 0.0954274982213974,
+   "decode_s": 0.08444070722907782
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9015622,
+   "encode_s": 0.6340972506441176,
+   "decode_s": 0.05119637167081237
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 16273105,
+   "encode_s": 0.28519908245652914,
+   "decode_s": 0.03427212405949831
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9712414,
+   "encode_s": 0.2767357914708555,
+   "decode_s": 0.05155228776857257
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9655152,
+   "encode_s": 0.2813444151543081,
+   "decode_s": 0.05214883014559746
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 8976428,
+   "encode_s": 1.1038211635313928,
+   "decode_s": 0.6079030367545784
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12669894,
+   "encode_s": 3.6676437919959426,
+   "decode_s": 0.15753083303570747
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 20258242,
+   "encode_s": 0.5637804185971618,
+   "decode_s": 0.12821154482662678
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14664294,
+   "encode_s": 0.15303866565227509,
+   "decode_s": 0.03569149738177657
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13275853,
+   "encode_s": 1.6187756666913629,
+   "decode_s": 0.05677328910678625
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15441530,
+   "encode_s": 0.4707403792999685,
+   "decode_s": 0.10472637321799994
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12439047,
+   "encode_s": 0.16473491676151752,
+   "decode_s": 0.1163122532889247
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 10394001,
+   "encode_s": 0.07784091867506504,
+   "decode_s": 0.039625579956918955
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 10949221,
+   "encode_s": 0.09896483272314072,
+   "decode_s": 0.0864924555644393
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9010247,
+   "encode_s": 0.6353055844083428,
+   "decode_s": 0.05145716667175293
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 16044675,
+   "encode_s": 0.30118445632979274,
+   "decode_s": 0.03670683456584811
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9624126,
+   "encode_s": 0.2736483723856509,
+   "decode_s": 0.05179479205980897
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9563347,
+   "encode_s": 0.2837725398130715,
+   "decode_s": 0.05191704165190458
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 8944060,
+   "encode_s": 1.106936911586672,
+   "decode_s": 0.6089963344857097
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12627198,
+   "encode_s": 3.540462165605277,
+   "decode_s": 0.16010295925661922
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 20437105,
+   "encode_s": 0.566765418741852,
+   "decode_s": 0.1283617508597672
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14667360,
+   "encode_s": 0.16043904470279813,
+   "decode_s": 0.041726705618202686
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13244757,
+   "encode_s": 1.6303178379312158,
+   "decode_s": 0.059153794310986996
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15644897,
+   "encode_s": 0.4467517910525203,
+   "decode_s": 0.10259087570011616
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12625209,
+   "encode_s": 0.15780866518616676,
+   "decode_s": 0.1134321284480393
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 10612884,
+   "encode_s": 0.07715721055865288,
+   "decode_s": 0.03752816328778863
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11142428,
+   "encode_s": 0.09541987348347902,
+   "decode_s": 0.0863607507199049
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9053897,
+   "encode_s": 0.6300525451079011,
+   "decode_s": 0.05123982997611165
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 16047708,
+   "encode_s": 0.29386870795860887,
+   "decode_s": 0.03657283214852214
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9669106,
+   "encode_s": 0.2836580011062324,
+   "decode_s": 0.051473085302859545
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9608651,
+   "encode_s": 0.2829797505401075,
+   "decode_s": 0.052062037866562605
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 8985674,
+   "encode_s": 1.1069122897461057,
+   "decode_s": 0.6130298348143697
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12740213,
+   "encode_s": 3.484587833750993,
+   "decode_s": 0.16183466603979468
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17385117,
+   "encode_s": 0.06545562436804175,
+   "decode_s": 0.05076195718720555
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17334606,
+   "encode_s": 0.06305699935182929,
+   "decode_s": 0.050266871228814125
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17346059,
+   "encode_s": 0.06278171157464385,
+   "decode_s": 0.049659164156764746
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9271376,
+   "encode_s": 1.1102999188005924,
+   "decode_s": 0.501358499750495
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.2,
+   "codec": "muxpred-np1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 7686558,
+   "encode_s": 2.1549368337728083,
+   "decode_s": 0.4809174141846597
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9198516,
+   "encode_s": 1.1072253338061273,
+   "decode_s": 0.4978674156591296
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.5,
+   "codec": "muxpred-np1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 7689474,
+   "encode_s": 2.1602304992266,
+   "decode_s": 0.4805493294261396
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9239760,
+   "encode_s": 1.1123119154945016,
+   "decode_s": 0.4988984977826476
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "position": 0.8,
+   "codec": "muxpred-np1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 7661252,
+   "encode_s": 2.1568480832502246,
+   "decode_s": 0.48375762486830354
+  }
+ ]
+}

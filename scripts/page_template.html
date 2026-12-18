@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lossless compression of extracellular electrophysiology recordings</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --surface-2: #f5f5f4;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e4e4e4;
+  --series-1: #257de0;
+  --accent-ring: #191919;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --surface-2: #232323;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #333333;
+    --series-1: #338ced;
+    --accent-ring: #efefef;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #191919;
+  --surface-2: #232323;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --grid: #333333;
+  --series-1: #338ced;
+  --accent-ring: #efefef;
+}
+body { margin: 0; }
+.viz-root { background: var(--surface-1); color: var(--text-primary); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; }
+h1 { font-size: 1.6rem; margin: 0 0 8px; }
+h2 { font-size: 1.15rem; margin: 36px 0 8px; }
+p, li { max-width: 80ch; }
+.muted { color: var(--text-secondary); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
+.filters button { font: inherit; padding: 6px 12px; border-radius: 16px; border: 1px solid var(--grid); background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 24px; }
+.chart h3 { font-size: 0.95rem; font-weight: 600; margin: 0 0 4px; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { fill: var(--text-primary); font-size: 12px; }
+.chart .axis text { fill: var(--text-secondary); font-size: 11px; }
+.chart .grid line { stroke: var(--grid); stroke-width: 1; }
+.chart .bar { fill: var(--series-1); }
+.chart .hit { fill: transparent; cursor: default; }
+.chart .hit:hover + .bar, .chart .hit:focus + .bar { stroke: var(--accent-ring); stroke-width: 2; }
+#tooltip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--grid); border-radius: 6px; padding: 8px 10px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; max-width: 320px; }
+#tooltip strong { font-size: 15px; }
+table { border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+th, td { padding: 4px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child, td.left, th.left { text-align: left; }
+thead th { position: sticky; top: 0; background: var(--surface-2); }
+.scroll { overflow-x: auto; }
+td.best { font-weight: 700; }
+code { font-size: 0.9em; }
+a { color: var(--series-1); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+<h1>Lossless compression of extracellular electrophysiology recordings</h1>
+<p>Compression ratio and single-threaded speed of lossless codecs on raw multichannel recordings from public archives (DANDI and the Allen Institute's open data on AWS). Every recording is represented by three segments taken at 20%, 50% and 80% of its length. Each segment is compressed in chunks of one second of all channels, every chunk is decoded and checked to be identical to the original, and all compressed bytes are counted.</p>
+<p class="muted" id="machine"></p>
+
+<div class="filters" role="group" aria-label="Recording group" id="filters"></div>
+<p id="group-note" class="muted"></p>
+<p class="muted">muxpred-np1 runs only on 384-channel Neuropixels recordings, so in groups with other recordings its mean is over fewer recordings than the other codecs' means (see the Recordings column of the summary).</p>
+
+<div class="charts">
+  <div class="chart"><h3>Compression ratio, mean over recordings</h3><svg id="chart-ratio" role="img"></svg></div>
+  <div class="chart"><h3>Decode speed, MB/s per thread, median over recordings (log scale)</h3><svg id="chart-decode" role="img"></svg></div>
+</div>
+
+<h2>Summary</h2>
+<div class="scroll"><table id="summary-table"></table></div>
+
+<h2>Compression ratio of each recording</h2>
+<p class="muted">The highest ratio in each row is in bold.</p>
+<div class="scroll"><table id="recording-table"></table></div>
+
+<h2>Recordings</h2>
+<div class="scroll"><table id="sources-table"></table></div>
+
+<h2>Codecs</h2>
+<div class="scroll"><table id="codecs-table"></table></div>
+
+<h2>Data and code</h2>
+<p>The harness, the dataset list and the raw results are in <a href="https://github.com/rly/ephys-lossless-compression">ephys-lossless-compression</a>. The deltazz filter is in <a href="https://github.com/rly/blosc2-deltazz">blosc2-deltazz</a> and the muxpred codec in <a href="https://github.com/rly/muxpred">muxpred</a>. Results in the format of <a href="https://concept-collection.github.io/benchcompress/">benchcompress</a> are in <code>results/benchcompress.json</code>.</p>
+</main>
+<div id="tooltip" role="status"></div>
+</div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const GROUPS = ["Neuropixels AP band", "Wideband, other probes", "LF band and LFP", "Preprocessed"];
+const NOTES = {
+  "Neuropixels AP band": "AP band (high-pass) of Neuropixels probes, 30 kHz, 10-bit samples.",
+  "Wideband, other probes": "Wideband recordings from silicon and polymer probes with Intan or SpikeGadgets acquisition, 20 to 30 kHz, 16 to 512 channels.",
+  "LF band and LFP": "Neuropixels LF band (2.5 kHz) and downsampled LFP series (1.25 kHz).",
+  "Preprocessed": "Series whose stored values were processed after acquisition (here, common-median referenced), shown separately because they are not raw data."
+};
+const codecInfo = Object.fromEntries(DATA.codecs.map(c => [c.name, c]));
+const recInfo = Object.fromEntries(DATA.recordings.map(r => [r.id, r]));
+const groups = GROUPS.filter(g => DATA.groups.some(s => s.group === g));
+let current = groups[0];
+const tip = document.getElementById("tooltip");
+const fmt = (v, d) => v.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const env = DATA.environment || {};
+document.getElementById("machine").textContent = `Timings on one thread of an ${env.cpu || "unknown CPU"}, ${env.platform || ""}. MB is 10^6 bytes of uncompressed data.`;
+
+function el(tag, attrs = {}, text) {
+  const ns = ["svg", "g", "rect", "line", "text"].includes(tag) ? "http://www.w3.org/2000/svg" : null;
+  const e = ns ? document.createElementNS(ns, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function showTip(evt, lines) {
+  tip.replaceChildren();
+  lines.forEach((l, i) => { const n = el(i === 0 ? "strong" : "div", {}, l); tip.append(n); if (i === 0) tip.append(el("br")); });
+  tip.style.display = "block";
+  const x = Math.min(evt.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + "px";
+  tip.style.top = (evt.clientY + 14) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+
+function barRow(s) {
+  return [`${s.codec}`, `ratio ${fmt(s.ratio_mean, 2)} (range ${fmt(s.ratio_min, 2)} to ${fmt(s.ratio_max, 2)} over ${s.recordings} recordings)`,
+          `encode ${fmt(s.encode_mb_s_median, 0)} MB/s, decode ${fmt(s.decode_mb_s_median, 0)} MB/s`];
+}
+
+function drawBars(svg, rows, value, opts) {
+  svg.replaceChildren();
+  const labelW = 210, W = 520, rowH = 24, barH = 14, top = 6, axisH = 22;
+  const H = top + rows.length * rowH + axisH;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const plotW = W - labelW - 50;
+  let scale, ticks;
+  if (opts.log) {
+    const lo = Math.pow(10, Math.floor(Math.log10(Math.min(...rows.map(value))))), hi = Math.pow(10, Math.ceil(Math.log10(Math.max(...rows.map(value)))));
+    scale = v => labelW + plotW * (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo));
+    ticks = []; for (let t = lo; t <= hi * 1.001; t *= 10) ticks.push(t);
+  } else {
+    const hi = Math.ceil(Math.max(...rows.map(value)));
+    scale = v => labelW + plotW * v / hi;
+    ticks = []; for (let t = 0; t <= hi; t += 1) ticks.push(t);
+  }
+  const grid = el("g", {class: "grid"}), axis = el("g", {class: "axis"});
+  ticks.forEach(t => {
+    grid.append(el("line", {x1: scale(t), x2: scale(t), y1: top - 4, y2: top + rows.length * rowH}));
+    axis.append(el("text", {x: scale(t), y: H - 6, "text-anchor": "middle"}, opts.log ? fmt(t, 0) : String(t)));
+  });
+  svg.append(grid, axis);
+  const base = opts.log ? scale(ticks[0]) : scale(0);
+  rows.forEach((s, i) => {
+    const y = top + i * rowH, v = value(s), x1 = scale(v);
+    svg.append(el("text", {x: labelW - 8, y: y + rowH / 2 + 4, "text-anchor": "end"}, s.codec));
+    const hit = el("rect", {class: "hit", x: 0, y, width: W, height: rowH, tabindex: 0, "aria-label": barRow(s).join(". ")});
+    hit.addEventListener("pointermove", e => showTip(e, barRow(s)));
+    hit.addEventListener("pointerleave", hideTip);
+    hit.addEventListener("focus", e => { const r = hit.getBoundingClientRect(); showTip({clientX: r.left + r.width / 2, clientY: r.top}, barRow(s)); });
+    hit.addEventListener("blur", hideTip);
+    const w = Math.max(1, x1 - base), r = Math.min(4, w / 2), yb = y + (rowH - barH) / 2;
+    const path = `M${base},${yb} H${base + w - r} Q${base + w},${yb} ${base + w},${yb + r} V${yb + barH - r} Q${base + w},${yb + barH} ${base + w - r},${yb + barH} H${base} Z`;
+    const bar = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    bar.setAttribute("d", path); bar.setAttribute("class", "bar");
+    svg.append(hit, bar);
+    svg.append(el("text", {x: x1 + 6, y: y + rowH / 2 + 4}, opts.log ? fmt(v, 0) : fmt(v, 2)));
+  });
+  svg.setAttribute("aria-label", opts.label);
+}
+
+function table(t, head, rows) {
+  t.replaceChildren();
+  const th = el("thead"), tr = el("tr");
+  head.forEach((h, i) => tr.append(el("th", i === 0 ? {class: "left"} : {}, h)));
+  th.append(tr);
+  const tb = el("tbody");
+  rows.forEach(r => {
+    const row = el("tr");
+    r.forEach(c => {
+      if (c && typeof c === "object" && "text" in c) {
+        const td = el("td", c.cls ? {class: c.cls} : {});
+        if (c.href) td.append(el("a", {href: c.href}, c.text)); else td.textContent = c.text;
+        row.append(td);
+      } else row.append(el("td", {}, c));
+    });
+    tb.append(row);
+  });
+  t.append(th, tb);
+}
+
+function render() {
+  document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.group === current)));
+  document.getElementById("group-note").textContent = NOTES[current] || "";
+  const rows = DATA.groups.filter(s => s.group === current).sort((a, b) => b.ratio_mean - a.ratio_mean);
+  drawBars(document.getElementById("chart-ratio"), rows, s => s.ratio_mean, {label: `Mean compression ratio by codec, ${current}`});
+  drawBars(document.getElementById("chart-decode"), rows, s => s.decode_mb_s_median, {log: true, label: `Median decode speed by codec, ${current}`});
+  table(document.getElementById("summary-table"),
+    ["Codec", "Recordings", "Ratio, mean", "Ratio, min", "Ratio, max", "Encode MB/s", "Decode MB/s"],
+    rows.map(s => [s.codec, String(s.recordings), fmt(s.ratio_mean, 3), fmt(s.ratio_min, 3), fmt(s.ratio_max, 3), fmt(s.encode_mb_s_median, 0), fmt(s.decode_mb_s_median, 0)]));
+  const codecs = rows.map(s => s.codec);
+  const recs = [...new Set(DATA.results.filter(a => a.group === current).map(a => a.recording))];
+  table(document.getElementById("recording-table"), ["Recording", "Channels", ...codecs],
+    recs.map(id => {
+      const res = Object.fromEntries(DATA.results.filter(a => a.recording === id).map(a => [a.codec, a]));
+      const best = Math.max(...codecs.filter(c => res[c]).map(c => res[c].ratio));
+      const any = Object.values(res)[0];
+      return [id, String(any.chunk_shape[1]), ...codecs.map(c => res[c] ? {text: fmt(res[c].ratio, 2), cls: res[c].ratio === best ? "best" : ""} : "")];
+    }));
+}
+
+const f = document.getElementById("filters");
+groups.forEach(g => {
+  const b = el("button", {type: "button", "data-group": g}, g);
+  b.addEventListener("click", () => { current = g; render(); });
+  f.append(b);
+});
+
+table(document.getElementById("sources-table"), ["Recording", "Group", "Probe", "Lab", "Rate (Hz)", "Source", "Notes"],
+  DATA.recordings.map(r => [r.id, {text: r.group, cls: "left"}, {text: r.probe, cls: "left"}, {text: r.lab, cls: "left"}, fmt(r.rate, 0),
+    r.source === "dandi" ? {text: `DANDI ${r.dandiset}`, href: `https://dandiarchive.org/dandiset/${r.dandiset}`, cls: "left"} : {text: "AWS open data", href: r.url, cls: "left"},
+    {text: r.notes || "", cls: "left"}]));
+table(document.getElementById("codecs-table"), ["Codec", "Family", "Description"],
+  DATA.codecs.map(c => [c.name, {text: c.family, cls: "left"}, {text: c.description, cls: "left"}]));
+render();
+</script>
+</body>
+</html>

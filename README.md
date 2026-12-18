@@ -1,0 +1,46 @@
+# ephys-lossless-compression
+
+A benchmark of lossless compression codecs for raw multichannel extracellular electrophysiology recordings, using public data from DANDI and the Allen Institute's open data on AWS, so that anyone can reproduce it.
+
+Results are shown on a single page, [docs/index.html](docs/index.html), which can be published with GitHub Pages, and are in `results/`. A first draft of a paper is in [paper/draft.md](paper/draft.md), and open work is in [TODO.md](TODO.md).
+
+## What is measured
+
+- **Recordings.** 27 series from 18 dandisets and the Allen Visual Coding Neuropixels raw data: Neuropixels 1.0, Ultra and 2.0 probes (AP and LF bands), and silicon and polymer probes recorded with Intan and SpikeGadgets systems (16 to 512 channels, 20 to 30 kHz), plus downsampled LFP. They are listed, with asset IDs and series paths, in [datasets.toml](datasets.toml).
+- **Segments.** Three segments of each recording, at 20%, 50% and 80% of its length, 10 seconds long (20 seconds for LF and LFP series). Only these byte ranges are downloaded.
+- **Chunks.** Each segment is split into chunks of one second of all channels, the unit that each codec compresses, as in an HDF5 or Zarr dataset chunked by time.
+- **Lossless check.** Every decoded chunk is compared with the original, and all bytes that a decoder needs are counted.
+- **Speed.** Encoding and decoding on one thread, in memory, in MB (10^6 bytes) of uncompressed data per second.
+
+The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle, one-channel blocks, bytedelta), the deltazz Blosc2 filter from [blosc2-deltazz](https://github.com/rly/blosc2-deltazz), pcodec in time-major and channel-major order, WavPack as used by the Allen Institute, mtscomp as used by the International Brain Laboratory, and [muxpred](https://github.com/rly/muxpred).
+
+## Running it
+
+The deltazz filter and muxpred are C libraries built from their own repositories. They have been built and tested only on macOS on Apple silicon.
+
+```bash
+conda env create -f environment.yml
+conda activate ephys-lossless-compression
+git clone https://github.com/rly/blosc2-deltazz ../blosc2-deltazz
+(cd ../blosc2-deltazz && ./build.sh && pip install -e .)
+git clone https://github.com/rly/muxpred ../muxpred
+(cd ../muxpred && ./build.sh && pip install -e .)
+pip install -e .
+pytest tests
+
+python -m elc.extract          # streams the segments into data/ (about 9 GB); ELC_DATA sets another directory
+python -m elc.run              # results/raw/<recording>.json
+python -m elc.summarize        # results/summary.csv, summary.json, benchcompress.json
+python -m elc.bounds           # results/bounds.json, order-0 entropy after simple predictors
+python scripts/make_page.py    # docs/index.html
+```
+
+`elc.run` and `elc.extract` take recording IDs, and `elc.run` takes `--codecs`, to run a subset.
+
+## Results format
+
+`results/raw/<recording>.json` has one row per segment and codec, with raw and compressed bytes and encode and decode seconds, and the machine and package versions. `results/summary.json` has the per-recording totals and the per-group summaries that the page shows. `results/benchcompress.json` holds the same results as records in the format of [benchcompress](https://github.com/concept-collection/benchcompress), one per recording and codec, with sizes and times per chunk.
+
+## License
+
+BSD 3-Clause.

@@ -1,0 +1,692 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazz": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0"
+  }
+ },
+ "rows": [
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 144329349,
+   "encode_s": 4.093260500114411,
+   "decode_s": 1.009904291946441
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 109791282,
+   "encode_s": 0.9961496246978641,
+   "decode_s": 0.2171590393409133
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 104345220,
+   "encode_s": 11.476854792796075,
+   "decode_s": 0.2533603347837925
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 125717634,
+   "encode_s": 1.22249991632998,
+   "decode_s": 0.3890548744238913
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 121958543,
+   "encode_s": 0.7031232914887369,
+   "decode_s": 0.5181569145061076
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 106606432,
+   "encode_s": 0.2081363322213292,
+   "decode_s": 0.17083733202889562
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 108366397,
+   "encode_s": 0.5061361230909824,
+   "decode_s": 0.44959129113703966
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 105938118,
+   "encode_s": 0.6158642102964222,
+   "decode_s": 0.15753170754760504
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 108354234,
+   "encode_s": 1.9517181692644954,
+   "decode_s": 0.2254602932371199
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 109797393,
+   "encode_s": 2.036515333224088,
+   "decode_s": 0.29616979183629155
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 109238182,
+   "encode_s": 2.3423302085138857,
+   "decode_s": 0.2957165399566293
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 92683366,
+   "encode_s": 4.41480204090476,
+   "decode_s": 2.984321544878185
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 139342439,
+   "encode_s": 13.549809999763966,
+   "decode_s": 1.2520635421387851
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 133333492,
+   "encode_s": 3.5922229145653546,
+   "decode_s": 0.8666963772848248
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 101421170,
+   "encode_s": 0.7430245825089514,
+   "decode_s": 0.2057081670500338
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 99470198,
+   "encode_s": 11.08188141649589,
+   "decode_s": 0.23258662642911077
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 118163697,
+   "encode_s": 0.8174682934768498,
+   "decode_s": 0.3756417101249099
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 136803971,
+   "encode_s": 0.6741699581034482,
+   "decode_s": 0.45442116539925337
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 114539152,
+   "encode_s": 0.16608133492991328,
+   "decode_s": 0.116459000390023
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 116846786,
+   "encode_s": 0.47849170910194516,
+   "decode_s": 0.42237283289432526
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 114587843,
+   "encode_s": 0.4562907088547945,
+   "decode_s": 0.10211404040455818
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 94580582,
+   "encode_s": 1.8078617076389492,
+   "decode_s": 0.2249963777139783
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 112313997,
+   "encode_s": 2.059169915970415,
+   "decode_s": 0.255498125217855
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 111911766,
+   "encode_s": 2.1426882105879486,
+   "decode_s": 0.2573344986885786
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 88796616,
+   "encode_s": 4.335917375981808,
+   "decode_s": 2.9572568740695715
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 148421440,
+   "encode_s": 11.397659417241812,
+   "decode_s": 1.275450374931097
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 133363366,
+   "encode_s": 3.5893865008838475,
+   "decode_s": 0.8633845411241055
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 101356792,
+   "encode_s": 0.7358507900498807,
+   "decode_s": 0.20985770737752318
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 99371748,
+   "encode_s": 11.128710208460689,
+   "decode_s": 0.23063599923625588
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 118081121,
+   "encode_s": 0.7990437489934266,
+   "decode_s": 0.3648475003428757
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 136611264,
+   "encode_s": 0.6550571252591908,
+   "decode_s": 0.444541790522635
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 114489361,
+   "encode_s": 0.16777529334649444,
+   "decode_s": 0.1171814170666039
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 116779753,
+   "encode_s": 0.47933620819821954,
+   "decode_s": 0.42914200061932206
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 114552307,
+   "encode_s": 0.4678374584764242,
+   "decode_s": 0.10576816694810987
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 94585484,
+   "encode_s": 1.8163164164870977,
+   "decode_s": 0.22512029204517603
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 112136490,
+   "encode_s": 2.052650125231594,
+   "decode_s": 0.25340325059369206
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 111873018,
+   "encode_s": 2.154245875775814,
+   "decode_s": 0.25806391751393676
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 88999758,
+   "encode_s": 4.3412416647188365,
+   "decode_s": 2.954600625205785
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 148404681,
+   "encode_s": 11.344914374873042,
+   "decode_s": 1.2847068752162158
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 117485283,
+   "encode_s": 0.3096754979342222,
+   "decode_s": 0.2280383314937353
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 105717398,
+   "encode_s": 0.28518316615372896,
+   "decode_s": 0.2415719162672758
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 105654801,
+   "encode_s": 0.2842687941156328,
+   "decode_s": 0.2416182905435562
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 110930830,
+   "encode_s": 8.442282708361745,
+   "decode_s": 5.25907495804131
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 74409973,
+   "encode_s": 13.816430208738893,
+   "decode_s": 3.2855687919072807
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 107871580,
+   "encode_s": 8.560695790685713,
+   "decode_s": 5.27588341711089
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66276047,
+   "encode_s": 13.242438331712037,
+   "decode_s": 2.9095274987630546
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 107724518,
+   "encode_s": 8.502387456595898,
+   "decode_s": 5.176302458625287
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66491611,
+   "encode_s": 13.229847375769168,
+   "decode_s": 2.922925667837262
+  }
+ ]
+}

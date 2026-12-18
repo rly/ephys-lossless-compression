@@ -1,0 +1,692 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazz": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0"
+  }
+ },
+ "rows": [
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 112931891,
+   "encode_s": 3.2847739164717495,
+   "decode_s": 0.6581877474673092
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95704103,
+   "encode_s": 0.7105534998700023,
+   "decode_s": 0.19828366907313466
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 89437868,
+   "encode_s": 11.723496000748128,
+   "decode_s": 0.2577618323266506
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 73158915,
+   "encode_s": 1.333270000293851,
+   "decode_s": 0.44126358162611723
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67014922,
+   "encode_s": 0.5694135008379817,
+   "decode_s": 0.4333665822632611
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 59395206,
+   "encode_s": 0.1659368732944131,
+   "decode_s": 0.10886237397789955
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 58694701,
+   "encode_s": 0.4358228351920843,
+   "decode_s": 0.40023345686495304
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63015287,
+   "encode_s": 2.382924707606435,
+   "decode_s": 0.1693573333323002
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 88726166,
+   "encode_s": 1.6765706669539213,
+   "decode_s": 0.18162483116611838
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 58674869,
+   "encode_s": 1.62578804185614,
+   "decode_s": 0.2960264589637518
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 58390624,
+   "encode_s": 1.6616400824859738,
+   "decode_s": 0.3000882910564542
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 60015316,
+   "encode_s": 4.8007998345419765,
+   "decode_s": 3.2039852091111243
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 78322651,
+   "encode_s": 26.31286858394742,
+   "decode_s": 0.9316126252524555
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 112652597,
+   "encode_s": 3.2896087490953505,
+   "decode_s": 0.6600646236911416
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95379089,
+   "encode_s": 0.7342281662859023,
+   "decode_s": 0.20702349953353405
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 88954881,
+   "encode_s": 12.50462920870632,
+   "decode_s": 0.2734655849635601
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 72335832,
+   "encode_s": 1.3282030830159783,
+   "decode_s": 0.44820575090125203
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66244926,
+   "encode_s": 0.5586788356304169,
+   "decode_s": 0.4310462470166385
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 59022350,
+   "encode_s": 0.16386462608352304,
+   "decode_s": 0.10871870722621679
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 58296535,
+   "encode_s": 0.4376582084223628,
+   "decode_s": 0.4030115851201117
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 62769719,
+   "encode_s": 2.3931272085756063,
+   "decode_s": 0.167368917260319
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 88585281,
+   "encode_s": 1.7245044582523406,
+   "decode_s": 0.18121179146692157
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 58293350,
+   "encode_s": 1.621196249499917,
+   "decode_s": 0.2956458334811032
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 58009461,
+   "encode_s": 1.6177190821617842,
+   "decode_s": 0.2973264157772064
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 59765250,
+   "encode_s": 4.809226165525615,
+   "decode_s": 3.2167680826969445
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 77742675,
+   "encode_s": 26.23010408412665,
+   "decode_s": 0.9322677911259234
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 112570374,
+   "encode_s": 3.2811415405012667,
+   "decode_s": 0.6578332078643143
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95326876,
+   "encode_s": 0.7318198760040104,
+   "decode_s": 0.2049402496777475
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 88905322,
+   "encode_s": 12.172326082363725,
+   "decode_s": 0.26727225026115775
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 72267473,
+   "encode_s": 1.3137974576093256,
+   "decode_s": 0.44809720618650317
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66089603,
+   "encode_s": 0.5530554577708244,
+   "decode_s": 0.4325720015913248
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 58882064,
+   "encode_s": 0.1630015829578042,
+   "decode_s": 0.10693995794281363
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 58157628,
+   "encode_s": 0.4225635826587677,
+   "decode_s": 0.39915345795452595
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 62640360,
+   "encode_s": 2.393334709573537,
+   "decode_s": 0.1676111244596541
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 88492882,
+   "encode_s": 1.7129564583301544,
+   "decode_s": 0.18113645911216736
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 58172802,
+   "encode_s": 1.5986428745090961,
+   "decode_s": 0.2968082074075937
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 57888706,
+   "encode_s": 1.6926687499508262,
+   "decode_s": 0.2985543766990304
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 59640804,
+   "encode_s": 4.798405457753688,
+   "decode_s": 3.218680625781417
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 77574186,
+   "encode_s": 26.200268582906574,
+   "decode_s": 0.9332109172828496
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 110855783,
+   "encode_s": 0.3397185420617461,
+   "decode_s": 0.26458645751699805
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 110417979,
+   "encode_s": 0.33377595990896225,
+   "decode_s": 0.25793379405513406
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 110401189,
+   "encode_s": 0.33472779067233205,
+   "decode_s": 0.25780079467222095
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 57421876,
+   "encode_s": 6.793386876583099,
+   "decode_s": 2.9381805434823036
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.2,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 55727417,
+   "encode_s": 12.956911043729633,
+   "decode_s": 2.4733228753320873
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 56968929,
+   "encode_s": 6.776260334067047,
+   "decode_s": 2.9293329170905054
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.5,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 55494519,
+   "encode_s": 12.956165418028831,
+   "decode_s": 2.467930043581873
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 56833962,
+   "encode_s": 6.75941104022786,
+   "decode_s": 2.925526123959571
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "position": 0.8,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 55343037,
+   "encode_s": 13.02235650178045,
+   "decode_s": 2.473402043338865
+  }
+ ]
+}

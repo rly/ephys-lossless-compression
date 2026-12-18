@@ -1,0 +1,45 @@
+# TODO
+
+## Data
+
+- [ ] Optical physiology (two-photon calcium imaging, widefield, voltage imaging) and other data types (behavior video, EEG, ECoG, intracellular recordings). Ephys comes first.
+- [ ] More Neuropixels 2.0 recordings. DANDI 001470 (Neuropixels 2.0 four-shank probes, NP2014) is the only one so far; add single-shank 2.0 data and check that 2.0 probes, which multiplex their ADCs differently from 1.0, get a model of their own in muxpred.
+- [ ] Jazayeri lab DANDI 000897 stores its 32-channel V-probe data as float64. Check whether the values are integers times a constant, and if so convert them and add the recording.
+- [ ] Allen Institute raw data: the Visual Coding `spike_band.dat` files on S3 are common-median referenced, and the `lfp_band.dat` values span more than 10 bits. Find truly raw Allen recordings (for example the Visual Behavior Neuropixels raw data, or the OpenScope data on DANDI) and document what processing the Visual Coding files went through.
+- [ ] More recordings per lab and more segments per recording, chosen at random positions with a fixed seed, to give confidence intervals.
+- [ ] Single-channel datasets of benchcompress (DANDI 000409 channel 101, 000876 channel 45, 001290 channel 0) through the same harness, so that results can be compared with benchcompress directly.
+- [ ] Recordings with time-corrected (ADC-shift-corrected) Neuropixels data, to measure how much the multichannel model of muxpred loses when the sampling stagger has been removed.
+
+## Codecs
+
+- [ ] FLAC and other audio codecs (OptimFROG, MPEG-4 ALS) for reference.
+- [ ] The ITU-T T.261 / ISO/IEC 23003-8 codec, which DANDI's compression-comparisons-t261-study evaluated in lossy mode; check whether it has a lossless mode and add it.
+- [ ] Zarr v3 codec pipelines (for example `numcodecs` Delta + Blosc2) as they would be written by a Zarr user.
+- [ ] muxpred: replace the adaptive range coder with an rANS coder with static per-chunk tables to speed up decoding; generalize the multichannel stage to other probes (learn neighbor sets from the data instead of the Neuropixels 1.0 layout).
+- [ ] muxpred: detect value grids that are not an exact common step. The Allen LF-band files store 10-bit codes multiplied by about 24.04 and rounded, so all values of a channel fall in a few residues mod 24; pcodec (level 8) reaches 3.02 on them and muxpred 2.00.
+- [ ] muxpred: find why the per-channel model reaches only 1.46 on the 1.25 kHz Buzsaki LFP (DANDI 000059) while WavPack reaches 2.04.
+- [ ] muxpred: an independent check of the format by someone other than its author (a second decoder written from the README).
+- [ ] deltazz: a version that predicts with a fixed short filter (for example 2x[t-1] - x[t-2]) as a cheap gain over the first difference.
+
+## Measurement
+
+- [ ] x86-64 runs (Intel and AMD), and Linux. Both blosc2-deltazz and muxpred have only been built on macOS on Apple silicon; muxpred's range decoder needs a portable path in place of NEON.
+- [ ] Multithreaded encode and decode.
+- [ ] Read speed through HDF5 (h5py and the plugin) for the chunk shapes used in NWB files, not only in-memory codec speed.
+- [ ] Repeat each timing several times and report spread; time with the machine otherwise idle and on a fixed CPU frequency where possible.
+
+## Upstream and community
+
+Drafts only; nothing has been posted.
+
+- [ ] c-blosc2: propose a registered filter ID for deltazz (delta along the first block axis with zigzag), or a generalization of the existing DELTA filter that takes a stride from the B2ND block shape. Draft the issue with the benchmark numbers.
+- [ ] c-blosc2: propose the fast narrow-block copy in `b2nd_get_slice_cbuffer` (patch 0002 in blosc2-deltazz) as a performance improvement, with a benchmark.
+- [ ] HDF5-Blosc2 filter and hdf5plugin: let `cd_values` carry a block shape and a filter pipeline, so that ordinary h5py and PyNWB writes can use one-channel blocks, bytedelta or deltazz without direct chunk writes.
+- [ ] benchcompress: contribute the multichannel recordings and the codecs (deltazz, muxpred, pcodec channel-major) once results are stable; discuss with Jeremy Magland whether to merge this benchmark page into benchcompress.
+- [ ] Allen Institute (AIND) ephys compression benchmarks: share the results and offer deltazz and muxpred as candidates.
+- [ ] NWB: recommend compression settings for raw ecephys in the NWB best practices and in the planned configuration tool.
+
+## Paper
+
+- [ ] Finish the draft in `paper/draft.md` with final numbers, figures, and related work checked against the sources.
+- [ ] Decide on authorship and venue (arXiv first).

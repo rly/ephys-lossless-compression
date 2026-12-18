@@ -1,0 +1,650 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazz": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0"
+  }
+ },
+ "rows": [
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17263587,
+   "encode_s": 0.5237913746386766,
+   "decode_s": 0.10598491737619042
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15009664,
+   "encode_s": 0.09949870640411973,
+   "decode_s": 0.03589404188096523
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14469762,
+   "encode_s": 1.5753667918033898,
+   "decode_s": 0.043620291631668806
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14329690,
+   "encode_s": 0.19426074950024486,
+   "decode_s": 0.0732926232740283
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14465607,
+   "encode_s": 0.10742246033623815,
+   "decode_s": 0.08533212589100003
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12111836,
+   "encode_s": 0.0317275021225214,
+   "decode_s": 0.019908125512301922
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12045976,
+   "encode_s": 0.06989370752125978,
+   "decode_s": 0.06848245859146118
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12562298,
+   "encode_s": 0.29186171060428023,
+   "decode_s": 0.026964124757796526
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13930266,
+   "encode_s": 0.26992062479257584,
+   "decode_s": 0.03673325153067708
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11946881,
+   "encode_s": 0.27531795715913177,
+   "decode_s": 0.04677008371800184
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11900688,
+   "encode_s": 0.28275012457743287,
+   "decode_s": 0.046909958589822054
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11733816,
+   "encode_s": 0.7692237081937492,
+   "decode_s": 0.49766316590830684
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15836598,
+   "encode_s": 4.109155625104904,
+   "decode_s": 0.1784914997406304
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17401735,
+   "encode_s": 0.5332969990558922,
+   "decode_s": 0.10668479045853019
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14984983,
+   "encode_s": 0.11122299777343869,
+   "decode_s": 0.03867874853312969
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14556402,
+   "encode_s": 1.6638720822520554,
+   "decode_s": 0.043801081366837025
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14434226,
+   "encode_s": 0.20103583484888077,
+   "decode_s": 0.07466708356514573
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14173419,
+   "encode_s": 0.10080408211797476,
+   "decode_s": 0.08230450097471476
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12128288,
+   "encode_s": 0.03261970775201917,
+   "decode_s": 0.019614831544458866
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12073499,
+   "encode_s": 0.07163000199943781,
+   "decode_s": 0.07274529291316867
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12575367,
+   "encode_s": 0.29434462543576956,
+   "decode_s": 0.02732458245009184
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13998630,
+   "encode_s": 0.26874666567891836,
+   "decode_s": 0.03781124949455261
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11980981,
+   "encode_s": 0.27257074881345034,
+   "decode_s": 0.045891666784882545
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11928021,
+   "encode_s": 0.2931607919745147,
+   "decode_s": 0.04767316486686468
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11770472,
+   "encode_s": 0.7550584990531206,
+   "decode_s": 0.4988737516105175
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15876939,
+   "encode_s": 4.111579708289355,
+   "decode_s": 0.16839141678065062
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17507577,
+   "encode_s": 0.5361518752761185,
+   "decode_s": 0.10735204163938761
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15038679,
+   "encode_s": 0.11431945534422994,
+   "decode_s": 0.03778658248484135
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14608223,
+   "encode_s": 1.7326020011678338,
+   "decode_s": 0.04284425126388669
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14487498,
+   "encode_s": 0.20074200024828315,
+   "decode_s": 0.07478700019419193
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14276951,
+   "encode_s": 0.1002258351072669,
+   "decode_s": 0.08117025066167116
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12185295,
+   "encode_s": 0.03388145798817277,
+   "decode_s": 0.021196707151830196
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12122791,
+   "encode_s": 0.07248691841959953,
+   "decode_s": 0.07226574793457985
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12614009,
+   "encode_s": 0.2963687488809228,
+   "decode_s": 0.029120375402271748
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14066740,
+   "encode_s": 0.2658500438556075,
+   "decode_s": 0.036712918896228075
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12025083,
+   "encode_s": 0.27642295928671956,
+   "decode_s": 0.04630274930968881
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11973660,
+   "encode_s": 0.27983770752325654,
+   "decode_s": 0.04676045849919319
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11803592,
+   "encode_s": 0.7714333743788302,
+   "decode_s": 0.5058688339777291
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15938733,
+   "encode_s": 4.136978792026639,
+   "decode_s": 0.17698058299720287
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 16752930,
+   "encode_s": 0.06218700064346194,
+   "decode_s": 0.04052662290632725
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 16433688,
+   "encode_s": 0.05695674801245332,
+   "decode_s": 0.03805508278310299
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 16590530,
+   "encode_s": 0.05861874995753169,
+   "decode_s": 0.03904212499037385
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11395840,
+   "encode_s": 1.1070076255127788,
+   "decode_s": 0.5777074168436229
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11424416,
+   "encode_s": 1.1054777512326837,
+   "decode_s": 0.5774133754894137
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11465411,
+   "encode_s": 1.1019943319261074,
+   "decode_s": 0.5817595408298075
+  }
+ ]
+}

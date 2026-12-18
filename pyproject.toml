@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ephys-lossless-compression"
+version = "0.1.0"
+description = "Benchmark of lossless compression codecs for multichannel extracellular electrophysiology recordings"
+requires-python = ">=3.11"
+license = "BSD-3-Clause"
+authors = [{ name = "Ryan Ly" }]
+dependencies = [
+    "numpy",
+    "h5py",
+    "numcodecs",
+    "pcodec",
+    "wavpack-numcodecs",
+    "mtscomp",
+    "remfile",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

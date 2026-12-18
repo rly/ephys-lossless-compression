@@ -1,0 +1,650 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazz": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0"
+  }
+ },
+ "rows": [
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 187440138,
+   "encode_s": 5.461982668377459,
+   "decode_s": 1.233428793027997
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 143019527,
+   "encode_s": 1.2949870438314974,
+   "decode_s": 0.3240793733857572
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 137487346,
+   "encode_s": 20.423150540795177,
+   "decode_s": 0.34244599752128124
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 137370651,
+   "encode_s": 3.0184549163095653,
+   "decode_s": 0.7232862929813564
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 114708440,
+   "encode_s": 1.0157593344338238,
+   "decode_s": 0.6509461244568229
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 108547280,
+   "encode_s": 0.2426174166612327,
+   "decode_s": 0.1920655407011509
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 106358404,
+   "encode_s": 0.8725774572230875,
+   "decode_s": 0.6486283736303449
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 108500256,
+   "encode_s": 0.7037570849061012,
+   "decode_s": 0.20334816630929708
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 130579967,
+   "encode_s": 2.566247874405235,
+   "decode_s": 0.2994259181432426
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 106132663,
+   "encode_s": 2.779589165467769,
+   "decode_s": 0.4144261674955487
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 105703327,
+   "encode_s": 3.0147693338803947,
+   "decode_s": 0.4198112920857966
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 101607990,
+   "encode_s": 6.084193626884371,
+   "decode_s": 4.0084923738613725
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 142018415,
+   "encode_s": 31.39680412504822,
+   "decode_s": 1.4418776659294963
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 192545883,
+   "encode_s": 5.783540374133736,
+   "decode_s": 1.2929337518289685
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 144464083,
+   "encode_s": 1.2464011232368648,
+   "decode_s": 0.32013999903574586
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 138082891,
+   "encode_s": 16.06426487583667,
+   "decode_s": 0.3468140005134046
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 127557373,
+   "encode_s": 2.698282541241497,
+   "decode_s": 0.6995412087999284
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 107280095,
+   "encode_s": 0.9669376662932336,
+   "decode_s": 0.6290953331626952
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 103953617,
+   "encode_s": 0.23774624755606055,
+   "decode_s": 0.1922544576227665
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 101582364,
+   "encode_s": 0.8627355825155973,
+   "decode_s": 0.6434475835412741
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 104166172,
+   "encode_s": 1.1820867899805307,
+   "decode_s": 0.20531358337029815
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 131975046,
+   "encode_s": 2.5846385825425386,
+   "decode_s": 0.3004286242648959
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 101429906,
+   "encode_s": 2.730738751590252,
+   "decode_s": 0.41314387461170554
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 100963463,
+   "encode_s": 3.091621456667781,
+   "decode_s": 0.4202984571456909
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 98964700,
+   "encode_s": 6.045348793733865,
+   "decode_s": 4.01416724966839
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 135275911,
+   "encode_s": 32.51046616630629,
+   "decode_s": 1.415299791842699
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 185588848,
+   "encode_s": 5.490444914903492,
+   "decode_s": 1.2386449971236289
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 141479365,
+   "encode_s": 1.2199956648983061,
+   "decode_s": 0.31390566658228636
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 135905505,
+   "encode_s": 16.08772841654718,
+   "decode_s": 0.34160954132676125
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 128487922,
+   "encode_s": 2.706486833281815,
+   "decode_s": 0.7039710399694741
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 108940790,
+   "encode_s": 0.9761929158121347,
+   "decode_s": 0.6297971666790545
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 104999024,
+   "encode_s": 0.24162641912698746,
+   "decode_s": 0.18994949851185083
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 102514891,
+   "encode_s": 0.8686506669037044,
+   "decode_s": 0.6387623329646885
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 105162710,
+   "encode_s": 1.0968840410932899,
+   "decode_s": 0.20276533346623182
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 128702617,
+   "encode_s": 2.571849667467177,
+   "decode_s": 0.3006718326359987
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 102322669,
+   "encode_s": 2.7512156241573393,
+   "decode_s": 0.4164882507175207
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 101894167,
+   "encode_s": 2.989063414745033,
+   "decode_s": 0.42041733302176
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 99436688,
+   "encode_s": 6.095895124599338,
+   "decode_s": 4.016106125432998
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 136658159,
+   "encode_s": 32.309164207894355,
+   "decode_s": 1.4190721670165658
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 137452625,
+   "encode_s": 0.37005404150113463,
+   "decode_s": 0.30855037458240986
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 138273985,
+   "encode_s": 0.3697253339923918,
+   "decode_s": 0.30481841415166855
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 136147719,
+   "encode_s": 0.3665402075275779,
+   "decode_s": 0.30124245770275593
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 104653807,
+   "encode_s": 10.380329500883818,
+   "decode_s": 5.1657507489435375
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 99334028,
+   "encode_s": 10.042632416356355,
+   "decode_s": 5.057533334475011
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "raw_bytes": 306780160,
+   "compressed_bytes": 100529870,
+   "encode_s": 10.093049292918295,
+   "decode_s": 5.070573250297457
+  }
+ ]
+}

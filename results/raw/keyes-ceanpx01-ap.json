@@ -1,0 +1,692 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazz": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0"
+  }
+ },
+ "rows": [
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 121224489,
+   "encode_s": 3.4378681275993586,
+   "decode_s": 0.7187917493283749
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 100545457,
+   "encode_s": 0.5108894198201597,
+   "decode_s": 0.19928633281961083
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96656815,
+   "encode_s": 5.86790783284232,
+   "decode_s": 0.2278526248410344
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 90470524,
+   "encode_s": 1.2167807924561203,
+   "decode_s": 0.43719741702079773
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 90840005,
+   "encode_s": 0.626217542681843,
+   "decode_s": 0.47599645983427763
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 76427798,
+   "encode_s": 0.16425016662105918,
+   "decode_s": 0.0989724569953978
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 76793197,
+   "encode_s": 0.44549166643992066,
+   "decode_s": 0.42072320729494095
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 76566644,
+   "encode_s": 0.7669005407951772,
+   "decode_s": 0.10745624778792262
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 94417758,
+   "encode_s": 1.7778426236473024,
+   "decode_s": 0.18314433423802257
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 76118958,
+   "encode_s": 1.7572109987959266,
+   "decode_s": 0.29616916878148913
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 75825174,
+   "encode_s": 1.8062969981692731,
+   "decode_s": 0.29832591814920306
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 73417494,
+   "encode_s": 4.344912000466138,
+   "decode_s": 2.968302001710981
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 102086195,
+   "encode_s": 24.317768707871437,
+   "decode_s": 1.0394459581002593
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 120962380,
+   "encode_s": 3.4385627922602,
+   "decode_s": 0.7177882087416947
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 100614732,
+   "encode_s": 0.5075159990228713,
+   "decode_s": 0.19687987584620714
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96585000,
+   "encode_s": 5.977715000975877,
+   "decode_s": 0.2281967094168067
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 90227685,
+   "encode_s": 1.1864518728107214,
+   "decode_s": 0.4333826662041247
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 90424039,
+   "encode_s": 0.6204634984023869,
+   "decode_s": 0.4766087094321847
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 76348496,
+   "encode_s": 0.16543045919388533,
+   "decode_s": 0.09976312750950456
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 76342709,
+   "encode_s": 0.4344170829281211,
+   "decode_s": 0.4052710817195475
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 76485720,
+   "encode_s": 0.7899392060935497,
+   "decode_s": 0.1051844172179699
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 94124513,
+   "encode_s": 1.7801802479662001,
+   "decode_s": 0.18094358406960964
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 75816496,
+   "encode_s": 1.7412523333914578,
+   "decode_s": 0.29534087562933564
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 75575556,
+   "encode_s": 1.8062057089991868,
+   "decode_s": 0.29999770829454064
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 73322144,
+   "encode_s": 4.362012250814587,
+   "decode_s": 2.974259958602488
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 101756589,
+   "encode_s": 24.364292750135064,
+   "decode_s": 1.03325574984774
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 119172930,
+   "encode_s": 3.4223241647705436,
+   "decode_s": 0.7033062507398427
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 100084047,
+   "encode_s": 0.49371720803901553,
+   "decode_s": 0.19865858368575573
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95789639,
+   "encode_s": 5.994669459294528,
+   "decode_s": 0.22660516668111086
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 84862113,
+   "encode_s": 1.2204020419158041,
+   "decode_s": 0.4338727514259517
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 83778746,
+   "encode_s": 0.6075957524590194,
+   "decode_s": 0.45394045766443014
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 72109537,
+   "encode_s": 0.16190720722079277,
+   "decode_s": 0.1024628751911223
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 72017019,
+   "encode_s": 0.44220616621896625,
+   "decode_s": 0.4160037087276578
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 72552180,
+   "encode_s": 1.142980749718845,
+   "decode_s": 0.11525637656450272
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 92345635,
+   "encode_s": 1.7626739582046866,
+   "decode_s": 0.18068262608721852
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 71705641,
+   "encode_s": 1.7014400400221348,
+   "decode_s": 0.2948031248524785
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 71336170,
+   "encode_s": 1.7927812915295362,
+   "decode_s": 0.30156812630593777
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 71371762,
+   "encode_s": 4.384607458952814,
+   "decode_s": 2.9907542495056987
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95886673,
+   "encode_s": 25.516553916968405,
+   "decode_s": 1.0242392499931157
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 118011976,
+   "encode_s": 0.3643038752488792,
+   "decode_s": 0.284058082383126
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 118050934,
+   "encode_s": 0.36295316414907575,
+   "decode_s": 0.2836539172567427
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 118055746,
+   "encode_s": 0.3678017929196358,
+   "decode_s": 0.28572487365454435
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 73669607,
+   "encode_s": 7.505089751910418,
+   "decode_s": 3.638079335447401
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66355255,
+   "encode_s": 13.219143663533032,
+   "decode_s": 2.923291126266122
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 73323506,
+   "encode_s": 7.513155792374164,
+   "decode_s": 3.6470540394075215
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66091407,
+   "encode_s": 13.189294793177396,
+   "decode_s": 2.9078730451874435
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 69950791,
+   "encode_s": 7.1009765402413905,
+   "decode_s": 3.608647085726261
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65860073,
+   "encode_s": 13.186946001369506,
+   "decode_s": 2.8837068350985646
+  }
+ ]
+}

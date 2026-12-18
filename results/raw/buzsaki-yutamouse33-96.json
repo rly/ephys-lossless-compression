@@ -1,0 +1,650 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazz": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0"
+  }
+ },
+ "rows": [
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 25412959,
+   "encode_s": 1.6813246654346585,
+   "decode_s": 0.1675629997625947
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 18639780,
+   "encode_s": 0.21473816595971584,
+   "decode_s": 0.04700616607442498
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17829516,
+   "encode_s": 1.5593044143170118,
+   "decode_s": 0.059737290255725384
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15520517,
+   "encode_s": 0.3112901668064296,
+   "decode_s": 0.08242696011438966
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14197925,
+   "encode_s": 0.10786570748314261,
+   "decode_s": 0.08178258314728737
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12406145,
+   "encode_s": 0.03018341725692153,
+   "decode_s": 0.020632916130125523
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12327721,
+   "encode_s": 0.07633674936369061,
+   "decode_s": 0.07838054234161973
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12416009,
+   "encode_s": 0.07265437534078956,
+   "decode_s": 0.019497082568705082
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 22010436,
+   "encode_s": 0.3905285825021565,
+   "decode_s": 0.03365554101765156
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12342540,
+   "encode_s": 0.3502866216003895,
+   "decode_s": 0.04722666693851352
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12253321,
+   "encode_s": 0.3987304149195552,
+   "decode_s": 0.04956466844305396
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12450328,
+   "encode_s": 0.7912723333574831,
+   "decode_s": 0.493902291636914
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 16274732,
+   "encode_s": 4.711525125429034,
+   "decode_s": 0.17000404093414545
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 25082980,
+   "encode_s": 1.659808165859431,
+   "decode_s": 0.16622133366763592
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 18385101,
+   "encode_s": 0.233687415253371,
+   "decode_s": 0.048496583476662636
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17641123,
+   "encode_s": 1.6023802515119314,
+   "decode_s": 0.0587483742274344
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15273983,
+   "encode_s": 0.2943562096916139,
+   "decode_s": 0.08002333156764507
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13998022,
+   "encode_s": 0.10523941740393639,
+   "decode_s": 0.08492633188143373
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12280506,
+   "encode_s": 0.030669457744807005,
+   "decode_s": 0.02057291381061077
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12207006,
+   "encode_s": 0.08004362462088466,
+   "decode_s": 0.08130783354863524
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12291919,
+   "encode_s": 0.06920916633680463,
+   "decode_s": 0.019782291259616613
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 21689427,
+   "encode_s": 0.38515349850058556,
+   "decode_s": 0.033666374161839485
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12240326,
+   "encode_s": 0.34946237318217754,
+   "decode_s": 0.04773641470819712
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12144059,
+   "encode_s": 0.388757333625108,
+   "decode_s": 0.048045833595097065
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12340692,
+   "encode_s": 0.7689078343100846,
+   "decode_s": 0.4937132499180734
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 16106780,
+   "encode_s": 4.727211333345622,
+   "decode_s": 0.17069408390671015
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 25415931,
+   "encode_s": 1.6655354583635926,
+   "decode_s": 0.16683687549084425
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 18683887,
+   "encode_s": 0.2135440418496728,
+   "decode_s": 0.045831083320081234
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17854752,
+   "encode_s": 1.5634588710963726,
+   "decode_s": 0.057715666480362415
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15546054,
+   "encode_s": 0.3084572087973356,
+   "decode_s": 0.08025966817513108
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14228385,
+   "encode_s": 0.11017854232341051,
+   "decode_s": 0.08208166621625423
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12426900,
+   "encode_s": 0.029459623154252768,
+   "decode_s": 0.019911376293748617
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12349262,
+   "encode_s": 0.0787069583311677,
+   "decode_s": 0.07888829382136464
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12435794,
+   "encode_s": 0.07500391639769077,
+   "decode_s": 0.0200072075240314
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 22155328,
+   "encode_s": 0.39700124925002456,
+   "decode_s": 0.03437645919620991
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12368515,
+   "encode_s": 0.34972082963213325,
+   "decode_s": 0.04803754109889269
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12276425,
+   "encode_s": 0.42596162343397737,
+   "decode_s": 0.053265458438545465
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12475868,
+   "encode_s": 0.7749854568392038,
+   "decode_s": 0.49349912349134684
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 16316699,
+   "encode_s": 4.715306249912828,
+   "decode_s": 0.17729695793241262
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17593691,
+   "encode_s": 0.06697645829990506,
+   "decode_s": 0.045245126355439425
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17436306,
+   "encode_s": 0.06537908408790827,
+   "decode_s": 0.045137626584619284
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17610286,
+   "encode_s": 0.0668213739991188,
+   "decode_s": 0.04492150014266372
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11803501,
+   "encode_s": 1.2155552520416677,
+   "decode_s": 0.6632698327302933
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11647161,
+   "encode_s": 1.1927308747544885,
+   "decode_s": 0.6652122912928462
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11850245,
+   "encode_s": 1.2232160428538918,
+   "decode_s": 0.6630832063965499
+  }
+ ]
+}

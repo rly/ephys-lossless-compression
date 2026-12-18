@@ -1,0 +1,650 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazz": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0"
+  }
+ },
+ "rows": [
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 8283398,
+   "encode_s": 0.24180962704122066,
+   "decode_s": 0.04132437240332365
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 6172838,
+   "encode_s": 0.07288950029760599,
+   "decode_s": 0.018422374967485666
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5953287,
+   "encode_s": 0.7346395822241902,
+   "decode_s": 0.019930752459913492
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5502391,
+   "encode_s": 0.09400354325771332,
+   "decode_s": 0.0188834173604846
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5047922,
+   "encode_s": 0.026493499986827374,
+   "decode_s": 0.02091450011357665
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4503102,
+   "encode_s": 0.01111437613144517,
+   "decode_s": 0.008264500182121992
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4448689,
+   "encode_s": 0.019817584194242954,
+   "decode_s": 0.018809705041348934
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4501899,
+   "encode_s": 0.045617333613336086,
+   "decode_s": 0.007629663683474064
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4458604,
+   "encode_s": 0.21915345871821046,
+   "decode_s": 0.018074040301144123
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4419212,
+   "encode_s": 0.08559003984555602,
+   "decode_s": 0.010763582773506641
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4390963,
+   "encode_s": 0.3015091251581907,
+   "decode_s": 0.010976458434015512
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4392868,
+   "encode_s": 0.1910543330013752,
+   "decode_s": 0.11527733225375414
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5822114,
+   "encode_s": 0.6290317089296877,
+   "decode_s": 0.05042424984276295
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 6930723,
+   "encode_s": 0.25025804014876485,
+   "decode_s": 0.03928904328495264
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5580103,
+   "encode_s": 0.05214066570624709,
+   "decode_s": 0.01682541659101844
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5471214,
+   "encode_s": 0.4878473742865026,
+   "decode_s": 0.019118292722851038
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5155437,
+   "encode_s": 0.07280383398756385,
+   "decode_s": 0.016303041484206915
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4864793,
+   "encode_s": 0.028472875244915485,
+   "decode_s": 0.020252373535186052
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4411877,
+   "encode_s": 0.012698168400675058,
+   "decode_s": 0.007994708139449358
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4345632,
+   "encode_s": 0.02221133140847087,
+   "decode_s": 0.019058040343225002
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4416723,
+   "encode_s": 0.037668376229703426,
+   "decode_s": 0.008278374094516039
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5769121,
+   "encode_s": 0.10172416409477592,
+   "decode_s": 0.00925395730882883
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4316484,
+   "encode_s": 0.08744741789996624,
+   "decode_s": 0.010936333797872066
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4299996,
+   "encode_s": 0.12449200171977282,
+   "decode_s": 0.0109414579346776
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4244266,
+   "encode_s": 0.20250633219256997,
+   "decode_s": 0.11814541835337877
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5703972,
+   "encode_s": 0.6511027081869543,
+   "decode_s": 0.05392845766618848
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 8057345,
+   "encode_s": 0.2660390408709645,
+   "decode_s": 0.042243001982569695
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 6171028,
+   "encode_s": 0.07372108427807689,
+   "decode_s": 0.018362457863986492
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5952171,
+   "encode_s": 0.7337389998137951,
+   "decode_s": 0.02112770825624466
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5501649,
+   "encode_s": 0.09202699968591332,
+   "decode_s": 0.017751500941812992
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5040729,
+   "encode_s": 0.028355457354336977,
+   "decode_s": 0.021338167134672403
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4482090,
+   "encode_s": 0.014382166787981987,
+   "decode_s": 0.008254914544522762
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4431153,
+   "encode_s": 0.02043379144743085,
+   "decode_s": 0.018976124934852123
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4482956,
+   "encode_s": 0.04188904073089361,
+   "decode_s": 0.007598582189530134
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4440907,
+   "encode_s": 0.22773695783689618,
+   "decode_s": 0.018114332575351
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4395127,
+   "encode_s": 0.08558379206806421,
+   "decode_s": 0.010851082857698202
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4370682,
+   "encode_s": 0.26304679131135345,
+   "decode_s": 0.011147082783281803
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4322714,
+   "encode_s": 0.19349983241409063,
+   "decode_s": 0.11692470777779818
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5790560,
+   "encode_s": 0.6517356252297759,
+   "decode_s": 0.054745708126574755
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5872973,
+   "encode_s": 0.018286959268152714,
+   "decode_s": 0.0075808335095644
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5552598,
+   "encode_s": 0.016241208650171757,
+   "decode_s": 0.007690334226936102
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 5793755,
+   "encode_s": 0.017447540070861578,
+   "decode_s": 0.007437458261847496
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4318911,
+   "encode_s": 0.3685730420984328,
+   "decode_s": 0.223881667945534
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4198853,
+   "encode_s": 0.36540295695886016,
+   "decode_s": 0.21527691511437297
+  },
+  {
+   "recording": "froemke-v118-16",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "raw_bytes": 9600000,
+   "compressed_bytes": 4298127,
+   "encode_s": 0.3705612081103027,
+   "decode_s": 0.22338545927777886
+  }
+ ]
+}
