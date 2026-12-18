@@ -41,6 +41,8 @@ python scripts/readme_figures.py  # figures of the page's explanation, for the R
 
 `scripts/readme_figures.py` takes screenshots of docs/index.html with headless Chrome (set `CHROME` to its path outside macOS) and writes light and dark PNGs to `../blosc2-deltazz/docs` and `../muxpred/docs`.
 
+`notebooks/not_as_acquired.ipynb` shows, for each of the six series in the "Not as acquired" group, which software wrote the stored values, the line of code that changed them, and the pattern that the change left in the values. It reads the extracted segments and the files' metadata from DANDI, and is run with `jupyter execute --inplace notebooks/not_as_acquired.ipynb`.
+
 `elc.run` and `elc.extract` take recording IDs, and `elc.run` takes `--codecs`, to run a subset.
 
 ## Results format

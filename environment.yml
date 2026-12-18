@@ -8,6 +8,7 @@ dependencies:
   - hdf5
   - zstd
   - zlib
+  - matplotlib
   - pip
   - pip:
       - numcodecs
@@ -16,3 +17,6 @@ dependencies:
       - mtscomp
       - remfile
       - pytest
+      - nbformat
+      - nbclient
+      - ipykernel

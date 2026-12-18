@@ -158,7 +158,7 @@ rate = 30000.0
 probe = "Neuropixels Phase 3a"
 lab = "Allen Institute"
 raw = false
-notes = "Common-median referenced: the median across channels is exactly 0 at every sample."
+notes = "Re-referenced by Allen's median subtraction program, which subtracts the median of each group of every 24th channel at every sample. Every group has a value of exactly 0 at every sample, and the median across channels is 0."
 
 [[recording]]
 id = "allen-vc-715093703-lf"
@@ -185,7 +185,7 @@ rate = 30000.0
 probe = "Plexon V-Probe"
 lab = "Jazayeri"
 raw = false
-notes = "Stored in whole microvolts (conversion 1e-6 V): the value histogram has the period of 0.195 µV codes rounded to 1 µV, so about five codes were merged into each stored value, and ratios are higher than for raw codes."
+notes = "Stored in whole microvolts (conversion 1e-6 V): the value histogram has the period of 0.195 µV codes rounded to 1 µV, so about five codes were merged into each stored value, and ratios are higher than for raw codes. The values were already in whole microvolts in the .dat file from which the NWB file was written."
 
 [[recording]]
 id = "frank-despereaux-128"
@@ -198,7 +198,7 @@ rate = 30174.84892086331
 probe = "polymer probes (SpikeGadgets)"
 lab = "Frank"
 raw = false
-notes = "Stored in whole microvolts: each 0.195 µV Intan code was multiplied by 0.195 and truncated to int16 (as trodes_to_nwb does), which merges about five codes into each stored value (the value 0 holds codes -5 to 5). The stored values have about 2.4 bits per sample less noise than the codes, so ratios are higher than for raw codes."
+notes = "Stored in whole microvolts: the rec_to_nwb converter multiplied each 0.195 µV Intan code by 0.195 and truncated the product to int16 (mda_data_manager.py, line 15), which merges about five codes into each stored value (the value 0 holds codes -5 to 5). The stored values have about 2.4 bits per sample less noise than the codes, so ratios are higher than for raw codes."
 
 [[recording]]
 id = "frank-pippin-256"
@@ -211,7 +211,7 @@ rate = 30174.84892086331
 probe = "polymer probes (SpikeGadgets)"
 lab = "Frank"
 raw = false
-notes = "Stored in whole microvolts: each 0.195 µV Intan code was multiplied by 0.195 and truncated to int16 (as trodes_to_nwb does), which merges about five codes into each stored value (the value 0 holds codes -5 to 5). The stored values have about 2.4 bits per sample less noise than the codes, so ratios are higher than for raw codes."
+notes = "Stored in whole microvolts: the rec_to_nwb converter multiplied each 0.195 µV Intan code by 0.195 and truncated the product to int16 (mda_data_manager.py, line 15), which merges about five codes into each stored value (the value 0 holds codes -5 to 5). The stored values have about 2.4 bits per sample less noise than the codes, so ratios are higher than for raw codes."
 
 [[recording]]
 id = "frank-wilbur-512"
@@ -224,7 +224,7 @@ rate = 29959.314285714285
 probe = "polymer probes (SpikeGadgets)"
 lab = "Frank"
 raw = false
-notes = "Stored in whole microvolts: each 0.195 µV Intan code was multiplied by 0.195 and truncated to int16 (as trodes_to_nwb does), which merges about five codes into each stored value (the value 0 holds codes -5 to 5). The stored values have about 2.4 bits per sample less noise than the codes, so ratios are higher than for raw codes."
+notes = "Stored in whole microvolts: the rec_to_nwb converter multiplied each 0.195 µV Intan code by 0.195 and truncated the product to int16 (mda_data_manager.py, line 15), which merges about five codes into each stored value (the value 0 holds codes -5 to 5). The stored values have about 2.4 bits per sample less noise than the codes, so ratios are higher than for raw codes."
 
 [[recording]]
 id = "buzsaki-ms21-128"
