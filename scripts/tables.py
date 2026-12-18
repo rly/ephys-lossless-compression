@@ -31,14 +31,14 @@ def write_tables():
             print(f"| {r['id']} | {g} | {r['probe']} | {chans.get(r['id'], '')} | {r['rate']:.0f} | {src} |")
     print()
     for g in GROUPS:
-        rows = sorted((x for x in s["groups"] if x["group"] == g), key=lambda x: -x["ratio_mean"])
+        rows = sorted((x for x in s["groups"] if x["group"] == g), key=lambda x: -x["ratio_hmean"])
         if not rows:
             continue
         print(f"{g} ({max(x['recordings'] for x in rows)} recordings).\n")
-        print("| Codec | Recordings | Ratio, mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |")
+        print("| Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |")
         print("|---|---|---|---|---|---|")
         for x in rows:
-            print(f"| {x['codec']} | {x['recordings']} | {x['ratio_mean']:.2f} | {x['ratio_min']:.2f} to {x['ratio_max']:.2f} | "
+            print(f"| {x['codec']} | {x['recordings']} | {x['ratio_hmean']:.2f} | {x['ratio_min']:.2f} to {x['ratio_max']:.2f} | "
                   f"{x['encode_mb_s_median']:,.0f} | {x['decode_mb_s_median']:,.0f} |")
         print()
     bounds = REPO / "results" / "bounds.json"

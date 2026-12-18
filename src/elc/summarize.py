@@ -58,7 +58,10 @@ def groups(table, codec_names):
             if not sel:
                 continue
             ratios = [a["ratio"] for a in sel]
-            out.append(dict(group=g, codec=c, recordings=len(sel), ratio_mean=statistics.mean(ratios),
+            # The harmonic mean of the ratios is the ratio of the group's total raw size to its total compressed size
+            # when every recording contributes the same raw size, so each recording counts equally and the mean
+            # follows the bytes stored.
+            out.append(dict(group=g, codec=c, recordings=len(sel), ratio_hmean=statistics.harmonic_mean(ratios),
                             ratio_min=min(ratios), ratio_max=max(ratios),
                             encode_mb_s_median=statistics.median(a["encode_mb_s"] for a in sel),
                             decode_mb_s_median=statistics.median(a["decode_mb_s"] for a in sel)))
@@ -108,7 +111,7 @@ def main():
                                                           results=table, groups=summary), indent=1))
     (RESULTS / "benchcompress.json").write_text(json.dumps(benchcompress_records(table, env), indent=1))
     for s in summary:
-        print(f"{s['group']:24s} {s['codec']:28s} n={s['recordings']:2d} ratio {s['ratio_mean']:.3f} "
+        print(f"{s['group']:24s} {s['codec']:28s} n={s['recordings']:2d} ratio {s['ratio_hmean']:.3f} "
               f"[{s['ratio_min']:.2f}, {s['ratio_max']:.2f}]  enc {s['encode_mb_s_median']:7.1f}  "
               f"dec {s['decode_mb_s_median']:7.1f} MB/s")
 

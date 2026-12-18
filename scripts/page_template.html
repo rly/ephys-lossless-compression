@@ -130,8 +130,8 @@ a { color: var(--series-1); }
 <div class="viz-root">
 <main>
 <h1>Lossless compression of extracellular electrophysiology recordings</h1>
-<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop. The two new codecs (deltazz and muxpred) have been tested only on macOS on Apple silicon, and files written with deltazz can be read only with its own build, because its filter ID is not registered. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
 <p>Compression ratio and single-threaded speed of lossless codecs on raw multichannel recordings from public archives (DANDI and the Allen Institute's open data on AWS). Every recording is represented by three segments taken at 20%, 50% and 80% of its length. Each segment is compressed in chunks of one second of all channels, every chunk is decoded and checked to be identical to the original, and all compressed bytes are counted.</p>
+<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop. The two new codecs (deltazz and muxpred) have been tested only on macOS on Apple silicon, and files written with deltazz can be read only with its own build, because its filter ID is not registered. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
 <p class="muted" id="machine"></p>
 
 <div class="filters" role="group" aria-label="Recording group" id="filters"></div>
@@ -139,7 +139,7 @@ a { color: var(--series-1); }
 <p class="muted" id="coverage-note"></p>
 
 <h2>Compression ratio and speed</h2>
-<p>Each point is one codec: its mean compression ratio over the group's recordings and its median speed. Filled points are within the chosen distance of the highest mean ratio in the group, and the fastest of them is labeled in bold. The distance can be changed by dragging the handle at the top of the dashed line, or with the arrow keys once the handle is selected. The dotted line joins the codecs that no other codec beats on both ratio and speed.</p>
+<p>Each point is one codec: the harmonic mean of its compression ratios over the group's recordings, and its median speed. The harmonic mean is the overall ratio if the same amount of data were compressed from each recording, so it follows the bytes stored, and every recording counts equally. Filled points are within the chosen distance of the highest mean ratio in the group, and the fastest of them is labeled in bold. The distance can be changed by dragging the handle at the top of the dashed line, or with the arrow keys once the handle is selected. The dotted line joins the codecs that no other codec beats on both ratio and speed.</p>
 <div class="controls">
   <div class="filters" role="group" aria-label="Speed" id="speeds"><span class="lbl">Speed</span></div>
 </div>
@@ -263,12 +263,12 @@ const SPEED_LABEL = {decode: "Decode", encode: "Encode"};
 const spd = s => speed === "decode" ? s.decode_mb_s_median : s.encode_mb_s_median;
 
 function pointLines(s) {
-  return [s.codec, `ratio ${fmt(s.ratio_mean, 2)} (range ${fmt(s.ratio_min, 2)} to ${fmt(s.ratio_max, 2)} over ${s.recordings} recordings)`,
+  return [s.codec, `ratio ${fmt(s.ratio_hmean, 2)} (range ${fmt(s.ratio_min, 2)} to ${fmt(s.ratio_max, 2)} over ${s.recordings} recordings)`,
           `encode ${fmt(s.encode_mb_s_median, 0)} MB/s, decode ${fmt(s.decode_mb_s_median, 0)} MB/s`];
 }
 
 function frontier(rows) {
-  const sorted = [...rows].sort((a, b) => b.ratio_mean - a.ratio_mean || spd(b) - spd(a));
+  const sorted = [...rows].sort((a, b) => b.ratio_hmean - a.ratio_hmean || spd(b) - spd(a));
   const out = []; let best = -Infinity;
   for (const s of sorted) if (spd(s) > best) { out.push(s); best = spd(s); }
   return out;
@@ -278,7 +278,7 @@ function drawScatter(svg, rows) {
   svg.replaceChildren();
   const W = 760, H = 400, L = 64, R = 170, T = 14, B = 44;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const xs = rows.map(s => s.ratio_mean), ys = rows.map(spd);
+  const xs = rows.map(s => s.ratio_hmean), ys = rows.map(spd);
   const x0 = Math.floor(Math.min(...xs) * 2) / 2, x1 = Math.ceil(Math.max(...xs) * 2) / 2;
   const nice = [1, 2, 5, 10];
   const lo = Math.min(...ys), hi = Math.max(...ys);
@@ -300,7 +300,7 @@ function drawScatter(svg, rows) {
       axis.append(el("text", {x: L - 6, y: sy(v) + 4, "text-anchor": "end"}, fmt(v, 0)));
     });
   }
-  axis.append(el("text", {x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle"}, "Compression ratio, mean over recordings"));
+  axis.append(el("text", {x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle"}, "Compression ratio, harmonic mean over recordings"));
   const yl = el("text", {x: 0, y: 0, "text-anchor": "middle", transform: `translate(14 ${(T + H - B) / 2}) rotate(-90)`}, `${SPEED_LABEL[speed]} speed, MB/s per thread (median, log scale)`);
   axis.append(yl);
   svg.append(grid, axis);
@@ -308,14 +308,14 @@ function drawScatter(svg, rows) {
   scatterGeom = {L, R: W - R, x0, x1, top};
   svg.append(el("text", {class: "callout", x: sx(cut) + 18, y: T + 12}, `${fmt(cut, 2)} (${Math.round(threshold * 100)}% below ${fmt(top, 2)})`));
   const front = frontier(rows);
-  svg.append(el("path", {class: "frontier", d: front.map((s, i) => `${i ? "L" : "M"}${sx(s.ratio_mean)},${sy(spd(s))}`).join(" ")}));
-  const inside = rows.filter(s => s.ratio_mean >= cut - 1e-12);
+  svg.append(el("path", {class: "frontier", d: front.map((s, i) => `${i ? "L" : "M"}${sx(s.ratio_hmean)},${sy(spd(s))}`).join(" ")}));
+  const inside = rows.filter(s => s.ratio_hmean >= cut - 1e-12);
   const winner = inside.reduce((a, b) => spd(b) > spd(a) ? b : a, inside[0]);
   const labeled = new Set([...front, ...inside].map(s => s.codec).concat(ALWAYS_LABELED));
   const labels = [], labelLayer = el("g"), pointLayer = el("g");
   svg.append(labelLayer, pointLayer);
   rows.forEach(s => {
-    const cx = sx(s.ratio_mean), cy = sy(spd(s)), isIn = s.ratio_mean >= cut - 1e-12;
+    const cx = sx(s.ratio_hmean), cy = sy(spd(s)), isIn = s.ratio_hmean >= cut - 1e-12;
     const pt = el("circle", {class: "pt" + (isIn ? "" : " out"), cx, cy, r: isIn ? 5 : 4.5});
     const hit = el("circle", {class: "hit", cx, cy, r: 12, tabindex: 0, "aria-label": pointLines(s).join(". ")});
     const on = e => { pt.classList.add("focus"); showTip(e, pointLines(s)); };
@@ -341,7 +341,7 @@ function drawScatter(svg, rows) {
   svg.append(grip);
   // Each label goes to the right of its point unless that would cover another point, then to the left.
   // Labels on the same side whose boxes overlap horizontally are pushed apart vertically.
-  const pts = rows.map(s => [sx(s.ratio_mean), sy(spd(s))]);
+  const pts = rows.map(s => [sx(s.ratio_hmean), sy(spd(s))]);
   const textW = l => 7 * l.s.codec.length;
   const covers = (x0, x1, y, self) => pts.some(([px, py]) => (px !== self[0] || py !== self[1]) && px > x0 - 6 && px < x1 + 6 && Math.abs(py - y) < 10);
   labels.forEach(l => {
@@ -362,7 +362,7 @@ function drawScatter(svg, rows) {
     if (Math.abs(l.ly - 4 - l.y) > 3) labelLayer.append(el("line", {x1: l.x + 5 * l.side, y1: l.y, x2: tx - 2 * l.side, y2: l.ly - 4, stroke: "var(--text-secondary)", "stroke-width": 1}));
     labelLayer.append(el("text", {class: "label" + (l.win ? " win" : ""), x: tx, y: l.ly, "text-anchor": l.side > 0 ? "start" : "end"}, l.s.codec));
   });
-  svg.setAttribute("aria-label", `Mean compression ratio against median ${speed} speed for each codec, ${current}. Fastest codec within ${Math.round(threshold * 100)}% of the highest ratio: ${winner.codec}.`);
+  svg.setAttribute("aria-label", `Harmonic mean compression ratio against median ${speed} speed for each codec, ${current}. Fastest codec within ${Math.round(threshold * 100)}% of the highest ratio: ${winner.codec}.`);
 }
 
 // head: list of column names; a name ending in "<" is a text column, aligned left in the header and the cells.
@@ -393,7 +393,7 @@ function render() {
   const counts = DATA.groups.filter(s => s.group === current).map(s => s.recordings), most = Math.max(...counts);
   const partial = DATA.groups.filter(s => s.group === current && s.recordings < most).map(s => s.codec);
   document.getElementById("coverage-note").textContent = partial.length ? `${partial.join(", ")} ran on fewer of this group's recordings than the other codecs, so its mean is over a different set (see the Recordings column of the summary).` : "";
-  const rows = DATA.groups.filter(s => s.group === current).sort((a, b) => b.ratio_mean - a.ratio_mean);
+  const rows = DATA.groups.filter(s => s.group === current).sort((a, b) => b.ratio_hmean - a.ratio_hmean);
   document.querySelectorAll("#speeds button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === speed)));
   document.getElementById("scatter-title").textContent = `${current}: compression ratio and ${speed} speed`;
   drawScatter(document.getElementById("chart-scatter"), rows);
@@ -401,8 +401,8 @@ function render() {
   const onFront = new Set(frontier(rows).map(s => s.codec));
   document.getElementById("summary-note").textContent = `Codecs in bold are on the Pareto frontier of the chart: no other codec has both a higher mean ratio and a higher median ${speed} speed.`;
   table(document.getElementById("summary-table"),
-    ["Codec<", "Recordings", "Ratio, mean", "Ratio, min", "Ratio, max", "Encode MB/s", "Decode MB/s"],
-    rows.map(s => [{text: s.codec, cls: onFront.has(s.codec) ? "on-frontier" : ""}, String(s.recordings), fmt(s.ratio_mean, 3), fmt(s.ratio_min, 3), fmt(s.ratio_max, 3), fmt(s.encode_mb_s_median, 0), fmt(s.decode_mb_s_median, 0)]));
+    ["Codec<", "Recordings", "Ratio, harmonic mean", "Ratio, min", "Ratio, max", "Encode MB/s", "Decode MB/s"],
+    rows.map(s => [{text: s.codec, cls: onFront.has(s.codec) ? "on-frontier" : ""}, String(s.recordings), fmt(s.ratio_hmean, 3), fmt(s.ratio_min, 3), fmt(s.ratio_max, 3), fmt(s.encode_mb_s_median, 0), fmt(s.decode_mb_s_median, 0)]));
   const codecs = rows.map(s => s.codec);
   const recs = [...new Set(DATA.results.filter(a => a.group === current).map(a => a.recording))];
   table(document.getElementById("recording-table"), ["Recording<", "Channels", ...codecs],
