@@ -53,14 +53,26 @@ p, li { max-width: 80ch; }
 .chart text { fill: var(--text-primary); font-size: 12px; }
 .chart .axis text { fill: var(--text-secondary); font-size: 11px; }
 .chart .grid line { stroke: var(--grid); stroke-width: 1; }
-.chart .bar { fill: var(--series-1); }
+.chart .pt { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
+.chart .pt.out { fill: var(--surface-1); stroke: var(--text-secondary); stroke-width: 1.5; }
+.chart .pt.focus { stroke: var(--accent-ring); stroke-width: 2; }
+.chart .frontier { fill: none; stroke: var(--text-secondary); stroke-width: 2; stroke-dasharray: 2 4; stroke-linecap: round; }
+.chart .band { fill: var(--surface-2); }
+.chart .cut { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 4 3; }
 .chart .hit { fill: transparent; cursor: default; }
-.chart .hit:hover + .bar, .chart .hit:focus + .bar { stroke: var(--accent-ring); stroke-width: 2; }
+.chart .label { font-size: 12px; paint-order: stroke; stroke: var(--surface-1); stroke-width: 3px; stroke-linejoin: round; }
+.chart .label.win { font-weight: 700; }
+.chart .callout { fill: var(--text-secondary); font-size: 11px; }
+.controls { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin: 8px 0 12px; }
+.controls .filters { margin: 0; align-items: center; }
+.controls .lbl { color: var(--text-secondary); font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-secondary); margin: 4px 0 0; }
+.chart .legend svg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
 #tooltip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--grid); border-radius: 6px; padding: 8px 10px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; max-width: 320px; }
 #tooltip strong { font-size: 15px; }
 table { border-collapse: collapse; font-size: 13px; margin-top: 8px; }
 th, td { padding: 4px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
-th:first-child, td:first-child, td.left, th.left { text-align: left; }
+td.left, th.left { text-align: left; }
 thead th { position: sticky; top: 0; background: var(--surface-2); }
 .scroll { overflow-x: auto; }
 td.best { font-weight: 700; }
@@ -79,10 +91,19 @@ a { color: var(--series-1); }
 <p id="group-note" class="muted"></p>
 <p class="muted">muxpred-np1 runs only on 384-channel Neuropixels recordings, so in groups with other recordings its mean is over fewer recordings than the other codecs' means (see the Recordings column of the summary).</p>
 
-<div class="charts">
-  <div class="chart"><h3>Compression ratio, mean over recordings</h3><svg id="chart-ratio" role="img"></svg></div>
-  <div class="chart"><h3>Decode speed, MB/s per thread, median over recordings (log scale)</h3><svg id="chart-decode" role="img"></svg></div>
+<h2>Compression ratio and speed</h2>
+<p>Each point is one codec: its mean compression ratio over the group's recordings and its median speed. Filled points are within the chosen distance of the highest mean ratio in the group, and the fastest of them is labeled in bold. The dotted line joins the codecs that no other codec beats on both ratio and speed.</p>
+<div class="controls">
+  <div class="filters" role="group" aria-label="Ratio threshold" id="thresholds"><span class="lbl">Ratio within</span></div>
+  <div class="filters" role="group" aria-label="Speed" id="speeds"><span class="lbl">Speed</span></div>
 </div>
+<div class="chart"><h3 id="scatter-title"></h3><svg id="chart-scatter" role="img"></svg>
+<div class="legend"><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" class="pt" style="fill:var(--series-1)"></circle></svg>within threshold</span><span><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4.5" fill="none" stroke="var(--text-secondary)" stroke-width="1.5"></circle></svg>below threshold</span><span><svg viewBox="0 0 14 14"><line x1="1" y1="7" x2="13" y2="7" stroke="var(--text-secondary)" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"></line></svg>best trade-off (Pareto frontier)</span></div>
+</div>
+
+<h3 style="font-size:0.95rem;margin:24px 0 4px">Fastest codec within the threshold, for each recording</h3>
+<p class="muted" id="fastest-note"></p>
+<div class="scroll"><table id="fastest-table"></table></div>
 
 <h2>Summary</h2>
 <div class="scroll"><table id="summary-table"></table></div>
@@ -122,7 +143,7 @@ const env = DATA.environment || {};
 document.getElementById("machine").textContent = `Timings on one thread of an ${env.cpu || "unknown CPU"}, ${env.platform || ""}. MB is 10^6 bytes of uncompressed data.`;
 
 function el(tag, attrs = {}, text) {
-  const ns = ["svg", "g", "rect", "line", "text"].includes(tag) ? "http://www.w3.org/2000/svg" : null;
+  const ns = ["svg", "g", "rect", "line", "text", "circle", "path"].includes(tag) ? "http://www.w3.org/2000/svg" : null;
   const e = ns ? document.createElementNS(ns, tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
   if (text !== undefined) e.textContent = text;
@@ -139,66 +160,116 @@ function showTip(evt, lines) {
 }
 function hideTip() { tip.style.display = "none"; }
 
-function barRow(s) {
-  return [`${s.codec}`, `ratio ${fmt(s.ratio_mean, 2)} (range ${fmt(s.ratio_min, 2)} to ${fmt(s.ratio_max, 2)} over ${s.recordings} recordings)`,
+let threshold = 0.10, speed = "decode";
+const SPEED_LABEL = {decode: "Decode", encode: "Encode"};
+const spd = s => speed === "decode" ? s.decode_mb_s_median : s.encode_mb_s_median;
+
+function pointLines(s) {
+  return [s.codec, `ratio ${fmt(s.ratio_mean, 2)} (range ${fmt(s.ratio_min, 2)} to ${fmt(s.ratio_max, 2)} over ${s.recordings} recordings)`,
           `encode ${fmt(s.encode_mb_s_median, 0)} MB/s, decode ${fmt(s.decode_mb_s_median, 0)} MB/s`];
 }
 
-function drawBars(svg, rows, value, opts) {
-  svg.replaceChildren();
-  const labelW = 210, W = 520, rowH = 24, barH = 14, top = 6, axisH = 22;
-  const H = top + rows.length * rowH + axisH;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const plotW = W - labelW - 50;
-  let scale, ticks;
-  if (opts.log) {
-    const lo = Math.pow(10, Math.floor(Math.log10(Math.min(...rows.map(value))))), hi = Math.pow(10, Math.ceil(Math.log10(Math.max(...rows.map(value)))));
-    scale = v => labelW + plotW * (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo));
-    ticks = []; for (let t = lo; t <= hi * 1.001; t *= 10) ticks.push(t);
-  } else {
-    const hi = Math.ceil(Math.max(...rows.map(value)));
-    scale = v => labelW + plotW * v / hi;
-    ticks = []; for (let t = 0; t <= hi; t += 1) ticks.push(t);
-  }
-  const grid = el("g", {class: "grid"}), axis = el("g", {class: "axis"});
-  ticks.forEach(t => {
-    grid.append(el("line", {x1: scale(t), x2: scale(t), y1: top - 4, y2: top + rows.length * rowH}));
-    axis.append(el("text", {x: scale(t), y: H - 6, "text-anchor": "middle"}, opts.log ? fmt(t, 0) : String(t)));
-  });
-  svg.append(grid, axis);
-  const base = opts.log ? scale(ticks[0]) : scale(0);
-  rows.forEach((s, i) => {
-    const y = top + i * rowH, v = value(s), x1 = scale(v);
-    svg.append(el("text", {x: labelW - 8, y: y + rowH / 2 + 4, "text-anchor": "end"}, s.codec));
-    const hit = el("rect", {class: "hit", x: 0, y, width: W, height: rowH, tabindex: 0, "aria-label": barRow(s).join(". ")});
-    hit.addEventListener("pointermove", e => showTip(e, barRow(s)));
-    hit.addEventListener("pointerleave", hideTip);
-    hit.addEventListener("focus", e => { const r = hit.getBoundingClientRect(); showTip({clientX: r.left + r.width / 2, clientY: r.top}, barRow(s)); });
-    hit.addEventListener("blur", hideTip);
-    const w = Math.max(1, x1 - base), r = Math.min(4, w / 2), yb = y + (rowH - barH) / 2;
-    const path = `M${base},${yb} H${base + w - r} Q${base + w},${yb} ${base + w},${yb + r} V${yb + barH - r} Q${base + w},${yb + barH} ${base + w - r},${yb + barH} H${base} Z`;
-    const bar = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    bar.setAttribute("d", path); bar.setAttribute("class", "bar");
-    svg.append(hit, bar);
-    svg.append(el("text", {x: x1 + 6, y: y + rowH / 2 + 4}, opts.log ? fmt(v, 0) : fmt(v, 2)));
-  });
-  svg.setAttribute("aria-label", opts.label);
+function frontier(rows) {
+  const sorted = [...rows].sort((a, b) => b.ratio_mean - a.ratio_mean || spd(b) - spd(a));
+  const out = []; let best = -Infinity;
+  for (const s of sorted) if (spd(s) > best) { out.push(s); best = spd(s); }
+  return out;
 }
 
+function drawScatter(svg, rows) {
+  svg.replaceChildren();
+  const W = 760, H = 400, L = 64, R = 170, T = 14, B = 44;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const xs = rows.map(s => s.ratio_mean), ys = rows.map(spd);
+  const x0 = Math.floor(Math.min(...xs) * 2) / 2, x1 = Math.ceil(Math.max(...xs) * 2) / 2;
+  const nice = [1, 2, 5, 10];
+  const lo = Math.min(...ys), hi = Math.max(...ys);
+  const dlo = Math.pow(10, Math.floor(Math.log10(lo))), dhi = Math.pow(10, Math.floor(Math.log10(hi)));
+  const y0 = dlo * Math.max(...nice.filter(m => dlo * m <= lo)), y1 = dhi * Math.min(...nice.filter(m => dhi * m >= hi));
+  const sx = v => L + (W - L - R) * (v - x0) / (x1 - x0);
+  const sy = v => H - B - (H - B - T) * (Math.log10(v) - Math.log10(y0)) / (Math.log10(y1) - Math.log10(y0));
+  const top = Math.max(...xs), cut = top * (1 - threshold);
+  svg.append(el("rect", {class: "band", x: sx(cut), y: T, width: sx(x1) - sx(cut), height: H - B - T}));
+  const grid = el("g", {class: "grid"}), axis = el("g", {class: "axis"});
+  for (let t = x0; t <= x1 + 1e-9; t += 0.5) {
+    grid.append(el("line", {x1: sx(t), x2: sx(t), y1: T, y2: H - B}));
+    axis.append(el("text", {x: sx(t), y: H - B + 16, "text-anchor": "middle"}, fmt(t, 1)));
+  }
+  for (let d = dlo; d <= y1 * 1.001; d *= 10) {
+    [1, 2, 5].forEach(m => {
+      const v = d * m; if (v < y0 * 0.999 || v > y1 * 1.001) return;
+      grid.append(el("line", {x1: L, x2: W - R, y1: sy(v), y2: sy(v), ...(m === 1 ? {} : {"stroke-opacity": 0.5})}));
+      axis.append(el("text", {x: L - 6, y: sy(v) + 4, "text-anchor": "end"}, fmt(v, 0)));
+    });
+  }
+  axis.append(el("text", {x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle"}, "Compression ratio, mean over recordings"));
+  const yl = el("text", {x: 0, y: 0, "text-anchor": "middle", transform: `translate(14 ${(T + H - B) / 2}) rotate(-90)`}, `${SPEED_LABEL[speed]} speed, MB/s per thread (median, log scale)`);
+  axis.append(yl);
+  svg.append(grid, axis);
+  svg.append(el("line", {class: "cut", x1: sx(cut), x2: sx(cut), y1: T, y2: H - B}));
+  svg.append(el("text", {class: "callout", x: sx(cut) + 4, y: T + 12}, `${fmt(cut, 2)} (${Math.round(threshold * 100)}% below ${fmt(top, 2)})`));
+  const front = frontier(rows);
+  svg.append(el("path", {class: "frontier", d: front.map((s, i) => `${i ? "L" : "M"}${sx(s.ratio_mean)},${sy(spd(s))}`).join(" ")}));
+  const inside = rows.filter(s => s.ratio_mean >= cut - 1e-12);
+  const winner = inside.reduce((a, b) => spd(b) > spd(a) ? b : a, inside[0]);
+  const labeled = new Set([...front, ...inside].map(s => s.codec));
+  const labels = [], labelLayer = el("g"), pointLayer = el("g");
+  svg.append(labelLayer, pointLayer);
+  rows.forEach(s => {
+    const cx = sx(s.ratio_mean), cy = sy(spd(s)), isIn = s.ratio_mean >= cut - 1e-12;
+    const pt = el("circle", {class: "pt" + (isIn ? "" : " out"), cx, cy, r: isIn ? 5 : 4.5});
+    const hit = el("circle", {class: "hit", cx, cy, r: 12, tabindex: 0, "aria-label": pointLines(s).join(". ")});
+    const on = e => { pt.classList.add("focus"); showTip(e, pointLines(s)); };
+    const off = () => { pt.classList.remove("focus"); hideTip(); };
+    hit.addEventListener("pointermove", on);
+    hit.addEventListener("pointerleave", off);
+    hit.addEventListener("focus", () => { const r = hit.getBoundingClientRect(); on({clientX: r.left + r.width / 2, clientY: r.top}); });
+    hit.addEventListener("blur", off);
+    pointLayer.append(pt, hit);
+    if (labeled.has(s.codec)) labels.push({s, x: cx, y: cy, win: s === winner});
+  });
+  // Each label goes to the right of its point unless that would cover another point, then to the left.
+  // Labels on the same side whose boxes overlap horizontally are pushed apart vertically.
+  const pts = rows.map(s => [sx(s.ratio_mean), sy(spd(s))]);
+  const textW = l => 7 * l.s.codec.length;
+  const covers = (x0, x1, y, self) => pts.some(([px, py]) => (px !== self[0] || py !== self[1]) && px > x0 - 6 && px < x1 + 6 && Math.abs(py - y) < 10);
+  labels.forEach(l => {
+    const w = textW(l);
+    l.side = covers(l.x + 9, l.x + 9 + w, l.y, [l.x, l.y]) && !covers(l.x - 9 - w, l.x - 9, l.y, [l.x, l.y]) ? -1 : 1;
+    l.x0 = l.side > 0 ? l.x + 9 : l.x - 9 - w; l.x1 = l.x0 + w; l.ly = l.y + 4;
+  });
+  const gap = 14;
+  labels.sort((a, b) => a.y - b.y);
+  labels.forEach((l, i) => {
+    for (let j = 0; j < i; j++) {
+      const m = labels[j];
+      if (m.side === l.side && m.x0 < l.x1 && l.x0 < m.x1 && l.ly - m.ly < gap) l.ly = m.ly + gap;
+    }
+  });
+  labels.forEach(l => {
+    const tx = l.side > 0 ? l.x0 : l.x1;
+    if (Math.abs(l.ly - 4 - l.y) > 3) labelLayer.append(el("line", {x1: l.x + 5 * l.side, y1: l.y, x2: tx - 2 * l.side, y2: l.ly - 4, stroke: "var(--text-secondary)", "stroke-width": 1}));
+    labelLayer.append(el("text", {class: "label" + (l.win ? " win" : ""), x: tx, y: l.ly, "text-anchor": l.side > 0 ? "start" : "end"}, l.s.codec));
+  });
+  svg.setAttribute("aria-label", `Mean compression ratio against median ${speed} speed for each codec, ${current}. Fastest codec within ${Math.round(threshold * 100)}% of the highest ratio: ${winner.codec}.`);
+}
+
+// head: list of column names; a name ending in "<" is a text column, aligned left in the header and the cells.
 function table(t, head, rows) {
   t.replaceChildren();
   const th = el("thead"), tr = el("tr");
-  head.forEach((h, i) => tr.append(el("th", i === 0 ? {class: "left"} : {}, h)));
+  const left = head.map(h => h.endsWith("<"));
+  head.forEach((h, i) => tr.append(el("th", left[i] ? {class: "left"} : {}, left[i] ? h.slice(0, -1) : h)));
   th.append(tr);
   const tb = el("tbody");
   rows.forEach(r => {
     const row = el("tr");
-    r.forEach(c => {
-      if (c && typeof c === "object" && "text" in c) {
-        const td = el("td", c.cls ? {class: c.cls} : {});
-        if (c.href) td.append(el("a", {href: c.href}, c.text)); else td.textContent = c.text;
-        row.append(td);
-      } else row.append(el("td", {}, c));
+    r.forEach((c, i) => {
+      const cell = c && typeof c === "object" && "text" in c ? c : {text: c};
+      const cls = [left[i] ? "left" : "", cell.cls || ""].join(" ").trim();
+      const td = el("td", cls ? {class: cls} : {});
+      if (cell.href) td.append(el("a", {href: cell.href}, cell.text)); else td.textContent = cell.text;
+      row.append(td);
     });
     tb.append(row);
   });
@@ -209,14 +280,17 @@ function render() {
   document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.group === current)));
   document.getElementById("group-note").textContent = NOTES[current] || "";
   const rows = DATA.groups.filter(s => s.group === current).sort((a, b) => b.ratio_mean - a.ratio_mean);
-  drawBars(document.getElementById("chart-ratio"), rows, s => s.ratio_mean, {label: `Mean compression ratio by codec, ${current}`});
-  drawBars(document.getElementById("chart-decode"), rows, s => s.decode_mb_s_median, {log: true, label: `Median decode speed by codec, ${current}`});
+  document.querySelectorAll("#thresholds button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.t) === threshold)));
+  document.querySelectorAll("#speeds button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === speed)));
+  document.getElementById("scatter-title").textContent = `${current}: compression ratio and ${speed} speed`;
+  drawScatter(document.getElementById("chart-scatter"), rows);
+  fastestTable();
   table(document.getElementById("summary-table"),
-    ["Codec", "Recordings", "Ratio, mean", "Ratio, min", "Ratio, max", "Encode MB/s", "Decode MB/s"],
+    ["Codec<", "Recordings", "Ratio, mean", "Ratio, min", "Ratio, max", "Encode MB/s", "Decode MB/s"],
     rows.map(s => [s.codec, String(s.recordings), fmt(s.ratio_mean, 3), fmt(s.ratio_min, 3), fmt(s.ratio_max, 3), fmt(s.encode_mb_s_median, 0), fmt(s.decode_mb_s_median, 0)]));
   const codecs = rows.map(s => s.codec);
   const recs = [...new Set(DATA.results.filter(a => a.group === current).map(a => a.recording))];
-  table(document.getElementById("recording-table"), ["Recording", "Channels", ...codecs],
+  table(document.getElementById("recording-table"), ["Recording<", "Channels", ...codecs],
     recs.map(id => {
       const res = Object.fromEntries(DATA.results.filter(a => a.recording === id).map(a => [a.codec, a]));
       const best = Math.max(...codecs.filter(c => res[c]).map(c => res[c].ratio));
@@ -225,6 +299,32 @@ function render() {
     }));
 }
 
+function fastestTable() {
+  const recs = [...new Set(DATA.results.filter(a => a.group === current).map(a => a.recording))];
+  const key = speed === "decode" ? "decode_mb_s" : "encode_mb_s";
+  document.getElementById("fastest-note").textContent = `For each recording, the codec with the highest ${speed} speed among those whose ratio on that recording is within ${Math.round(threshold * 100)}% of the recording's highest ratio.`;
+  table(document.getElementById("fastest-table"),
+    ["Recording<", "Highest ratio", "Codec with highest ratio<", "Fastest codec within threshold<", "Its ratio", `Its ${speed} MB/s`, "Speed-up"],
+    recs.map(id => {
+      const res = DATA.results.filter(a => a.recording === id);
+      const top = res.reduce((a, b) => b.ratio > a.ratio ? b : a);
+      const ok = res.filter(a => a.ratio >= top.ratio * (1 - threshold) - 1e-12);
+      const fast = ok.reduce((a, b) => b[key] > a[key] ? b : a);
+      return [id, fmt(top.ratio, 2), top.codec, fast.codec, fmt(fast.ratio, 2), fmt(fast[key], 0), `${fmt(fast[key] / top[key], 1)}×`];
+    }));
+}
+
+[[0.05, "5%"], [0.10, "10%"], [0.20, "20%"]].forEach(([t, label]) => {
+  const b = el("button", {type: "button", "data-t": t}, label);
+  b.addEventListener("click", () => { threshold = t; render(); });
+  document.getElementById("thresholds").append(b);
+});
+["decode", "encode"].forEach(k => {
+  const b = el("button", {type: "button", "data-s": k}, SPEED_LABEL[k]);
+  b.addEventListener("click", () => { speed = k; render(); });
+  document.getElementById("speeds").append(b);
+});
+
 const f = document.getElementById("filters");
 groups.forEach(g => {
   const b = el("button", {type: "button", "data-group": g}, g);
@@ -232,12 +332,12 @@ groups.forEach(g => {
   f.append(b);
 });
 
-table(document.getElementById("sources-table"), ["Recording", "Group", "Probe", "Lab", "Rate (Hz)", "Source", "Notes"],
-  DATA.recordings.map(r => [r.id, {text: r.group, cls: "left"}, {text: r.probe, cls: "left"}, {text: r.lab, cls: "left"}, fmt(r.rate, 0),
-    r.source === "dandi" ? {text: `DANDI ${r.dandiset}`, href: `https://dandiarchive.org/dandiset/${r.dandiset}`, cls: "left"} : {text: "AWS open data", href: r.url, cls: "left"},
-    {text: r.notes || "", cls: "left"}]));
-table(document.getElementById("codecs-table"), ["Codec", "Family", "Description"],
-  DATA.codecs.map(c => [c.name, {text: c.family, cls: "left"}, {text: c.description, cls: "left"}]));
+table(document.getElementById("sources-table"), ["Recording<", "Group<", "Probe<", "Channels", "Rate (Hz)", "Lab<", "Source<", "Notes<"],
+  DATA.recordings.map(r => [r.id, r.group, r.probe, r.channels == null ? "" : String(r.channels), fmt(r.rate, 0), r.lab,
+    r.source === "dandi" ? {text: `DANDI ${r.dandiset}`, href: `https://dandiarchive.org/dandiset/${r.dandiset}`} : {text: "AWS open data", href: r.url},
+    r.notes || ""]));
+table(document.getElementById("codecs-table"), ["Codec<", "Family<", "Description<"],
+  DATA.codecs.map(c => [c.name, c.family, c.description]));
 render();
 </script>
 </body>

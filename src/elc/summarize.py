@@ -95,7 +95,9 @@ def main():
         w.writeheader()
         for a in table:
             w.writerow({k: (round(v, 4) if isinstance(v, float) else v) for k, v in a.items()})
-    recordings = [dict(id=r.id, group=r.group, band=r.band, rate=r.rate, probe=r.probe, lab=r.lab, source=r.source,
+    channels = {a["recording"]: a["chunk_shape"][1] for a in table}
+    recordings = [dict(id=r.id, group=r.group, band=r.band, rate=r.rate, channels=channels.get(r.id), probe=r.probe,
+                       lab=r.lab, source=r.source,
                        dandiset=r.dandiset, asset=r.asset, series=r.series, url=r.url, raw=r.raw, notes=r.notes)
                   for r in recs.values()]
     codec_info = [dict(name=c.name, family=c.family, description=c.description) for c in codecs]

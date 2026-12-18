@@ -34,18 +34,18 @@ Table 1. The recordings. Channels and rates are those of the stored series.
 | lemerre-147463-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000473 |
 | mohapatra-m509-ap | Neuropixels AP band | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
 | dwiel-np07-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001765 |
-| jazayeri-perle-vprobe | Wideband, other probes | Plexon V-Probe, 64 channels | 64 | 30000 | DANDI 000620 |
-| frank-despereaux-128 | Wideband, other probes | polymer probes (SpikeGadgets), 128 channels | 128 | 30175 | DANDI 000115 |
-| frank-pippin-256 | Wideband, other probes | polymer probes (SpikeGadgets), 256 channels | 256 | 30175 | DANDI 001280 |
-| frank-wilbur-512 | Wideband, other probes | polymer probes (SpikeGadgets), 512 channels | 512 | 29959 | DANDI 001942 |
-| buzsaki-ms21-128 | Wideband, other probes | silicon probes (Intan), 128 channels | 128 | 20000 | DANDI 000059 |
-| buzsaki-yutamouse33-96 | Wideband, other probes | silicon probes, 96 channels | 96 | 20000 | DANDI 000003 |
-| buzsaki-cgm32-128 | Wideband, other probes | silicon probes (Intan), 128 channels | 128 | 20000 | DANDI 000233 |
-| buzsaki-ymv07-64 | Wideband, other probes | silicon probe, 64 channels | 64 | 20000 | DANDI 000166 |
-| buzsaki-e1513f1-128 | Wideband, other probes | silicon probes (Intan), 128 channels | 128 | 30000 | DANDI 000552 |
-| buzsaki-fcamk3-32 | Wideband, other probes | silicon probe (Intan), 32 channels | 32 | 30000 | DANDI 000568 |
-| xiao-ephys77-32 | Wideband, other probes | 32 channels | 32 | 30000 | DANDI 001687 |
-| froemke-v118-16 | Wideband, other probes | 16 channels | 16 | 30000 | DANDI 000114 |
+| jazayeri-perle-vprobe | Wideband, other probes | Plexon V-Probe | 64 | 30000 | DANDI 000620 |
+| frank-despereaux-128 | Wideband, other probes | polymer probes (SpikeGadgets) | 128 | 30175 | DANDI 000115 |
+| frank-pippin-256 | Wideband, other probes | polymer probes (SpikeGadgets) | 256 | 30175 | DANDI 001280 |
+| frank-wilbur-512 | Wideband, other probes | polymer probes (SpikeGadgets) | 512 | 29959 | DANDI 001942 |
+| buzsaki-ms21-128 | Wideband, other probes | silicon probes (Intan) | 128 | 20000 | DANDI 000059 |
+| buzsaki-yutamouse33-96 | Wideband, other probes | silicon probes | 96 | 20000 | DANDI 000003 |
+| buzsaki-cgm32-128 | Wideband, other probes | silicon probes (Intan) | 128 | 20000 | DANDI 000233 |
+| buzsaki-ymv07-64 | Wideband, other probes | silicon probe | 64 | 20000 | DANDI 000166 |
+| buzsaki-e1513f1-128 | Wideband, other probes | silicon probes (Intan) | 128 | 30000 | DANDI 000552 |
+| buzsaki-fcamk3-32 | Wideband, other probes | silicon probe (Intan) | 32 | 30000 | DANDI 000568 |
+| xiao-ephys77-32 | Wideband, other probes | not stated (Blackrock CerePlex Direct acquisition) | 32 | 30000 | DANDI 001687 |
+| froemke-v118-16 | Wideband, other probes | not stated | 16 | 30000 | DANDI 000114 |
 | ibl-cshl047-lf | LF band and LFP | Neuropixels 1.0 | 384 | 2500 | DANDI 000409 |
 | jazayeri-perle-lf | LF band and LFP | Neuropixels 1.0 NHP | 384 | 2500 | DANDI 000620 |
 | npultra-zye0031-lf | LF band and LFP | Neuropixels Ultra | 384 | 2500 | DANDI 000957 |
