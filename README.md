@@ -33,6 +33,7 @@ python -m elc.extract          # streams the segments into data/ (about 9 GB); E
 python -m elc.run              # results/raw/<recording>.json
 python -m elc.summarize        # results/summary.csv, summary.json, benchcompress.json
 python -m elc.bounds           # results/bounds.json, order-0 entropy after simple predictors
+python scripts/explainer_data.py  # results/explainer.json, the data for the page's explanation of deltazz and muxpred
 python scripts/make_page.py    # docs/index.html
 python scripts/subset_reads.py # results/subset_reads.csv, reads of a few channels from HDF5 files
 ```

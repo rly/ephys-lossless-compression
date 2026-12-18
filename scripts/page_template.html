@@ -13,6 +13,9 @@
   --text-secondary: #666666;
   --grid: #e4e4e4;
   --series-1: #257de0;
+  --series-2: #f47230;
+  --seq-lo: #84b9f3;
+  --seq-hi: #0e3d7e;
   --accent-ring: #191919;
 }
 @media (prefers-color-scheme: dark) {
@@ -24,6 +27,9 @@
     --text-secondary: #9c9c9c;
     --grid: #333333;
     --series-1: #338ced;
+    --series-2: #e76624;
+    --seq-lo: #1757ac;
+    --seq-hi: #cce3fd;
     --accent-ring: #efefef;
   }
 }
@@ -35,6 +41,9 @@
   --text-secondary: #9c9c9c;
   --grid: #333333;
   --series-1: #338ced;
+  --series-2: #e76624;
+  --seq-lo: #1757ac;
+  --seq-hi: #cce3fd;
   --accent-ring: #efefef;
 }
 body { margin: 0; }
@@ -84,6 +93,33 @@ thead th { position: sticky; top: 0; background: var(--surface-2); }
 .scroll { overflow-x: auto; }
 td.best, td.on-frontier { font-weight: 700; }
 code { font-size: 0.9em; }
+h3.sub { font-size: 1rem; margin: 28px 0 6px; }
+h4.sub { font-size: 0.95rem; font-weight: 600; margin: 24px 0 4px; }
+.steps { margin: 10px 0 8px; }
+.caption { min-height: 4.5em; }
+.chart .trace { fill: none; stroke: var(--series-1); stroke-width: 1.5; stroke-linejoin: round; }
+.chart .trace.hot { stroke-width: 2.5; }
+.chart .zero { stroke: var(--text-secondary); stroke-width: 1; }
+.chart .xhair { stroke: var(--text-secondary); stroke-width: 1; }
+.chart .xdot { fill: var(--series-1); stroke: var(--surface-1); stroke-width: 2; }
+.chart .cell { stroke: var(--surface-1); stroke-width: 1; }
+.chart .cell.zero-byte { fill: var(--surface-2); stroke: var(--grid); }
+.chart .seg-hi { fill: var(--series-2); }
+.chart .seg-lo { fill: var(--series-1); }
+.chart .bar-prev { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; }
+.chart .hbar { fill: var(--series-1); }
+.chart .blk { fill: none; stroke: var(--text-primary); stroke-width: 2; }
+.chart .gcell { fill: var(--surface-1); stroke: var(--grid); stroke-width: 1; cursor: pointer; }
+.chart .gcell.sel { fill: var(--series-1); }
+.chart .gcell.pred { fill: var(--series-2); }
+.chart .arc { fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
+.chart .site { stroke: var(--surface-1); stroke-width: 1; }
+.chart .small { font-size: 11px; fill: var(--text-secondary); }
+.tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 12px; }
+.tile { border: 1px solid var(--grid); border-radius: 8px; padding: 8px 12px; min-width: 170px; }
+.tile .v { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .k { font-size: 12px; color: var(--text-secondary); }
+.tile.on { border-color: var(--series-1); box-shadow: inset 0 0 0 1px var(--series-1); }
 a { color: var(--series-1); }
 </style>
 </head>
@@ -122,6 +158,27 @@ a { color: var(--series-1); }
 <h2>Recordings</h2>
 <div class="scroll"><table id="sources-table"></table></div>
 
+<h2 id="how">How deltazz and muxpred work</h2>
+<p>The two codecs described here are new. The examples use one second of a Neuropixels 1.0 recording from this benchmark (<span id="ex-source"></span>), and every number is computed from it with the codecs themselves.</p>
+
+<h3 class="sub">deltazz</h3>
+<p class="muted">deltazz is a Blosc2 filter, so it runs inside the HDF5-Blosc2 filter on each block of a chunk, before a byte shuffle and zstd.</p>
+<div class="filters steps" role="group" aria-label="deltazz step" id="dz-steps"></div>
+<p class="caption" id="dz-caption" aria-live="polite"></p>
+<div class="chart"><svg id="dz-svg" role="img" aria-labelledby="dz-caption"></svg></div>
+
+<h4 class="sub">Where the difference is taken</h4>
+<p class="muted" id="dz-grid-caption" aria-live="polite"></p>
+<div class="filters" role="group" aria-label="Block shape" id="dz-layout"></div>
+<div class="chart"><svg id="dz-grid" role="img" aria-labelledby="dz-grid-caption"></svg></div>
+
+<h3 class="sub">muxpred</h3>
+<p class="muted">muxpred predicts each sample and codes what the prediction misses (the residual). The fewer bits the residuals need, the smaller the file.</p>
+<div class="filters steps" role="group" aria-label="muxpred step" id="mx-steps"></div>
+<p class="caption" id="mx-caption" aria-live="polite"></p>
+<div class="tiles" id="mx-tiles"></div>
+<div class="chart"><svg id="mx-svg" role="img" aria-labelledby="mx-caption"></svg></div>
+
 <h2>Codecs</h2>
 <div class="scroll"><table id="codecs-table"></table></div>
 
@@ -131,6 +188,7 @@ a { color: var(--series-1); }
 <div id="tooltip" role="status"></div>
 </div>
 <script id="data" type="application/json">/*DATA*/</script>
+<script id="explainer" type="application/json">/*EXPLAINER*/</script>
 <script>
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Not as acquired", "Single channels (benchcompress)"];
@@ -152,7 +210,7 @@ const env = DATA.environment || {};
 document.getElementById("machine").textContent = `Timings on one thread of an ${env.cpu || "unknown CPU"}, ${env.platform || ""}. MB is 10^6 bytes of uncompressed data.`;
 
 function el(tag, attrs = {}, text) {
-  const ns = ["svg", "g", "rect", "line", "text", "circle", "path"].includes(tag) ? "http://www.w3.org/2000/svg" : null;
+  const ns = ["svg", "g", "rect", "line", "text", "circle", "path", "defs", "clipPath"].includes(tag) ? "http://www.w3.org/2000/svg" : null;
   const e = ns ? document.createElementNS(ns, tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
   if (text !== undefined) e.textContent = text;
@@ -390,6 +448,349 @@ table(document.getElementById("sources-table"), ["Recording<", "Group<", "Probe<
 table(document.getElementById("codecs-table"), ["Codec<", "Family<", "Description<"],
   DATA.codecs.map(c => [c.name, c.family, c.description]));
 render();
+
+// ---- How deltazz and muxpred work
+const EX = JSON.parse(document.getElementById("explainer").textContent);
+const REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vizRoot = document.querySelector(".viz-root");
+const cssVar = n => getComputedStyle(vizRoot).getPropertyValue(n).trim();
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+function ramp(t) {
+  const a = rgb(cssVar("--seq-lo")), b = rgb(cssVar("--seq-hi"));
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+}
+function niceTicks(lo, hi, n = 5) {
+  const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Math.round(v * 1e6) / 1e6);
+  return out;
+}
+// Animates from one set of series to another (arrays of equal shape), calling draw with the intermediate values.
+// A timer draws the final values in case animation frames are throttled (for example in a background tab).
+function makeTween() {
+  let id = 0, timer = 0;
+  return (from, to, draw) => {
+    cancelAnimationFrame(id);
+    clearTimeout(timer);
+    if (REDUCE || !from) { draw(to); return; }
+    const t0 = performance.now(), ms = 450;
+    const lerp = (a, b, e) => Array.isArray(a) ? a.map((v, i) => lerp(v, b[i], e)) : a + (b - a) * e;
+    const frame = now => {
+      const u = Math.min(1, (now - t0) / ms), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      draw(lerp(from, to, e));
+      if (u < 1) id = requestAnimationFrame(frame); else clearTimeout(timer);
+    };
+    id = requestAnimationFrame(frame);
+    timer = setTimeout(() => { cancelAnimationFrame(id); draw(to); }, ms + 100);
+  };
+}
+function stepButtons(container, labels, onPick) {
+  labels.forEach((l, i) => {
+    const b = el("button", {type: "button", "data-i": String(i)}, l);
+    b.addEventListener("click", () => onPick(i));
+    container.append(b);
+  });
+  return i => container.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+}
+function axisY(svg, ticks, sy, L, R, fmtTick = v => fmt(v, 0)) {
+  const g = el("g", {class: "grid"}), a = el("g", {class: "axis"});
+  ticks.forEach(v => {
+    g.append(el("line", {x1: L, x2: R, y1: sy(v), y2: sy(v)}));
+    a.append(el("text", {x: L - 6, y: sy(v) + 4, "text-anchor": "end"}, fmtTick(v)));
+  });
+  svg.append(g, a);
+}
+function axisX(svg, ticks, sx, y, fmtTick = v => fmt(v, 0)) {
+  const a = el("g", {class: "axis"});
+  ticks.forEach(v => a.append(el("text", {x: sx(v), y: y + 16, "text-anchor": "middle"}, fmtTick(v))));
+  svg.append(a);
+}
+const pathOf = (vals, sx, sy) => vals.map((v, i) => `${i ? "L" : "M"}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join("");
+const kB = b => b >= 1000 ? `${fmt(b / 1000, 0)} kB` : `${fmt(b, 0)} bytes`;
+const recLabel = `${EX.recording}, DANDI ${EX.dandiset}`;
+const num = v => String(v).replace("-", "−");
+document.getElementById("ex-source").textContent = recLabel;
+
+// deltazz: samples, differences, zigzag values and bytes of one channel.
+const DZ = EX.deltazz, MS = 1000 / EX.rate;
+const DZ_LABELS = ["1. Samples", "2. Differences", "3. Zigzag", "4. Bytes"];
+const dzSeries = [DZ.raw, DZ.diff, DZ.zigzag];
+const dzLo = Math.min(...dzSeries.flat()), dzHi = Math.max(...dzSeries.flat());
+const share = (v, lim) => Math.round(100 * v.filter(x => Math.abs(x) <= lim).length / v.length);
+const dzS = DZ.streams;
+const DZ_CAPTIONS = [
+  `Channel ${DZ.channel} of ${recLabel}, around a spike: ${DZ.raw.length} samples (${fmt(DZ.raw.length * MS, 0)} ms) in converter steps, each stored in 16 bits. The values range from ${num(Math.min(...DZ.raw))} to ${num(Math.max(...DZ.raw))}. Move the pointer over the plot to see the values at each step.`,
+  `deltazz replaces each sample with its difference from the channel's previous sample. Neighboring samples are close, so the differences are small: ${share(DZ.diff, 15)}% of them lie between −15 and 15, compared with ${share(DZ.raw, 15)}% of the samples.`,
+  `Zigzag coding maps each signed difference to a value of zero or more (0, −1, 1, −2, 2 become 0, 1, 2, 3, 4), so that differences of either sign near zero become small numbers, here at most ${Math.max(...DZ.zigzag)}. Every value below 256 has a high byte of zero.`,
+  `A byte shuffle stores the high bytes of a block together and the low bytes together, and zstd compresses them. The strips show both bytes of ${DZ.strip_raw_high.length} consecutive values. Without deltazz, the high byte flips between 0 and 255 as the values cross zero, and with it the high byte is always 0. In one block of ${DZ.block_shape[0]} samples by ${DZ.block_shape[1]} channels (${fmt(DZ.block_bytes / 1e6, 2)} MB), the compressed high bytes shrink from ${kB(dzS.shuffle.high)} to ${kB(dzS.deltazz.high)}, and the low bytes from ${kB(dzS.shuffle.low)} to ${kB(dzS.deltazz.low)}, because the differences take fewer distinct values than the samples.`,
+];
+let dzStep = 0, dzShown = null;
+const dzSvg = document.getElementById("dz-svg"), dzTween = makeTween();
+const DZW = 760, DZH = 300, DZL = 56, DZR = 740, DZT = 14, DZB = 260;
+const dzSx = i => DZL + (DZR - DZL) * i / (DZ.raw.length - 1);
+const dzSy = v => DZB - (DZB - DZT) * (v - dzLo) / (dzHi - dzLo);
+function drawDzLine(vals) {
+  dzShown = vals;
+  dzSvg.replaceChildren();
+  dzSvg.setAttribute("viewBox", `0 0 ${DZW} ${DZH}`);
+  axisY(dzSvg, niceTicks(dzLo, dzHi, 6), dzSy, DZL, DZR);
+  axisX(dzSvg, niceTicks(0, (DZ.raw.length - 1) * MS, 8), v => dzSx(v / MS), DZB);
+  dzSvg.append(el("text", {class: "small", x: (DZL + DZR) / 2, y: DZH - 4, "text-anchor": "middle"}, "Time (ms)"));
+  dzSvg.append(el("text", {class: "small", x: 14, y: (DZT + DZB) / 2, transform: `rotate(-90 14 ${(DZT + DZB) / 2})`, "text-anchor": "middle"},
+    ["Sample value", "Difference", "Zigzag value"][dzStep] || ""));
+  dzSvg.append(el("line", {class: "zero", x1: DZL, x2: DZR, y1: dzSy(0), y2: dzSy(0)}));
+  dzSvg.append(el("path", {class: "trace", d: pathOf(vals, dzSx, dzSy)}));
+  dzSvg.append(el("g", {id: "dz-xhair"}));
+  dzSvg.append(el("rect", {class: "hit", x: DZL, y: DZT, width: DZR - DZL, height: DZB - DZT}));
+}
+function drawDzBytes() {
+  dzShown = null;
+  dzSvg.replaceChildren();
+  const H = 300;
+  dzSvg.setAttribute("viewBox", `0 0 ${DZW} ${H}`);
+  const x0 = 160, n = DZ.strip_raw_high.length, cw = (DZR - x0) / n, ch = 18;
+  const rows = [["Without deltazz", DZ.strip_raw_high, DZ.strip_raw_low, 8], ["With deltazz", DZ.strip_zz_high, DZ.strip_zz_low, 78]];
+  rows.forEach(([title, hi, lo, y]) => {
+    dzSvg.append(el("text", {x: 0, y: y + 12, "font-weight": 600}, title));
+    [["high byte", hi, y + 18], ["low byte", lo, y + 18 + ch + 2]].forEach(([lab, v, yy]) => {
+      dzSvg.append(el("text", {class: "small", x: x0 - 8, y: yy + 13, "text-anchor": "end"}, lab));
+      v.forEach((b, i) => {
+        const r = el("rect", {class: b === 0 ? "cell zero-byte" : "cell", x: x0 + i * cw, y: yy, width: cw - 1, height: ch, rx: 2});
+        if (b !== 0) r.setAttribute("fill", ramp(b / 255));
+        const k = DZ.strip_start + i;
+        r.addEventListener("pointermove", e => showTip(e, [`${title}, value ${i + 1} of ${n}`, `sample ${num(DZ.raw[k])}, difference ${num(DZ.diff[k])}, zigzag ${DZ.zigzag[k]}`, `${lab}: ${b}`]));
+        r.addEventListener("pointerleave", hideTip);
+        dzSvg.append(r);
+      });
+    });
+  });
+  // Byte value legend.
+  const ly = 156;
+  dzSvg.append(el("rect", {class: "cell zero-byte", x: x0, y: ly, width: 14, height: 12, rx: 2}));
+  dzSvg.append(el("text", {class: "small", x: x0 + 20, y: ly + 10}, "byte 0"));
+  for (let i = 0; i < 16; ++i) dzSvg.append(el("rect", {x: x0 + 80 + i * 8, y: ly, width: 8, height: 12, fill: ramp(i / 15)}));
+  dzSvg.append(el("text", {class: "small", x: x0 + 80 + 16 * 8 + 6, y: ly + 10}, "bytes 1 to 255"));
+  // Compressed size of each byte stream of one block.
+  const by = 196, bh = 22, xs = v => x0 + (DZR - 210 - x0) * v / (dzS.shuffle.high + dzS.shuffle.low);
+  dzSvg.append(el("text", {class: "small", x: x0, y: by - 8}, `Compressed size of one block's byte streams (zstd level 1)`));
+  [["Shuffle only", dzS.shuffle, by], ["deltazz and shuffle", dzS.deltazz, by + bh + 10]].forEach(([lab, s, y]) => {
+    dzSvg.append(el("text", {x: x0 - 8, y: y + 15, "text-anchor": "end"}, lab));
+    const hiW = Math.max(xs(s.high) - x0, 0), loW = xs(s.low) - x0;
+    const segs = [["seg-hi", x0, hiW, `high bytes: ${kB(s.high)}`], ["seg-lo", x0 + hiW + (hiW > 0.5 ? 2 : 0), loW, `low bytes: ${kB(s.low)}`]];
+    segs.forEach(([cls, x, w, tipText]) => {
+      if (w <= 0) return;
+      const r = el("rect", {class: cls, x, y, width: Math.max(w, 1), height: bh, rx: 3});
+      r.addEventListener("pointermove", e => showTip(e, [lab, tipText, `${(100 * s.high_zero).toFixed(1)}% of high bytes are 0`]));
+      r.addEventListener("pointerleave", hideTip);
+      dzSvg.append(r);
+    });
+    dzSvg.append(el("text", {x: x0 + hiW + loW + 8, y: y + 15}, `${kB(s.high + s.low)} (high bytes ${kB(s.high)})`));
+  });
+  const lg = by + 2 * bh + 30;
+  dzSvg.append(el("rect", {class: "seg-hi", x: x0, y: lg - 10, width: 12, height: 12, rx: 2}));
+  dzSvg.append(el("text", {class: "small", x: x0 + 18, y: lg}, "high bytes"));
+  dzSvg.append(el("rect", {class: "seg-lo", x: x0 + 100, y: lg - 10, width: 12, height: 12, rx: 2}));
+  dzSvg.append(el("text", {class: "small", x: x0 + 118, y: lg}, "low bytes"));
+}
+const dzPressed = stepButtons(document.getElementById("dz-steps"), DZ_LABELS, i => setDzStep(i));
+function setDzStep(i) {
+  const prev = dzShown;
+  dzStep = i;
+  dzPressed(i);
+  document.getElementById("dz-caption").textContent = DZ_CAPTIONS[i];
+  hideTip();
+  if (i === 3) drawDzBytes(); else dzTween(prev, dzSeries[i], drawDzLine);
+}
+dzSvg.addEventListener("pointermove", e => {
+  if (dzStep === 3 || !e.target.closest(".hit")) return;
+  const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(dzSvg.getScreenCTM().inverse());
+  const i = Math.max(0, Math.min(DZ.raw.length - 1, Math.round((pt.x - DZL) / (DZR - DZL) * (DZ.raw.length - 1))));
+  const g = dzSvg.querySelector("#dz-xhair");
+  g.replaceChildren(el("line", {class: "xhair", x1: dzSx(i), x2: dzSx(i), y1: DZT, y2: DZB}),
+    el("circle", {class: "xdot", cx: dzSx(i), cy: dzSy(dzSeries[dzStep][i]), r: 4}));
+  showTip(e, [`${fmt(i * MS, 2)} ms`, `sample ${num(DZ.raw[i])}`, `difference ${num(DZ.diff[i])}`, `zigzag ${DZ.zigzag[i]}`]);
+});
+dzSvg.addEventListener("pointerleave", () => { const g = dzSvg.querySelector("#dz-xhair"); if (g) g.replaceChildren(); hideTip(); });
+
+// Where the difference is taken: a block of 6 samples by 4 channels, as one-channel blocks or one all-channel block.
+const GR = 6, GC = 4;
+let gLayout = "all", gSel = [3, 2];
+const gSvg = document.getElementById("dz-grid");
+const gPressed = (() => {
+  const c = document.getElementById("dz-layout"), opts = [["one", "Blocks one channel wide"], ["all", "Blocks of all channels"]];
+  opts.forEach(([k, l]) => {
+    const b = el("button", {type: "button", "data-k": k}, l);
+    b.addEventListener("click", () => { gLayout = k; drawGrid(); });
+    c.append(b);
+  });
+  return () => c.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === gLayout)));
+})();
+const memIndex = (t, c) => gLayout === "all" ? t * GC + c : c * GR + t;
+function drawGrid() {
+  gPressed();
+  const [t, c] = gSel, first = t === 0;
+  const back = gLayout === "all" ? GC : 1;
+  document.getElementById("dz-grid-caption").textContent = first
+    ? `Sample t0 is the first row of its block, so it is stored as it is. Select another cell to see which value it is subtracted from.`
+    : `Select a cell. The value of channel ${c} at sample t${t} (blue) is replaced by its difference from the value ${back} position${back > 1 ? "s" : ""} earlier in the block's memory (orange), which is the same channel at sample t${t - 1} in both layouts. In a block of all channels, that value is one row (${GC} values) back, and the filter subtracts whole rows at a time, which is faster.`;
+  gSvg.replaceChildren();
+  gSvg.setAttribute("viewBox", "0 0 760 210");
+  const x0 = 70, y0 = 30, cw = 46, chh = 24;
+  for (let j = 0; j < GC; ++j) gSvg.append(el("text", {class: "small", x: x0 + j * cw + cw / 2, y: y0 - 8, "text-anchor": "middle"}, `ch ${j}`));
+  for (let i = 0; i < GR; ++i) gSvg.append(el("text", {class: "small", x: x0 - 8, y: y0 + i * chh + 16, "text-anchor": "end"}, `t${i}`));
+  const pred = first ? null : [t - 1, c];
+  for (let i = 0; i < GR; ++i) for (let j = 0; j < GC; ++j) {
+    const cls = i === t && j === c ? "gcell sel" : pred && i === pred[0] && j === pred[1] ? "gcell pred" : "gcell";
+    const r = el("rect", {class: cls, x: x0 + j * cw, y: y0 + i * chh, width: cw, height: chh, tabindex: "0", role: "button",
+                         "aria-label": `channel ${j}, sample t${i}`, "data-cell": `${i},${j}`});
+    r.addEventListener("click", () => { gSel = [i, j]; drawGrid(); });
+    r.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      gSel = [i, j]; drawGrid();
+      gSvg.querySelector(`[data-cell="${i},${j}"]`).focus();
+    });
+    r.addEventListener("pointermove", e => showTip(e, [`channel ${j}, sample t${i}`, `position ${memIndex(i, j)} in the block's memory`]));
+    r.addEventListener("pointerleave", hideTip);
+    gSvg.append(r);
+  }
+  if (gLayout === "all") gSvg.append(el("rect", {class: "blk", x: x0, y: y0, width: GC * cw, height: GR * chh}));
+  else for (let j = 0; j < GC; ++j) gSvg.append(el("rect", {class: "blk", x: x0 + j * cw + 2, y: y0 + 1, width: cw - 4, height: GR * chh - 2}));
+  gSvg.append(el("text", {class: "small", x: x0 + GC * cw / 2, y: y0 + GR * chh + 18, "text-anchor": "middle"}, gLayout === "all" ? "one block" : `${GC} blocks`));
+  // The same values in memory order.
+  const mx = 320, my = 120, mw = 17;
+  gSvg.append(el("text", {class: "small", x: mx, y: my - 66}, "Memory order"));
+  for (let i = 0; i < GR; ++i) for (let j = 0; j < GC; ++j) {
+    const k = memIndex(i, j);
+    const cls = i === t && j === c ? "gcell sel" : pred && i === pred[0] && j === pred[1] ? "gcell pred" : "gcell";
+    const r = el("rect", {class: cls, x: mx + k * mw, y: my, width: mw, height: chh});
+    r.addEventListener("click", () => { gSel = [i, j]; drawGrid(); });
+    r.addEventListener("pointermove", e => showTip(e, [`channel ${j}, sample t${i}`, `position ${k} in the block's memory`]));
+    r.addEventListener("pointerleave", hideTip);
+    gSvg.append(r);
+  }
+  if (gLayout === "one") for (let j = 1; j < GC; ++j) gSvg.append(el("line", {class: "blk", x1: mx + j * GR * mw, x2: mx + j * GR * mw, y1: my - 4, y2: my + chh + 4}));
+  if (!first) {
+    const a = mx + memIndex(...pred) * mw + mw / 2, b = mx + memIndex(t, c) * mw + mw / 2, h = 14 + 6 * back;
+    gSvg.append(el("path", {class: "arc", d: `M${a},${my - 2} C${a},${my - h} ${b},${my - h} ${b},${my - 2}`}));
+    gSvg.append(el("text", {class: "small", x: (a + b) / 2, y: my - h + 2, "text-anchor": "middle"}, `${back} back`));
+  }
+  gSvg.append(el("text", {class: "small", x: mx, y: my + chh + 18}, gLayout === "all" ? "row after row: t0 of ch 0 to 3, then t1, ..." : "channel after channel, each in its own block"));
+}
+
+// muxpred: converter slots, then the residuals after each stage for 8 neighboring channels.
+const MX = EX.muxpred;
+const MX_LABELS = ["1. Converter slots", "2. Samples", "3. Own past", "4. Other channels"];
+const ent = MX.entropy, coded = MX.coded;
+const MX_CAPTIONS = [
+  `A Neuropixels 1.0 probe has 32 converters, and each converts 12 channels one after another in every sample period, in 12 time slots. The colors show the slot of each of the first 48 sites: the two channels of a row share a slot, and the order restarts every 12 rows. Noise that all channels pick up (from the reference, for example) is therefore sampled at slightly different times on different channels, and muxpred uses this order.`,
+  `Samples of ${MX.channels.length} neighboring channels (${MX.channels[0]} to ${MX.channels[MX.channels.length - 1]}) over ${fmt(MX.raw[0].length * MS, 0)} ms, with each channel's median removed. Over all 384 channels of this second, the values need ${fmt(ent.raw, 2)} bits per sample (order-0 entropy).`,
+  `muxpred first predicts each sample from the channel's previous 16 samples, with coefficients fitted to each one-second chunk, and keeps the residual. The residuals need ${fmt(ent.stage1, 2)} bits per sample. Part of what is left is shared by neighboring channels: across the probe, the residuals of channels in neighboring rows have a median correlation of ${fmt(MX.rowcorr.stage1, 2)}.`,
+  `It then predicts each residual from residuals the decoder already has: the mean residual of the channels converted in the previous slot, the residuals of channels within two rows at the same and the three previous samples, and the channel's own three previous residuals. The residuals of neighboring rows are then uncorrelated (median correlation ${num(fmt(MX.rowcorr.stage2, 2))}), leaving ${fmt(ent.stage2, 2)} bits per sample. After range coding, this second takes ${fmt(coded.np1, 2)} bits per sample (a ratio of ${fmt(16 / coded.np1, 2)}), compared with ${fmt(coded.perchannel, 2)} (${fmt(16 / coded.perchannel, 2)}) with the per-channel stage alone.`,
+];
+let mxStep = 0, mxShown = null;
+const mxSvg = document.getElementById("mx-svg"), mxTween = makeTween();
+const median = v => { const s = [...v].sort((a, b) => a - b); return s[s.length >> 1]; };
+const MX_SERIES = [MX.raw.map(r => { const m = median(r); return r.map(v => v - m); }), MX.stage1, MX.stage2];
+const MX_HIST = [MX.hist_raw, MX.hist_stage1, MX.hist_stage2];
+const tiles = document.getElementById("mx-tiles");
+[["Samples", ent.raw], ["After own-past prediction", ent.stage1], ["After other channels", ent.stage2]].forEach(([k, v], i) => {
+  const t = el("div", {class: "tile", "data-i": String(i + 1)});
+  t.append(el("div", {class: "v"}, `${fmt(v, 2)} bits`), el("div", {class: "k"}, `${k}, order-0 entropy per sample`));
+  tiles.append(t);
+});
+function drawProbe() {
+  mxShown = null;
+  mxSvg.replaceChildren();
+  mxSvg.setAttribute("viewBox", "0 0 760 330");
+  const P = MX.probe, xs = [43, 11, 59, 27], x0 = 70, yb = 312, rowH = 12.4;
+  P.channels.forEach((c, i) => {
+    const row = Math.floor(c / 2), x = x0 + xs[c % 4] * 2, y = yb - (row + 1) * rowH;
+    const r = el("rect", {class: "site", x, y, width: 22, height: rowH - 2, rx: 2, fill: ramp(P.slot[i] / 11)});
+    r.addEventListener("pointermove", e => showTip(e, [`channel ${c}`, `converter ${P.adc[i]}, slot ${P.slot[i]}`]));
+    r.addEventListener("pointerleave", hideTip);
+    mxSvg.append(r);
+    if (c % 8 === 0) mxSvg.append(el("text", {class: "small", x: x0 - 8, y: y + rowH - 3, "text-anchor": "end"}, `ch ${c}`));
+  });
+  mxSvg.append(el("text", {class: "small", x: x0 + 60, y: yb + 14, "text-anchor": "middle"}, "probe tip"));
+  // One sample period, divided into 12 slots.
+  const tx = 300, tw = 420, ty = 120;
+  mxSvg.append(el("text", {x: tx, y: ty - 40, "font-weight": 600}, "One sample period (33 µs at 30 kHz)"));
+  for (let s = 0; s < 12; ++s) {
+    const r = el("rect", {class: "site", x: tx + s * tw / 12, y: ty - 26, width: tw / 12 - 2, height: 22, rx: 2, fill: ramp(s / 11)});
+    r.addEventListener("pointermove", e => showTip(e, [`slot ${s}`, `channels ${2 * s} and ${2 * s + 1}, then ${24 + 2 * s} and ${25 + 2 * s}, and so on every 24 channels`]));
+    r.addEventListener("pointerleave", hideTip);
+    mxSvg.append(r);
+    mxSvg.append(el("text", {class: "small", x: tx + (s + 0.5) * tw / 12, y: ty + 12, "text-anchor": "middle"}, `${s}`));
+  }
+  mxSvg.append(el("text", {class: "small", x: tx + tw / 2, y: ty + 28, "text-anchor": "middle"}, "slot (time within the period)"));
+  const notes = ["Channels 0 to 23 are converted by two converters,", "two channels per slot, then channels 24 to 47", "by the next two, and so on. Sites in neighboring rows", "are converted about 3 µs apart, except where", "the order restarts (rows 11 and 12, for example)."];
+  notes.forEach((t, i) => mxSvg.append(el("text", {class: "small", x: tx, y: ty + 70 + i * 17}, t)));
+}
+const ML = 90, MR = 470, MT = 24, MB = 300, HL = 530, HR = 740;
+function drawMx(series, hist, prevHist) {
+  mxShown = series;
+  mxSvg.replaceChildren();
+  mxSvg.setAttribute("viewBox", "0 0 760 330");
+  const n = series.length, rowH = (MB - MT) / n, k = rowH / 70;
+  const sx = i => ML + (MR - ML) * i / (series[0].length - 1);
+  mxSvg.append(el("text", {class: "small", x: ML, y: 12}, `${n} neighboring channels, ${fmt(series[0].length * MS, 0)} ms`));
+  const defs = el("defs"), clip = el("clipPath", {id: "mx-clip"});
+  clip.append(el("rect", {x: ML, y: MT - 4, width: MR - ML, height: MB - MT + 8}));
+  defs.append(clip);
+  mxSvg.append(defs);
+  const g = el("g", {"clip-path": "url(#mx-clip)"});
+  series.forEach((vals, ci) => {
+    const yc = MT + (ci + 0.5) * rowH;
+    const p = el("path", {class: "trace", d: pathOf(vals, sx, v => yc - v * k)});
+    g.append(p);
+    const hit = el("path", {d: pathOf(vals, sx, v => yc - v * k), fill: "none", stroke: "transparent", "stroke-width": 10});
+    hit.addEventListener("pointermove", e => { p.classList.add("hot"); showTip(e, [`channel ${MX.channels[ci]}`, `converter ${MX.adc[ci]}, slot ${MX.slot[ci]}`]); });
+    hit.addEventListener("pointerleave", () => { p.classList.remove("hot"); hideTip(); });
+    g.append(hit);
+    mxSvg.append(el("text", {class: "small", x: ML - 8, y: yc + 4, "text-anchor": "end"}, `ch ${MX.channels[ci]} · slot ${MX.slot[ci]}`));
+  });
+  mxSvg.append(g);
+  // Scale bar of 50 converter steps.
+  mxSvg.append(el("line", {class: "zero", x1: MR + 8, x2: MR + 8, y1: MB - 50 * k, y2: MB}));
+  mxSvg.append(el("text", {class: "small", x: MR + 12, y: MB - 22 * k}, "50 steps"));
+  // Histogram over all channels.
+  const E = hist.edges, F = hist.fraction, top = Math.max(...F, ...(prevHist ? prevHist.fraction : []));
+  const hx = v => HL + (HR - HL) * (v - E[0]) / (E[E.length - 1] - E[0]), hy = f => MB - (MB - MT - 20) * f / top;
+  mxSvg.append(el("text", {class: "small", x: HL, y: 12}, "Values of all 384 channels, 1 s"));
+  axisY(mxSvg, niceTicks(0, top, 4), hy, HL, HR, v => `${fmt(v * 100, 0)}%`);
+  axisX(mxSvg, [-40, -20, 0, 20, 40], hx, MB, v => (v >= 40 ? "≥40" : v <= -40 ? "≤−40" : String(v)).replace("-", "−"));
+  F.forEach((f, i) => {
+    const r = el("rect", {class: "hbar", x: hx(E[i]) + 0.5, y: hy(f), width: Math.max(hx(E[i + 1]) - hx(E[i]) - 1, 0.5), height: MB - hy(f)});
+    const lab = i === 0 ? `values ${num(E[1] - 1)} and below` : i === F.length - 1 ? `values ${num(E[i])} and above` : `value ${num(E[i])}`;
+    r.addEventListener("pointermove", e => showTip(e, [lab, `${(100 * f).toFixed(2)}% of values` + (prevHist ? ` (${(100 * prevHist.fraction[i]).toFixed(2)}% before this stage)` : "")]));
+    r.addEventListener("pointerleave", hideTip);
+    mxSvg.append(r);
+  });
+  if (prevHist) {
+    const d = prevHist.fraction.map((f, i) => `${i ? "L" : "M"}${hx(E[i])},${hy(f)}H${hx(E[i + 1])}`).join("");
+    mxSvg.append(el("path", {class: "bar-prev", d}));
+    mxSvg.append(el("text", {class: "small", x: HR, y: MT + 4, "text-anchor": "end"}, "outline: before this stage"));
+  }
+}
+const mxPressed = stepButtons(document.getElementById("mx-steps"), MX_LABELS, i => setMxStep(i));
+function setMxStep(i) {
+  const prev = mxShown;
+  mxStep = i;
+  mxPressed(i);
+  document.getElementById("mx-caption").textContent = MX_CAPTIONS[i];
+  tiles.querySelectorAll(".tile").forEach(t => t.classList.toggle("on", +t.dataset.i === i));
+  hideTip();
+  if (i === 0) { drawProbe(); return; }
+  const h = MX_HIST[i - 1], ph = i > 1 ? MX_HIST[i - 2] : null;
+  mxTween(prev, MX_SERIES[i - 1], s => drawMx(s, h, ph));
+}
+setDzStep(0);
+drawGrid();
+setMxStep(0);
+// The sequential colors are computed when a figure is drawn, so the figures are redrawn when the color scheme changes.
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { setDzStep(dzStep); drawGrid(); setMxStep(mxStep); });
 </script>
 </body>
 </html>
