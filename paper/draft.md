@@ -271,7 +271,7 @@ This benchmark has limitations. We measured three segments of 10 seconds (20 sec
 
 ## 7. Code and data availability
 
-The benchmark harness, the dataset list, the results and this draft are at https://github.com/rly/ephys-lossless-compression. The deltazz filter, with the HDF5-Blosc2 plugin build, is at https://github.com/rly/blosc2-deltazz, and muxpred at https://github.com/rly/muxpred. All recordings are public, and the dandisets are cited under Data references.
+The benchmark harness, the dataset list, the results and this draft are at https://github.com/rly/ephys-lossless-compression, and the results are shown at https://rly.github.io/ephys-lossless-compression/. The deltazz filter, with the HDF5-Blosc2 plugin build, is at https://github.com/rly/blosc2-deltazz, and muxpred at https://github.com/rly/muxpred. All recordings are public, and the dandisets are cited under Data references.
 
 ## 8. Use of AI tools
 

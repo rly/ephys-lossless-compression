@@ -2,7 +2,7 @@
 
 A benchmark of lossless compression codecs for raw multichannel extracellular electrophysiology recordings, using public data from DANDI and the Allen Institute's open data on AWS, so that anyone can reproduce it.
 
-Results are shown on a single page, [docs/index.html](docs/index.html), which can be published with GitHub Pages, and are in `results/`. A first draft of a paper is in [paper/draft.md](paper/draft.md), and open work is in [TODO.md](TODO.md).
+Results are shown on a single page, https://rly.github.io/ephys-lossless-compression/ (built from [docs/index.html](docs/index.html)), and are in `results/`. A first draft of a paper is in [paper/draft.md](paper/draft.md), and open work is in [TODO.md](TODO.md).
 
 This is preliminary work from December 2026 that has not been reviewed by anyone other than the author, and the results will change as recordings and codecs are added. All timings are from one laptop.
 
