@@ -211,7 +211,7 @@
   {
    "recording": "ecephys-000876-ch45",
    "position": 0.0,
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "chunks": 1,
    "chunk_shape": [
     500000,
@@ -227,7 +227,7 @@
   {
    "recording": "ecephys-000876-ch45",
    "position": 0.0,
-   "codec": "deltazz-zstd1-1ch",
+   "codec": "deltazz-1ch",
    "chunks": 1,
    "chunk_shape": [
     500000,
@@ -243,7 +243,7 @@
   {
    "recording": "ecephys-000876-ch45",
    "position": 0.0,
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-64ch",
    "chunks": 1,
    "chunk_shape": [
     500000,
@@ -259,23 +259,7 @@
   {
    "recording": "ecephys-000876-ch45",
    "position": 0.0,
-   "codec": "deltazz-zstd6-2000",
-   "chunks": 1,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "raw_bytes": 1000000,
-   "compressed_bytes": 299965,
-   "encode_s": 0.009115582797676325,
-   "decode_s": 0.0011729579418897629,
-   "timestamp": 1797623655.0,
-   "timestamp_source": "git commit"
-  },
-  {
-   "recording": "ecephys-000876-ch45",
-   "position": 0.0,
-   "codec": "deltazz-haar-zstd1-2000",
+   "codec": "deltazz-haar",
    "chunks": 1,
    "chunk_shape": [
     500000,
@@ -291,7 +275,7 @@
   {
    "recording": "ecephys-000876-ch45",
    "position": 0.0,
-   "codec": "deltazz-auto-zstd1-2000",
+   "codec": "deltazz-auto",
    "chunks": 1,
    "chunk_shape": [
     500000,
@@ -307,7 +291,7 @@
   {
    "recording": "ecephys-000876-ch45",
    "position": 0.0,
-   "codec": "deltazz-sampled-zstd1-2000",
+   "codec": "deltazz-sampled",
    "chunks": 1,
    "chunk_shape": [
     500000,

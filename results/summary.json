@@ -529,39 +529,34 @@
    "description": "Blosc2 shuffle then bytedelta (stock filters), zstd level 1, blocks of 2000 samples x all channels"
   },
   {
-   "name": "deltazz-zstd1-2000",
+   "name": "deltazz",
    "family": "deltazz",
    "description": "Blosc2 deltazz then shuffle, zstd level 1, blocks of 2000 samples x all channels"
   },
   {
-   "name": "deltazz-zstd1-1ch",
+   "name": "deltazz-1ch",
    "family": "deltazz",
    "description": "Blosc2 deltazz then shuffle, zstd level 1, one-channel blocks"
   },
   {
-   "name": "deltazz-zstd1-64ch",
+   "name": "deltazz-64ch",
    "family": "deltazz",
    "description": "Blosc2 deltazz then shuffle, zstd level 1, blocks of 64 channels"
   },
   {
-   "name": "deltazz-haar-zstd1-2000",
+   "name": "deltazz-haar",
    "family": "deltazz",
    "description": "Blosc2 deltazz with a Haar transform across channels, then shuffle, zstd level 1, blocks of 2000 samples x all channels"
   },
   {
-   "name": "deltazz-auto-zstd1-2000",
+   "name": "deltazz-auto",
    "family": "deltazz",
    "description": "Blosc2 deltazz, with or without a Haar transform across channels, whichever compresses each chunk better, then shuffle, zstd level 1, blocks of 2000 samples x all channels"
   },
   {
-   "name": "deltazz-sampled-zstd1-2000",
+   "name": "deltazz-sampled",
    "family": "deltazz",
    "description": "Blosc2 deltazz, with or without a Haar transform across channels as chosen by trials of both on every 64th chunk of a segment (starting with the first), then shuffle, zstd level 1, blocks of 2000 samples x all channels"
-  },
-  {
-   "name": "deltazz-zstd6-2000",
-   "family": "deltazz",
-   "description": "Blosc2 deltazz then shuffle, zstd level 6, blocks of 2000 samples x all channels"
   },
   {
    "name": "pcodec-8-tm",
@@ -697,83 +692,7 @@
   },
   {
    "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 272102196,
-   "encode_s": 1.4634094587527215,
-   "decode_s": 0.5131923747248948,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.5402220568627825,
-   "encode_mb_s": 472.3216703745489,
-   "decode_mb_s": 1346.8633480194035
-  },
-  {
-   "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 332216525,
-   "encode_s": 0.8172329580411315,
-   "decode_s": 0.6166110010817647,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.080570796410564,
-   "encode_mb_s": 845.7808672532902,
-   "decode_mb_s": 1120.9660528070024
-  },
-  {
-   "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 272102196,
-   "encode_s": 0.7336621205322444,
-   "decode_s": 0.48935762187466025,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.5402220568627825,
-   "encode_mb_s": 942.123057271323,
-   "decode_mb_s": 1412.4639509079473
-  },
-  {
-   "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 263603018,
-   "encode_s": 1.4908321225084364,
-   "decode_s": 1.4251389997079968,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.622124758829582,
-   "encode_mb_s": 463.6336912549244,
-   "decode_mb_s": 485.005322387236
-  },
-  {
-   "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -792,7 +711,26 @@
   },
   {
    "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 263603018,
+   "encode_s": 1.4908321225084364,
+   "decode_s": 1.4251389997079968,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.622124758829582,
+   "encode_mb_s": 463.6336912549244,
+   "decode_mb_s": 485.005322387236
+  },
+  {
+   "recording": "allen-vc-715093703-ap",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -811,22 +749,60 @@
   },
   {
    "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
-   "compressed_bytes": 271107756,
-   "encode_s": 3.7852725004777312,
-   "decode_s": 0.4668472083285451,
+   "compressed_bytes": 272102196,
+   "encode_s": 1.4634094587527215,
+   "decode_s": 0.5131923747248948,
    "chunk_shape": [
     30000,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Not as acquired",
-   "ratio": 2.54953974832059,
-   "encode_mb_s": 182.60244141280847,
-   "decode_mb_s": 1480.570061615461
+   "ratio": 2.5402220568627825,
+   "encode_mb_s": 472.3216703745489,
+   "decode_mb_s": 1346.8633480194035
+  },
+  {
+   "recording": "allen-vc-715093703-ap",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 332216525,
+   "encode_s": 0.8172329580411315,
+   "decode_s": 0.6166110010817647,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.080570796410564,
+   "encode_mb_s": 845.7808672532902,
+   "decode_mb_s": 1120.9660528070024
+  },
+  {
+   "recording": "allen-vc-715093703-ap",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 272102196,
+   "encode_s": 0.7336621205322444,
+   "decode_s": 0.48935762187466025,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.5402220568627825,
+   "encode_mb_s": 942.123057271323,
+   "decode_mb_s": 1412.4639509079473
   },
   {
    "recording": "allen-vc-715093703-ap",
@@ -1077,83 +1053,7 @@
   },
   {
    "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 48225293,
-   "encode_s": 0.6638844567351043,
-   "decode_s": 0.20075000217184424,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.388787974808157,
-   "encode_mb_s": 173.52417100791652,
-   "decode_mb_s": 573.8480635302186
-  },
-  {
-   "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 54469960,
-   "encode_s": 0.32856274163350463,
-   "decode_s": 0.20584441628307104,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.1149272002402792,
-   "encode_mb_s": 350.61796546761184,
-   "decode_mb_s": 559.6459796197747
-  },
-  {
-   "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 48225293,
-   "encode_s": 0.29162104427814484,
-   "decode_s": 0.1635618293657899,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.388787974808157,
-   "encode_mb_s": 395.03321951663935,
-   "decode_mb_s": 704.32080911963
-  },
-  {
-   "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 52377452,
-   "encode_s": 0.5602241684682667,
-   "decode_s": 0.40834371047094464,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.1994197044942165,
-   "encode_mb_s": 205.63197106432116,
-   "decode_mb_s": 282.1152794716474
-  },
-  {
-   "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -1172,7 +1072,26 @@
   },
   {
    "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 52377452,
+   "encode_s": 0.5602241684682667,
+   "decode_s": 0.40834371047094464,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.1994197044942165,
+   "encode_mb_s": 205.63197106432116,
+   "decode_mb_s": 282.1152794716474
+  },
+  {
+   "recording": "allen-vc-715093703-lf",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -1191,22 +1110,60 @@
   },
   {
    "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
-   "compressed_bytes": 46396110,
-   "encode_s": 3.3433945826254785,
-   "decode_s": 0.19962075632065535,
+   "compressed_bytes": 48225293,
+   "encode_s": 0.6638844567351043,
+   "decode_s": 0.20075000217184424,
    "chunk_shape": [
     2500,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Not as acquired",
-   "ratio": 2.482966783206609,
-   "encode_mb_s": 34.45599888169242,
-   "decode_mb_s": 577.0942968222785
+   "ratio": 2.388787974808157,
+   "encode_mb_s": 173.52417100791652,
+   "decode_mb_s": 573.8480635302186
+  },
+  {
+   "recording": "allen-vc-715093703-lf",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 54469960,
+   "encode_s": 0.32856274163350463,
+   "decode_s": 0.20584441628307104,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.1149272002402792,
+   "encode_mb_s": 350.61796546761184,
+   "decode_mb_s": 559.6459796197747
+  },
+  {
+   "recording": "allen-vc-715093703-lf",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 48225293,
+   "encode_s": 0.29162104427814484,
+   "decode_s": 0.1635618293657899,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.388787974808157,
+   "encode_mb_s": 395.03321951663935,
+   "decode_mb_s": 704.32080911963
   },
   {
    "recording": "allen-vc-715093703-lf",
@@ -1457,83 +1414,7 @@
   },
   {
    "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 153600000,
-   "compressed_bytes": 84768335,
-   "encode_s": 0.6097333333455026,
-   "decode_s": 0.1793284579180181,
-   "chunk_shape": [
-    20000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.8119973690647575,
-   "encode_mb_s": 251.91340476208353,
-   "decode_mb_s": 856.5288620851236
-  },
-  {
-   "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 153600000,
-   "compressed_bytes": 87204007,
-   "encode_s": 0.2857350022532046,
-   "decode_s": 0.15383770549669862,
-   "chunk_shape": [
-    20000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.7613869509459583,
-   "encode_mb_s": 537.56102258654,
-   "decode_mb_s": 998.4548294195423
-  },
-  {
-   "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 153600000,
-   "compressed_bytes": 84768335,
-   "encode_s": 0.29398862505331635,
-   "decode_s": 0.17164437007158995,
-   "chunk_shape": [
-    20000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.8119973690647575,
-   "encode_mb_s": 522.4691940790017,
-   "decode_mb_s": 894.8735104794642
-  },
-  {
-   "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 153600000,
-   "compressed_bytes": 85368185,
-   "encode_s": 0.49663566518574953,
-   "decode_s": 0.37715587532147765,
-   "chunk_shape": [
-    20000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.7992651477830996,
-   "encode_mb_s": 309.28105000785877,
-   "decode_mb_s": 407.2586695595699
-  },
-  {
-   "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -1552,7 +1433,26 @@
   },
   {
    "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 153600000,
+   "compressed_bytes": 85368185,
+   "encode_s": 0.49663566518574953,
+   "decode_s": 0.37715587532147765,
+   "chunk_shape": [
+    20000,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 1.7992651477830996,
+   "encode_mb_s": 309.28105000785877,
+   "decode_mb_s": 407.2586695595699
+  },
+  {
+   "recording": "buzsaki-cgm32-128",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -1571,22 +1471,60 @@
   },
   {
    "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
-   "compressed_bytes": 82738178,
-   "encode_s": 2.7734583751298487,
-   "decode_s": 0.1287642060779035,
+   "compressed_bytes": 84768335,
+   "encode_s": 0.6097333333455026,
+   "decode_s": 0.1793284579180181,
    "chunk_shape": [
     20000,
     128
    ],
    "timestamp": 1797623655.0,
    "group": "Wideband, other probes",
-   "ratio": 1.856458574661869,
-   "encode_mb_s": 55.38211836073029,
-   "decode_mb_s": 1192.8780883957038
+   "ratio": 1.8119973690647575,
+   "encode_mb_s": 251.91340476208353,
+   "decode_mb_s": 856.5288620851236
+  },
+  {
+   "recording": "buzsaki-cgm32-128",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 153600000,
+   "compressed_bytes": 87204007,
+   "encode_s": 0.2857350022532046,
+   "decode_s": 0.15383770549669862,
+   "chunk_shape": [
+    20000,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 1.7613869509459583,
+   "encode_mb_s": 537.56102258654,
+   "decode_mb_s": 998.4548294195423
+  },
+  {
+   "recording": "buzsaki-cgm32-128",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 153600000,
+   "compressed_bytes": 84768335,
+   "encode_s": 0.29398862505331635,
+   "decode_s": 0.17164437007158995,
+   "chunk_shape": [
+    20000,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 1.8119973690647575,
+   "encode_mb_s": 522.4691940790017,
+   "decode_mb_s": 894.8735104794642
   },
   {
    "recording": "buzsaki-cgm32-128",
@@ -1818,83 +1756,7 @@
   },
   {
    "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 230400000,
-   "compressed_bytes": 114174101,
-   "encode_s": 0.6398917902261019,
-   "decode_s": 0.1856554141268134,
-   "chunk_shape": [
-    30000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.0179707830587605,
-   "encode_mb_s": 360.0608782909835,
-   "decode_mb_s": 1241.0087854622084
-  },
-  {
-   "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 230400000,
-   "compressed_bytes": 116829623,
-   "encode_s": 0.3314012512564659,
-   "decode_s": 0.2168342904187739,
-   "chunk_shape": [
-    30000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.9721025719649887,
-   "encode_mb_s": 695.229722659367,
-   "decode_mb_s": 1062.562565888571
-  },
-  {
-   "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 230400000,
-   "compressed_bytes": 114174101,
-   "encode_s": 0.2987066269852221,
-   "decode_s": 0.17924529174342752,
-   "chunk_shape": [
-    30000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.0179707830587605,
-   "encode_mb_s": 771.3253714032885,
-   "decode_mb_s": 1285.3894111193479
-  },
-  {
-   "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 230400000,
-   "compressed_bytes": 114146852,
-   "encode_s": 0.5865223738364875,
-   "decode_s": 0.5105482083745301,
-   "chunk_shape": [
-    30000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.0184525106307794,
-   "encode_mb_s": 392.82388921148237,
-   "decode_mb_s": 451.279617126738
-  },
-  {
-   "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 230400000,
@@ -1913,7 +1775,26 @@
   },
   {
    "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 230400000,
+   "compressed_bytes": 114146852,
+   "encode_s": 0.5865223738364875,
+   "decode_s": 0.5105482083745301,
+   "chunk_shape": [
+    30000,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.0184525106307794,
+   "encode_mb_s": 392.82388921148237,
+   "decode_mb_s": 451.279617126738
+  },
+  {
+   "recording": "buzsaki-e1513f1-128",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 230400000,
@@ -1932,22 +1813,60 @@
   },
   {
    "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 230400000,
-   "compressed_bytes": 113677093,
-   "encode_s": 1.541414457373321,
-   "decode_s": 0.16637262422591448,
+   "compressed_bytes": 114174101,
+   "encode_s": 0.6398917902261019,
+   "decode_s": 0.1856554141268134,
    "chunk_shape": [
     30000,
     128
    ],
    "timestamp": 1797623655.0,
    "group": "Wideband, other probes",
-   "ratio": 2.026793559895132,
-   "encode_mb_s": 149.47310173320798,
-   "decode_mb_s": 1384.8432160758844
+   "ratio": 2.0179707830587605,
+   "encode_mb_s": 360.0608782909835,
+   "decode_mb_s": 1241.0087854622084
+  },
+  {
+   "recording": "buzsaki-e1513f1-128",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 230400000,
+   "compressed_bytes": 116829623,
+   "encode_s": 0.3314012512564659,
+   "decode_s": 0.2168342904187739,
+   "chunk_shape": [
+    30000,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 1.9721025719649887,
+   "encode_mb_s": 695.229722659367,
+   "decode_mb_s": 1062.562565888571
+  },
+  {
+   "recording": "buzsaki-e1513f1-128",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 230400000,
+   "compressed_bytes": 114174101,
+   "encode_s": 0.2987066269852221,
+   "decode_s": 0.17924529174342752,
+   "chunk_shape": [
+    30000,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.0179707830587605,
+   "encode_mb_s": 771.3253714032885,
+   "decode_mb_s": 1285.3894111193479
   },
   {
    "recording": "buzsaki-e1513f1-128",
@@ -2179,83 +2098,7 @@
   },
   {
    "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 57600000,
-   "compressed_bytes": 26919283,
-   "encode_s": 0.16826749686151743,
-   "decode_s": 0.04020741628482938,
-   "chunk_shape": [
-    30000,
-    32
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.1397300960801964,
-   "encode_mb_s": 342.312098737668,
-   "decode_mb_s": 1432.5715333699022
-  },
-  {
-   "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 57600000,
-   "compressed_bytes": 27477934,
-   "encode_s": 0.08925995789468288,
-   "decode_s": 0.04806395946070552,
-   "chunk_shape": [
-    30000,
-    32
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.096227467465349,
-   "encode_mb_s": 645.3061524851018,
-   "decode_mb_s": 1198.403141278667
-  },
-  {
-   "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 57600000,
-   "compressed_bytes": 26919283,
-   "encode_s": 0.0671824561432004,
-   "decode_s": 0.03854187624529004,
-   "chunk_shape": [
-    30000,
-    32
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.1397300960801964,
-   "encode_mb_s": 857.3666892622198,
-   "decode_mb_s": 1494.4783599381446
-  },
-  {
-   "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 57600000,
-   "compressed_bytes": 26783331,
-   "encode_s": 0.12890583276748657,
-   "decode_s": 0.11767249600961804,
-   "chunk_shape": [
-    30000,
-    32
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.150591351016048,
-   "encode_mb_s": 446.83780992203657,
-   "decode_mb_s": 489.49416348992906
-  },
-  {
-   "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -2274,7 +2117,26 @@
   },
   {
    "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 57600000,
+   "compressed_bytes": 26783331,
+   "encode_s": 0.12890583276748657,
+   "decode_s": 0.11767249600961804,
+   "chunk_shape": [
+    30000,
+    32
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.150591351016048,
+   "encode_mb_s": 446.83780992203657,
+   "decode_mb_s": 489.49416348992906
+  },
+  {
+   "recording": "buzsaki-fcamk3-32",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -2293,22 +2155,60 @@
   },
   {
    "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
-   "compressed_bytes": 26733633,
-   "encode_s": 0.24388870503753424,
-   "decode_s": 0.03631620667874813,
+   "compressed_bytes": 26919283,
+   "encode_s": 0.16826749686151743,
+   "decode_s": 0.04020741628482938,
    "chunk_shape": [
     30000,
     32
    ],
    "timestamp": 1797623655.0,
    "group": "Wideband, other probes",
-   "ratio": 2.1545893145162873,
-   "encode_mb_s": 236.17329876402195,
-   "decode_mb_s": 1586.068735359052
+   "ratio": 2.1397300960801964,
+   "encode_mb_s": 342.312098737668,
+   "decode_mb_s": 1432.5715333699022
+  },
+  {
+   "recording": "buzsaki-fcamk3-32",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 57600000,
+   "compressed_bytes": 27477934,
+   "encode_s": 0.08925995789468288,
+   "decode_s": 0.04806395946070552,
+   "chunk_shape": [
+    30000,
+    32
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.096227467465349,
+   "encode_mb_s": 645.3061524851018,
+   "decode_mb_s": 1198.403141278667
+  },
+  {
+   "recording": "buzsaki-fcamk3-32",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 57600000,
+   "compressed_bytes": 26919283,
+   "encode_s": 0.0671824561432004,
+   "decode_s": 0.03854187624529004,
+   "chunk_shape": [
+    30000,
+    32
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.1397300960801964,
+   "encode_mb_s": 857.3666892622198,
+   "decode_mb_s": 1494.4783599381446
   },
   {
    "recording": "buzsaki-fcamk3-32",
@@ -2540,83 +2440,7 @@
   },
   {
    "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 153600000,
-   "compressed_bytes": 80902367,
-   "encode_s": 0.5738612883724272,
-   "decode_s": 0.1618864149786532,
-   "chunk_shape": [
-    20000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.8985847472175938,
-   "encode_mb_s": 267.6605010866597,
-   "decode_mb_s": 948.8134011754732
-  },
-  {
-   "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 153600000,
-   "compressed_bytes": 82465466,
-   "encode_s": 0.2806240455247462,
-   "decode_s": 0.1707548745907843,
-   "chunk_shape": [
-    20000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.8625978539913908,
-   "encode_mb_s": 547.3515276026308,
-   "decode_mb_s": 899.5350813152706
-  },
-  {
-   "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 153600000,
-   "compressed_bytes": 80902367,
-   "encode_s": 0.2657297905534506,
-   "decode_s": 0.14633016381412745,
-   "chunk_shape": [
-    20000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.8985847472175938,
-   "encode_mb_s": 578.030787139404,
-   "decode_mb_s": 1049.6810500062509
-  },
-  {
-   "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 153600000,
-   "compressed_bytes": 80874675,
-   "encode_s": 0.46380545711144805,
-   "decode_s": 0.38243862241506577,
-   "chunk_shape": [
-    20000,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.8992348346376662,
-   "encode_mb_s": 331.17333495084637,
-   "decode_mb_s": 401.6330752109442
-  },
-  {
-   "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -2635,7 +2459,26 @@
   },
   {
    "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 153600000,
+   "compressed_bytes": 80874675,
+   "encode_s": 0.46380545711144805,
+   "decode_s": 0.38243862241506577,
+   "chunk_shape": [
+    20000,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 1.8992348346376662,
+   "encode_mb_s": 331.17333495084637,
+   "decode_mb_s": 401.6330752109442
+  },
+  {
+   "recording": "buzsaki-ms21-128",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -2654,22 +2497,60 @@
   },
   {
    "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
-   "compressed_bytes": 79762385,
-   "encode_s": 1.8722032085061073,
-   "decode_s": 0.12161091528832912,
+   "compressed_bytes": 80902367,
+   "encode_s": 0.5738612883724272,
+   "decode_s": 0.1618864149786532,
    "chunk_shape": [
     20000,
     128
    ],
    "timestamp": 1797623655.0,
    "group": "Wideband, other probes",
-   "ratio": 1.9257197487261697,
-   "encode_mb_s": 82.04237622397972,
-   "decode_mb_s": 1263.0445189547952
+   "ratio": 1.8985847472175938,
+   "encode_mb_s": 267.6605010866597,
+   "decode_mb_s": 948.8134011754732
+  },
+  {
+   "recording": "buzsaki-ms21-128",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 153600000,
+   "compressed_bytes": 82465466,
+   "encode_s": 0.2806240455247462,
+   "decode_s": 0.1707548745907843,
+   "chunk_shape": [
+    20000,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 1.8625978539913908,
+   "encode_mb_s": 547.3515276026308,
+   "decode_mb_s": 899.5350813152706
+  },
+  {
+   "recording": "buzsaki-ms21-128",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 153600000,
+   "compressed_bytes": 80902367,
+   "encode_s": 0.2657297905534506,
+   "decode_s": 0.14633016381412745,
+   "chunk_shape": [
+    20000,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 1.8985847472175938,
+   "encode_mb_s": 578.030787139404,
+   "decode_mb_s": 1049.6810500062509
   },
   {
    "recording": "buzsaki-ms21-128",
@@ -2901,83 +2782,7 @@
   },
   {
    "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 19200000,
-   "compressed_bytes": 10190275,
-   "encode_s": 0.1654227920807898,
-   "decode_s": 0.022807625588029623,
-   "chunk_shape": [
-    1250,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "LFP, other probes",
-   "ratio": 1.8841493482756844,
-   "encode_mb_s": 116.06623101019254,
-   "decode_mb_s": 841.8237104907995
-  },
-  {
-   "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 19200000,
-   "compressed_bytes": 10190275,
-   "encode_s": 0.07123383227735758,
-   "decode_s": 0.02153616352006793,
-   "chunk_shape": [
-    1250,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "LFP, other probes",
-   "ratio": 1.8841493482756844,
-   "encode_mb_s": 269.5348458193639,
-   "decode_mb_s": 891.5236913997688
-  },
-  {
-   "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 19200000,
-   "compressed_bytes": 10190275,
-   "encode_s": 0.05261932825669646,
-   "decode_s": 0.020574534311890602,
-   "chunk_shape": [
-    1250,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "LFP, other probes",
-   "ratio": 1.8841493482756844,
-   "encode_mb_s": 364.8849317561663,
-   "decode_mb_s": 933.1924460085485
-  },
-  {
-   "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 19200000,
-   "compressed_bytes": 11803916,
-   "encode_s": 0.11995870713144541,
-   "decode_s": 0.05230745766311884,
-   "chunk_shape": [
-    1250,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "LFP, other probes",
-   "ratio": 1.6265788404458317,
-   "encode_mb_s": 160.05507611016094,
-   "decode_mb_s": 367.060470108407
-  },
-  {
-   "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 19200000,
@@ -2996,7 +2801,26 @@
   },
   {
    "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 19200000,
+   "compressed_bytes": 11803916,
+   "encode_s": 0.11995870713144541,
+   "decode_s": 0.05230745766311884,
+   "chunk_shape": [
+    1250,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "LFP, other probes",
+   "ratio": 1.6265788404458317,
+   "encode_mb_s": 160.05507611016094,
+   "decode_mb_s": 367.060470108407
+  },
+  {
+   "recording": "buzsaki-ms21-lfp",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 19200000,
@@ -3015,22 +2839,60 @@
   },
   {
    "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 19200000,
-   "compressed_bytes": 11005716,
-   "encode_s": 0.4081895425915718,
-   "decode_s": 0.01445583114400506,
+   "compressed_bytes": 10190275,
+   "encode_s": 0.1654227920807898,
+   "decode_s": 0.022807625588029623,
    "chunk_shape": [
     1250,
     128
    ],
    "timestamp": 1797623655.0,
    "group": "LFP, other probes",
-   "ratio": 1.7445480148679104,
-   "encode_mb_s": 47.036971790360695,
-   "decode_mb_s": 1328.1837487402017
+   "ratio": 1.8841493482756844,
+   "encode_mb_s": 116.06623101019254,
+   "decode_mb_s": 841.8237104907995
+  },
+  {
+   "recording": "buzsaki-ms21-lfp",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 19200000,
+   "compressed_bytes": 10190275,
+   "encode_s": 0.07123383227735758,
+   "decode_s": 0.02153616352006793,
+   "chunk_shape": [
+    1250,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "LFP, other probes",
+   "ratio": 1.8841493482756844,
+   "encode_mb_s": 269.5348458193639,
+   "decode_mb_s": 891.5236913997688
+  },
+  {
+   "recording": "buzsaki-ms21-lfp",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 19200000,
+   "compressed_bytes": 10190275,
+   "encode_s": 0.05261932825669646,
+   "decode_s": 0.020574534311890602,
+   "chunk_shape": [
+    1250,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "LFP, other probes",
+   "ratio": 1.8841493482756844,
+   "encode_mb_s": 364.8849317561663,
+   "decode_mb_s": 933.1924460085485
   },
   {
    "recording": "buzsaki-ms21-lfp",
@@ -3262,83 +3124,7 @@
   },
   {
    "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 76800000,
-   "compressed_bytes": 38775646,
-   "encode_s": 0.25909970328211784,
-   "decode_s": 0.06617116555571556,
-   "chunk_shape": [
-    20000,
-    64
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.9806246425913832,
-   "encode_mb_s": 296.4109917037503,
-   "decode_mb_s": 1160.6263748722251
-  },
-  {
-   "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 76800000,
-   "compressed_bytes": 39252208,
-   "encode_s": 0.13548862701281905,
-   "decode_s": 0.07236920716241002,
-   "chunk_shape": [
-    20000,
-    64
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.9565778312394553,
-   "encode_mb_s": 566.8372445218865,
-   "decode_mb_s": 1061.2248359671325
-  },
-  {
-   "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 76800000,
-   "compressed_bytes": 38835733,
-   "encode_s": 0.11126054124906659,
-   "decode_s": 0.06208721129223704,
-   "chunk_shape": [
-    20000,
-    64
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.977560202095323,
-   "encode_mb_s": 690.2716734774496,
-   "decode_mb_s": 1236.9697140770527
-  },
-  {
-   "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 76800000,
-   "compressed_bytes": 38850726,
-   "encode_s": 0.19999782973900437,
-   "decode_s": 0.1798805403523147,
-   "chunk_shape": [
-    20000,
-    64
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 1.9767970359163944,
-   "encode_mb_s": 384.0041669463284,
-   "decode_mb_s": 426.9500183264917
-  },
-  {
-   "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 76800000,
@@ -3357,7 +3143,26 @@
   },
   {
    "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 76800000,
+   "compressed_bytes": 38850726,
+   "encode_s": 0.19999782973900437,
+   "decode_s": 0.1798805403523147,
+   "chunk_shape": [
+    20000,
+    64
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 1.9767970359163944,
+   "encode_mb_s": 384.0041669463284,
+   "decode_mb_s": 426.9500183264917
+  },
+  {
+   "recording": "buzsaki-ymv07-64",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 76800000,
@@ -3376,22 +3181,60 @@
   },
   {
    "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 76800000,
-   "compressed_bytes": 38492507,
-   "encode_s": 0.874837173614651,
-   "decode_s": 0.0533641641959548,
+   "compressed_bytes": 38775646,
+   "encode_s": 0.25909970328211784,
+   "decode_s": 0.06617116555571556,
    "chunk_shape": [
     20000,
     64
    ],
    "timestamp": 1797623655.0,
    "group": "Wideband, other probes",
-   "ratio": 1.9951935061023696,
-   "encode_mb_s": 87.78776475932987,
-   "decode_mb_s": 1439.1680476431359
+   "ratio": 1.9806246425913832,
+   "encode_mb_s": 296.4109917037503,
+   "decode_mb_s": 1160.6263748722251
+  },
+  {
+   "recording": "buzsaki-ymv07-64",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 76800000,
+   "compressed_bytes": 39252208,
+   "encode_s": 0.13548862701281905,
+   "decode_s": 0.07236920716241002,
+   "chunk_shape": [
+    20000,
+    64
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 1.9565778312394553,
+   "encode_mb_s": 566.8372445218865,
+   "decode_mb_s": 1061.2248359671325
+  },
+  {
+   "recording": "buzsaki-ymv07-64",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 76800000,
+   "compressed_bytes": 38835733,
+   "encode_s": 0.11126054124906659,
+   "decode_s": 0.06208721129223704,
+   "chunk_shape": [
+    20000,
+    64
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 1.977560202095323,
+   "encode_mb_s": 690.2716734774496,
+   "decode_mb_s": 1236.9697140770527
   },
   {
    "recording": "buzsaki-ymv07-64",
@@ -3623,83 +3466,7 @@
   },
   {
    "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 37113551,
-   "encode_s": 0.25171170895919204,
-   "decode_s": 0.06283004162833095,
-   "chunk_shape": [
-    20000,
-    96
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 3.103987543525544,
-   "encode_mb_s": 457.66643306480603,
-   "decode_mb_s": 1833.5178047702377
-  },
-  {
-   "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 47129398,
-   "encode_s": 0.14467316726222634,
-   "decode_s": 0.08719766698777676,
-   "chunk_shape": [
-    20000,
-    96
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.4443342136472865,
-   "encode_mb_s": 796.2775833281858,
-   "decode_mb_s": 1321.1362640717045
-  },
-  {
-   "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 37113551,
-   "encode_s": 0.10042828880250454,
-   "decode_s": 0.05988270556554198,
-   "chunk_shape": [
-    20000,
-    96
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 3.103987543525544,
-   "encode_mb_s": 1147.0871541637487,
-   "decode_mb_s": 1923.7607738667202
-  },
-  {
-   "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 36883989,
-   "encode_s": 0.23358716862276196,
-   "decode_s": 0.22964254673570395,
-   "chunk_shape": [
-    20000,
-    96
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 3.1233064297899014,
-   "encode_mb_s": 493.17777461503215,
-   "decode_mb_s": 501.64920062737286
-  },
-  {
-   "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -3718,7 +3485,26 @@
   },
   {
    "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 36883989,
+   "encode_s": 0.23358716862276196,
+   "decode_s": 0.22964254673570395,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 3.1233064297899014,
+   "encode_mb_s": 493.17777461503215,
+   "decode_mb_s": 501.64920062737286
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -3737,22 +3523,60 @@
   },
   {
    "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
-   "compressed_bytes": 37143722,
-   "encode_s": 0.23922616569325328,
-   "decode_s": 0.06362775107845664,
+   "compressed_bytes": 37113551,
+   "encode_s": 0.25171170895919204,
+   "decode_s": 0.06283004162833095,
    "chunk_shape": [
     20000,
     96
    ],
    "timestamp": 1797623655.0,
    "group": "Wideband, other probes",
-   "ratio": 3.1014662450898163,
-   "encode_mb_s": 481.5526749181555,
-   "decode_mb_s": 1810.5307518719596
+   "ratio": 3.103987543525544,
+   "encode_mb_s": 457.66643306480603,
+   "decode_mb_s": 1833.5178047702377
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 47129398,
+   "encode_s": 0.14467316726222634,
+   "decode_s": 0.08719766698777676,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.4443342136472865,
+   "encode_mb_s": 796.2775833281858,
+   "decode_mb_s": 1321.1362640717045
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 37113551,
+   "encode_s": 0.10042828880250454,
+   "decode_s": 0.05988270556554198,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 3.103987543525544,
+   "encode_mb_s": 1147.0871541637487,
+   "decode_mb_s": 1923.7607738667202
   },
   {
    "recording": "buzsaki-yutamouse33-96",
@@ -3984,83 +3808,7 @@
   },
   {
    "recording": "dwiel-np07-ap",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 247844252,
-   "encode_s": 1.1241112924180925,
-   "decode_s": 0.46606291737407446,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 2.788848215854528,
-   "encode_mb_s": 614.8857365476238,
-   "decode_mb_s": 1483.0615657954706
-  },
-  {
-   "recording": "dwiel-np07-ap",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 247844252,
-   "encode_s": 0.5637931670062244,
-   "decode_s": 0.44682771107181907,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 2.788848215854528,
-   "encode_mb_s": 1225.981513167876,
-   "decode_mb_s": 1546.904954354773
-  },
-  {
-   "recording": "dwiel-np07-ap",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 247844252,
-   "encode_s": 0.6225098744034767,
-   "decode_s": 0.4438594155944884,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 2.788848215854528,
-   "encode_mb_s": 1110.343832959029,
-   "decode_mb_s": 1557.2498311751099
-  },
-  {
-   "recording": "dwiel-np07-ap",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 341992936,
-   "encode_s": 1.4757649162784219,
-   "decode_s": 1.3430515406653285,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 2.0210943772242125,
-   "encode_mb_s": 468.3672801648283,
-   "decode_mb_s": 514.6489014543622
-  },
-  {
-   "recording": "dwiel-np07-ap",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4079,7 +3827,26 @@
   },
   {
    "recording": "dwiel-np07-ap",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 341992936,
+   "encode_s": 1.4757649162784219,
+   "decode_s": 1.3430515406653285,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 2.0210943772242125,
+   "encode_mb_s": 468.3672801648283,
+   "decode_mb_s": 514.6489014543622
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4098,22 +3865,60 @@
   },
   {
    "recording": "dwiel-np07-ap",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
-   "compressed_bytes": 335078268,
-   "encode_s": 1.5676060006953776,
-   "decode_s": 0.3828217084519565,
+   "compressed_bytes": 247844252,
+   "encode_s": 1.1241112924180925,
+   "decode_s": 0.46606291737407446,
    "chunk_shape": [
     30000,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels AP band",
-   "ratio": 2.0628016377355753,
-   "encode_mb_s": 440.92712052224164,
-   "decode_mb_s": 1805.540241683406
+   "ratio": 2.788848215854528,
+   "encode_mb_s": 614.8857365476238,
+   "decode_mb_s": 1483.0615657954706
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 247844252,
+   "encode_s": 0.5637931670062244,
+   "decode_s": 0.44682771107181907,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 2.788848215854528,
+   "encode_mb_s": 1225.981513167876,
+   "decode_mb_s": 1546.904954354773
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 247844252,
+   "encode_s": 0.6225098744034767,
+   "decode_s": 0.4438594155944884,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 2.788848215854528,
+   "encode_mb_s": 1110.343832959029,
+   "decode_mb_s": 1557.2498311751099
   },
   {
    "recording": "dwiel-np07-ap",
@@ -4364,83 +4169,7 @@
   },
   {
    "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 337501,
-   "encode_s": 0.005279167089611292,
-   "decode_s": 0.0012675831094384193,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 2.962954183839455,
-   "encode_mb_s": 189.42382065683597,
-   "decode_mb_s": 788.9029070788365
-  },
-  {
-   "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 337501,
-   "encode_s": 0.0020765000954270363,
-   "decode_s": 0.001404792070388794,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 2.962954183839455,
-   "encode_mb_s": 481.5795588944329,
-   "decode_mb_s": 711.8491206483229
-  },
-  {
-   "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 337501,
-   "encode_s": 0.0035507921129465103,
-   "decode_s": 0.0012656250037252903,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 2.962954183839455,
-   "encode_mb_s": 281.62730123059276,
-   "decode_mb_s": 790.1234544644431
-  },
-  {
-   "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 318241,
-   "encode_s": 0.002084792125970125,
-   "decode_s": 0.0022522499784827232,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 3.142272680138637,
-   "encode_mb_s": 479.6641293599791,
-   "decode_mb_s": 444.0004482422824
-  },
-  {
-   "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -4459,7 +4188,26 @@
   },
   {
    "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 1,
+   "chunks": 1,
+   "raw_bytes": 1000000,
+   "compressed_bytes": 318241,
+   "encode_s": 0.002084792125970125,
+   "decode_s": 0.0022522499784827232,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Single channels (benchcompress)",
+   "ratio": 3.142272680138637,
+   "encode_mb_s": 479.6641293599791,
+   "decode_mb_s": 444.0004482422824
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "codec": "deltazz-64ch",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -4478,22 +4226,60 @@
   },
   {
    "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
-   "compressed_bytes": 334120,
-   "encode_s": 0.008796290960162878,
-   "decode_s": 0.0012782500125467777,
+   "compressed_bytes": 337501,
+   "encode_s": 0.005279167089611292,
+   "decode_s": 0.0012675831094384193,
    "chunk_shape": [
     500000,
     1
    ],
    "timestamp": 1797623655.0,
    "group": "Single channels (benchcompress)",
-   "ratio": 2.9929366694600743,
-   "encode_mb_s": 113.68427949107806,
-   "decode_mb_s": 782.3195698685001
+   "ratio": 2.962954183839455,
+   "encode_mb_s": 189.42382065683597,
+   "decode_mb_s": 788.9029070788365
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "codec": "deltazz-haar",
+   "segments": 1,
+   "chunks": 1,
+   "raw_bytes": 1000000,
+   "compressed_bytes": 337501,
+   "encode_s": 0.0020765000954270363,
+   "decode_s": 0.001404792070388794,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Single channels (benchcompress)",
+   "ratio": 2.962954183839455,
+   "encode_mb_s": 481.5795588944329,
+   "decode_mb_s": 711.8491206483229
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "codec": "deltazz-sampled",
+   "segments": 1,
+   "chunks": 1,
+   "raw_bytes": 1000000,
+   "compressed_bytes": 337501,
+   "encode_s": 0.0035507921129465103,
+   "decode_s": 0.0012656250037252903,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Single channels (benchcompress)",
+   "ratio": 2.962954183839455,
+   "encode_mb_s": 281.62730123059276,
+   "decode_mb_s": 790.1234544644431
   },
   {
    "recording": "ecephys-000409-ch101",
@@ -4725,83 +4511,7 @@
   },
   {
    "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 298928,
-   "encode_s": 0.003305208869278431,
-   "decode_s": 0.0011296248994767666,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 3.345287159449767,
-   "encode_mb_s": 302.55274009908874,
-   "decode_mb_s": 885.249608487908
-  },
-  {
-   "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 298928,
-   "encode_s": 0.0016273753717541695,
-   "decode_s": 0.0011831670999526978,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 3.345287159449767,
-   "encode_mb_s": 614.4863793299801,
-   "decode_mb_s": 845.1891537889951
-  },
-  {
-   "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 298928,
-   "encode_s": 0.002928083762526512,
-   "decode_s": 0.001094999723136425,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 3.345287159449767,
-   "encode_mb_s": 341.5202846305001,
-   "decode_mb_s": 913.2422400397364
-  },
-  {
-   "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 284863,
-   "encode_s": 0.0019180001690983772,
-   "decode_s": 0.0011921250261366367,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 3.510459413823487,
-   "encode_mb_s": 521.3763878186126,
-   "decode_mb_s": 838.8381906893916
-  },
-  {
-   "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -4820,7 +4530,26 @@
   },
   {
    "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 1,
+   "chunks": 1,
+   "raw_bytes": 1000000,
+   "compressed_bytes": 284863,
+   "encode_s": 0.0019180001690983772,
+   "decode_s": 0.0011921250261366367,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Single channels (benchcompress)",
+   "ratio": 3.510459413823487,
+   "encode_mb_s": 521.3763878186126,
+   "decode_mb_s": 838.8381906893916
+  },
+  {
+   "recording": "ecephys-000876-ch45",
+   "codec": "deltazz-64ch",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -4839,22 +4568,60 @@
   },
   {
    "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
-   "compressed_bytes": 299965,
-   "encode_s": 0.009115582797676325,
-   "decode_s": 0.0011729579418897629,
+   "compressed_bytes": 298928,
+   "encode_s": 0.003305208869278431,
+   "decode_s": 0.0011296248994767666,
    "chunk_shape": [
     500000,
     1
    ],
    "timestamp": 1797623655.0,
    "group": "Single channels (benchcompress)",
-   "ratio": 3.3337222675978864,
-   "encode_mb_s": 109.70225625671597,
-   "decode_mb_s": 852.5454871714251
+   "ratio": 3.345287159449767,
+   "encode_mb_s": 302.55274009908874,
+   "decode_mb_s": 885.249608487908
+  },
+  {
+   "recording": "ecephys-000876-ch45",
+   "codec": "deltazz-haar",
+   "segments": 1,
+   "chunks": 1,
+   "raw_bytes": 1000000,
+   "compressed_bytes": 298928,
+   "encode_s": 0.0016273753717541695,
+   "decode_s": 0.0011831670999526978,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Single channels (benchcompress)",
+   "ratio": 3.345287159449767,
+   "encode_mb_s": 614.4863793299801,
+   "decode_mb_s": 845.1891537889951
+  },
+  {
+   "recording": "ecephys-000876-ch45",
+   "codec": "deltazz-sampled",
+   "segments": 1,
+   "chunks": 1,
+   "raw_bytes": 1000000,
+   "compressed_bytes": 298928,
+   "encode_s": 0.002928083762526512,
+   "decode_s": 0.001094999723136425,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Single channels (benchcompress)",
+   "ratio": 3.345287159449767,
+   "encode_mb_s": 341.5202846305001,
+   "decode_mb_s": 913.2422400397364
   },
   {
    "recording": "ecephys-000876-ch45",
@@ -5086,83 +4853,7 @@
   },
   {
    "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 284493,
-   "encode_s": 0.003827500157058239,
-   "decode_s": 0.0012110830284655094,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 3.515024974252442,
-   "encode_mb_s": 261.26713493555684,
-   "decode_mb_s": 825.7072194852238
-  },
-  {
-   "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 284493,
-   "encode_s": 0.001876874826848507,
-   "decode_s": 0.0012597502209246159,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 3.515024974252442,
-   "encode_mb_s": 532.8005819541612,
-   "decode_mb_s": 793.8081560851264
-  },
-  {
-   "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 284493,
-   "encode_s": 0.0037712091580033302,
-   "decode_s": 0.0012579578906297684,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 3.515024974252442,
-   "encode_mb_s": 265.16694198140175,
-   "decode_mb_s": 794.9391688297073
-  },
-  {
-   "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 1,
-   "chunks": 1,
-   "raw_bytes": 1000000,
-   "compressed_bytes": 265079,
-   "encode_s": 0.0011006672866642475,
-   "decode_s": 0.001277916133403778,
-   "chunk_shape": [
-    500000,
-    1
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Single channels (benchcompress)",
-   "ratio": 3.772460285424345,
-   "encode_mb_s": 908.5397668451325,
-   "decode_mb_s": 782.5239652749841
-  },
-  {
-   "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -5181,7 +4872,26 @@
   },
   {
    "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 1,
+   "chunks": 1,
+   "raw_bytes": 1000000,
+   "compressed_bytes": 265079,
+   "encode_s": 0.0011006672866642475,
+   "decode_s": 0.001277916133403778,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Single channels (benchcompress)",
+   "ratio": 3.772460285424345,
+   "encode_mb_s": 908.5397668451325,
+   "decode_mb_s": 782.5239652749841
+  },
+  {
+   "recording": "ecephys-001290-ch0",
+   "codec": "deltazz-64ch",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -5200,22 +4910,60 @@
   },
   {
    "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
-   "compressed_bytes": 281283,
-   "encode_s": 0.009096165653318167,
-   "decode_s": 0.0012750839814543724,
+   "compressed_bytes": 284493,
+   "encode_s": 0.003827500157058239,
+   "decode_s": 0.0012110830284655094,
    "chunk_shape": [
     500000,
     1
    ],
    "timestamp": 1797623655.0,
    "group": "Single channels (benchcompress)",
-   "ratio": 3.555138419314356,
-   "encode_mb_s": 109.93643235105472,
-   "decode_mb_s": 784.2620678673971
+   "ratio": 3.515024974252442,
+   "encode_mb_s": 261.26713493555684,
+   "decode_mb_s": 825.7072194852238
+  },
+  {
+   "recording": "ecephys-001290-ch0",
+   "codec": "deltazz-haar",
+   "segments": 1,
+   "chunks": 1,
+   "raw_bytes": 1000000,
+   "compressed_bytes": 284493,
+   "encode_s": 0.001876874826848507,
+   "decode_s": 0.0012597502209246159,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Single channels (benchcompress)",
+   "ratio": 3.515024974252442,
+   "encode_mb_s": 532.8005819541612,
+   "decode_mb_s": 793.8081560851264
+  },
+  {
+   "recording": "ecephys-001290-ch0",
+   "codec": "deltazz-sampled",
+   "segments": 1,
+   "chunks": 1,
+   "raw_bytes": 1000000,
+   "compressed_bytes": 284493,
+   "encode_s": 0.0037712091580033302,
+   "decode_s": 0.0012579578906297684,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Single channels (benchcompress)",
+   "ratio": 3.515024974252442,
+   "encode_mb_s": 265.16694198140175,
+   "decode_mb_s": 794.9391688297073
   },
   {
    "recording": "ecephys-001290-ch0",
@@ -5447,83 +5195,7 @@
   },
   {
    "recording": "frank-despereaux-128",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 27,
-   "raw_bytes": 208569600,
-   "compressed_bytes": 72634977,
-   "encode_s": 0.47643920918926597,
-   "decode_s": 0.18889150256291032,
-   "chunk_shape": [
-    30175,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.871476093397813,
-   "encode_mb_s": 437.7674968332539,
-   "decode_mb_s": 1104.176721398761
-  },
-  {
-   "recording": "frank-despereaux-128",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 27,
-   "raw_bytes": 208569600,
-   "compressed_bytes": 72634977,
-   "encode_s": 0.24464041460305452,
-   "decode_s": 0.187824088614434,
-   "chunk_shape": [
-    30175,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.871476093397813,
-   "encode_mb_s": 852.5557820788448,
-   "decode_mb_s": 1110.4518144536426
-  },
-  {
-   "recording": "frank-despereaux-128",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 27,
-   "raw_bytes": 208569600,
-   "compressed_bytes": 72634977,
-   "encode_s": 0.22745154285803437,
-   "decode_s": 0.16317770583555102,
-   "chunk_shape": [
-    30175,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.871476093397813,
-   "encode_mb_s": 916.9847668616621,
-   "decode_mb_s": 1278.1746068313678
-  },
-  {
-   "recording": "frank-despereaux-128",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 27,
-   "raw_bytes": 208569600,
-   "compressed_bytes": 80659932,
-   "encode_s": 0.44557587103918195,
-   "decode_s": 0.4373770016245544,
-   "chunk_shape": [
-    30175,
-    128
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.5857894350815966,
-   "encode_mb_s": 468.089978735988,
-   "decode_mb_s": 476.8645795853636
-  },
-  {
-   "recording": "frank-despereaux-128",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 208569600,
@@ -5542,7 +5214,26 @@
   },
   {
    "recording": "frank-despereaux-128",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 27,
+   "raw_bytes": 208569600,
+   "compressed_bytes": 80659932,
+   "encode_s": 0.44557587103918195,
+   "decode_s": 0.4373770016245544,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.5857894350815966,
+   "encode_mb_s": 468.089978735988,
+   "decode_mb_s": 476.8645795853636
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 208569600,
@@ -5561,22 +5252,60 @@
   },
   {
    "recording": "frank-despereaux-128",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 208569600,
-   "compressed_bytes": 82280892,
-   "encode_s": 0.34861366590484977,
-   "decode_s": 0.1811539214104414,
+   "compressed_bytes": 72634977,
+   "encode_s": 0.47643920918926597,
+   "decode_s": 0.18889150256291032,
    "chunk_shape": [
     30175,
     128
    ],
    "timestamp": 1797623655.0,
    "group": "Not as acquired",
-   "ratio": 2.5348485526870563,
-   "encode_mb_s": 598.2829142932302,
-   "decode_mb_s": 1151.3391395345109
+   "ratio": 2.871476093397813,
+   "encode_mb_s": 437.7674968332539,
+   "decode_mb_s": 1104.176721398761
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 27,
+   "raw_bytes": 208569600,
+   "compressed_bytes": 72634977,
+   "encode_s": 0.24464041460305452,
+   "decode_s": 0.187824088614434,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.871476093397813,
+   "encode_mb_s": 852.5557820788448,
+   "decode_mb_s": 1110.4518144536426
+  },
+  {
+   "recording": "frank-despereaux-128",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 27,
+   "raw_bytes": 208569600,
+   "compressed_bytes": 72634977,
+   "encode_s": 0.22745154285803437,
+   "decode_s": 0.16317770583555102,
+   "chunk_shape": [
+    30175,
+    128
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.871476093397813,
+   "encode_mb_s": 916.9847668616621,
+   "decode_mb_s": 1278.1746068313678
   },
   {
    "recording": "frank-despereaux-128",
@@ -5808,83 +5537,7 @@
   },
   {
    "recording": "frank-pippin-256",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 27,
-   "raw_bytes": 417139200,
-   "compressed_bytes": 141248730,
-   "encode_s": 0.8495737463235855,
-   "decode_s": 0.3229645802639425,
-   "chunk_shape": [
-    30175,
-    256
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.953224428991326,
-   "encode_mb_s": 490.9982232915188,
-   "decode_mb_s": 1291.5942660309481
-  },
-  {
-   "recording": "frank-pippin-256",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 27,
-   "raw_bytes": 417139200,
-   "compressed_bytes": 141248730,
-   "encode_s": 0.45004583010450006,
-   "decode_s": 0.33363129384815693,
-   "chunk_shape": [
-    30175,
-    256
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.953224428991326,
-   "encode_mb_s": 926.8816020429316,
-   "decode_mb_s": 1250.2999799228946
-  },
-  {
-   "recording": "frank-pippin-256",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 27,
-   "raw_bytes": 417139200,
-   "compressed_bytes": 141248730,
-   "encode_s": 0.42843712447211146,
-   "decode_s": 0.2907950421795249,
-   "chunk_shape": [
-    30175,
-    256
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.953224428991326,
-   "encode_mb_s": 973.62991247308,
-   "decode_mb_s": 1434.4783765002271
-  },
-  {
-   "recording": "frank-pippin-256",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 27,
-   "raw_bytes": 417139200,
-   "compressed_bytes": 145813677,
-   "encode_s": 1.2742042047902942,
-   "decode_s": 0.8655828726477921,
-   "chunk_shape": [
-    30175,
-    256
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.8607686780986943,
-   "encode_mb_s": 327.37233045675896,
-   "decode_mb_s": 481.91711409906213
-  },
-  {
-   "recording": "frank-pippin-256",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 417139200,
@@ -5903,7 +5556,26 @@
   },
   {
    "recording": "frank-pippin-256",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 27,
+   "raw_bytes": 417139200,
+   "compressed_bytes": 145813677,
+   "encode_s": 1.2742042047902942,
+   "decode_s": 0.8655828726477921,
+   "chunk_shape": [
+    30175,
+    256
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.8607686780986943,
+   "encode_mb_s": 327.37233045675896,
+   "decode_mb_s": 481.91711409906213
+  },
+  {
+   "recording": "frank-pippin-256",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 417139200,
@@ -5922,22 +5594,60 @@
   },
   {
    "recording": "frank-pippin-256",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 417139200,
-   "compressed_bytes": 147155913,
-   "encode_s": 0.6572142960503697,
-   "decode_s": 0.2981820795685053,
+   "compressed_bytes": 141248730,
+   "encode_s": 0.8495737463235855,
+   "decode_s": 0.3229645802639425,
    "chunk_shape": [
     30175,
     256
    ],
    "timestamp": 1797623655.0,
    "group": "Not as acquired",
-   "ratio": 2.8346750836984715,
-   "encode_mb_s": 634.7080434903228,
-   "decode_mb_s": 1398.9412127101525
+   "ratio": 2.953224428991326,
+   "encode_mb_s": 490.9982232915188,
+   "decode_mb_s": 1291.5942660309481
+  },
+  {
+   "recording": "frank-pippin-256",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 27,
+   "raw_bytes": 417139200,
+   "compressed_bytes": 141248730,
+   "encode_s": 0.45004583010450006,
+   "decode_s": 0.33363129384815693,
+   "chunk_shape": [
+    30175,
+    256
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.953224428991326,
+   "encode_mb_s": 926.8816020429316,
+   "decode_mb_s": 1250.2999799228946
+  },
+  {
+   "recording": "frank-pippin-256",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 27,
+   "raw_bytes": 417139200,
+   "compressed_bytes": 141248730,
+   "encode_s": 0.42843712447211146,
+   "decode_s": 0.2907950421795249,
+   "chunk_shape": [
+    30175,
+    256
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.953224428991326,
+   "encode_mb_s": 973.62991247308,
+   "decode_mb_s": 1434.4783765002271
   },
   {
    "recording": "frank-pippin-256",
@@ -6169,83 +5879,7 @@
   },
   {
    "recording": "frank-wilbur-512",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 920340480,
-   "compressed_bytes": 303226619,
-   "encode_s": 1.5148806222714484,
-   "decode_s": 0.6739823729731143,
-   "chunk_shape": [
-    29959,
-    512
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 3.0351572795131156,
-   "encode_mb_s": 607.5333372606083,
-   "decode_mb_s": 1365.5260388192871
-  },
-  {
-   "recording": "frank-wilbur-512",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 920340480,
-   "compressed_bytes": 303226619,
-   "encode_s": 0.7913060798309743,
-   "decode_s": 0.6815526252612472,
-   "chunk_shape": [
-    29959,
-    512
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 3.0351572795131156,
-   "encode_mb_s": 1163.0650938466033,
-   "decode_mb_s": 1350.358645669104
-  },
-  {
-   "recording": "frank-wilbur-512",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 920340480,
-   "compressed_bytes": 303226619,
-   "encode_s": 0.8701158361509442,
-   "decode_s": 0.6525699570775032,
-   "chunk_shape": [
-    29959,
-    512
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 3.0351572795131156,
-   "encode_mb_s": 1057.721790320735,
-   "decode_mb_s": 1410.332287011329
-  },
-  {
-   "recording": "frank-wilbur-512",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 920340480,
-   "compressed_bytes": 310455659,
-   "encode_s": 2.6272786292247474,
-   "decode_s": 1.9780474556609988,
-   "chunk_shape": [
-    29959,
-    512
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 2.9644828603365867,
-   "encode_mb_s": 350.3018179200782,
-   "decode_mb_s": 465.27724972728333
-  },
-  {
-   "recording": "frank-wilbur-512",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 920340480,
@@ -6264,7 +5898,26 @@
   },
   {
    "recording": "frank-wilbur-512",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 920340480,
+   "compressed_bytes": 310455659,
+   "encode_s": 2.6272786292247474,
+   "decode_s": 1.9780474556609988,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 2.9644828603365867,
+   "encode_mb_s": 350.3018179200782,
+   "decode_mb_s": 465.27724972728333
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 920340480,
@@ -6283,22 +5936,60 @@
   },
   {
    "recording": "frank-wilbur-512",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 920340480,
-   "compressed_bytes": 317829138,
-   "encode_s": 3.084349626675248,
-   "decode_s": 0.6441047862172127,
+   "compressed_bytes": 303226619,
+   "encode_s": 1.5148806222714484,
+   "decode_s": 0.6739823729731143,
    "chunk_shape": [
     29959,
     512
    ],
    "timestamp": 1797623655.0,
    "group": "Not as acquired",
-   "ratio": 2.8957083223754014,
-   "encode_mb_s": 298.39045224975814,
-   "decode_mb_s": 1428.8676310031824
+   "ratio": 3.0351572795131156,
+   "encode_mb_s": 607.5333372606083,
+   "decode_mb_s": 1365.5260388192871
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 920340480,
+   "compressed_bytes": 303226619,
+   "encode_s": 0.7913060798309743,
+   "decode_s": 0.6815526252612472,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 3.0351572795131156,
+   "encode_mb_s": 1163.0650938466033,
+   "decode_mb_s": 1350.358645669104
+  },
+  {
+   "recording": "frank-wilbur-512",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 920340480,
+   "compressed_bytes": 303226619,
+   "encode_s": 0.8701158361509442,
+   "decode_s": 0.6525699570775032,
+   "chunk_shape": [
+    29959,
+    512
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 3.0351572795131156,
+   "encode_mb_s": 1057.721790320735,
+   "decode_mb_s": 1410.332287011329
   },
   {
    "recording": "frank-wilbur-512",
@@ -6530,83 +6221,7 @@
   },
   {
    "recording": "froemke-v118-16",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 28800000,
-   "compressed_bytes": 13137089,
-   "encode_s": 0.09483804507181048,
-   "decode_s": 0.025626625400036573,
-   "chunk_shape": [
-    30000,
-    16
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.1922664906966833,
-   "encode_mb_s": 303.6755974692742,
-   "decode_mb_s": 1123.8311541385742
-  },
-  {
-   "recording": "froemke-v118-16",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 28800000,
-   "compressed_bytes": 13137089,
-   "encode_s": 0.05055262288078666,
-   "decode_s": 0.027050666976720095,
-   "chunk_shape": [
-    30000,
-    16
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.1922664906966833,
-   "encode_mb_s": 569.7033775659128,
-   "decode_mb_s": 1064.6687575129067
-  },
-  {
-   "recording": "froemke-v118-16",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 28800000,
-   "compressed_bytes": 13137089,
-   "encode_s": 0.05029587261378765,
-   "decode_s": 0.02549566701054573,
-   "chunk_shape": [
-    30000,
-    16
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.1922664906966833,
-   "encode_mb_s": 572.6115981951376,
-   "decode_mb_s": 1129.6037082727628
-  },
-  {
-   "recording": "froemke-v118-16",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 28800000,
-   "compressed_bytes": 13225474,
-   "encode_s": 0.06303466949611902,
-   "decode_s": 0.05783683434128761,
-   "chunk_shape": [
-    30000,
-    16
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.1776157134330307,
-   "encode_mb_s": 456.8914254682209,
-   "decode_mb_s": 497.95256479728744
-  },
-  {
-   "recording": "froemke-v118-16",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 28800000,
@@ -6625,7 +6240,26 @@
   },
   {
    "recording": "froemke-v118-16",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 28800000,
+   "compressed_bytes": 13225474,
+   "encode_s": 0.06303466949611902,
+   "decode_s": 0.05783683434128761,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.1776157134330307,
+   "encode_mb_s": 456.8914254682209,
+   "decode_mb_s": 497.95256479728744
+  },
+  {
+   "recording": "froemke-v118-16",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 28800000,
@@ -6644,22 +6278,60 @@
   },
   {
    "recording": "froemke-v118-16",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 28800000,
-   "compressed_bytes": 13401578,
-   "encode_s": 0.1227551675401628,
-   "decode_s": 0.022981378249824047,
+   "compressed_bytes": 13137089,
+   "encode_s": 0.09483804507181048,
+   "decode_s": 0.025626625400036573,
    "chunk_shape": [
     30000,
     16
    ],
    "timestamp": 1797623655.0,
    "group": "Wideband, other probes",
-   "ratio": 2.149000662459301,
-   "encode_mb_s": 234.61334114979127,
-   "decode_mb_s": 1253.188546262255
+   "ratio": 2.1922664906966833,
+   "encode_mb_s": 303.6755974692742,
+   "decode_mb_s": 1123.8311541385742
+  },
+  {
+   "recording": "froemke-v118-16",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 28800000,
+   "compressed_bytes": 13137089,
+   "encode_s": 0.05055262288078666,
+   "decode_s": 0.027050666976720095,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.1922664906966833,
+   "encode_mb_s": 569.7033775659128,
+   "decode_mb_s": 1064.6687575129067
+  },
+  {
+   "recording": "froemke-v118-16",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 28800000,
+   "compressed_bytes": 13137089,
+   "encode_s": 0.05029587261378765,
+   "decode_s": 0.02549566701054573,
+   "chunk_shape": [
+    30000,
+    16
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.1922664906966833,
+   "encode_mb_s": 572.6115981951376,
+   "decode_mb_s": 1129.6037082727628
   },
   {
    "recording": "froemke-v118-16",
@@ -6891,83 +6563,7 @@
   },
   {
    "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 195319183,
-   "encode_s": 1.0228871260769665,
-   "decode_s": 0.349458746612072,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.538822912237965,
-   "encode_mb_s": 675.7343820045215,
-   "decode_mb_s": 1977.9158676125196
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 195337566,
-   "encode_s": 0.5350373741239309,
-   "decode_s": 0.35371291544288397,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.5384898775691718,
-   "encode_mb_s": 1291.8723689756616,
-   "decode_mb_s": 1954.1271178479542
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 195337566,
-   "encode_s": 0.5702332085929811,
-   "decode_s": 0.29999728919938207,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.5384898775691718,
-   "encode_mb_s": 1212.1356483349994,
-   "decode_mb_s": 2304.0208191368674
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 196788264,
-   "encode_s": 1.3074162076227367,
-   "decode_s": 1.2502904618158937,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.512404581200025,
-   "encode_mb_s": 528.6763281425146,
-   "decode_mb_s": 552.8315388378767
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6986,7 +6582,26 @@
   },
   {
    "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 196788264,
+   "encode_s": 1.3074162076227367,
+   "decode_s": 1.2502904618158937,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.512404581200025,
+   "encode_mb_s": 528.6763281425146,
+   "decode_mb_s": 552.8315388378767
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7005,22 +6620,60 @@
   },
   {
    "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
-   "compressed_bytes": 202972820,
-   "encode_s": 6.02091733366251,
-   "decode_s": 0.4027940430678427,
+   "compressed_bytes": 195319183,
+   "encode_s": 1.0228871260769665,
+   "decode_s": 0.349458746612072,
    "chunk_shape": [
     30000,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels AP band",
-   "ratio": 3.4053820605143095,
-   "encode_mb_s": 114.7997824410495,
-   "decode_mb_s": 1716.0134612109468
+   "ratio": 3.538822912237965,
+   "encode_mb_s": 675.7343820045215,
+   "decode_mb_s": 1977.9158676125196
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 195337566,
+   "encode_s": 0.5350373741239309,
+   "decode_s": 0.35371291544288397,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.5384898775691718,
+   "encode_mb_s": 1291.8723689756616,
+   "decode_mb_s": 1954.1271178479542
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 195337566,
+   "encode_s": 0.5702332085929811,
+   "decode_s": 0.29999728919938207,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.5384898775691718,
+   "encode_mb_s": 1212.1356483349994,
+   "decode_mb_s": 2304.0208191368674
   },
   {
    "recording": "ibl-cshl047-ap",
@@ -7271,83 +6924,7 @@
   },
   {
    "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 27838970,
-   "encode_s": 0.3118609134107828,
-   "decode_s": 0.10340503882616758,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 4.138084131704585,
-   "encode_mb_s": 369.3954421542359,
-   "decode_mb_s": 1114.0656326589724
-  },
-  {
-   "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 27838970,
-   "encode_s": 0.16613137675449252,
-   "decode_s": 0.1049082106910646,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 4.138084131704585,
-   "encode_mb_s": 693.4271072119118,
-   "decode_mb_s": 1098.1028009260672
-  },
-  {
-   "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 27838970,
-   "encode_s": 0.15963254077360034,
-   "decode_s": 0.09244620520621538,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 4.138084131704585,
-   "encode_mb_s": 721.6573728747636,
-   "decode_mb_s": 1246.1301114851474
-  },
-  {
-   "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 35382675,
-   "encode_s": 0.2896942449733615,
-   "decode_s": 0.2583487476222217,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 3.255830713760336,
-   "encode_mb_s": 397.66064393372085,
-   "decode_mb_s": 445.9088772841844
-  },
-  {
-   "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -7366,7 +6943,26 @@
   },
   {
    "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 35382675,
+   "encode_s": 0.2896942449733615,
+   "decode_s": 0.2583487476222217,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 3.255830713760336,
+   "encode_mb_s": 397.66064393372085,
+   "decode_mb_s": 445.9088772841844
+  },
+  {
+   "recording": "ibl-cshl047-lf",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -7385,22 +6981,60 @@
   },
   {
    "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
-   "compressed_bytes": 32855226,
-   "encode_s": 1.36447763023898,
-   "decode_s": 0.1365511273033917,
+   "compressed_bytes": 27838970,
+   "encode_s": 0.3118609134107828,
+   "decode_s": 0.10340503882616758,
    "chunk_shape": [
     2500,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels LF band",
-   "ratio": 3.506291510519514,
-   "encode_mb_s": 84.42791398479974,
-   "decode_mb_s": 843.6400509828572
+   "ratio": 4.138084131704585,
+   "encode_mb_s": 369.3954421542359,
+   "decode_mb_s": 1114.0656326589724
+  },
+  {
+   "recording": "ibl-cshl047-lf",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 27838970,
+   "encode_s": 0.16613137675449252,
+   "decode_s": 0.1049082106910646,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 4.138084131704585,
+   "encode_mb_s": 693.4271072119118,
+   "decode_mb_s": 1098.1028009260672
+  },
+  {
+   "recording": "ibl-cshl047-lf",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 27838970,
+   "encode_s": 0.15963254077360034,
+   "decode_s": 0.09244620520621538,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 4.138084131704585,
+   "encode_mb_s": 721.6573728747636,
+   "decode_mb_s": 1246.1301114851474
   },
   {
    "recording": "ibl-cshl047-lf",
@@ -7651,83 +7285,7 @@
   },
   {
    "recording": "ibl-zad025-ap",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 201001992,
-   "encode_s": 1.0453180819749832,
-   "decode_s": 0.37877550115808845,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.4387718903800715,
-   "encode_mb_s": 661.2341371671996,
-   "decode_mb_s": 1824.8276297877985
-  },
-  {
-   "recording": "ibl-zad025-ap",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 201001992,
-   "encode_s": 0.5365551663562655,
-   "decode_s": 0.381805956363678,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.4387718903800715,
-   "encode_mb_s": 1288.217956587622,
-   "decode_mb_s": 1810.3436797660063
-  },
-  {
-   "recording": "ibl-zad025-ap",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 201001992,
-   "encode_s": 0.5680369585752487,
-   "decode_s": 0.34566299989819527,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.4387718903800715,
-   "encode_mb_s": 1216.8222323661282,
-   "decode_mb_s": 1999.6354837039903
-  },
-  {
-   "recording": "ibl-zad025-ap",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 201061493,
-   "encode_s": 1.311094416771084,
-   "decode_s": 1.1902642897330225,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.4377542396942213,
-   "encode_mb_s": 527.1931534132091,
-   "decode_mb_s": 580.71136466258
-  },
-  {
-   "recording": "ibl-zad025-ap",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7746,7 +7304,26 @@
   },
   {
    "recording": "ibl-zad025-ap",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 201061493,
+   "encode_s": 1.311094416771084,
+   "decode_s": 1.1902642897330225,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.4377542396942213,
+   "encode_mb_s": 527.1931534132091,
+   "decode_mb_s": 580.71136466258
+  },
+  {
+   "recording": "ibl-zad025-ap",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7765,22 +7342,60 @@
   },
   {
    "recording": "ibl-zad025-ap",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
-   "compressed_bytes": 208287475,
-   "encode_s": 5.653215916827321,
-   "decode_s": 0.4467631666921079,
+   "compressed_bytes": 201001992,
+   "encode_s": 1.0453180819749832,
+   "decode_s": 0.37877550115808845,
    "chunk_shape": [
     30000,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels AP band",
-   "ratio": 3.3184904661214025,
-   "encode_mb_s": 122.26669035275641,
-   "decode_mb_s": 1547.1284374621434
+   "ratio": 3.4387718903800715,
+   "encode_mb_s": 661.2341371671996,
+   "decode_mb_s": 1824.8276297877985
+  },
+  {
+   "recording": "ibl-zad025-ap",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 201001992,
+   "encode_s": 0.5365551663562655,
+   "decode_s": 0.381805956363678,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.4387718903800715,
+   "encode_mb_s": 1288.217956587622,
+   "decode_mb_s": 1810.3436797660063
+  },
+  {
+   "recording": "ibl-zad025-ap",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 201001992,
+   "encode_s": 0.5680369585752487,
+   "decode_s": 0.34566299989819527,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.4387718903800715,
+   "encode_mb_s": 1216.8222323661282,
+   "decode_mb_s": 1999.6354837039903
   },
   {
    "recording": "ibl-zad025-ap",
@@ -8031,83 +7646,7 @@
   },
   {
    "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 178523461,
-   "encode_s": 1.0454401229508221,
-   "decode_s": 0.3062820015475154,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.8717600259833636,
-   "encode_mb_s": 661.1569470368551,
-   "decode_mb_s": 2256.743773736799
-  },
-  {
-   "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 185219868,
-   "encode_s": 0.5292936190962791,
-   "decode_s": 0.3393301232717931,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.7317810851695454,
-   "encode_mb_s": 1305.8914278622162,
-   "decode_mb_s": 2036.9544363922262
-  },
-  {
-   "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 178523461,
-   "encode_s": 0.5023836647160351,
-   "decode_s": 0.26401091972365975,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.8717600259833636,
-   "encode_mb_s": 1375.8409131210317,
-   "decode_mb_s": 2618.073527880889
-  },
-  {
-   "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 173832711,
-   "encode_s": 1.3886727471835911,
-   "decode_s": 1.1859863325953484,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.9762366704388565,
-   "encode_mb_s": 497.74145953526016,
-   "decode_mb_s": 582.8060416914041
-  },
-  {
-   "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8126,7 +7665,26 @@
   },
   {
    "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 173832711,
+   "encode_s": 1.3886727471835911,
+   "decode_s": 1.1859863325953484,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.9762366704388565,
+   "encode_mb_s": 497.74145953526016,
+   "decode_mb_s": 582.8060416914041
+  },
+  {
+   "recording": "jazayeri-perle-ap",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8145,22 +7703,60 @@
   },
   {
    "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
-   "compressed_bytes": 190936166,
-   "encode_s": 7.225545078050345,
-   "decode_s": 0.49183266842737794,
+   "compressed_bytes": 178523461,
+   "encode_s": 1.0454401229508221,
+   "decode_s": 0.3062820015475154,
    "chunk_shape": [
     30000,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels AP band",
-   "ratio": 3.620058025046968,
-   "encode_mb_s": 95.66060311487325,
-   "decode_mb_s": 1405.3560171391093
+   "ratio": 3.8717600259833636,
+   "encode_mb_s": 661.1569470368551,
+   "decode_mb_s": 2256.743773736799
+  },
+  {
+   "recording": "jazayeri-perle-ap",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 185219868,
+   "encode_s": 0.5292936190962791,
+   "decode_s": 0.3393301232717931,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.7317810851695454,
+   "encode_mb_s": 1305.8914278622162,
+   "decode_mb_s": 2036.9544363922262
+  },
+  {
+   "recording": "jazayeri-perle-ap",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 178523461,
+   "encode_s": 0.5023836647160351,
+   "decode_s": 0.26401091972365975,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.8717600259833636,
+   "encode_mb_s": 1375.8409131210317,
+   "decode_mb_s": 2618.073527880889
   },
   {
    "recording": "jazayeri-perle-ap",
@@ -8411,83 +8007,7 @@
   },
   {
    "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 22435446,
-   "encode_s": 0.5269894166849554,
-   "decode_s": 0.12188800284639001,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 5.134731888102425,
-   "encode_mb_s": 218.60021539838402,
-   "decode_mb_s": 945.1299332977127
-  },
-  {
-   "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 22961305,
-   "encode_s": 0.2614860902540386,
-   "decode_s": 0.12331107445061207,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 5.017136438891431,
-   "encode_mb_s": 440.55880711697154,
-   "decode_mb_s": 934.222660156443
-  },
-  {
-   "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 22435446,
-   "encode_s": 0.24522778624668717,
-   "decode_s": 0.10097811743617058,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 5.134731888102425,
-   "encode_mb_s": 469.7673202665314,
-   "decode_mb_s": 1140.8412329811877
-  },
-  {
-   "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 23278307,
-   "encode_s": 0.40525404131039977,
-   "decode_s": 0.280714709777385,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 4.948813502631442,
-   "encode_mb_s": 284.26613495943855,
-   "decode_mb_s": 410.3810594441488
-  },
-  {
-   "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -8506,7 +8026,26 @@
   },
   {
    "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 23278307,
+   "encode_s": 0.40525404131039977,
+   "decode_s": 0.280714709777385,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 4.948813502631442,
+   "encode_mb_s": 284.26613495943855,
+   "decode_mb_s": 410.3810594441488
+  },
+  {
+   "recording": "jazayeri-perle-lf",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -8525,22 +8064,60 @@
   },
   {
    "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
-   "compressed_bytes": 23067584,
-   "encode_s": 2.665420580189675,
-   "decode_s": 0.1360644120723009,
+   "compressed_bytes": 22435446,
+   "encode_s": 0.5269894166849554,
+   "decode_s": 0.12188800284639001,
    "chunk_shape": [
     2500,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels LF band",
-   "ratio": 4.994021047024257,
-   "encode_mb_s": 43.22019603818104,
-   "decode_mb_s": 846.6578309895307
+   "ratio": 5.134731888102425,
+   "encode_mb_s": 218.60021539838402,
+   "decode_mb_s": 945.1299332977127
+  },
+  {
+   "recording": "jazayeri-perle-lf",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 22961305,
+   "encode_s": 0.2614860902540386,
+   "decode_s": 0.12331107445061207,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 5.017136438891431,
+   "encode_mb_s": 440.55880711697154,
+   "decode_mb_s": 934.222660156443
+  },
+  {
+   "recording": "jazayeri-perle-lf",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 22435446,
+   "encode_s": 0.24522778624668717,
+   "decode_s": 0.10097811743617058,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 5.134731888102425,
+   "encode_mb_s": 469.7673202665314,
+   "decode_mb_s": 1140.8412329811877
   },
   {
    "recording": "jazayeri-perle-lf",
@@ -8791,83 +8368,7 @@
   },
   {
    "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 36425419,
-   "encode_s": 0.215806495398283,
-   "decode_s": 0.06130016455426812,
-   "chunk_shape": [
-    30000,
-    64
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 3.162626626202982,
-   "encode_mb_s": 533.8115508867883,
-   "decode_mb_s": 1879.2771738486144
-  },
-  {
-   "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 37135977,
-   "encode_s": 0.10231020860373974,
-   "decode_s": 0.06808645837008953,
-   "chunk_shape": [
-    30000,
-    64
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 3.1021130802617636,
-   "encode_mb_s": 1125.987343513139,
-   "decode_mb_s": 1691.9664020974765
-  },
-  {
-   "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 36425419,
-   "encode_s": 0.091024833265692,
-   "decode_s": 0.059869499411433935,
-   "chunk_shape": [
-    30000,
-    64
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 3.162626626202982,
-   "encode_mb_s": 1265.5886956007182,
-   "decode_mb_s": 1924.1851215144618
-  },
-  {
-   "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 36242266,
-   "encode_s": 0.22319846088066697,
-   "decode_s": 0.21546591818332672,
-   "chunk_shape": [
-    30000,
-    64
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Not as acquired",
-   "ratio": 3.178609196235136,
-   "encode_mb_s": 516.1325913514773,
-   "decode_mb_s": 534.6553226203663
-  },
-  {
-   "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -8886,7 +8387,26 @@
   },
   {
    "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 36242266,
+   "encode_s": 0.22319846088066697,
+   "decode_s": 0.21546591818332672,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 3.178609196235136,
+   "encode_mb_s": 516.1325913514773,
+   "decode_mb_s": 534.6553226203663
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -8905,22 +8425,60 @@
   },
   {
    "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
-   "compressed_bytes": 37751674,
-   "encode_s": 0.9002246675081551,
-   "decode_s": 0.08341512642800808,
+   "compressed_bytes": 36425419,
+   "encode_s": 0.215806495398283,
+   "decode_s": 0.06130016455426812,
    "chunk_shape": [
     30000,
     64
    ],
    "timestamp": 1797623655.0,
    "group": "Not as acquired",
-   "ratio": 3.051520311390695,
-   "encode_mb_s": 127.968055262112,
-   "decode_mb_s": 1381.0444811760137
+   "ratio": 3.162626626202982,
+   "encode_mb_s": 533.8115508867883,
+   "decode_mb_s": 1879.2771738486144
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 37135977,
+   "encode_s": 0.10231020860373974,
+   "decode_s": 0.06808645837008953,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 3.1021130802617636,
+   "encode_mb_s": 1125.987343513139,
+   "decode_mb_s": 1691.9664020974765
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 36425419,
+   "encode_s": 0.091024833265692,
+   "decode_s": 0.059869499411433935,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Not as acquired",
+   "ratio": 3.162626626202982,
+   "encode_mb_s": 1265.5886956007182,
+   "decode_mb_s": 1924.1851215144618
   },
   {
    "recording": "jazayeri-perle-vprobe",
@@ -9152,83 +8710,7 @@
   },
   {
    "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 211603632,
-   "encode_s": 1.1013341657817364,
-   "decode_s": 0.35960795544087887,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.266484575274209,
-   "encode_mb_s": 627.6024311925166,
-   "decode_mb_s": 1922.0931838190002
-  },
-  {
-   "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 211603632,
-   "encode_s": 0.5502112908288836,
-   "decode_s": 0.3585215415805578,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.266484575274209,
-   "encode_mb_s": 1256.2446673144773,
-   "decode_mb_s": 1927.917627913834
-  },
-  {
-   "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 211603632,
-   "encode_s": 0.5813740845769644,
-   "decode_s": 0.3248955449089408,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.266484575274209,
-   "encode_mb_s": 1188.9074837296027,
-   "decode_mb_s": 2127.4529947578203
-  },
-  {
-   "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 225152925,
-   "encode_s": 1.3635216262191534,
-   "decode_s": 1.2269332888536155,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.069913482136641,
-   "encode_mb_s": 506.9226528636709,
-   "decode_mb_s": 563.355812642285
-  },
-  {
-   "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -9247,7 +8729,26 @@
   },
   {
    "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 225152925,
+   "encode_s": 1.3635216262191534,
+   "decode_s": 1.2269332888536155,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.069913482136641,
+   "encode_mb_s": 506.9226528636709,
+   "decode_mb_s": 563.355812642285
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -9266,22 +8767,60 @@
   },
   {
    "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
-   "compressed_bytes": 225604544,
-   "encode_s": 2.7595152482390404,
-   "decode_s": 0.3432714999653399,
+   "compressed_bytes": 211603632,
+   "encode_s": 1.1013341657817364,
+   "decode_s": 0.35960795544087887,
    "chunk_shape": [
     30000,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels AP band",
-   "ratio": 3.0637680772954643,
-   "encode_mb_s": 250.47877537226256,
-   "decode_mb_s": 2013.5665211641235
+   "ratio": 3.266484575274209,
+   "encode_mb_s": 627.6024311925166,
+   "decode_mb_s": 1922.0931838190002
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 211603632,
+   "encode_s": 0.5502112908288836,
+   "decode_s": 0.3585215415805578,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.266484575274209,
+   "encode_mb_s": 1256.2446673144773,
+   "decode_mb_s": 1927.917627913834
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 211603632,
+   "encode_s": 0.5813740845769644,
+   "decode_s": 0.3248955449089408,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.266484575274209,
+   "encode_mb_s": 1188.9074837296027,
+   "decode_mb_s": 2127.4529947578203
   },
   {
    "recording": "keyes-ceanpx01-ap",
@@ -9532,83 +9071,7 @@
   },
   {
    "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 25032302,
-   "encode_s": 0.42894295835867524,
-   "decode_s": 0.12488845828920603,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 4.6020537783540645,
-   "encode_mb_s": 268.5671783511867,
-   "decode_mb_s": 922.4231092134205
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 25032302,
-   "encode_s": 0.2330246246419847,
-   "decode_s": 0.12724608276039362,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 4.6020537783540645,
-   "encode_mb_s": 494.36835346046126,
-   "decode_mb_s": 905.3323882427361
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 25032302,
-   "encode_s": 0.1956045380793512,
-   "decode_s": 0.09975241823121905,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 4.6020537783540645,
-   "encode_mb_s": 588.9433912482473,
-   "decode_mb_s": 1154.8592208859995
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 30335119,
-   "encode_s": 0.29844250064343214,
-   "decode_s": 0.2635968760587275,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 3.797578641441954,
-   "encode_mb_s": 386.0040032891851,
-   "decode_mb_s": 437.03097594500423
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -9627,7 +9090,26 @@
   },
   {
    "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 30335119,
+   "encode_s": 0.29844250064343214,
+   "decode_s": 0.2635968760587275,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 3.797578641441954,
+   "encode_mb_s": 386.0040032891851,
+   "decode_mb_s": 437.03097594500423
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -9646,22 +9128,60 @@
   },
   {
    "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
-   "compressed_bytes": 28837569,
-   "encode_s": 1.7425485798157752,
-   "decode_s": 0.16687324596568942,
+   "compressed_bytes": 25032302,
+   "encode_s": 0.42894295835867524,
+   "decode_s": 0.12488845828920603,
    "chunk_shape": [
     2500,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels LF band",
-   "ratio": 3.994788881129335,
-   "encode_mb_s": 66.1100650704264,
-   "decode_mb_s": 690.3443349072631
+   "ratio": 4.6020537783540645,
+   "encode_mb_s": 268.5671783511867,
+   "decode_mb_s": 922.4231092134205
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 25032302,
+   "encode_s": 0.2330246246419847,
+   "decode_s": 0.12724608276039362,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 4.6020537783540645,
+   "encode_mb_s": 494.36835346046126,
+   "decode_mb_s": 905.3323882427361
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 25032302,
+   "encode_s": 0.1956045380793512,
+   "decode_s": 0.09975241823121905,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 4.6020537783540645,
+   "encode_mb_s": 588.9433912482473,
+   "decode_mb_s": 1154.8592208859995
   },
   {
    "recording": "keyes-ceanpx01-lf",
@@ -9912,83 +9432,7 @@
   },
   {
    "recording": "lemerre-147463-ap",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 177299620,
-   "encode_s": 1.13948308583349,
-   "decode_s": 0.3392769955098629,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.8984855128285103,
-   "encode_mb_s": 606.5908380679583,
-   "decode_mb_s": 2037.2734053520778
-  },
-  {
-   "recording": "lemerre-147463-ap",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 180678776,
-   "encode_s": 0.5650415853597224,
-   "decode_s": 0.37821616930887103,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.8255738460393376,
-   "encode_mb_s": 1223.2727960367047,
-   "decode_mb_s": 1827.5263092613316
-  },
-  {
-   "recording": "lemerre-147463-ap",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 177299620,
-   "encode_s": 0.539755251724273,
-   "decode_s": 0.31659237341955304,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.8984855128285103,
-   "encode_mb_s": 1280.580407123284,
-   "decode_mb_s": 2183.2490547206303
-  },
-  {
-   "recording": "lemerre-147463-ap",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 175148864,
-   "encode_s": 1.3344014175236225,
-   "decode_s": 1.1908283303491771,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.9463573112298347,
-   "encode_mb_s": 517.9850612589474,
-   "decode_mb_s": 580.4363083949513
-  },
-  {
-   "recording": "lemerre-147463-ap",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -10007,7 +9451,26 @@
   },
   {
    "recording": "lemerre-147463-ap",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 175148864,
+   "encode_s": 1.3344014175236225,
+   "decode_s": 1.1908283303491771,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.9463573112298347,
+   "encode_mb_s": 517.9850612589474,
+   "decode_mb_s": 580.4363083949513
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -10026,22 +9489,60 @@
   },
   {
    "recording": "lemerre-147463-ap",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
-   "compressed_bytes": 188425366,
-   "encode_s": 7.26537083927542,
-   "decode_s": 0.5310549149289727,
+   "compressed_bytes": 177299620,
+   "encode_s": 1.13948308583349,
+   "decode_s": 0.3392769955098629,
    "chunk_shape": [
     30000,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels AP band",
-   "ratio": 3.6682959129823316,
-   "encode_mb_s": 95.13623121114267,
-   "decode_mb_s": 1301.56031056119
+   "ratio": 3.8984855128285103,
+   "encode_mb_s": 606.5908380679583,
+   "decode_mb_s": 2037.2734053520778
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 180678776,
+   "encode_s": 0.5650415853597224,
+   "decode_s": 0.37821616930887103,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.8255738460393376,
+   "encode_mb_s": 1223.2727960367047,
+   "decode_mb_s": 1827.5263092613316
+  },
+  {
+   "recording": "lemerre-147463-ap",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 177299620,
+   "encode_s": 0.539755251724273,
+   "decode_s": 0.31659237341955304,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.8984855128285103,
+   "encode_mb_s": 1280.580407123284,
+   "decode_mb_s": 2183.2490547206303
   },
   {
    "recording": "lemerre-147463-ap",
@@ -10292,83 +9793,7 @@
   },
   {
    "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 205843362,
-   "encode_s": 1.1291084168478847,
-   "decode_s": 0.36736637307330966,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.357893075998244,
-   "encode_mb_s": 612.164420782207,
-   "decode_mb_s": 1881.5004602015326
-  },
-  {
-   "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 205881530,
-   "encode_s": 0.5720701259560883,
-   "decode_s": 0.3671635426580906,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.357270562347191,
-   "encode_mb_s": 1208.243480368447,
-   "decode_mb_s": 1882.539848580931
-  },
-  {
-   "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 205853747,
-   "encode_s": 0.566021581646055,
-   "decode_s": 0.32173332991078496,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.3577236755374678,
-   "encode_mb_s": 1221.154850650592,
-   "decode_mb_s": 2148.363056422119
-  },
-  {
-   "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 206282164,
-   "encode_s": 1.3531223773024976,
-   "decode_s": 1.2092962893657386,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.350750188949928,
-   "encode_mb_s": 510.8185420582093,
-   "decode_mb_s": 571.5720837632986
-  },
-  {
-   "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -10387,7 +9812,26 @@
   },
   {
    "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 206282164,
+   "encode_s": 1.3531223773024976,
+   "decode_s": 1.2092962893657386,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.350750188949928,
+   "encode_mb_s": 510.8185420582093,
+   "decode_mb_s": 571.5720837632986
+  },
+  {
+   "recording": "mohapatra-m509-ap",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -10406,22 +9850,60 @@
   },
   {
    "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
-   "compressed_bytes": 210593719,
-   "encode_s": 4.856540833599865,
-   "decode_s": 0.3931712470948696,
+   "compressed_bytes": 205843362,
+   "encode_s": 1.1291084168478847,
+   "decode_s": 0.36736637307330966,
    "chunk_shape": [
     30000,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels AP band",
-   "ratio": 3.2821491698904848,
-   "encode_mb_s": 142.32352278764932,
-   "decode_mb_s": 1758.0125838480199
+   "ratio": 3.357893075998244,
+   "encode_mb_s": 612.164420782207,
+   "decode_mb_s": 1881.5004602015326
+  },
+  {
+   "recording": "mohapatra-m509-ap",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 205881530,
+   "encode_s": 0.5720701259560883,
+   "decode_s": 0.3671635426580906,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.357270562347191,
+   "encode_mb_s": 1208.243480368447,
+   "decode_mb_s": 1882.539848580931
+  },
+  {
+   "recording": "mohapatra-m509-ap",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 205853747,
+   "encode_s": 0.566021581646055,
+   "decode_s": 0.32173332991078496,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.3577236755374678,
+   "encode_mb_s": 1221.154850650592,
+   "decode_mb_s": 2148.363056422119
   },
   {
    "recording": "mohapatra-m509-ap",
@@ -10672,83 +10154,7 @@
   },
   {
    "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 188789311,
-   "encode_s": 1.0331282876431942,
-   "decode_s": 0.30623566918075085,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.661224231068887,
-   "encode_mb_s": 669.0359834951262,
-   "decode_mb_s": 2257.085211037353
-  },
-  {
-   "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 191097721,
-   "encode_s": 0.5332344551570714,
-   "decode_s": 0.3391894996166229,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.616997609301683,
-   "encode_mb_s": 1296.240318522549,
-   "decode_mb_s": 2037.7989318102282
-  },
-  {
-   "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 188789311,
-   "encode_s": 0.5106805446557701,
-   "decode_s": 0.26340812630951405,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.661224231068887,
-   "encode_mb_s": 1353.4880214908344,
-   "decode_mb_s": 2624.064829297692
-  },
-  {
-   "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 691200000,
-   "compressed_bytes": 188627349,
-   "encode_s": 1.3081628349609673,
-   "decode_s": 1.1735544581897557,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels AP band",
-   "ratio": 3.664367885486213,
-   "encode_mb_s": 528.3745887954567,
-   "decode_mb_s": 588.9799107117684
-  },
-  {
-   "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -10767,7 +10173,26 @@
   },
   {
    "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 188627349,
+   "encode_s": 1.3081628349609673,
+   "decode_s": 1.1735544581897557,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.664367885486213,
+   "encode_mb_s": 528.3745887954567,
+   "decode_mb_s": 588.9799107117684
+  },
+  {
+   "recording": "npultra-zye0031-ap",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -10786,22 +10211,60 @@
   },
   {
    "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
-   "compressed_bytes": 196490979,
-   "encode_s": 6.399400209542364,
-   "decode_s": 0.44846575148403645,
+   "compressed_bytes": 188789311,
+   "encode_s": 1.0331282876431942,
+   "decode_s": 0.30623566918075085,
    "chunk_shape": [
     30000,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels AP band",
-   "ratio": 3.5177187447368765,
-   "encode_mb_s": 108.01012241261738,
-   "decode_mb_s": 1541.2548175924733
+   "ratio": 3.661224231068887,
+   "encode_mb_s": 669.0359834951262,
+   "decode_mb_s": 2257.085211037353
+  },
+  {
+   "recording": "npultra-zye0031-ap",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 191097721,
+   "encode_s": 0.5332344551570714,
+   "decode_s": 0.3391894996166229,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.616997609301683,
+   "encode_mb_s": 1296.240318522549,
+   "decode_mb_s": 2037.7989318102282
+  },
+  {
+   "recording": "npultra-zye0031-ap",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 691200000,
+   "compressed_bytes": 188789311,
+   "encode_s": 0.5106805446557701,
+   "decode_s": 0.26340812630951405,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels AP band",
+   "ratio": 3.661224231068887,
+   "encode_mb_s": 1353.4880214908344,
+   "decode_mb_s": 2624.064829297692
   },
   {
    "recording": "npultra-zye0031-ap",
@@ -11052,83 +10515,7 @@
   },
   {
    "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 22591124,
-   "encode_s": 0.4936776659451425,
-   "decode_s": 0.13010370871052146,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 5.099347867773202,
-   "encode_mb_s": 233.35064141386746,
-   "decode_mb_s": 885.4474721878838
-  },
-  {
-   "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 22591124,
-   "encode_s": 0.26132983481511474,
-   "decode_s": 0.13107129512354732,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 5.099347867773202,
-   "encode_mb_s": 440.8222279002378,
-   "decode_mb_s": 878.910976590358
-  },
-  {
-   "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 22591124,
-   "encode_s": 0.24416799889877439,
-   "decode_s": 0.10881753731518984,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 5.099347867773202,
-   "encode_mb_s": 471.8062994313964,
-   "decode_mb_s": 1058.6528866787655
-  },
-  {
-   "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 60,
-   "raw_bytes": 115200000,
-   "compressed_bytes": 32852225,
-   "encode_s": 0.3237283295020461,
-   "decode_s": 0.26127303717657924,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Neuropixels LF band",
-   "ratio": 3.506611804832093,
-   "encode_mb_s": 355.8539352339008,
-   "decode_mb_s": 440.9180573889185
-  },
-  {
-   "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -11147,7 +10534,26 @@
   },
   {
    "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 32852225,
+   "encode_s": 0.3237283295020461,
+   "decode_s": 0.26127303717657924,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 3.506611804832093,
+   "encode_mb_s": 355.8539352339008,
+   "decode_mb_s": 440.9180573889185
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -11166,22 +10572,60 @@
   },
   {
    "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
-   "compressed_bytes": 27079766,
-   "encode_s": 1.9270964609459043,
-   "decode_s": 0.15503141144290566,
+   "compressed_bytes": 22591124,
+   "encode_s": 0.4936776659451425,
+   "decode_s": 0.13010370871052146,
    "chunk_shape": [
     2500,
     384
    ],
    "timestamp": 1797623655.0,
    "group": "Neuropixels LF band",
-   "ratio": 4.254098798342644,
-   "encode_mb_s": 59.77905223460104,
-   "decode_mb_s": 743.0752189366823
+   "ratio": 5.099347867773202,
+   "encode_mb_s": 233.35064141386746,
+   "decode_mb_s": 885.4474721878838
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 22591124,
+   "encode_s": 0.26132983481511474,
+   "decode_s": 0.13107129512354732,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 5.099347867773202,
+   "encode_mb_s": 440.8222279002378,
+   "decode_mb_s": 878.910976590358
+  },
+  {
+   "recording": "npultra-zye0031-lf",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 60,
+   "raw_bytes": 115200000,
+   "compressed_bytes": 22591124,
+   "encode_s": 0.24416799889877439,
+   "decode_s": 0.10881753731518984,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Neuropixels LF band",
+   "ratio": 5.099347867773202,
+   "encode_mb_s": 471.8062994313964,
+   "decode_mb_s": 1058.6528866787655
   },
   {
    "recording": "npultra-zye0031-lf",
@@ -11432,83 +10876,7 @@
   },
   {
    "recording": "xiao-ephys77-32",
-   "codec": "deltazz-auto-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 57600000,
-   "compressed_bytes": 25949918,
-   "encode_s": 0.16742637287825346,
-   "decode_s": 0.0449774987064302,
-   "chunk_shape": [
-    30000,
-    32
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.2196601931458897,
-   "encode_mb_s": 344.031821330112,
-   "decode_mb_s": 1280.640356991778
-  },
-  {
-   "recording": "xiao-ephys77-32",
-   "codec": "deltazz-haar-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 57600000,
-   "compressed_bytes": 26001644,
-   "encode_s": 0.08684929180890322,
-   "decode_s": 0.04772662138566375,
-   "chunk_shape": [
-    30000,
-    32
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.2152445437680788,
-   "encode_mb_s": 663.2178432351387,
-   "decode_mb_s": 1206.8736132514514
-  },
-  {
-   "recording": "xiao-ephys77-32",
-   "codec": "deltazz-sampled-zstd1-2000",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 57600000,
-   "compressed_bytes": 26001644,
-   "encode_s": 0.07770016696304083,
-   "decode_s": 0.04672516556456685,
-   "chunk_shape": [
-    30000,
-    32
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.2152445437680788,
-   "encode_mb_s": 741.3111483711257,
-   "decode_mb_s": 1232.7404152352512
-  },
-  {
-   "recording": "xiao-ephys77-32",
-   "codec": "deltazz-zstd1-1ch",
-   "segments": 3,
-   "chunks": 30,
-   "raw_bytes": 57600000,
-   "compressed_bytes": 25987098,
-   "encode_s": 0.13172871060669422,
-   "decode_s": 0.12902133306488395,
-   "chunk_shape": [
-    30000,
-    32
-   ],
-   "timestamp": 1797623655.0,
-   "group": "Wideband, other probes",
-   "ratio": 2.2164845031946236,
-   "encode_mb_s": 437.26230777417834,
-   "decode_mb_s": 446.43779932914936
-  },
-  {
-   "recording": "xiao-ephys77-32",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -11527,7 +10895,26 @@
   },
   {
    "recording": "xiao-ephys77-32",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-1ch",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 57600000,
+   "compressed_bytes": 25987098,
+   "encode_s": 0.13172871060669422,
+   "decode_s": 0.12902133306488395,
+   "chunk_shape": [
+    30000,
+    32
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.2164845031946236,
+   "encode_mb_s": 437.26230777417834,
+   "decode_mb_s": 446.43779932914936
+  },
+  {
+   "recording": "xiao-ephys77-32",
+   "codec": "deltazz-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -11546,22 +10933,60 @@
   },
   {
    "recording": "xiao-ephys77-32",
-   "codec": "deltazz-zstd6-2000",
+   "codec": "deltazz-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
-   "compressed_bytes": 26124072,
-   "encode_s": 0.24740087520331144,
-   "decode_s": 0.03898641560226679,
+   "compressed_bytes": 25949918,
+   "encode_s": 0.16742637287825346,
+   "decode_s": 0.0449774987064302,
    "chunk_shape": [
     30000,
     32
    ],
    "timestamp": 1797623655.0,
    "group": "Wideband, other probes",
-   "ratio": 2.2048630091051655,
-   "encode_mb_s": 232.82051832947207,
-   "decode_mb_s": 1477.4376949044517
+   "ratio": 2.2196601931458897,
+   "encode_mb_s": 344.031821330112,
+   "decode_mb_s": 1280.640356991778
+  },
+  {
+   "recording": "xiao-ephys77-32",
+   "codec": "deltazz-haar",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 57600000,
+   "compressed_bytes": 26001644,
+   "encode_s": 0.08684929180890322,
+   "decode_s": 0.04772662138566375,
+   "chunk_shape": [
+    30000,
+    32
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.2152445437680788,
+   "encode_mb_s": 663.2178432351387,
+   "decode_mb_s": 1206.8736132514514
+  },
+  {
+   "recording": "xiao-ephys77-32",
+   "codec": "deltazz-sampled",
+   "segments": 3,
+   "chunks": 30,
+   "raw_bytes": 57600000,
+   "compressed_bytes": 26001644,
+   "encode_s": 0.07770016696304083,
+   "decode_s": 0.04672516556456685,
+   "chunk_shape": [
+    30000,
+    32
+   ],
+   "timestamp": 1797623655.0,
+   "group": "Wideband, other probes",
+   "ratio": 2.2152445437680788,
+   "encode_mb_s": 741.3111483711257,
+   "decode_mb_s": 1232.7404152352512
   },
   {
    "recording": "xiao-ephys77-32",
@@ -11760,7 +11185,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "recordings": 1,
    "ratio_hmean": 1.7143544415307364,
    "ratio_min": 1.7143544415307364,
@@ -11770,7 +11195,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-zstd1-1ch",
+   "codec": "deltazz-1ch",
    "recordings": 1,
    "ratio_hmean": 1.6265788404458317,
    "ratio_min": 1.6265788404458317,
@@ -11780,7 +11205,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-64ch",
    "recordings": 1,
    "ratio_hmean": 1.7158656895407352,
    "ratio_min": 1.7158656895407352,
@@ -11790,7 +11215,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-haar-zstd1-2000",
+   "codec": "deltazz-haar",
    "recordings": 1,
    "ratio_hmean": 1.8841493482756844,
    "ratio_min": 1.8841493482756844,
@@ -11800,7 +11225,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-auto-zstd1-2000",
+   "codec": "deltazz-auto",
    "recordings": 1,
    "ratio_hmean": 1.8841493482756844,
    "ratio_min": 1.8841493482756844,
@@ -11810,23 +11235,13 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-sampled-zstd1-2000",
+   "codec": "deltazz-sampled",
    "recordings": 1,
    "ratio_hmean": 1.8841493482756844,
    "ratio_min": 1.8841493482756844,
    "ratio_max": 1.8841493482756844,
    "encode_mb_s_median": 364.8849317561663,
    "decode_mb_s_median": 933.1924460085485
-  },
-  {
-   "group": "LFP, other probes",
-   "codec": "deltazz-zstd6-2000",
-   "recordings": 1,
-   "ratio_hmean": 1.7445480148679104,
-   "ratio_min": 1.7445480148679104,
-   "ratio_max": 1.7445480148679104,
-   "encode_mb_s_median": 47.036971790360695,
-   "decode_mb_s_median": 1328.1837487402017
   },
   {
    "group": "LFP, other probes",
@@ -11950,7 +11365,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "recordings": 8,
    "ratio_hmean": 3.2281597060207616,
    "ratio_min": 2.0593803186971487,
@@ -11960,7 +11375,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-zstd1-1ch",
+   "codec": "deltazz-1ch",
    "recordings": 8,
    "ratio_hmean": 3.2357908693333823,
    "ratio_min": 2.0210943772242125,
@@ -11970,7 +11385,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-64ch",
    "recordings": 8,
    "ratio_hmean": 3.232398814057801,
    "ratio_min": 2.043417827753902,
@@ -11980,7 +11395,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-haar-zstd1-2000",
+   "codec": "deltazz-haar",
    "recordings": 8,
    "ratio_hmean": 3.416147781510194,
    "ratio_min": 2.788848215854528,
@@ -11990,7 +11405,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-auto-zstd1-2000",
+   "codec": "deltazz-auto",
    "recordings": 8,
    "ratio_hmean": 3.442606511396235,
    "ratio_min": 2.788848215854528,
@@ -12000,23 +11415,13 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-sampled-zstd1-2000",
+   "codec": "deltazz-sampled",
    "recordings": 8,
    "ratio_hmean": 3.4425448543171218,
    "ratio_min": 2.788848215854528,
    "ratio_max": 3.8984855128285103,
    "encode_mb_s_median": 1218.98854150836,
    "decode_mb_s_median": 2165.8060555713746
-  },
-  {
-   "group": "Neuropixels AP band",
-   "codec": "deltazz-zstd6-2000",
-   "recordings": 8,
-   "ratio_hmean": 3.1446960486203177,
-   "ratio_min": 2.0628016377355753,
-   "ratio_max": 3.6682959129823316,
-   "encode_mb_s_median": 118.53323639690296,
-   "decode_mb_s_median": 1631.5709493365453
   },
   {
    "group": "Neuropixels AP band",
@@ -12150,7 +11555,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "recordings": 4,
    "ratio_hmean": 3.943732927393583,
    "ratio_min": 3.400665727547636,
@@ -12160,7 +11565,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-zstd1-1ch",
+   "codec": "deltazz-1ch",
    "recordings": 4,
    "ratio_hmean": 3.781750764470905,
    "ratio_min": 3.255830713760336,
@@ -12170,7 +11575,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-64ch",
    "recordings": 4,
    "ratio_hmean": 3.9412744968107365,
    "ratio_min": 3.390525394579015,
@@ -12180,7 +11585,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-haar-zstd1-2000",
+   "codec": "deltazz-haar",
    "recordings": 4,
    "ratio_hmean": 4.681799153234443,
    "ratio_min": 4.138084131704585,
@@ -12190,7 +11595,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-auto-zstd1-2000",
+   "codec": "deltazz-auto",
    "recordings": 4,
    "ratio_hmean": 4.7069474728564495,
    "ratio_min": 4.138084131704585,
@@ -12200,23 +11605,13 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-sampled-zstd1-2000",
+   "codec": "deltazz-sampled",
    "recordings": 4,
    "ratio_hmean": 4.7069474728564495,
    "ratio_min": 4.138084131704585,
    "ratio_max": 5.134731888102425,
    "encode_mb_s_median": 530.3748453398218,
    "decode_mb_s_median": 1147.8502269335936
-  },
-  {
-   "group": "Neuropixels LF band",
-   "codec": "deltazz-zstd6-2000",
-   "recordings": 4,
-   "ratio_hmean": 4.1201663320447235,
-   "ratio_min": 3.506291510519514,
-   "ratio_max": 4.994021047024257,
-   "encode_mb_s_median": 62.94455865251372,
-   "decode_mb_s_median": 793.3576349597697
   },
   {
    "group": "Neuropixels LF band",
@@ -12350,7 +11745,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "recordings": 6,
    "ratio_hmean": 2.701608249150742,
    "ratio_min": 2.388787974808157,
@@ -12360,7 +11755,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-zstd1-1ch",
+   "codec": "deltazz-1ch",
    "recordings": 6,
    "ratio_hmean": 2.6975373473986832,
    "ratio_min": 2.1994197044942165,
@@ -12370,7 +11765,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-64ch",
    "recordings": 6,
    "ratio_hmean": 2.709696796635174,
    "ratio_min": 2.3809235445354435,
@@ -12380,7 +11775,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-haar-zstd1-2000",
+   "codec": "deltazz-haar",
    "recordings": 6,
    "ratio_hmean": 2.617611627254207,
    "ratio_min": 2.080570796410564,
@@ -12390,7 +11785,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-auto-zstd1-2000",
+   "codec": "deltazz-auto",
    "recordings": 6,
    "ratio_hmean": 2.7974379667667315,
    "ratio_min": 2.388787974808157,
@@ -12400,23 +11795,13 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-sampled-zstd1-2000",
+   "codec": "deltazz-sampled",
    "recordings": 6,
    "ratio_hmean": 2.7974379667667315,
    "ratio_min": 2.388787974808157,
    "ratio_max": 3.162626626202982,
    "encode_mb_s_median": 957.8764848722014,
    "decode_mb_s_median": 1411.3981189596382
-  },
-  {
-   "group": "Not as acquired",
-   "codec": "deltazz-zstd6-2000",
-   "recordings": 6,
-   "ratio_hmean": 2.7084480012932226,
-   "ratio_min": 2.482966783206609,
-   "ratio_max": 3.051520311390695,
-   "encode_mb_s_median": 240.49644683128332,
-   "decode_mb_s_median": 1389.9928469430831
   },
   {
    "group": "Not as acquired",
@@ -12550,7 +11935,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "recordings": 3,
    "ratio_hmean": 3.257604878589066,
    "ratio_min": 2.962954183839455,
@@ -12560,7 +11945,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-zstd1-1ch",
+   "codec": "deltazz-1ch",
    "recordings": 3,
    "ratio_hmean": 3.45549267838693,
    "ratio_min": 3.142272680138637,
@@ -12570,7 +11955,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-64ch",
    "recordings": 3,
    "ratio_hmean": 3.45549267838693,
    "ratio_min": 3.142272680138637,
@@ -12580,7 +11965,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-haar-zstd1-2000",
+   "codec": "deltazz-haar",
    "recordings": 3,
    "ratio_hmean": 3.257604878589066,
    "ratio_min": 2.962954183839455,
@@ -12590,7 +11975,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-auto-zstd1-2000",
+   "codec": "deltazz-auto",
    "recordings": 3,
    "ratio_hmean": 3.257604878589066,
    "ratio_min": 2.962954183839455,
@@ -12600,23 +11985,13 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-sampled-zstd1-2000",
+   "codec": "deltazz-sampled",
    "recordings": 3,
    "ratio_hmean": 3.257604878589066,
    "ratio_min": 2.962954183839455,
    "ratio_max": 3.515024974252442,
    "encode_mb_s_median": 281.62730123059276,
    "decode_mb_s_median": 794.9391688297073
-  },
-  {
-   "group": "Single channels (benchcompress)",
-   "codec": "deltazz-zstd6-2000",
-   "recordings": 3,
-   "ratio_hmean": 3.277370412773879,
-   "ratio_min": 2.9929366694600743,
-   "ratio_max": 3.555138419314356,
-   "encode_mb_s_median": 109.93643235105472,
-   "decode_mb_s_median": 784.2620678673971
   },
   {
    "group": "Single channels (benchcompress)",
@@ -12740,7 +12115,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-zstd1-2000",
+   "codec": "deltazz",
    "recordings": 8,
    "ratio_hmean": 2.1118487650103313,
    "ratio_min": 1.8119973690647575,
@@ -12750,7 +12125,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-zstd1-1ch",
+   "codec": "deltazz-1ch",
    "recordings": 8,
    "ratio_hmean": 2.1168765634230793,
    "ratio_min": 1.7992651477830996,
@@ -12760,7 +12135,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-zstd1-64ch",
+   "codec": "deltazz-64ch",
    "recordings": 8,
    "ratio_hmean": 2.1129076968930396,
    "ratio_min": 1.81398071785736,
@@ -12770,7 +12145,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-haar-zstd1-2000",
+   "codec": "deltazz-haar",
    "recordings": 8,
    "ratio_hmean": 2.0426340536764367,
    "ratio_min": 1.7613869509459583,
@@ -12780,7 +12155,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-auto-zstd1-2000",
+   "codec": "deltazz-auto",
    "recordings": 8,
    "ratio_hmean": 2.1190890570514718,
    "ratio_min": 1.8119973690647575,
@@ -12790,23 +12165,13 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-sampled-zstd1-2000",
+   "codec": "deltazz-sampled",
    "recordings": 8,
    "ratio_hmean": 2.118146237071323,
    "ratio_min": 1.8119973690647575,
    "ratio_max": 3.103987543525544,
    "encode_mb_s_median": 715.7914109242877,
    "decode_mb_s_median": 1234.855064656152
-  },
-  {
-   "group": "Wideband, other probes",
-   "codec": "deltazz-zstd6-2000",
-   "recordings": 8,
-   "ratio_hmean": 2.1288087609752475,
-   "ratio_min": 1.856458574661869,
-   "ratio_max": 3.1014662450898163,
-   "encode_mb_s_median": 191.14681003134,
-   "decode_mb_s_median": 1412.0056318595102
   },
   {
    "group": "Wideband, other probes",

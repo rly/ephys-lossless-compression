@@ -34,10 +34,10 @@ RECORDINGS = ["ibl-cshl047-ap", "buzsaki-ms21-128", "ibl-cshl047-lf"]
 # Block shapes as functions of the chunk shape (rows, channels); None for gzip.
 CONFIGS = {
     "gzip-4": None,
-    "deltazz-zstd1-2000": lambda r, c: (min(2000, r), c),
-    "deltazz-zstd1-64ch": lambda r, c: (r, min(64, c)),
-    "deltazz-zstd1-16ch": lambda r, c: (r, min(16, c)),
-    "deltazz-zstd1-1ch": lambda r, c: (r, 1),
+    "deltazz": lambda r, c: (min(2000, r), c),
+    "deltazz-64ch": lambda r, c: (r, min(64, c)),
+    "deltazz-16ch": lambda r, c: (r, min(16, c)),
+    "deltazz-1ch": lambda r, c: (r, 1),
 }
 REPEATS = 3
 

@@ -164,22 +164,23 @@ def all_codecs():
         blosc2_codec("blosc2-zstd1-bytedelta-2000",
                      "Blosc2 shuffle then bytedelta (stock filters), zstd level 1, blocks of 2000 samples x all channels",
                      (F.SHUFFLE, F.BYTEDELTA), 1, full(2000), filters_meta=(0, 2)),
-        blosc2_codec("deltazz-zstd1-2000", "Blosc2 deltazz then shuffle, zstd level 1, blocks of 2000 samples x all "
-                     "channels", (F.DELTAZZ, F.SHUFFLE), 1, full(2000), family="deltazz"),
-        blosc2_codec("deltazz-zstd1-1ch", "Blosc2 deltazz then shuffle, zstd level 1, one-channel blocks",
+        # deltazz configurations use zstd level 1 and blocks of 2000 samples by all channels unless the name says
+        # otherwise. At zstd levels up to 5, Blosc2 compresses each byte stream of a shuffled block separately, so the
+        # high bytes, which deltazz makes nearly constant, are compressed on their own.
+        blosc2_codec("deltazz", "Blosc2 deltazz then shuffle, zstd level 1, blocks of 2000 samples x all channels",
+                     (F.DELTAZZ, F.SHUFFLE), 1, full(2000), family="deltazz"),
+        blosc2_codec("deltazz-1ch", "Blosc2 deltazz then shuffle, zstd level 1, one-channel blocks",
                      (F.DELTAZZ, F.SHUFFLE), 1, one, family="deltazz"),
-        blosc2_codec("deltazz-zstd1-64ch", "Blosc2 deltazz then shuffle, zstd level 1, blocks of 64 channels",
+        blosc2_codec("deltazz-64ch", "Blosc2 deltazz then shuffle, zstd level 1, blocks of 64 channels",
                      (F.DELTAZZ, F.SHUFFLE), 1, group(64), family="deltazz"),
-        blosc2_codec("deltazz-haar-zstd1-2000", "Blosc2 deltazz with a Haar transform across channels, then shuffle, "
+        blosc2_codec("deltazz-haar", "Blosc2 deltazz with a Haar transform across channels, then shuffle, "
                      "zstd level 1, blocks of 2000 samples x all channels", (F.DELTAZZ, F.SHUFFLE), 1, full(2000),
                      filters_meta=(DZ.TIME_HAAR,), family="deltazz"),
-        blosc2_codec("deltazz-auto-zstd1-2000", "Blosc2 deltazz, with or without a Haar transform across channels, "
+        blosc2_codec("deltazz-auto", "Blosc2 deltazz, with or without a Haar transform across channels, "
                      "whichever compresses each chunk better, then shuffle, zstd level 1, blocks of 2000 samples x "
                      "all channels", (F.DELTAZZ, F.SHUFFLE), 1, full(2000), filters_meta=(DZ.AUTO,),
                      family="deltazz"),
-        deltazz_sampled_codec("deltazz-sampled-zstd1-2000", 64, full(2000)),
-        blosc2_codec("deltazz-zstd6-2000", "Blosc2 deltazz then shuffle, zstd level 6, blocks of 2000 samples x all "
-                     "channels", (F.DELTAZZ, F.SHUFFLE), 6, full(2000), family="deltazz"),
+        deltazz_sampled_codec("deltazz-sampled", 64, full(2000)),
         pcodec_codec(8, False),
         pcodec_codec(8, True),
         pcodec_codec(12, True),
