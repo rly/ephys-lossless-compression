@@ -36,7 +36,10 @@ python -m elc.bounds           # results/bounds.json, order-0 entropy after simp
 python scripts/explainer_data.py  # results/explainer.json, the data for the page's explanation of deltazz and muxpred
 python scripts/make_page.py    # docs/index.html
 python scripts/subset_reads.py # results/subset_reads.csv, reads of a few channels from HDF5 files
+python scripts/readme_figures.py  # figures of the page's explanation, for the READMEs of blosc2-deltazz and muxpred
 ```
+
+`scripts/readme_figures.py` takes screenshots of docs/index.html with headless Chrome (set `CHROME` to its path outside macOS) and writes light and dark PNGs to `../blosc2-deltazz/docs` and `../muxpred/docs`.
 
 `elc.run` and `elc.extract` take recording IDs, and `elc.run` takes `--codecs`, to run a subset.
 
