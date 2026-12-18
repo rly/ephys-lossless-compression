@@ -47,7 +47,7 @@ class Recording:
         if not self.raw:
             return "Preprocessed"
         if self.band == "lf":
-            return "LF band and LFP"
+            return "Neuropixels LF band" if "Neuropixels" in self.probe else "LFP, other probes"
         if "Neuropixels" in self.probe:
             return "Neuropixels AP band"
         return "Wideband, other probes"

@@ -169,7 +169,8 @@ band = "lf"
 rate = 2500.0
 probe = "Neuropixels Phase 3a"
 lab = "Allen Institute"
-notes = "Values span about 14 bits, more than the probe's 10-bit ADC, so they were scaled or filtered before storage; the processing is not documented with the file."
+raw = false
+notes = "Values are the 10-bit converter codes multiplied by about 24 and rounded (all values of a channel fall within a few residues modulo 24), consistent with conversion to units of 0.195 µV. The rescaling is invertible, so no information is lost, but the stored values are not the converter's codes."
 
 # Other probes, wideband recordings
 

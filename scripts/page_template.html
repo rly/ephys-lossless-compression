@@ -96,7 +96,7 @@ a { color: var(--series-1); }
 
 <div class="filters" role="group" aria-label="Recording group" id="filters"></div>
 <p id="group-note" class="muted"></p>
-<p class="muted">muxpred-np1 runs only on 384-channel Neuropixels recordings, so in groups with other recordings its mean is over fewer recordings than the other codecs' means (see the Recordings column of the summary).</p>
+<p class="muted" id="coverage-note"></p>
 
 <h2>Compression ratio and speed</h2>
 <p>Each point is one codec: its mean compression ratio over the group's recordings and its median speed. Filled points are within the chosen distance of the highest mean ratio in the group, and the fastest of them is labeled in bold. The distance can be changed by dragging the handle at the top of the dashed line, or with the arrow keys once the handle is selected. The dotted line joins the codecs that no other codec beats on both ratio and speed.</p>
@@ -132,12 +132,13 @@ a { color: var(--series-1); }
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 const DATA = JSON.parse(document.getElementById("data").textContent);
-const GROUPS = ["Neuropixels AP band", "Wideband, other probes", "LF band and LFP", "Preprocessed"];
+const GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Preprocessed"];
 const NOTES = {
   "Neuropixels AP band": "AP band (high-pass) of Neuropixels probes, 30 kHz, 10-bit samples.",
   "Wideband, other probes": "Wideband recordings from silicon and polymer probes with Intan or SpikeGadgets acquisition, 20 to 30 kHz, 16 to 512 channels.",
-  "LF band and LFP": "Neuropixels LF band (2.5 kHz) and downsampled LFP series (1.25 kHz).",
-  "Preprocessed": "Series whose stored values were processed after acquisition (here, common-median referenced), shown separately because they are not raw data."
+  "Neuropixels LF band": "LF band (low-pass) of Neuropixels probes, 2.5 kHz, 10-bit samples.",
+  "LFP, other probes": "Local field potential series downsampled from wideband recordings of other probes.",
+  "Preprocessed": "Series whose stored values are not the converter's output codes, shown separately: the Allen Visual Coding AP band was common-median referenced, and its LF band was rescaled to units of 0.195 µV."
 };
 const codecInfo = Object.fromEntries(DATA.codecs.map(c => [c.name, c]));
 const recInfo = Object.fromEntries(DATA.recordings.map(r => [r.id, r]));
@@ -300,6 +301,9 @@ function table(t, head, rows) {
 function render() {
   document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.group === current)));
   document.getElementById("group-note").textContent = NOTES[current] || "";
+  const counts = DATA.groups.filter(s => s.group === current).map(s => s.recordings), most = Math.max(...counts);
+  const partial = DATA.groups.filter(s => s.group === current && s.recordings < most).map(s => s.codec);
+  document.getElementById("coverage-note").textContent = partial.length ? `${partial.join(", ")} ran on fewer of this group's recordings than the other codecs, so its mean is over a different set (see the Recordings column of the summary).` : "";
   const rows = DATA.groups.filter(s => s.group === current).sort((a, b) => b.ratio_mean - a.ratio_mean);
   document.querySelectorAll("#speeds button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === speed)));
   document.getElementById("scatter-title").textContent = `${current}: compression ratio and ${speed} speed`;

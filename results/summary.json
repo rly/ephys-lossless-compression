@@ -34,7 +34,7 @@
   },
   {
    "id": "ibl-cshl047-lf",
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "band": "lf",
    "rate": 2500.0,
    "channels": 384,
@@ -82,7 +82,7 @@
   },
   {
    "id": "jazayeri-perle-lf",
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "band": "lf",
    "rate": 2500.0,
    "channels": 384,
@@ -114,7 +114,7 @@
   },
   {
    "id": "npultra-zye0031-lf",
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "band": "lf",
    "rate": 2500.0,
    "channels": 384,
@@ -146,7 +146,7 @@
   },
   {
    "id": "keyes-ceanpx01-lf",
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "band": "lf",
    "rate": 2500.0,
    "channels": 384,
@@ -226,7 +226,7 @@
   },
   {
    "id": "allen-vc-715093703-lf",
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "band": "lf",
    "rate": 2500.0,
    "channels": 384,
@@ -237,8 +237,8 @@
    "asset": null,
    "series": null,
    "url": "https://allen-brain-observatory.s3.amazonaws.com/visual-coding-neuropixels/raw-data/715093703/810755797/lfp_band.dat",
-   "raw": true,
-   "notes": "Values span about 14 bits, more than the probe's 10-bit ADC, so they were scaled or filtered before storage; the processing is not documented with the file."
+   "raw": false,
+   "notes": "Values are the 10-bit converter codes multiplied by about 24 and rounded (all values of a channel fall within a few residues modulo 24), consistent with conversion to units of 0.195 \u00b5V. The rescaling is invertible, so no information is lost, but the stored values are not the converter's codes."
   },
   {
    "id": "jazayeri-perle-vprobe",
@@ -322,7 +322,7 @@
   },
   {
    "id": "buzsaki-ms21-lfp",
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "band": "lf",
    "rate": 1250.0,
    "channels": 128,
@@ -833,7 +833,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 2.1174387012983815,
    "encode_mb_s": 190.08767930861555,
    "decode_mb_s": 283.10261772001587
@@ -851,7 +851,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 1.6926808597173106,
    "encode_mb_s": 373.27321893047923,
    "decode_mb_s": 649.8275769651833
@@ -869,7 +869,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 1.5415449371388885,
    "encode_mb_s": 137.85820862193998,
    "decode_mb_s": 840.0634347585087
@@ -887,7 +887,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 1.699306454327311,
    "encode_mb_s": 56.48895987746793,
    "decode_mb_s": 351.74808142917476
@@ -905,7 +905,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 1.6474780993028006,
    "encode_mb_s": 10.454723608999071,
    "decode_mb_s": 558.1759350804172
@@ -923,7 +923,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 2.1994197044942165,
    "encode_mb_s": 211.40412333469533,
    "decode_mb_s": 286.11388434229326
@@ -941,7 +941,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 2.388787974808157,
    "encode_mb_s": 373.7277346067651,
    "decode_mb_s": 609.5938315825726
@@ -959,7 +959,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 2.482966783206609,
    "encode_mb_s": 35.15634965439944,
    "decode_mb_s": 617.9812563233043
@@ -977,7 +977,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 1.8821899410671952,
    "encode_mb_s": 54.81703283004469,
    "decode_mb_s": 306.5036587289488
@@ -995,7 +995,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 2.3413081839980445,
    "encode_mb_s": 8.660424962651664,
    "decode_mb_s": 209.32116716219707
@@ -1013,7 +1013,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 2.0039530060495374,
    "encode_mb_s": 14.691133043960754,
    "decode_mb_s": 40.196352744287886
@@ -1031,7 +1031,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 1.7830119910806683,
    "encode_mb_s": 25.358484393849896,
    "decode_mb_s": 36.79790412635487
@@ -1049,7 +1049,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 3.090736705264477,
    "encode_mb_s": 116.70833886128692,
    "decode_mb_s": 843.4884285474278
@@ -1067,7 +1067,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 3.018847197642406,
    "encode_mb_s": 123.70156575492045,
    "decode_mb_s": 847.4457049907064
@@ -1085,7 +1085,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 2.182050561937685,
    "encode_mb_s": 122.72032664999512,
    "decode_mb_s": 1296.9899924500528
@@ -1103,7 +1103,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Preprocessed",
    "ratio": 1.8260266430602,
    "encode_mb_s": 46.9718833383135,
    "decode_mb_s": 79.02151624252278
@@ -2201,7 +2201,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.5461257631580134,
    "encode_mb_s": 151.4155300231516,
    "decode_mb_s": 337.31283516361896
@@ -2219,7 +2219,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.502899657025774,
    "encode_mb_s": 352.70160254536296,
    "decode_mb_s": 1040.6265926538754
@@ -2237,7 +2237,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.4559825755285274,
    "encode_mb_s": 149.65246909816494,
    "decode_mb_s": 409.42531866842336
@@ -2255,7 +2255,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.4143118190723927,
    "encode_mb_s": 56.61877564769083,
    "decode_mb_s": 553.4384375263755
@@ -2273,7 +2273,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.498096598048901,
    "encode_mb_s": 18.820230576939725,
    "decode_mb_s": 407.75009603788436
@@ -2291,7 +2291,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.6265788404458317,
    "encode_mb_s": 169.07027172237704,
    "decode_mb_s": 393.478630294581
@@ -2309,7 +2309,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.7143544415307364,
    "encode_mb_s": 314.6083984280173,
    "decode_mb_s": 1238.5367132898748
@@ -2327,7 +2327,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.7445480148679104,
    "encode_mb_s": 50.68070280303517,
    "decode_mb_s": 1552.4310174103123
@@ -2345,7 +2345,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.223936838739437,
    "encode_mb_s": 35.288587935179144,
    "decode_mb_s": 225.56633841860773
@@ -2363,7 +2363,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.4122927579907634,
    "encode_mb_s": 24.89877175546899,
    "decode_mb_s": 176.8849583825975
@@ -2381,7 +2381,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.4601588804961863,
    "encode_mb_s": 26.78372129875898,
    "decode_mb_s": 35.340876614491314
@@ -2399,7 +2399,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.8124200045480414,
    "encode_mb_s": 31.991766639532607,
    "decode_mb_s": 830.1313654152262
@@ -2417,7 +2417,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.8061791080579577,
    "encode_mb_s": 93.12659689117419,
    "decode_mb_s": 851.0812054648119
@@ -2435,7 +2435,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 1.5003076802859963,
    "encode_mb_s": 91.81521748744937,
    "decode_mb_s": 1089.0171326741302
@@ -2453,7 +2453,7 @@
     1250,
     128
    ],
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "ratio": 2.0406263192330307,
    "encode_mb_s": 33.42669515423434,
    "decode_mb_s": 77.16970676351214
@@ -4667,7 +4667,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.19112963468297,
    "encode_mb_s": 358.7371798422983,
    "decode_mb_s": 449.1355740076116
@@ -4685,7 +4685,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.2954119000090683,
    "encode_mb_s": 787.322660060666,
    "decode_mb_s": 882.6394497412975
@@ -4703,7 +4703,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.310154760516062,
    "encode_mb_s": 237.45918899434778,
    "decode_mb_s": 992.9454757017959
@@ -4721,7 +4721,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.454907222087721,
    "encode_mb_s": 76.96122501327137,
    "decode_mb_s": 424.7612770281857
@@ -4739,7 +4739,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.45057668642593,
    "encode_mb_s": 30.240125492547808,
    "decode_mb_s": 713.5107503113609
@@ -4757,7 +4757,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.255830713760336,
    "encode_mb_s": 390.91999459168863,
    "decode_mb_s": 438.54243554370964
@@ -4775,7 +4775,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.400665727547636,
    "encode_mb_s": 720.6666378240899,
    "decode_mb_s": 1144.264334815019
@@ -4793,7 +4793,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.506291510519514,
    "encode_mb_s": 86.13693512518914,
    "decode_mb_s": 868.4281988441488
@@ -4811,7 +4811,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 1.8333785471219823,
    "encode_mb_s": 59.50464462663611,
    "decode_mb_s": 293.44661430478703
@@ -4829,7 +4829,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.5553698968908245,
    "encode_mb_s": 8.911620052905212,
    "decode_mb_s": 228.5168683321155
@@ -4847,7 +4847,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.4344626264683145,
    "encode_mb_s": 17.47312687777659,
    "decode_mb_s": 84.36505683733002
@@ -4865,7 +4865,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.4317293345027826,
    "encode_mb_s": 33.121406084570566,
    "decode_mb_s": 70.44653087386392
@@ -4883,7 +4883,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.4258428874550244,
    "encode_mb_s": 135.89979131797293,
    "decode_mb_s": 839.2981251172974
@@ -4901,7 +4901,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.4099850816112736,
    "encode_mb_s": 144.0030986383491,
    "decode_mb_s": 858.458904590088
@@ -4919,7 +4919,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.3171777434836365,
    "encode_mb_s": 136.1568681025119,
    "decode_mb_s": 1102.876907157098
@@ -4937,7 +4937,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.5936661633870304,
    "encode_mb_s": 39.21969375619558,
    "decode_mb_s": 69.90885699562808
@@ -5531,7 +5531,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.340476141943667,
    "encode_mb_s": 221.35348813228626,
    "decode_mb_s": 350.142267254965
@@ -5549,7 +5549,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.3315871526633405,
    "encode_mb_s": 591.3656492854012,
    "decode_mb_s": 780.7353162075955
@@ -5567,7 +5567,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.788427753724899,
    "encode_mb_s": 244.37784190134926,
    "decode_mb_s": 981.5055785015124
@@ -5585,7 +5585,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.842383174124031,
    "encode_mb_s": 91.60370266576258,
    "decode_mb_s": 410.2919737905498
@@ -5603,7 +5603,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.238650322840303,
    "encode_mb_s": 29.586204366123763,
    "decode_mb_s": 656.2195738617821
@@ -5621,7 +5621,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.948813502631442,
    "encode_mb_s": 285.67449189260583,
    "decode_mb_s": 412.60640076864337
@@ -5639,7 +5639,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 5.134731888102425,
    "encode_mb_s": 453.7880645713167,
    "decode_mb_s": 954.9094702499096
@@ -5657,7 +5657,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.994021047024257,
    "encode_mb_s": 43.97931626965795,
    "decode_mb_s": 849.8805880360154
@@ -5675,7 +5675,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.3572499945058887,
    "encode_mb_s": 77.28786016369985,
    "decode_mb_s": 363.1365478378578
@@ -5693,7 +5693,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.261235642927984,
    "encode_mb_s": 11.552079933445343,
    "decode_mb_s": 275.42432616110347
@@ -5711,7 +5711,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 5.63457768155519,
    "encode_mb_s": 18.213960560325567,
    "decode_mb_s": 75.8185914541297
@@ -5729,7 +5729,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 5.468508015850129,
    "encode_mb_s": 37.737296916421734,
    "decode_mb_s": 69.39664797393462
@@ -5747,7 +5747,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 5.725358717082294,
    "encode_mb_s": 154.63478164199262,
    "decode_mb_s": 848.0650979989341
@@ -5765,7 +5765,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 5.664886276178647,
    "encode_mb_s": 158.61908708068955,
    "decode_mb_s": 859.6394513839822
@@ -5783,7 +5783,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.737578114545829,
    "encode_mb_s": 145.97797855316904,
    "decode_mb_s": 1319.4446559287137
@@ -5801,7 +5801,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.78687558386793,
    "encode_mb_s": 31.077000176828665,
    "decode_mb_s": 58.32217926589889
@@ -6377,7 +6377,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.271653761336834,
    "encode_mb_s": 264.73959247136986,
    "decode_mb_s": 358.8813961685838
@@ -6395,7 +6395,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.1642896897992348,
    "encode_mb_s": 530.8861829799455,
    "decode_mb_s": 707.5164114175885
@@ -6413,7 +6413,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.565061379113266,
    "encode_mb_s": 240.08190098201973,
    "decode_mb_s": 918.8566168345938
@@ -6431,7 +6431,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.9738226934113485,
    "encode_mb_s": 93.40157459924173,
    "decode_mb_s": 461.29027270112897
@@ -6449,7 +6449,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.779217177993975,
    "encode_mb_s": 25.791491344047678,
    "decode_mb_s": 641.900302801711
@@ -6467,7 +6467,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.797578641441954,
    "encode_mb_s": 394.57640535324987,
    "decode_mb_s": 448.168521041206
@@ -6485,7 +6485,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.93791601929196,
    "encode_mb_s": 603.3343143385177,
    "decode_mb_s": 1052.6905398431907
@@ -6503,7 +6503,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.994788881129335,
    "encode_mb_s": 68.54209920778888,
    "decode_mb_s": 741.5768092101284
@@ -6521,7 +6521,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.0301343843226256,
    "encode_mb_s": 70.00292050881306,
    "decode_mb_s": 332.6559841546155
@@ -6539,7 +6539,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.9788152708654567,
    "encode_mb_s": 8.933090801094869,
    "decode_mb_s": 241.7637841461476
@@ -6557,7 +6557,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.845568330273937,
    "encode_mb_s": 17.674354743641743,
    "decode_mb_s": 80.32026537036985
@@ -6575,7 +6575,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.986592176914994,
    "encode_mb_s": 34.11306769465759,
    "decode_mb_s": 76.87206770952677
@@ -6593,7 +6593,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.000844344858613,
    "encode_mb_s": 139.68833036562916,
    "decode_mb_s": 848.0325995712918
@@ -6611,7 +6611,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.981242266471457,
    "encode_mb_s": 145.61765360686613,
    "decode_mb_s": 858.8869095072816
@@ -6629,7 +6629,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.532447310916866,
    "encode_mb_s": 139.24156494754493,
    "decode_mb_s": 1295.0623469157088
@@ -6647,7 +6647,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.006874293710147,
    "encode_mb_s": 36.72669402988717,
    "decode_mb_s": 66.16652333266147
@@ -7529,7 +7529,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.0780870608068085,
    "encode_mb_s": 240.04865727387764,
    "decode_mb_s": 334.3280371583404
@@ -7547,7 +7547,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.212585609489165,
    "encode_mb_s": 602.213336963895,
    "decode_mb_s": 764.4935607218789
@@ -7565,7 +7565,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.614019467456161,
    "encode_mb_s": 242.19153762214881,
    "decode_mb_s": 979.4784038618425
@@ -7583,7 +7583,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.478577783461677,
    "encode_mb_s": 84.27299937423368,
    "decode_mb_s": 370.2673029625733
@@ -7601,7 +7601,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.8879830349046594,
    "encode_mb_s": 23.740946885369233,
    "decode_mb_s": 655.6610375226904
@@ -7619,7 +7619,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.506611804832093,
    "encode_mb_s": 397.4987879732757,
    "decode_mb_s": 447.73698074280514
@@ -7637,7 +7637,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.6830535480817845,
    "encode_mb_s": 500.45876393390824,
    "decode_mb_s": 989.3628536194694
@@ -7655,7 +7655,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.254098798342644,
    "encode_mb_s": 60.64896348882607,
    "decode_mb_s": 748.5702682226561
@@ -7673,7 +7673,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 1.8898672323975478,
    "encode_mb_s": 67.97355441670184,
    "decode_mb_s": 300.9452864119056
@@ -7691,7 +7691,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.028605733240039,
    "encode_mb_s": 10.77371168088333,
    "decode_mb_s": 240.2660654691127
@@ -7709,7 +7709,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 5.000589479211178,
    "encode_mb_s": 17.799710382450765,
    "decode_mb_s": 79.71080651043266
@@ -7727,7 +7727,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.157396130416939,
    "encode_mb_s": 34.59628629999668,
    "decode_mb_s": 76.89615027000765
@@ -7745,7 +7745,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.996232718114694,
    "encode_mb_s": 135.83356620995977,
    "decode_mb_s": 737.8565449820733
@@ -7763,7 +7763,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 3.971640555773176,
    "encode_mb_s": 138.12251327263127,
    "decode_mb_s": 744.0891172176761
@@ -7781,7 +7781,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 2.3818636958651176,
    "encode_mb_s": 130.8715773529645,
    "decode_mb_s": 1071.1118724393168
@@ -7799,7 +7799,7 @@
     2500,
     384
    ],
-   "group": "LF band and LFP",
+   "group": "Neuropixels LF band",
    "ratio": 4.28154710433989,
    "encode_mb_s": 34.72316032961775,
    "decode_mb_s": 62.95325503240212
@@ -8077,164 +8077,154 @@
  ],
  "groups": [
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "gzip-4",
-   "recordings": 6,
-   "ratio_mean": 1.8694594896924461,
+   "recordings": 1,
+   "ratio_mean": 1.223936838739437,
    "ratio_min": 1.223936838739437,
-   "ratio_max": 2.3572499945058887,
-   "encode_mb_s_median": 63.739099521668976,
-   "decode_mb_s_median": 303.7244725704272
+   "ratio_max": 1.223936838739437,
+   "encode_mb_s_median": 35.288587935179144,
+   "decode_mb_s_median": 225.56633841860773
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "blosc2-zstd6-bitshuffle",
-   "recordings": 6,
-   "ratio_mean": 2.2125318122463007,
+   "recordings": 1,
+   "ratio_mean": 1.4559825755285274,
    "ratio_min": 1.4559825755285274,
-   "ratio_max": 2.788427753724899,
-   "encode_mb_s_median": 238.77054498818376,
-   "decode_mb_s_median": 949.1675103482181
+   "ratio_max": 1.4559825755285274,
+   "encode_mb_s_median": 149.65246909816494,
+   "decode_mb_s_median": 409.42531866842336
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "blosc2-zstd9-bitshuffle",
-   "recordings": 6,
-   "ratio_mean": 2.417000319919428,
+   "recordings": 1,
+   "ratio_mean": 1.498096598048901,
    "ratio_min": 1.498096598048901,
-   "ratio_max": 3.238650322840303,
-   "encode_mb_s_median": 24.766219114708456,
-   "decode_mb_s_median": 648.7806701622007
+   "ratio_max": 1.498096598048901,
+   "encode_mb_s_median": 18.820230576939725,
+   "decode_mb_s_median": 407.75009603788436
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "blosc2-zstd6-bitshuffle-1ch",
-   "recordings": 6,
-   "ratio_mean": 2.477218191080747,
+   "recordings": 1,
+   "ratio_mean": 1.4143118190723927,
    "ratio_min": 1.4143118190723927,
-   "ratio_max": 3.842383174124031,
-   "encode_mb_s_median": 80.61711219375252,
-   "decode_mb_s_median": 417.52662540936774
+   "ratio_max": 1.4143118190723927,
+   "encode_mb_s_median": 56.61877564769083,
+   "decode_mb_s_median": 553.4384375263755
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "blosc2-zstd1-bytedelta-1ch",
-   "recordings": 6,
-   "ratio_mean": 2.9241518438711123,
+   "recordings": 1,
+   "ratio_mean": 1.5461257631580134,
    "ratio_min": 1.5461257631580134,
-   "ratio_max": 4.340476141943667,
-   "encode_mb_s_median": 230.70107270308193,
-   "decode_mb_s_median": 343.72755120929196
+   "ratio_max": 1.5461257631580134,
+   "encode_mb_s_median": 151.4155300231516,
+   "decode_mb_s_median": 337.31283516361896
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "blosc2-zstd1-bytedelta-2000",
-   "recordings": 6,
-   "ratio_mean": 2.0332424781173155,
+   "recordings": 1,
+   "ratio_mean": 1.502899657025774,
    "ratio_min": 1.502899657025774,
-   "ratio_max": 2.3315871526633405,
-   "encode_mb_s_median": 561.1259161326734,
-   "decode_mb_s_median": 772.6144384647372
+   "ratio_max": 1.502899657025774,
+   "encode_mb_s_median": 352.70160254536296,
+   "decode_mb_s_median": 1040.6265926538754
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "deltazz-zstd1-2000",
-   "recordings": 6,
-   "ratio_mean": 3.3765849332271163,
+   "recordings": 1,
+   "ratio_mean": 1.7143544415307364,
    "ratio_min": 1.7143544415307364,
-   "ratio_max": 5.134731888102425,
-   "encode_mb_s_median": 477.12341425261246,
-   "decode_mb_s_median": 1021.02669673133
+   "ratio_max": 1.7143544415307364,
+   "encode_mb_s_median": 314.6083984280173,
+   "decode_mb_s_median": 1238.5367132898748
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "deltazz-zstd1-1ch",
-   "recordings": 6,
-   "ratio_mean": 3.2224722012676454,
+   "recordings": 1,
+   "ratio_mean": 1.6265788404458317,
    "ratio_min": 1.6265788404458317,
-   "ratio_max": 4.948813502631442,
-   "encode_mb_s_median": 338.29724324214726,
-   "decode_mb_s_median": 425.57441815617653
+   "ratio_max": 1.6265788404458317,
+   "encode_mb_s_median": 169.07027172237704,
+   "decode_mb_s_median": 393.478630294581
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "deltazz-zstd6-2000",
-   "recordings": 6,
-   "ratio_mean": 3.496119172515045,
+   "recordings": 1,
+   "ratio_mean": 1.7445480148679104,
    "ratio_min": 1.7445480148679104,
-   "ratio_max": 4.994021047024257,
-   "encode_mb_s_median": 55.664833145930615,
-   "decode_mb_s_median": 799.2254281293358
+   "ratio_max": 1.7445480148679104,
+   "encode_mb_s_median": 50.68070280303517,
+   "decode_mb_s_median": 1552.4310174103123
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "pcodec-8-tm",
-   "recordings": 6,
-   "ratio_mean": 2.275237517839188,
+   "recordings": 1,
+   "ratio_mean": 1.5003076802859963,
    "ratio_min": 1.5003076802859963,
-   "ratio_max": 2.737578114545829,
-   "encode_mb_s_median": 133.5142227277382,
-   "decode_mb_s_median": 1198.9696270364034
+   "ratio_max": 1.5003076802859963,
+   "encode_mb_s_median": 91.81521748744937,
+   "decode_mb_s_median": 1089.0171326741302
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "pcodec-8-cm",
-   "recordings": 6,
-   "ratio_mean": 3.6421300809558197,
+   "recordings": 1,
+   "ratio_mean": 1.8061791080579577,
    "ratio_min": 1.8061791080579577,
-   "ratio_max": 5.664886276178647,
-   "encode_mb_s_median": 141.06280595549018,
-   "decode_mb_s_median": 854.7700550274499
+   "ratio_max": 1.8061791080579577,
+   "encode_mb_s_median": 93.12659689117419,
+   "decode_mb_s_median": 851.0812054648119
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "pcodec-12-cm",
-   "recordings": 6,
-   "ratio_mean": 3.675239229553857,
+   "recordings": 1,
+   "ratio_mean": 1.8124200045480414,
    "ratio_min": 1.8124200045480414,
-   "ratio_max": 5.725358717082294,
-   "encode_mb_s_median": 135.86667876396635,
-   "decode_mb_s_median": 841.3932768323626
+   "ratio_max": 1.8124200045480414,
+   "encode_mb_s_median": 31.991766639532607,
+   "decode_mb_s_median": 830.1313654152262
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "wavpack-3",
-   "recordings": 6,
-   "ratio_mean": 3.422602684599705,
-   "ratio_min": 1.8260266430602,
-   "ratio_max": 4.78687558386793,
-   "encode_mb_s_median": 35.724927179752456,
-   "decode_mb_s_median": 68.03769016414478
+   "recordings": 1,
+   "ratio_mean": 2.0406263192330307,
+   "ratio_min": 2.0406263192330307,
+   "ratio_max": 2.0406263192330307,
+   "encode_mb_s_median": 33.42669515423434,
+   "decode_mb_s_median": 77.16970676351214
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "mtscomp",
-   "recordings": 6,
-   "ratio_mean": 2.762937914318852,
+   "recordings": 1,
+   "ratio_mean": 1.4122927579907634,
    "ratio_min": 1.4122927579907634,
-   "ratio_max": 4.261235642927984,
-   "encode_mb_s_median": 9.8534012409891,
-   "decode_mb_s_median": 234.3914669006141
+   "ratio_max": 1.4122927579907634,
+   "encode_mb_s_median": 24.89877175546899,
+   "decode_mb_s_median": 176.8849583825975
   },
   {
-   "group": "LF band and LFP",
+   "group": "LFP, other probes",
    "codec": "muxpred-perchannel",
-   "recordings": 6,
-   "ratio_mean": 3.38123275487695,
+   "recordings": 1,
+   "ratio_mean": 1.4601588804961863,
    "ratio_min": 1.4601588804961863,
-   "ratio_max": 5.468508015850129,
-   "encode_mb_s_median": 33.61723688961408,
-   "decode_mb_s_median": 69.92158942389926
-  },
-  {
-   "group": "LF band and LFP",
-   "codec": "muxpred-np1",
-   "recordings": 5,
-   "ratio_mean": 4.383830224711631,
-   "ratio_min": 2.0039530060495374,
-   "ratio_max": 5.63457768155519,
-   "encode_mb_s_median": 17.674354743641743,
-   "decode_mb_s_median": 79.71080651043266
+   "ratio_max": 1.4601588804961863,
+   "encode_mb_s_median": 26.78372129875898,
+   "decode_mb_s_median": 35.340876614491314
   },
   {
    "group": "Neuropixels AP band",
@@ -8397,164 +8387,324 @@
    "decode_mb_s_median": 87.77819896447735
   },
   {
+   "group": "Neuropixels LF band",
+   "codec": "gzip-4",
+   "recordings": 4,
+   "ratio_mean": 2.027657539587011,
+   "ratio_min": 1.8333785471219823,
+   "ratio_max": 2.3572499945058887,
+   "encode_mb_s_median": 68.98823746275745,
+   "decode_mb_s_median": 316.8006352832606
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "blosc2-zstd6-bitshuffle",
+   "recordings": 4,
+   "ratio_mean": 2.569415840202597,
+   "ratio_min": 2.310154760516062,
+   "ratio_max": 2.788427753724899,
+   "encode_mb_s_median": 241.13671930208426,
+   "decode_mb_s_median": 980.4919911816775
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "blosc2-zstd9-bitshuffle",
+   "recordings": 4,
+   "ratio_mean": 2.839106805541217,
+   "ratio_min": 2.45057668642593,
+   "ratio_max": 3.238650322840303,
+   "encode_mb_s_median": 27.68884785508572,
+   "decode_mb_s_median": 655.9403056922363
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "recordings": 4,
+   "ratio_mean": 2.9374227182711943,
+   "ratio_min": 2.454907222087721,
+   "ratio_max": 3.842383174124031,
+   "encode_mb_s_median": 87.93835101999812,
+   "decode_mb_s_median": 417.52662540936774
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "recordings": 4,
+   "ratio_mean": 3.47033664969257,
+   "ratio_min": 3.0780870608068085,
+   "ratio_max": 4.340476141943667,
+   "encode_mb_s_median": 252.39412487262376,
+   "decode_mb_s_median": 354.51183171177445
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "recordings": 4,
+   "ratio_mean": 2.250968587990202,
+   "ratio_min": 2.1642896897992348,
+   "ratio_max": 2.3315871526633405,
+   "encode_mb_s_median": 596.7894931246481,
+   "decode_mb_s_median": 772.6144384647372
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "deltazz-zstd1-2000",
+   "recordings": 4,
+   "ratio_mean": 4.039091795755951,
+   "ratio_min": 3.400665727547636,
+   "ratio_max": 5.134731888102425,
+   "encode_mb_s_median": 551.896539136213,
+   "decode_mb_s_median": 1021.02669673133
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "deltazz-zstd1-1ch",
+   "recordings": 4,
+   "ratio_mean": 3.877208665666456,
+   "ratio_min": 3.255830713760336,
+   "ratio_max": 4.948813502631442,
+   "encode_mb_s_median": 392.74819997246925,
+   "decode_mb_s_median": 443.1397081432574
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "deltazz-zstd6-2000",
+   "recordings": 4,
+   "ratio_mean": 4.187300059253937,
+   "ratio_min": 3.506291510519514,
+   "ratio_max": 4.994021047024257,
+   "encode_mb_s_median": 64.59553134830747,
+   "decode_mb_s_median": 799.2254281293358
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "pcodec-8-tm",
+   "recordings": 4,
+   "ratio_mean": 2.492266716202862,
+   "ratio_min": 2.3171777434836365,
+   "ratio_max": 2.737578114545829,
+   "encode_mb_s_median": 137.69921652502842,
+   "decode_mb_s_median": 1198.9696270364034
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "pcodec-8-cm",
+   "recordings": 4,
+   "ratio_mean": 4.256938545008638,
+   "ratio_min": 3.4099850816112736,
+   "ratio_max": 5.664886276178647,
+   "encode_mb_s_median": 144.8103761226076,
+   "decode_mb_s_median": 858.6729070486848
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "pcodec-12-cm",
+   "recordings": 4,
+   "ratio_mean": 4.287069666877656,
+   "ratio_min": 3.4258428874550244,
+   "ratio_max": 5.725358717082294,
+   "encode_mb_s_median": 137.79406084180104,
+   "decode_mb_s_median": 843.6653623442946
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "wavpack-3",
+   "recordings": 4,
+   "ratio_mean": 4.167240786326249,
+   "ratio_min": 3.5936661633870304,
+   "ratio_max": 4.78687558386793,
+   "encode_mb_s_median": 35.724927179752456,
+   "decode_mb_s_median": 64.55988918253179
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "mtscomp",
+   "recordings": 4,
+   "ratio_mean": 3.206006635981076,
+   "ratio_min": 2.5553698968908245,
+   "ratio_max": 4.261235642927984,
+   "encode_mb_s_median": 9.8534012409891,
+   "decode_mb_s_median": 241.01492480763017
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "muxpred-perchannel",
+   "recordings": 4,
+   "ratio_mean": 4.261056414421211,
+   "ratio_min": 3.4317293345027826,
+   "ratio_max": 5.468508015850129,
+   "encode_mb_s_median": 34.35467699732713,
+   "decode_mb_s_median": 73.65929929169535
+  },
+  {
+   "group": "Neuropixels LF band",
+   "codec": "muxpred-np1",
+   "recordings": 4,
+   "ratio_mean": 4.978799529377155,
+   "ratio_min": 4.4344626264683145,
+   "ratio_max": 5.63457768155519,
+   "encode_mb_s_median": 17.737032563046256,
+   "decode_mb_s_median": 80.01553594040126
+  },
+  {
    "group": "Preprocessed",
    "codec": "gzip-4",
-   "recordings": 1,
-   "ratio_mean": 1.526574825257207,
+   "recordings": 2,
+   "ratio_mean": 1.704382383162201,
    "ratio_min": 1.526574825257207,
-   "ratio_max": 1.526574825257207,
-   "encode_mb_s_median": 46.34899502252364,
-   "decode_mb_s_median": 221.48970912627155
+   "ratio_max": 1.8821899410671952,
+   "encode_mb_s_median": 50.58301392628417,
+   "decode_mb_s_median": 263.99668392761015
   },
   {
    "group": "Preprocessed",
    "codec": "blosc2-zstd6-bitshuffle",
-   "recordings": 1,
-   "ratio_mean": 1.546516802267387,
-   "ratio_min": 1.546516802267387,
+   "recordings": 2,
+   "ratio_mean": 1.5440308697031377,
+   "ratio_min": 1.5415449371388885,
    "ratio_max": 1.546516802267387,
-   "encode_mb_s_median": 537.5363963681217,
-   "decode_mb_s_median": 993.3328132365785
+   "encode_mb_s_median": 337.69730249503084,
+   "decode_mb_s_median": 916.6981239975437
   },
   {
    "group": "Preprocessed",
    "codec": "blosc2-zstd9-bitshuffle",
-   "recordings": 1,
-   "ratio_mean": 1.7238279012125206,
-   "ratio_min": 1.7238279012125206,
+   "recordings": 2,
+   "ratio_mean": 1.6856530002576606,
+   "ratio_min": 1.6474780993028006,
    "ratio_max": 1.7238279012125206,
-   "encode_mb_s_median": 27.65196257508049,
-   "decode_mb_s_median": 840.6643812086644
+   "encode_mb_s_median": 19.053343092039782,
+   "decode_mb_s_median": 699.4201581445408
   },
   {
    "group": "Preprocessed",
    "codec": "blosc2-zstd6-bitshuffle-1ch",
-   "recordings": 1,
-   "ratio_mean": 1.9721630272930728,
-   "ratio_min": 1.9721630272930728,
+   "recordings": 2,
+   "ratio_mean": 1.8357347408101918,
+   "ratio_min": 1.699306454327311,
    "ratio_max": 1.9721630272930728,
-   "encode_mb_s_median": 138.44968431723942,
-   "decode_mb_s_median": 473.0379250699751
+   "encode_mb_s_median": 97.46932209735367,
+   "decode_mb_s_median": 412.3930032495749
   },
   {
    "group": "Preprocessed",
    "codec": "blosc2-zstd1-bytedelta-1ch",
-   "recordings": 1,
-   "ratio_mean": 2.288194691786895,
-   "ratio_min": 2.288194691786895,
+   "recordings": 2,
+   "ratio_mean": 2.202816696542638,
+   "ratio_min": 2.1174387012983815,
    "ratio_max": 2.288194691786895,
-   "encode_mb_s_median": 358.2097438778995,
-   "decode_mb_s_median": 456.7528391348219
+   "encode_mb_s_median": 274.14871159325753,
+   "decode_mb_s_median": 369.92772842741886
   },
   {
    "group": "Preprocessed",
    "codec": "blosc2-zstd1-bytedelta-2000",
-   "recordings": 1,
-   "ratio_mean": 1.655857965160849,
+   "recordings": 2,
+   "ratio_mean": 1.6742694124390798,
    "ratio_min": 1.655857965160849,
-   "ratio_max": 1.655857965160849,
-   "encode_mb_s_median": 558.0663624703499,
-   "decode_mb_s_median": 1249.7666402830534
+   "ratio_max": 1.6926808597173106,
+   "encode_mb_s_median": 465.6697907004145,
+   "decode_mb_s_median": 949.7971086241184
   },
   {
    "group": "Preprocessed",
    "codec": "deltazz-zstd1-2000",
-   "recordings": 1,
-   "ratio_mean": 2.5402220568627825,
-   "ratio_min": 2.5402220568627825,
+   "recordings": 2,
+   "ratio_mean": 2.4645050158354698,
+   "ratio_min": 2.388787974808157,
    "ratio_max": 2.5402220568627825,
-   "encode_mb_s_median": 1049.0122673625187,
-   "decode_mb_s_median": 1414.0786679272032
+   "encode_mb_s_median": 711.3700009846419,
+   "decode_mb_s_median": 1011.836249754888
   },
   {
    "group": "Preprocessed",
    "codec": "deltazz-zstd1-1ch",
-   "recordings": 1,
-   "ratio_mean": 2.622124758829582,
-   "ratio_min": 2.622124758829582,
+   "recordings": 2,
+   "ratio_mean": 2.410772231661899,
+   "ratio_min": 2.1994197044942165,
    "ratio_max": 2.622124758829582,
-   "encode_mb_s_median": 474.64798565973206,
-   "decode_mb_s_median": 499.86913136263337
+   "encode_mb_s_median": 343.0260544972137,
+   "decode_mb_s_median": 392.9915078524633
   },
   {
    "group": "Preprocessed",
    "codec": "deltazz-zstd6-2000",
-   "recordings": 1,
-   "ratio_mean": 2.54953974832059,
-   "ratio_min": 2.54953974832059,
+   "recordings": 2,
+   "ratio_mean": 2.5162532657635994,
+   "ratio_min": 2.482966783206609,
    "ratio_max": 2.54953974832059,
-   "encode_mb_s_median": 184.99559558633993,
-   "decode_mb_s_median": 1540.8850171694191
+   "encode_mb_s_median": 110.07597262036968,
+   "decode_mb_s_median": 1079.4331367463617
   },
   {
    "group": "Preprocessed",
    "codec": "pcodec-8-tm",
-   "recordings": 1,
-   "ratio_mean": 1.8846180858258021,
+   "recordings": 2,
+   "ratio_mean": 2.0333343238817436,
    "ratio_min": 1.8846180858258021,
-   "ratio_max": 1.8846180858258021,
-   "encode_mb_s_median": 109.49637052725107,
-   "decode_mb_s_median": 1275.807746138977
+   "ratio_max": 2.182050561937685,
+   "encode_mb_s_median": 116.1083485886231,
+   "decode_mb_s_median": 1286.398869294515
   },
   {
    "group": "Preprocessed",
    "codec": "pcodec-8-cm",
-   "recordings": 1,
-   "ratio_mean": 2.589461153101962,
+   "recordings": 2,
+   "ratio_mean": 2.804154175372184,
    "ratio_min": 2.589461153101962,
-   "ratio_max": 2.589461153101962,
-   "encode_mb_s_median": 111.67076105726008,
-   "decode_mb_s_median": 776.2713535207006
+   "ratio_max": 3.018847197642406,
+   "encode_mb_s_median": 117.68616340609026,
+   "decode_mb_s_median": 811.8585292557035
   },
   {
    "group": "Preprocessed",
    "codec": "pcodec-12-cm",
-   "recordings": 1,
-   "ratio_mean": 2.6492120286383654,
+   "recordings": 2,
+   "ratio_mean": 2.8699743669514213,
    "ratio_min": 2.6492120286383654,
-   "ratio_max": 2.6492120286383654,
-   "encode_mb_s_median": 98.54181889538012,
-   "decode_mb_s_median": 766.2548896974529
+   "ratio_max": 3.090736705264477,
+   "encode_mb_s_median": 107.62507887833351,
+   "decode_mb_s_median": 804.8716591224404
   },
   {
    "group": "Preprocessed",
    "codec": "wavpack-3",
-   "recordings": 1,
-   "ratio_mean": 2.096673489187195,
-   "ratio_min": 2.096673489187195,
+   "recordings": 2,
+   "ratio_mean": 1.9613500661236976,
+   "ratio_min": 1.8260266430602,
    "ratio_max": 2.096673489187195,
-   "encode_mb_s_median": 55.9068441434723,
-   "decode_mb_s_median": 81.67117595078405
+   "encode_mb_s_median": 51.4393637408929,
+   "decode_mb_s_median": 80.3463460966534
   },
   {
    "group": "Preprocessed",
    "codec": "mtscomp",
-   "recordings": 1,
-   "ratio_mean": 2.032381608015565,
+   "recordings": 2,
+   "ratio_mean": 2.1868448960068045,
    "ratio_min": 2.032381608015565,
-   "ratio_max": 2.032381608015565,
-   "encode_mb_s_median": 10.653999512154789,
-   "decode_mb_s_median": 201.8891743337146
+   "ratio_max": 2.3413081839980445,
+   "encode_mb_s_median": 9.657212237403225,
+   "decode_mb_s_median": 205.60517074795584
   },
   {
    "group": "Preprocessed",
    "codec": "muxpred-perchannel",
-   "recordings": 1,
-   "ratio_mean": 2.13566872663533,
-   "ratio_min": 2.13566872663533,
+   "recordings": 2,
+   "ratio_mean": 1.9593403588579992,
+   "ratio_min": 1.7830119910806683,
    "ratio_max": 2.13566872663533,
-   "encode_mb_s_median": 27.040891998603392,
-   "decode_mb_s_median": 42.5640184001617
+   "encode_mb_s_median": 26.199688196226646,
+   "decode_mb_s_median": 39.68096126325828
   },
   {
    "group": "Preprocessed",
    "codec": "muxpred-np1",
-   "recordings": 1,
-   "ratio_mean": 2.164273954097703,
-   "ratio_min": 2.164273954097703,
+   "recordings": 2,
+   "ratio_mean": 2.0841134800736203,
+   "ratio_min": 2.0039530060495374,
    "ratio_max": 2.164273954097703,
-   "encode_mb_s_median": 15.590359734406986,
-   "decode_mb_s_median": 47.24257802396831
+   "encode_mb_s_median": 15.140746389183871,
+   "decode_mb_s_median": 43.7194653841281
   },
   {
    "group": "Wideband, other probes",
