@@ -66,13 +66,12 @@ p, li { max-width: 80ch; }
 .controls { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin: 8px 0 12px; }
 .controls .filters { margin: 0; align-items: center; }
 .controls .lbl { color: var(--text-secondary); font-size: 13px; }
-.slider { display: flex; align-items: center; gap: 8px; }
-.slider input { width: 220px; accent-color: var(--series-1); }
-.slider output { font-variant-numeric: tabular-nums; min-width: 3.5ch; }
 .chart .handle-hit { fill: transparent; cursor: ew-resize; }
 .chart .grip rect { fill: var(--text-secondary); }
 .chart .grip path { fill: none; stroke: var(--surface-1); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.chart .grip { outline: none; }
 .chart .grip:hover rect, .chart .grip:focus rect { fill: var(--text-primary); }
+.chart .grip:focus-visible rect { stroke: var(--series-1); stroke-width: 2; }
 #chart-scatter.dragging { cursor: ew-resize; user-select: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-secondary); margin: 4px 0 0; }
 .chart .legend svg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
@@ -100,9 +99,8 @@ a { color: var(--series-1); }
 <p class="muted">muxpred-np1 runs only on 384-channel Neuropixels recordings, so in groups with other recordings its mean is over fewer recordings than the other codecs' means (see the Recordings column of the summary).</p>
 
 <h2>Compression ratio and speed</h2>
-<p>Each point is one codec: its mean compression ratio over the group's recordings and its median speed. Filled points are within the chosen distance of the highest mean ratio in the group, and the fastest of them is labeled in bold. The distance can be changed with the slider or by dragging the handle at the top of the dashed line. The dotted line joins the codecs that no other codec beats on both ratio and speed.</p>
+<p>Each point is one codec: its mean compression ratio over the group's recordings and its median speed. Filled points are within the chosen distance of the highest mean ratio in the group, and the fastest of them is labeled in bold. The distance can be changed by dragging the handle at the top of the dashed line, or with the arrow keys once the handle is selected. The dotted line joins the codecs that no other codec beats on both ratio and speed.</p>
 <div class="controls">
-  <div class="slider"><label class="lbl" for="threshold">Ratio within</label><input type="range" id="threshold" min="0" max="40" step="1" value="10"><output id="threshold-out" for="threshold">10%</output><span class="lbl">of the highest</span></div>
   <div class="filters" role="group" aria-label="Speed" id="speeds"><span class="lbl">Speed</span></div>
 </div>
 <div class="chart"><h3 id="scatter-title"></h3><svg id="chart-scatter" role="img"></svg>
@@ -169,6 +167,7 @@ function showTip(evt, lines) {
 function hideTip() { tip.style.display = "none"; }
 
 let threshold = 0.10, speed = "decode", scatterGeom = null;
+const MAX_T = 0.40;
 const ALWAYS_LABELED = ["gzip-4"];
 const SPEED_LABEL = {decode: "Decode", encode: "Encode"};
 const spd = s => speed === "decode" ? s.decode_mb_s_median : s.encode_mb_s_median;
@@ -240,7 +239,10 @@ function drawScatter(svg, rows) {
   });
   // The drag strip lies under the points, so points next to the line keep their tooltips; the grip is on top.
   svg.insertBefore(el("rect", {class: "handle-hit", x: sx(cut) - 8, y: T, width: 16, height: H - B - T}), labelLayer);
-  const grip = el("g", {class: "grip handle-hit", transform: `translate(${sx(cut)} ${T + 8})`, "aria-hidden": "true"});
+  const pct = Math.round(threshold * 100);
+  const grip = el("g", {class: "grip handle-hit", transform: `translate(${sx(cut)} ${T + 8})`, tabindex: 0, role: "slider",
+    "aria-label": "Ratio threshold, percent below the highest mean ratio", "aria-orientation": "horizontal",
+    "aria-valuemin": 0, "aria-valuemax": Math.round(MAX_T * 100), "aria-valuenow": pct, "aria-valuetext": `${pct}% below the highest ratio, ${fmt(cut, 2)}`});
   grip.append(el("rect", {x: -12, y: -8, width: 24, height: 16, rx: 8}),
               el("path", {d: "M-6,0 H6 M-3,-3 L-6,0 L-3,3 M3,-3 L6,0 L3,3"}));
   const gt = document.createElementNS("http://www.w3.org/2000/svg", "title");
@@ -299,8 +301,6 @@ function render() {
   document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.group === current)));
   document.getElementById("group-note").textContent = NOTES[current] || "";
   const rows = DATA.groups.filter(s => s.group === current).sort((a, b) => b.ratio_mean - a.ratio_mean);
-  document.getElementById("threshold").value = Math.round(threshold * 100);
-  document.getElementById("threshold-out").textContent = `${Math.round(threshold * 100)}%`;
   document.querySelectorAll("#speeds button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === speed)));
   document.getElementById("scatter-title").textContent = `${current}: compression ratio and ${speed} speed`;
   drawScatter(document.getElementById("chart-scatter"), rows);
@@ -334,8 +334,6 @@ function fastestTable() {
     }));
 }
 
-const MAX_T = 0.40;
-document.getElementById("threshold").addEventListener("input", e => { threshold = Number(e.target.value) / 100; render(); });
 
 // Dragging the threshold line. The listeners sit on the persistent <svg>, because each render replaces its children.
 const scatter = document.getElementById("chart-scatter");
@@ -352,6 +350,17 @@ scatter.addEventListener("pointerdown", e => {
   dragging = true; scatter.classList.add("dragging"); try { scatter.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events have no active pointer */ } hideTip(); e.preventDefault();
 });
 scatter.addEventListener("pointermove", e => { if (dragging) dragTo(e); });
+// Arrow keys move the line by 1%: left lowers the cut (a larger threshold), right raises it.
+scatter.addEventListener("keydown", e => {
+  if (!e.target.closest(".grip")) return;
+  const step = {ArrowLeft: 0.01, ArrowDown: 0.01, ArrowRight: -0.01, ArrowUp: -0.01, PageDown: 0.05, PageUp: -0.05}[e.key];
+  if (e.key === "Home") threshold = 0; else if (e.key === "End") threshold = MAX_T;
+  else if (step !== undefined) threshold = Math.min(MAX_T, Math.max(0, Math.round((threshold + step) * 100) / 100));
+  else return;
+  e.preventDefault();
+  render();
+  scatter.querySelector(".grip").focus();
+});
 ["pointerup", "pointercancel"].forEach(t => scatter.addEventListener(t, () => { dragging = false; scatter.classList.remove("dragging"); }));
 ["decode", "encode"].forEach(k => {
   const b = el("button", {type: "button", "data-s": k}, SPEED_LABEL[k]);
