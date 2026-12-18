@@ -4,6 +4,10 @@ A benchmark of lossless compression codecs for raw multichannel extracellular el
 
 Results are shown on a single page, [docs/index.html](docs/index.html), which can be published with GitHub Pages, and are in `results/`. A first draft of a paper is in [paper/draft.md](paper/draft.md), and open work is in [TODO.md](TODO.md).
 
+This is preliminary work from December 2026 that has not been reviewed by anyone other than the author, and the results will change as recordings and codecs are added. All timings are from one laptop.
+
+The code, the analyses, the results page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.
+
 ## What is measured
 
 - **Recordings.** 27 series from 18 dandisets and the Allen Visual Coding Neuropixels raw data: Neuropixels 1.0, Ultra and 2.0 probes (AP and LF bands), and silicon and polymer probes recorded with Intan and SpikeGadgets systems (16 to 512 channels, 20 to 30 kHz), plus downsampled LFP. In addition, the three raw single-channel arrays of [benchcompress](https://concept-collection.github.io/benchcompress/) (DANDI 000409, 000876 and 001290) are summarized as a group of their own. All are listed, with asset IDs and series paths, in [datasets.toml](datasets.toml).
