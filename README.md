@@ -34,13 +34,14 @@ python -m elc.run              # results/raw/<recording>.json
 python -m elc.summarize        # results/summary.csv, summary.json, benchcompress.json
 python -m elc.bounds           # results/bounds.json, order-0 entropy after simple predictors
 python scripts/make_page.py    # docs/index.html
+python scripts/subset_reads.py # results/subset_reads.csv, reads of a few channels from HDF5 files
 ```
 
 `elc.run` and `elc.extract` take recording IDs, and `elc.run` takes `--codecs`, to run a subset.
 
 ## Results format
 
-`results/raw/<recording>.json` has one row per segment and codec, with raw and compressed bytes and encode and decode seconds, and the machine and package versions. `results/summary.json` has the per-recording totals and the per-group summaries that the page shows. `results/benchcompress.json` holds the same results as records in the format of [benchcompress](https://github.com/concept-collection/benchcompress), one per recording and codec, with sizes and times per chunk.
+`results/raw/<recording>.json` has one row per segment and codec, with raw and compressed bytes and encode and decode seconds, and the machine and package versions. `results/summary.json` has the per-recording totals and the per-group summaries that the page shows. `results/benchcompress.json` holds the same results as records in the format of [benchcompress](https://github.com/concept-collection/benchcompress), one per recording and codec, with sizes and times per chunk. `results/subset_reads.csv` has the time to read 1, 16, 64 or all channels of one segment from HDF5 files written with gzip and with deltazz at several block shapes, through h5py and by decompressing only the Blosc2 blocks that overlap the channels.
 
 ## License
 
