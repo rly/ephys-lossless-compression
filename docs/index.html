@@ -82,7 +82,7 @@ th, td { padding: 4px 10px; border-bottom: 1px solid var(--grid); text-align: ri
 td.left, th.left { text-align: left; }
 thead th { position: sticky; top: 0; background: var(--surface-2); }
 .scroll { overflow-x: auto; }
-td.best { font-weight: 700; }
+td.best, td.on-frontier { font-weight: 700; }
 code { font-size: 0.9em; }
 a { color: var(--series-1); }
 </style>
@@ -112,6 +112,7 @@ a { color: var(--series-1); }
 <div class="scroll"><table id="fastest-table"></table></div>
 
 <h2>Summary</h2>
+<p class="muted" id="summary-note"></p>
 <div class="scroll"><table id="summary-table"></table></div>
 
 <h2>Compression ratio of each recording</h2>
@@ -310,9 +311,11 @@ function render() {
   document.getElementById("scatter-title").textContent = `${current}: compression ratio and ${speed} speed`;
   drawScatter(document.getElementById("chart-scatter"), rows);
   fastestTable();
+  const onFront = new Set(frontier(rows).map(s => s.codec));
+  document.getElementById("summary-note").textContent = `Codecs in bold are on the Pareto frontier of the chart: no other codec has both a higher mean ratio and a higher median ${speed} speed.`;
   table(document.getElementById("summary-table"),
     ["Codec<", "Recordings", "Ratio, mean", "Ratio, min", "Ratio, max", "Encode MB/s", "Decode MB/s"],
-    rows.map(s => [s.codec, String(s.recordings), fmt(s.ratio_mean, 3), fmt(s.ratio_min, 3), fmt(s.ratio_max, 3), fmt(s.encode_mb_s_median, 0), fmt(s.decode_mb_s_median, 0)]));
+    rows.map(s => [{text: s.codec, cls: onFront.has(s.codec) ? "on-frontier" : ""}, String(s.recordings), fmt(s.ratio_mean, 3), fmt(s.ratio_min, 3), fmt(s.ratio_max, 3), fmt(s.encode_mb_s_median, 0), fmt(s.decode_mb_s_median, 0)]));
   const codecs = rows.map(s => s.codec);
   const recs = [...new Set(DATA.results.filter(a => a.group === current).map(a => a.recording))];
   table(document.getElementById("recording-table"), ["Recording<", "Channels", ...codecs],
