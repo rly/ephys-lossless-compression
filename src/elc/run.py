@@ -5,7 +5,9 @@
 Each segment is cut into one-second chunks (whole chunks only). Every chunk is encoded and decoded, the decoded chunk
 is compared with the original, and the time of the faster of two runs is kept for each direction (one run when the
 first takes longer than half a second). Results go to results/raw/<recording>.json, one row per segment and codec;
-rows for codecs that are not rerun are kept.
+rows for codecs that are not rerun are kept. Each row records the time at which it was measured (timestamp, in seconds
+since the epoch, with timestamp_source "run"). Rows measured before run.py recorded times carry the time of the git
+commit that first stored their values, with timestamp_source "git commit"; the measurement came before that commit.
 """
 import argparse
 import json
@@ -103,7 +105,7 @@ def run_recording(rec, codecs, force):
             rows_out = [r for r in rows_out if not (r["position"] == pos and r["codec"] == codec.name)]
             rows_out.append(dict(recording=rec.id, position=pos, codec=codec.name, chunks=n,
                                  chunk_shape=[rows, x.shape[1]], raw_bytes=raw, compressed_bytes=nbytes,
-                                 encode_s=enc_s, decode_s=dec_s))
+                                 encode_s=enc_s, decode_s=dec_s, timestamp=time.time(), timestamp_source="run"))
             print(f"{rec.id} p{int(pos * 100)} {codec.name:30s} ratio {raw / nbytes:6.3f}  "
                   f"enc {raw / enc_s / 1e6:7.1f} MB/s  dec {raw / dec_s / 1e6:7.1f} MB/s", flush=True)
             RAW.mkdir(parents=True, exist_ok=True)

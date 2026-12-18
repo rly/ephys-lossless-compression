@@ -7,13 +7,13 @@ the codecs, the group summaries and the machine), and results/benchcompress.json
 benchcompress, https://github.com/concept-collection/benchcompress).
 
 Ratios are total raw bytes over total compressed bytes. Throughputs are raw bytes (10^6 per MB) per second of
-single-threaded encoding or decoding. A group's summary gives, for each codec, the mean, minimum and maximum of the
-per-recording ratios and the median of the per-recording throughputs.
+single-threaded encoding or decoding. A group's summary gives, for each codec, the harmonic mean, minimum and maximum
+of the per-recording ratios and the median of the per-recording throughputs. Each record of benchcompress.json carries
+the time at which the last of its segments was measured, from the rows of results/raw.
 """
 import csv
 import json
 import statistics
-import time
 
 from . import codecs as codec_mod
 from . import manifest
@@ -37,7 +37,11 @@ def per_recording(rows, recs):
             continue
         k = (r["recording"], r["codec"])
         a = out.setdefault(k, dict(recording=r["recording"], codec=r["codec"], segments=0, chunks=0, raw_bytes=0,
-                                   compressed_bytes=0, encode_s=0.0, decode_s=0.0, chunk_shape=r["chunk_shape"]))
+                                   compressed_bytes=0, encode_s=0.0, decode_s=0.0, chunk_shape=r["chunk_shape"],
+                                   timestamp=0.0))
+        if r.get("timestamp") is None:
+            raise ValueError(f"{r['recording']} {r['codec']} p{int(r['position'] * 100)}: row has no timestamp")
+        a["timestamp"] = max(a["timestamp"], r["timestamp"])
         a["segments"] += 1
         for f in ("chunks", "raw_bytes", "compressed_bytes", "encode_s", "decode_s"):
             a[f] += r[f]
@@ -82,7 +86,7 @@ def benchcompress_records(table, env):
                         encode_mb_per_sec=a["raw_bytes"] / a["encode_s"] / 2**20,
                         decode_mb_per_sec=a["raw_bytes"] / a["decode_s"] / 2**20,
                         original_size=a["raw_bytes"] // n, compressed_size=a["compressed_bytes"] // n,
-                        array_shape=a["chunk_shape"], array_dtype="int16", timestamp=time.time(),
+                        array_shape=a["chunk_shape"], array_dtype="int16", timestamp=a["timestamp"],
                         system_version=env["cpu"] if env else None))
     return out
 
