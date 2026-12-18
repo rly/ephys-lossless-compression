@@ -1,6 +1,6 @@
 # Sources of public raw extracellular recordings
 
-This file lists where more raw recordings (AP band or wideband, sampled at 15 kHz or more, as acquired) can be found for the benchmark. It is a census made in December 2026 from a scan of DANDI and from searches of other repositories, so the counts are estimates and some entries have not been opened. Recordings that are already in `datasets.toml` are not repeated here.
+This file lists where more raw recordings (AP band or wideband, sampled at 15 kHz or more, as acquired) can be found for the benchmark. It is a census made in December 2026 from a scan of DANDI and from searches of other repositories, so the counts are estimates and some entries have not been opened. Statements about a dataset come from its documentation or from the files that were opened during the census, and those that were not checked are marked. Recordings that are already in `datasets.toml` are not repeated here. For the six series in the benchmark whose values were changed before storage (the "Not as acquired" group, including the Allen Visual Coding files), `notebooks/not_as_acquired.ipynb` shows which software wrote the values and the evidence for each change.
 
 ## How many datasets exist
 
@@ -8,18 +8,18 @@ This file lists where more raw recordings (AP band or wideband, sampled at 15 kH
 |---|---|---|
 | DANDI | 96 dandisets with a candidate series (rate of 15 kHz or more, at least 2 channels); 47 int16 dandisets are not yet in the benchmark | From `scripts/scan_dandi.py`, results in `results/dandi_scan.csv` |
 | AIND `aind-open-data` bucket | about 1,150 raw sessions | See TODO.md |
-| Allen `allen-brain-observatory` bucket | about 150 Visual Behavior Neuropixels and 65 Dynamic Gating raw sessions | Open Ephys 0.6 values are codes multiplied by about 12, as in the Allen Visual Coding LF files |
+| Allen `allen-brain-observatory` bucket | about 150 Visual Behavior Neuropixels and 65 Dynamic Gating raw sessions | Not yet examined in detail (see TODO.md). In the files opened during the census, the AP-band values were 10-bit codes in units of 0.195 µV, so consecutive values differ by about 12.02. The Allen Visual Coding LF file in the benchmark has a grid of the same kind with a step of about 24.04 (`notebooks/not_as_acquired.ipynb`). Whether all sessions are stored in this way has not been checked. |
 | IBL S3 (`ibl-brain-wide-map-public`) | 699 probe insertions in 459 sessions (29.5 TB as mtscomp) | Same recordings as DANDI 000409 |
 | GIN (DOI archive) | 9 confirmed, estimate 14 to 20 | About 55 of 528 DOIs are invasive ephys |
 | Zenodo | about 12 confirmed, estimate 25 to 50 | About 7% of 168 search hits |
 | figshare (with UCL RDR and Janelia) | about 10 confirmed, estimate 15 to 35 | About 8% of search hits |
 | Dryad | 3 confirmed, estimate 5 to 12 | Downloads need a login |
 | EBRAINS | 1 to 3 | "Free access" often means spike-sorted data only |
-| CRCNS and the Buzsaki databank | about 10 CRCNS datasets plus the databank (more than 1,000 sessions) | Need an account or a Globus login; much overlaps DANDI |
+| CRCNS and the Buzsaki databank | about 10 CRCNS datasets plus the databank (more than 1,000 sessions) | Need an account or a Globus login; probably overlaps DANDI in part (not checked) |
 | OSF | 0 found | |
 | Scientific Data descriptors | 6 confirmed and 3 borderline among 24 checked (35 to 45 exist) | Mostly hosted on GIN |
 
-Outside DANDI, about 50 distinct datasets were identified after removing mirrors (Paulk human Neuropixels on Dryad and Zenodo, the Sharf organoids on Zenodo and Dryad, Brochier on GIN and EBRAINS, Horváth on GIN and Hugging Face, SPE-1 on CRCNS and Google Drive, IBL, Buzsaki). Assuming that keyword search finds 40% to 60% of them and that repositories not searched (Harvard Dataverse, Mendeley, ETH, Edmond, ScienceDB, DABI, lab web pages) hold 10 to 50 more, there are about 70 to 180 such datasets outside DANDI, with about 3,000 to 6,000 recording sessions, most of them from AIND, Allen, IBL and the Buzsaki lab. Together with the 96 dandisets, the benchmark could draw on roughly 170 to 280 datasets.
+Outside DANDI, about 50 distinct datasets were identified after removing mirrors (Paulk human Neuropixels on Dryad and Zenodo, the Sharf organoids on Zenodo and Dryad, Brochier on GIN and EBRAINS, Horváth on GIN and Hugging Face, SPE-1 on CRCNS and Google Drive, IBL, Buzsaki). Assuming that keyword search finds 40% to 60% of them and that repositories not searched (Harvard Dataverse, Mendeley, ETH, Edmond, ScienceDB, DABI, lab web pages) hold 10 to 50 more, we estimate that there are about 70 to 180 such datasets outside DANDI, with about 3,000 to 6,000 recording sessions, most of them from AIND, Allen, IBL and the Buzsaki lab. Together with the 96 dandisets, the benchmark could draw on roughly 170 to 280 datasets.
 
 ## Access
 
@@ -46,7 +46,7 @@ Grouped by what they would add. "Raw" was checked from file headers or documenta
 - Paulk et al. 2022 human Neuropixels, Zenodo 5899237 (also Dryad and DANDI 000397): SpikeGLX AP at 30 kHz, CC0. The `*_aligned_0.bin` files are motion interpolated and not raw.
 - Chung et al. 2022 human Neuropixels (UCSF), Dryad 10.7272/Q6ST7N3B: 8 participants, 283 GB, Dryad login.
 - Human lateral occipital cortex, Utah arrays, figshare 28319411 (225 GB, deflate zips) and figshare 30311629 (19.5 GB, separate `.ns6` files, license not stated).
-- O'Doherty and Sabes broadband (monkey Indy), Zenodo (for example 1302833): macaque M1, 96-channel Utah array, TDT at 24.4 kHz in NWB 1.0.6. The TDT floats were requantized to 0.305 µV steps, so these values are not as acquired.
+- O'Doherty and Sabes broadband (monkey Indy), Zenodo (for example 1302833): macaque M1, 96-channel Utah array, TDT at 24.4 kHz in NWB 1.0.6. The stored values lie on a grid of 0.305 µV steps, which suggests that the TDT floating-point samples were requantized when the files were written, so these values are probably not as acquired (the conversion code has not been traced).
 - Schieber lab floating microelectrode arrays, Dryad 10.5061/dryad.cvdncjtfq: macaque, 512 channels across 8 areas, Ripple `.ns5`, Dryad login.
 
 **Other Neuropixels probes and species**
