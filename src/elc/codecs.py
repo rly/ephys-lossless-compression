@@ -130,6 +130,7 @@ def muxpred_codec(layout):
 def all_codecs():
     full = lambda rows: (lambda s: (min(rows, s[0]), s[1]))   # noqa: E731  blocks of `rows` samples x all channels
     one = lambda s: (s[0], 1)                                  # noqa: E731  blocks of one channel, whole chunk
+    group = lambda k: (lambda s: (s[0], min(k, s[1])))         # noqa: E731  blocks of k channels, whole chunk
     return [
         gzip_codec(4),
         blosc2_codec("blosc2-zstd6-bitshuffle", "Blosc2 zstd level 6 with bitshuffle, default block shape",
@@ -148,6 +149,8 @@ def all_codecs():
                      "channels", (F.DELTAZZ, F.SHUFFLE), 1, full(2000), family="deltazz"),
         blosc2_codec("deltazz-zstd1-1ch", "Blosc2 deltazz then shuffle, zstd level 1, one-channel blocks",
                      (F.DELTAZZ, F.SHUFFLE), 1, one, family="deltazz"),
+        blosc2_codec("deltazz-zstd1-64ch", "Blosc2 deltazz then shuffle, zstd level 1, blocks of 64 channels",
+                     (F.DELTAZZ, F.SHUFFLE), 1, group(64), family="deltazz"),
         blosc2_codec("deltazz-zstd6-2000", "Blosc2 deltazz then shuffle, zstd level 6, blocks of 2000 samples x all "
                      "channels", (F.DELTAZZ, F.SHUFFLE), 6, full(2000), family="deltazz"),
         pcodec_codec(8, False),

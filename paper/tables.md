@@ -43,6 +43,7 @@ Neuropixels AP band (8 recordings).
 | pcodec-12-cm | 8 | 3.40 | 2.08 to 3.97 | 138 | 770 |
 | pcodec-8-cm | 8 | 3.38 | 2.07 to 3.95 | 140 | 778 |
 | deltazz-zstd1-1ch | 8 | 3.37 | 2.02 to 3.98 | 524 | 563 |
+| deltazz-zstd1-64ch | 8 | 3.36 | 2.04 to 3.91 | 1,006 | 1,668 |
 | deltazz-zstd1-2000 | 8 | 3.35 | 2.06 to 3.90 | 1,417 | 2,251 |
 | deltazz-zstd6-2000 | 8 | 3.24 | 2.06 to 3.67 | 121 | 1,671 |
 | blosc2-zstd1-bytedelta-1ch | 8 | 3.03 | 1.75 to 3.51 | 402 | 526 |
@@ -65,6 +66,7 @@ Wideband, other probes (8 recordings).
 | deltazz-zstd6-2000 | 8 | 2.18 | 1.86 to 3.10 | 191 | 1,459 |
 | deltazz-zstd1-1ch | 8 | 2.17 | 1.80 to 3.12 | 438 | 441 |
 | deltazz-zstd1-2000 | 8 | 2.16 | 1.81 to 3.10 | 809 | 1,267 |
+| deltazz-zstd1-64ch | 8 | 2.16 | 1.81 to 3.07 | 667 | 973 |
 | blosc2-zstd1-bytedelta-1ch | 8 | 1.93 | 1.68 to 2.72 | 334 | 435 |
 | blosc2-zstd6-bitshuffle-1ch | 8 | 1.81 | 1.67 to 2.49 | 122 | 514 |
 | pcodec-8-tm | 8 | 1.76 | 1.49 to 2.19 | 103 | 1,014 |
@@ -85,6 +87,7 @@ Neuropixels LF band (4 recordings).
 | deltazz-zstd6-2000 | 4 | 4.19 | 3.51 to 4.99 | 65 | 799 |
 | wavpack-3 | 4 | 4.17 | 3.59 to 4.79 | 36 | 65 |
 | deltazz-zstd1-2000 | 4 | 4.04 | 3.40 to 5.13 | 552 | 1,021 |
+| deltazz-zstd1-64ch | 4 | 4.02 | 3.39 to 5.00 | 611 | 1,378 |
 | deltazz-zstd1-1ch | 4 | 3.88 | 3.26 to 4.95 | 393 | 443 |
 | blosc2-zstd1-bytedelta-1ch | 4 | 3.47 | 3.08 to 4.34 | 252 | 355 |
 | mtscomp | 4 | 3.21 | 2.56 to 4.26 | 10 | 241 |
@@ -104,6 +107,7 @@ LFP, other probes (1 recordings).
 | pcodec-12-cm | 1 | 1.81 | 1.81 to 1.81 | 32 | 830 |
 | pcodec-8-cm | 1 | 1.81 | 1.81 to 1.81 | 93 | 851 |
 | deltazz-zstd6-2000 | 1 | 1.74 | 1.74 to 1.74 | 51 | 1,552 |
+| deltazz-zstd1-64ch | 1 | 1.72 | 1.72 to 1.72 | 467 | 1,109 |
 | deltazz-zstd1-2000 | 1 | 1.71 | 1.71 to 1.71 | 315 | 1,239 |
 | deltazz-zstd1-1ch | 1 | 1.63 | 1.63 to 1.63 | 169 | 393 |
 | blosc2-zstd1-bytedelta-1ch | 1 | 1.55 | 1.55 to 1.55 | 151 | 337 |
@@ -121,6 +125,7 @@ Not as acquired (6 recordings).
 |---|---|---|---|---|---|
 | pcodec-12-cm | 6 | 2.90 | 2.60 to 3.22 | 110 | 796 |
 | pcodec-8-cm | 6 | 2.87 | 2.59 to 3.20 | 125 | 814 |
+| deltazz-zstd1-64ch | 6 | 2.74 | 2.38 to 3.16 | 962 | 1,237 |
 | deltazz-zstd1-1ch | 6 | 2.74 | 2.20 to 3.18 | 414 | 496 |
 | deltazz-zstd1-2000 | 6 | 2.73 | 2.39 to 3.16 | 1,070 | 1,487 |
 | deltazz-zstd6-2000 | 6 | 2.72 | 2.48 to 3.05 | 247 | 1,443 |
@@ -145,6 +150,7 @@ Single channels (benchcompress) (3 recordings).
 | pcodec-8-tm | 3 | 3.50 | 3.17 to 3.81 | 158 | 1,063 |
 | pcodec-8-cm | 3 | 3.50 | 3.17 to 3.81 | 164 | 1,070 |
 | deltazz-zstd1-1ch | 3 | 3.48 | 3.14 to 3.77 | 920 | 1,009 |
+| deltazz-zstd1-64ch | 3 | 3.48 | 3.14 to 3.77 | 806 | 860 |
 | wavpack-3 | 3 | 3.42 | 3.12 to 3.67 | 49 | 33 |
 | blosc2-zstd1-bytedelta-1ch | 3 | 3.39 | 3.13 to 3.77 | 694 | 1,301 |
 | deltazz-zstd6-2000 | 3 | 3.29 | 2.99 to 3.56 | 129 | 808 |
