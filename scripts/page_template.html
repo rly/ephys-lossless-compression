@@ -179,6 +179,11 @@ a { color: var(--series-1); }
 <div class="filters" role="group" aria-label="Block shape" id="dz-layout"></div>
 <div class="chart"><svg id="dz-grid" role="img" aria-labelledby="dz-grid-caption"></svg></div>
 
+<h4 class="sub">The Haar mode</h4>
+<p class="muted">Neighboring channels of a probe often record a common signal, and deltazz has a second mode for this case. After taking the differences in time, it applies an integer Haar transform to each row of the block, that is, to the differences of all channels at one sample. Each pair of neighboring values is replaced by their difference and their rounded mean, and the means are transformed again in the same way until one value is left. A signal that neighboring channels share then ends up in a few values, and the other values hold the smaller differences between neighboring channels. The transform is exactly invertible, and the mode is stored in each chunk.</p>
+<p class="muted" id="dz-haar-caption"></p>
+<div class="scroll"><table id="dz-haar-table"></table></div>
+
 <h3 class="sub">muxpred</h3>
 <p class="muted">muxpred predicts each sample and codes what the prediction misses (the residual). The fewer bits the residuals need, the smaller the file.</p>
 <div class="filters steps" role="group" aria-label="muxpred step" id="mx-steps"></div>
@@ -751,6 +756,23 @@ function drawGrid() {
     gSvg.append(el("text", {class: "small", x: (a + b) / 2, y: my - h + 2, "text-anchor": "middle"}, `${back} back`));
   }
   gSvg.append(el("text", {class: "small", x: mx, y: my + chh + 18}, gLayout === "all" ? "row after row: t0 of ch 0 to 3, then t1, ..." : "channel after channel, each in its own block"));
+}
+
+// The Haar mode: the example block's compressed sizes, and the gain of the sampled mode choice in each group.
+{
+  const t = DZ.frames.deltazz, h = DZ.frames.haar, change = Math.round(100 * Math.abs(h / t - 1));
+  document.getElementById("dz-haar-caption").textContent =
+    `In the example block, which is from the AP band, the Haar mode changes the compressed size from ${kB(t)} to ${kB(h)} (${change}% ${h <= t ? "smaller" : "larger"}). ` +
+    "The mode helps most where neighboring channels share more of their signal, as in the LF band, and on some recordings it makes the data larger. " +
+    "The mode is therefore chosen while the data are written: the first chunk, and every 64th chunk after it, is compressed in both modes, and the mode that gave the smaller chunk is used until the next trial. " +
+    "In this benchmark, whose recordings are cut into 10-second segments, the first chunk of each segment was tried. " +
+    "This configuration is deltazz-sampled. The table gives the harmonic mean of the ratios in each group of multichannel recordings without the Haar mode (deltazz) and with the mode chosen this way (deltazz-sampled).";
+  const by = (g, c) => DATA.groups.find(s => s.group === g && s.codec === c);
+  table(document.getElementById("dz-haar-table"), ["Group<", "deltazz", "deltazz-sampled", "Change"],
+    GROUPS.filter(g => !g.startsWith("Single channels") && by(g, "deltazz") && by(g, "deltazz-sampled")).map(g => {
+      const a = by(g, "deltazz").ratio_hmean, b = by(g, "deltazz-sampled").ratio_hmean, d = 100 * (b / a - 1);
+      return [g, fmt(a, 2), fmt(b, 2), `${d >= 0 ? "+" : "−"}${fmt(Math.abs(d), 1)}%`];
+    }));
 }
 
 // muxpred: converter slots, then the residuals after each stage for 8 neighboring channels.

@@ -3,8 +3,9 @@
     python scripts/explainer_data.py      # results/explainer.json
 
 deltazz: one channel's samples around a spike, their differences and zigzag codes, the high and low bytes of 48 of
-them with and without the filter, and the sizes of the byte streams of one block (2000 samples by all channels) after
-zstd level 1. muxpred: the residuals after its per-channel and multichannel stages, computed with the codec's own C
+them with and without the filter, the sizes of the byte streams of one block (2000 samples by all channels) after
+zstd level 1, and the compressed sizes of that block with a byte shuffle only, with deltazz, and with deltazz's Haar
+mode. muxpred: the residuals after its per-channel and multichannel stages, computed with the codec's own C
 functions, for 8 neighboring channels, histograms over all channels, the correlation of residuals between neighboring rows, and
 order-0 entropies and coded sizes.
 """
@@ -65,7 +66,8 @@ def deltazz_data(x):
         streams[name] = dict(high=len(z.encode(hi.tobytes())), low=len(z.encode(lo.tobytes())),
                              high_zero=float(np.mean(hi == 0)))
     frames = {"shuffle": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters=(bd.Filter.SHUFFLE,))),
-              "deltazz": len(bd.encode_chunk(block, (BLOCK, block.shape[1])))}
+              "deltazz": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters_meta=[bd.Deltazz.TIME, 0])),
+              "haar": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters_meta=[bd.Deltazz.TIME_HAAR, 0]))}
     return dict(channel=int(ch), start=t0, raw=raw.tolist(), diff=diff.tolist(), zigzag=zz.tolist(),
                 strip_start=s0, strip_raw_high=(strip_raw >> 8).tolist(), strip_raw_low=(strip_raw & 0xFF).tolist(),
                 strip_zz_high=(strip_zz >> 8).tolist(), strip_zz_low=(strip_zz & 0xFF).tolist(),
