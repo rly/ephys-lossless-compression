@@ -40,6 +40,7 @@ python -m elc.bounds           # results/bounds.json, order-0 entropy after simp
 python scripts/explainer_data.py  # results/explainer.json, the data for the page's explanation of deltazz and muxpred
 python scripts/make_page.py    # docs/index.html
 python scripts/subset_reads.py # results/subset_reads.csv, reads of a few channels from HDF5 files
+python scripts/block_length.py # results/block_length.csv, deltazz's ratio and speed by block length
 python scripts/readme_figures.py  # figures of the page's explanation, for the READMEs of blosc2-deltazz and muxpred
 ```
 
@@ -51,7 +52,7 @@ python scripts/readme_figures.py  # figures of the page's explanation, for the R
 
 ## Results format
 
-`results/raw/<recording>.json` has one row per segment and codec, with raw and compressed bytes, encode and decode seconds, and the time at which the row was measured, and the machine and package versions. Rows measured before the harness recorded times carry the time of the git commit that first stored their values (`timestamp_source` is `"git commit"` for these and `"run"` for the others), and the measurement came before that commit. `results/summary.json` has the per-recording totals and the per-group summaries that the page shows. `results/benchcompress.json` holds the same results as records in the format of [benchcompress](https://github.com/concept-collection/benchcompress), one per recording and codec, with sizes and times per chunk, and the time at which the last segment of the record was measured. `results/subset_reads.csv` has the time to read 1, 16, 64 or all channels of one segment from HDF5 files written with gzip and with deltazz at several block shapes, through h5py and by decompressing only the Blosc2 blocks that overlap the channels.
+`results/raw/<recording>.json` has one row per segment and codec, with raw and compressed bytes, encode and decode seconds, and the time at which the row was measured, and the machine and package versions. Rows measured before the harness recorded times carry the time of the git commit that first stored their values (`timestamp_source` is `"git commit"` for these and `"run"` for the others), and the measurement came before that commit. `results/summary.json` has the per-recording totals and the per-group summaries that the page shows. `results/benchcompress.json` holds the same results as records in the format of [benchcompress](https://github.com/concept-collection/benchcompress), one per recording and codec, with sizes and times per chunk, and the time at which the last segment of the record was measured. `results/subset_reads.csv` has the time to read 1, 16, 64 or all channels of one segment from HDF5 files written with gzip and with deltazz at several block shapes, through h5py and by decompressing only the Blosc2 blocks that overlap the channels. `results/block_length.csv` has deltazz's compressed size and encode and decode seconds for each recording with blocks of 250 to 8000 samples, whole chunks, 256 KiB to 4 MiB, and `blosc2_deltazz.time_blocks` (the length the benchmark uses), each spanning all channels, with the number of rows by which Blosc2 extended each chunk to a whole number of blocks.
 
 ## License
 
