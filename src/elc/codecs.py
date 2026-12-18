@@ -161,7 +161,7 @@ def all_codecs():
         blosc2_codec("blosc2-zstd1-bytedelta-1ch",
                      "Blosc2 shuffle then bytedelta (stock filters), zstd level 1, one-channel blocks",
                      (F.SHUFFLE, F.BYTEDELTA), 1, one, filters_meta=(0, 2)),
-        blosc2_codec("blosc2-zstd1-bytedelta-2000",
+        blosc2_codec("blosc2-zstd1-bytedelta",
                      "Blosc2 shuffle then bytedelta (stock filters), zstd level 1, blocks of up to 2000 samples x all "
                      "channels", (F.SHUFFLE, F.BYTEDELTA), 1, upto, filters_meta=(0, 2)),
         # deltazz configurations use zstd level 1 and blocks of up to 2000 samples by all channels, with a length that

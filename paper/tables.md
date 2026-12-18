@@ -54,7 +54,7 @@ Neuropixels AP band (8 recordings).
 | blosc2-zstd9-bitshuffle | 8 | 2.44 | 2.28 to 2.75 | 35 | 963 |
 | pcodec-8-tm | 8 | 2.42 | 1.96 to 2.75 | 135 | 1,271 |
 | blosc2-zstd6-bitshuffle | 8 | 2.31 | 2.15 to 2.54 | 331 | 1,134 |
-| blosc2-zstd1-bytedelta-2000 | 8 | 2.05 | 1.91 to 2.30 | 672 | 904 |
+| blosc2-zstd1-bytedelta | 8 | 2.05 | 1.91 to 2.30 | 672 | 904 |
 | gzip-4 | 8 | 1.87 | 1.52 to 2.17 | 68 | 330 |
 
 Wideband, other probes (8 recordings).
@@ -74,7 +74,7 @@ Wideband, other probes (8 recordings).
 | blosc2-zstd1-bytedelta-1ch | 8 | 1.89 | 1.68 to 2.72 | 334 | 435 |
 | blosc2-zstd6-bitshuffle-1ch | 8 | 1.79 | 1.67 to 2.49 | 122 | 514 |
 | pcodec-8-tm | 8 | 1.74 | 1.49 to 2.19 | 103 | 1,014 |
-| blosc2-zstd1-bytedelta-2000 | 8 | 1.69 | 1.56 to 2.19 | 578 | 1,202 |
+| blosc2-zstd1-bytedelta | 8 | 1.69 | 1.56 to 2.19 | 578 | 1,202 |
 | blosc2-zstd9-bitshuffle | 8 | 1.68 | 1.56 to 2.16 | 22 | 671 |
 | mtscomp | 8 | 1.65 | 1.48 to 2.37 | 17 | 176 |
 | blosc2-zstd6-bitshuffle | 8 | 1.63 | 1.49 to 2.07 | 202 | 843 |
@@ -101,7 +101,7 @@ Neuropixels LF band (4 recordings).
 | blosc2-zstd9-bitshuffle | 4 | 2.81 | 2.45 to 3.24 | 28 | 733 |
 | blosc2-zstd6-bitshuffle | 4 | 2.56 | 2.31 to 2.79 | 256 | 1,096 |
 | pcodec-8-tm | 4 | 2.48 | 2.32 to 2.74 | 142 | 1,199 |
-| blosc2-zstd1-bytedelta-2000 | 4 | 2.25 | 2.16 to 2.33 | 746 | 945 |
+| blosc2-zstd1-bytedelta | 4 | 2.25 | 2.16 to 2.33 | 746 | 945 |
 | gzip-4 | 4 | 2.01 | 1.83 to 2.36 | 69 | 318 |
 
 LFP, other probes (1 recordings).
@@ -119,7 +119,7 @@ LFP, other probes (1 recordings).
 | deltazz | 1 | 1.71 | 1.71 to 1.71 | 285 | 1,028 |
 | deltazz-1ch | 1 | 1.63 | 1.63 to 1.63 | 160 | 367 |
 | blosc2-zstd1-bytedelta-1ch | 1 | 1.55 | 1.55 to 1.55 | 151 | 337 |
-| blosc2-zstd1-bytedelta-2000 | 1 | 1.50 | 1.50 to 1.50 | 353 | 1,041 |
+| blosc2-zstd1-bytedelta | 1 | 1.50 | 1.50 to 1.50 | 353 | 1,041 |
 | pcodec-8-tm | 1 | 1.50 | 1.50 to 1.50 | 92 | 1,089 |
 | blosc2-zstd9-bitshuffle | 1 | 1.50 | 1.50 to 1.50 | 19 | 408 |
 | blosc2-zstd6-bitshuffle | 1 | 1.46 | 1.46 to 1.46 | 150 | 409 |
@@ -147,7 +147,7 @@ Not as acquired (6 recordings).
 | blosc2-zstd6-bitshuffle-1ch | 6 | 2.14 | 1.70 to 2.66 | 125 | 453 |
 | muxpred-np1 | 2 | 2.08 | 2.00 to 2.16 | 15 | 44 |
 | blosc2-zstd9-bitshuffle | 6 | 2.02 | 1.65 to 2.64 | 20 | 886 |
-| blosc2-zstd1-bytedelta-2000 | 6 | 1.94 | 1.66 to 2.31 | 615 | 972 |
+| blosc2-zstd1-bytedelta | 6 | 1.94 | 1.66 to 2.31 | 615 | 972 |
 | blosc2-zstd6-bitshuffle | 6 | 1.89 | 1.54 to 2.56 | 266 | 940 |
 | gzip-4 | 6 | 1.68 | 1.49 to 2.21 | 53 | 237 |
 
@@ -167,7 +167,7 @@ Single channels (benchcompress) (3 recordings).
 | deltazz-haar | 3 | 3.26 | 2.96 to 3.52 | 533 | 794 |
 | deltazz-auto | 3 | 3.26 | 2.96 to 3.52 | 261 | 826 |
 | deltazz-sampled | 3 | 3.26 | 2.96 to 3.52 | 282 | 795 |
-| blosc2-zstd1-bytedelta-2000 | 3 | 3.12 | 2.93 to 3.50 | 475 | 797 |
+| blosc2-zstd1-bytedelta | 3 | 3.12 | 2.93 to 3.50 | 475 | 797 |
 | blosc2-zstd9-bitshuffle | 3 | 2.85 | 2.60 to 3.19 | 16 | 879 |
 | blosc2-zstd6-bitshuffle | 3 | 2.83 | 2.61 to 3.14 | 151 | 515 |
 | blosc2-zstd6-bitshuffle-1ch | 3 | 2.82 | 2.59 to 3.13 | 179 | 989 |

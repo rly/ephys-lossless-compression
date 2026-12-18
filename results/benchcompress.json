@@ -1,6 +1,24 @@
 [
  {
   "dataset": "ecephys-allen-vc-715093703-ap",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.655857965160849,
+  "encode_time": 0.04127455547762414,
+  "decode_time": 0.01832817210815847,
+  "encode_mb_per_sec": 532.3535528301902,
+  "decode_mb_per_sec": 1198.8460235060347,
+  "original_size": 23040000,
+  "compressed_size": 13914236,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797631393.329569,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-allen-vc-715093703-ap",
   "algorithm": "blosc2-zstd1-bytedelta-1ch",
   "compression_ratio": 2.288194691786895,
   "encode_time": 0.06417298337134222,
@@ -15,24 +33,6 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797631392.0790558,
-  "system_version": "Apple M1 Pro"
- },
- {
-  "dataset": "ecephys-allen-vc-715093703-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.655857965160849,
-  "encode_time": 0.04127455547762414,
-  "decode_time": 0.01832817210815847,
-  "encode_mb_per_sec": 532.3535528301902,
-  "decode_mb_per_sec": 1198.8460235060347,
-  "original_size": 23040000,
-  "compressed_size": 13914236,
-  "array_shape": [
-   30000,
-   384
-  ],
-  "array_dtype": "int16",
-  "timestamp": 1797631393.329569,
   "system_version": "Apple M1 Pro"
  },
  {
@@ -343,6 +343,24 @@
  },
  {
   "dataset": "ecephys-allen-vc-715093703-lf",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.6929519002973599,
+  "encode_time": 0.004567225618908803,
+  "decode_time": 0.002573243629497786,
+  "encode_mb_per_sec": 400.9118095500335,
+  "decode_mb_per_sec": 711.5745538083241,
+  "original_size": 1920000,
+  "compressed_size": 1134113,
+  "array_shape": [
+   2500,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797631574.998513,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-allen-vc-715093703-lf",
   "algorithm": "blosc2-zstd1-bytedelta-1ch",
   "compression_ratio": 2.1174387012983815,
   "encode_time": 0.010175192332826554,
@@ -357,24 +375,6 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797631574.669685,
-  "system_version": "Apple M1 Pro"
- },
- {
-  "dataset": "ecephys-allen-vc-715093703-lf",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.6929519002973599,
-  "encode_time": 0.004567225618908803,
-  "decode_time": 0.002573243629497786,
-  "encode_mb_per_sec": 400.9118095500335,
-  "decode_mb_per_sec": 711.5745538083241,
-  "original_size": 1920000,
-  "compressed_size": 1134113,
-  "array_shape": [
-   2500,
-   384
-  ],
-  "array_dtype": "int16",
-  "timestamp": 1797631574.998513,
   "system_version": "Apple M1 Pro"
  },
  {
@@ -685,14 +685,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-cgm32-128",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 1.6806170280379877,
-  "encode_time": 0.01646810960955918,
-  "decode_time": 0.010569979157298803,
-  "encode_mb_per_sec": 296.5010930681256,
-  "decode_mb_per_sec": 461.9510055162512,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.5949430999895582,
+  "encode_time": 0.008857170818373561,
+  "decode_time": 0.004351238735641042,
+  "encode_mb_per_sec": 551.283541903805,
+  "decode_mb_per_sec": 1122.1660765254803,
   "original_size": 5120000,
-  "compressed_size": 3046500,
+  "compressed_size": 3210145,
   "array_shape": [
    20000,
    128
@@ -703,14 +703,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-cgm32-128",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.5949430999895582,
-  "encode_time": 0.008857170818373561,
-  "decode_time": 0.004351238735641042,
-  "encode_mb_per_sec": 551.283541903805,
-  "decode_mb_per_sec": 1122.1660765254803,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.6806170280379877,
+  "encode_time": 0.01646810960955918,
+  "decode_time": 0.010569979157298803,
+  "encode_mb_per_sec": 296.5010930681256,
+  "decode_mb_per_sec": 461.9510055162512,
   "original_size": 5120000,
-  "compressed_size": 3210145,
+  "compressed_size": 3046500,
   "array_shape": [
    20000,
    128
@@ -1009,14 +1009,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-e1513f1-128",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 1.773132171488478,
-  "encode_time": 0.023055566630015772,
-  "decode_time": 0.017968761129304768,
-  "encode_mb_per_sec": 317.6768052390734,
-  "decode_mb_per_sec": 407.60844319173066,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.6110401899147877,
+  "encode_time": 0.012806819503506024,
+  "decode_time": 0.006427566582957903,
+  "encode_mb_per_sec": 571.8998966132774,
+  "decode_mb_per_sec": 1139.5010312953407,
   "original_size": 7680000,
-  "compressed_size": 4331318,
+  "compressed_size": 4767106,
   "array_shape": [
    30000,
    128
@@ -1027,14 +1027,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-e1513f1-128",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.6110401899147877,
-  "encode_time": 0.012806819503506024,
-  "decode_time": 0.006427566582957903,
-  "encode_mb_per_sec": 571.8998966132774,
-  "decode_mb_per_sec": 1139.5010312953407,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.773132171488478,
+  "encode_time": 0.023055566630015772,
+  "decode_time": 0.017968761129304768,
+  "encode_mb_per_sec": 317.6768052390734,
+  "decode_mb_per_sec": 407.60844319173066,
   "original_size": 7680000,
-  "compressed_size": 4767106,
+  "compressed_size": 4331318,
   "array_shape": [
    30000,
    128
@@ -1333,14 +1333,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-fcamk3-32",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 1.8663060030315808,
-  "encode_time": 0.0057214193511754274,
-  "decode_time": 0.004536934879918893,
-  "encode_mb_per_sec": 320.0350428995948,
-  "decode_mb_per_sec": 403.5884878146485,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.6500492006858016,
+  "encode_time": 0.0032423694618046285,
+  "decode_time": 0.0015494709679236016,
+  "encode_mb_per_sec": 564.7273418621692,
+  "decode_mb_per_sec": 1181.7289419457404,
   "original_size": 1920000,
-  "compressed_size": 1028770,
+  "compressed_size": 1163601,
   "array_shape": [
    30000,
    32
@@ -1351,14 +1351,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-fcamk3-32",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.6500492006858016,
-  "encode_time": 0.0032423694618046285,
-  "decode_time": 0.0015494709679236016,
-  "encode_mb_per_sec": 564.7273418621692,
-  "decode_mb_per_sec": 1181.7289419457404,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.8663060030315808,
+  "encode_time": 0.0057214193511754274,
+  "decode_time": 0.004536934879918893,
+  "encode_mb_per_sec": 320.0350428995948,
+  "decode_mb_per_sec": 403.5884878146485,
   "original_size": 1920000,
-  "compressed_size": 1163601,
+  "compressed_size": 1028770,
   "array_shape": [
    30000,
    32
@@ -1657,14 +1657,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-ms21-128",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 1.71746847472564,
-  "encode_time": 0.016699760872870683,
-  "decode_time": 0.011687515225882331,
-  "encode_mb_per_sec": 292.38816873912793,
-  "decode_mb_per_sec": 417.78020440023676,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.5586742525664798,
+  "encode_time": 0.00953630288131535,
+  "decode_time": 0.004236723699917396,
+  "encode_mb_per_sec": 512.0236385913227,
+  "decode_mb_per_sec": 1152.4972704958789,
   "original_size": 5120000,
-  "compressed_size": 2981131,
+  "compressed_size": 3284842,
   "array_shape": [
    20000,
    128
@@ -1675,14 +1675,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-ms21-128",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.5586742525664798,
-  "encode_time": 0.00953630288131535,
-  "decode_time": 0.004236723699917396,
-  "encode_mb_per_sec": 512.0236385913227,
-  "decode_mb_per_sec": 1152.4972704958789,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.71746847472564,
+  "encode_time": 0.016699760872870683,
+  "decode_time": 0.011687515225882331,
+  "encode_mb_per_sec": 292.38816873912793,
+  "decode_mb_per_sec": 417.78020440023676,
   "original_size": 5120000,
-  "compressed_size": 3284842,
+  "compressed_size": 2981131,
   "array_shape": [
    20000,
    128
@@ -1981,14 +1981,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-ms21-lfp",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 1.5461257631580134,
-  "encode_time": 0.002113389557537933,
-  "decode_time": 0.0009486742472896973,
-  "encode_mb_per_sec": 144.40110208811913,
-  "decode_mb_per_sec": 321.6865874897184,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.502899657025774,
+  "encode_time": 0.0009072825235004226,
+  "decode_time": 0.00030750703687469166,
+  "encode_mb_per_sec": 336.3624597028379,
+  "decode_mb_per_sec": 992.4188543833499,
   "original_size": 320000,
-  "compressed_size": 206968,
+  "compressed_size": 212921,
   "array_shape": [
    1250,
    128
@@ -1999,14 +1999,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-ms21-lfp",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.502899657025774,
-  "encode_time": 0.0009072825235004226,
-  "decode_time": 0.00030750703687469166,
-  "encode_mb_per_sec": 336.3624597028379,
-  "decode_mb_per_sec": 992.4188543833499,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.5461257631580134,
+  "encode_time": 0.002113389557537933,
+  "decode_time": 0.0009486742472896973,
+  "encode_mb_per_sec": 144.40110208811913,
+  "decode_mb_per_sec": 321.6865874897184,
   "original_size": 320000,
-  "compressed_size": 212921,
+  "compressed_size": 206968,
   "array_shape": [
    1250,
    128
@@ -2305,14 +2305,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-ymv07-64",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 1.7637991793373131,
-  "encode_time": 0.008003955598299702,
-  "decode_time": 0.006324842882653077,
-  "encode_mb_per_sec": 305.02496172250545,
-  "decode_mb_per_sec": 386.00267157559887,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.6385862133068434,
+  "encode_time": 0.004488545920078953,
+  "decode_time": 0.002145316560442249,
+  "encode_mb_per_sec": 543.9191875209902,
+  "decode_mb_per_sec": 1138.016782705818,
   "original_size": 2560000,
-  "compressed_size": 1451412,
+  "compressed_size": 1562322,
   "array_shape": [
    20000,
    64
@@ -2323,14 +2323,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-ymv07-64",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.6385862133068434,
-  "encode_time": 0.004488545920078953,
-  "decode_time": 0.002145316560442249,
-  "encode_mb_per_sec": 543.9191875209902,
-  "decode_mb_per_sec": 1138.016782705818,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.7637991793373131,
+  "encode_time": 0.008003955598299702,
+  "decode_time": 0.006324842882653077,
+  "encode_mb_per_sec": 305.02496172250545,
+  "decode_mb_per_sec": 386.00267157559887,
   "original_size": 2560000,
-  "compressed_size": 1562322,
+  "compressed_size": 1451412,
   "array_shape": [
    20000,
    64
@@ -2629,14 +2629,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-yutamouse33-96",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 2.715422838007208,
-  "encode_time": 0.01077612224034965,
-  "decode_time": 0.008293019374832511,
-  "encode_mb_per_sec": 339.8355450430726,
-  "decode_mb_per_sec": 441.58939096581594,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.1884380826752015,
+  "encode_time": 0.006639230546231071,
+  "decode_time": 0.0045101417694240805,
+  "encode_mb_per_sec": 551.5864149466672,
+  "decode_mb_per_sec": 811.9721202173275,
   "original_size": 3840000,
-  "compressed_size": 1414144,
+  "compressed_size": 1754676,
   "array_shape": [
    20000,
    96
@@ -2647,14 +2647,14 @@
  },
  {
   "dataset": "ecephys-buzsaki-yutamouse33-96",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.1884380826752015,
-  "encode_time": 0.006639230546231071,
-  "decode_time": 0.0045101417694240805,
-  "encode_mb_per_sec": 551.5864149466672,
-  "decode_mb_per_sec": 811.9721202173275,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 2.715422838007208,
+  "encode_time": 0.01077612224034965,
+  "decode_time": 0.008293019374832511,
+  "encode_mb_per_sec": 339.8355450430726,
+  "decode_mb_per_sec": 441.58939096581594,
   "original_size": 3840000,
-  "compressed_size": 1754676,
+  "compressed_size": 1414144,
   "array_shape": [
    20000,
    96
@@ -2953,14 +2953,14 @@
  },
  {
   "dataset": "ecephys-dwiel-np07-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 1.748219124435713,
-  "encode_time": 0.06774501249504586,
-  "decode_time": 0.047237329014266534,
-  "encode_mb_per_sec": 324.3435264198504,
-  "decode_mb_per_sec": 465.1545019271487,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.101822332873059,
+  "encode_time": 0.029304248606786133,
+  "decode_time": 0.023707617943485578,
+  "encode_mb_per_sec": 749.8112831636189,
+  "decode_mb_per_sec": 926.8183881813266,
   "original_size": 23040000,
-  "compressed_size": 13179125,
+  "compressed_size": 10961916,
   "array_shape": [
    30000,
    384
@@ -2971,14 +2971,14 @@
  },
  {
   "dataset": "ecephys-dwiel-np07-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.101822332873059,
-  "encode_time": 0.029304248606786133,
-  "decode_time": 0.023707617943485578,
-  "encode_mb_per_sec": 749.8112831636189,
-  "decode_mb_per_sec": 926.8183881813266,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.748219124435713,
+  "encode_time": 0.06774501249504586,
+  "decode_time": 0.047237329014266534,
+  "encode_mb_per_sec": 324.3435264198504,
+  "decode_mb_per_sec": 465.1545019271487,
   "original_size": 23040000,
-  "compressed_size": 10961916,
+  "compressed_size": 13179125,
   "array_shape": [
    30000,
    384
@@ -3295,14 +3295,14 @@
  },
  {
   "dataset": "ecephys-000409-ch101",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 3.12845107258945,
-  "encode_time": 0.001440250314772129,
-  "decode_time": 0.000768749974668026,
-  "encode_mb_per_sec": 662.1587279827373,
-  "decode_mb_per_sec": 1240.5519971796825,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.930411517689429,
+  "encode_time": 0.0020253751426935196,
+  "decode_time": 0.00125400023534894,
+  "encode_mb_per_sec": 470.86304966593553,
+  "decode_mb_per_sec": 760.5056917241162,
   "original_size": 1000000,
-  "compressed_size": 319647,
+  "compressed_size": 341249,
   "array_shape": [
    500000,
    1
@@ -3313,14 +3313,14 @@
  },
  {
   "dataset": "ecephys-000409-ch101",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.930411517689429,
-  "encode_time": 0.0020253751426935196,
-  "decode_time": 0.00125400023534894,
-  "encode_mb_per_sec": 470.86304966593553,
-  "decode_mb_per_sec": 760.5056917241162,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.12845107258945,
+  "encode_time": 0.001440250314772129,
+  "decode_time": 0.000768749974668026,
+  "encode_mb_per_sec": 662.1587279827373,
+  "decode_mb_per_sec": 1240.5519971796825,
   "original_size": 1000000,
-  "compressed_size": 341249,
+  "compressed_size": 319647,
   "array_shape": [
    500000,
    1
@@ -3619,14 +3619,14 @@
  },
  {
   "dataset": "ecephys-000876-ch45",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 3.2752092858733675,
-  "encode_time": 0.0015313751064240932,
-  "decode_time": 0.0009766248986124992,
-  "encode_mb_per_sec": 622.7568362614763,
-  "decode_mb_per_sec": 976.500105374279,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.9985996539616,
+  "encode_time": 0.002313915640115738,
+  "decode_time": 0.0014164582826197147,
+  "encode_mb_per_sec": 412.147400653962,
+  "decode_mb_per_sec": 673.2809064044202,
   "original_size": 1000000,
-  "compressed_size": 305324,
+  "compressed_size": 333489,
   "array_shape": [
    500000,
    1
@@ -3637,14 +3637,14 @@
  },
  {
   "dataset": "ecephys-000876-ch45",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.9985996539616,
-  "encode_time": 0.002313915640115738,
-  "decode_time": 0.0014164582826197147,
-  "encode_mb_per_sec": 412.147400653962,
-  "decode_mb_per_sec": 673.2809064044202,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.2752092858733675,
+  "encode_time": 0.0015313751064240932,
+  "decode_time": 0.0009766248986124992,
+  "encode_mb_per_sec": 622.7568362614763,
+  "decode_mb_per_sec": 976.500105374279,
   "original_size": 1000000,
-  "compressed_size": 333489,
+  "compressed_size": 305324,
   "array_shape": [
    500000,
    1
@@ -3943,14 +3943,14 @@
  },
  {
   "dataset": "ecephys-001290-ch0",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 3.77123677710105,
-  "encode_time": 0.001047083642333746,
-  "decode_time": 0.0006565842777490616,
-  "encode_mb_per_sec": 910.7909605776051,
-  "decode_mb_per_sec": 1452.4781489981588,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 3.49663798257975,
+  "encode_time": 0.0021035419777035713,
+  "decode_time": 0.0012526246719062328,
+  "encode_mb_per_sec": 453.36595443052323,
+  "decode_mb_per_sec": 761.3408371998271,
   "original_size": 1000000,
-  "compressed_size": 265165,
+  "compressed_size": 285989,
   "array_shape": [
    500000,
    1
@@ -3961,14 +3961,14 @@
  },
  {
   "dataset": "ecephys-001290-ch0",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 3.49663798257975,
-  "encode_time": 0.0021035419777035713,
-  "decode_time": 0.0012526246719062328,
-  "encode_mb_per_sec": 453.36595443052323,
-  "decode_mb_per_sec": 761.3408371998271,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.77123677710105,
+  "encode_time": 0.001047083642333746,
+  "decode_time": 0.0006565842777490616,
+  "encode_mb_per_sec": 910.7909605776051,
+  "decode_mb_per_sec": 1452.4781489981588,
   "original_size": 1000000,
-  "compressed_size": 285989,
+  "compressed_size": 265165,
   "array_shape": [
    500000,
    1
@@ -4267,6 +4267,24 @@
  },
  {
   "dataset": "ecephys-frank-despereaux-128",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.93216985981732,
+  "encode_time": 0.011844066316606823,
+  "decode_time": 0.008161361036063344,
+  "encode_mb_per_sec": 621.9944369144278,
+  "decode_mb_per_sec": 902.6611280670002,
+  "original_size": 7724800,
+  "compressed_size": 3997992,
+  "array_shape": [
+   30175,
+   128
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797631755.307852,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-frank-despereaux-128",
   "algorithm": "blosc2-zstd1-bytedelta-1ch",
   "compression_ratio": 2.3749782551347347,
   "encode_time": 0.02008989044568605,
@@ -4281,24 +4299,6 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797631754.8968241,
-  "system_version": "Apple M1 Pro"
- },
- {
-  "dataset": "ecephys-frank-despereaux-128",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.93216985981732,
-  "encode_time": 0.011844066316606823,
-  "decode_time": 0.008161361036063344,
-  "encode_mb_per_sec": 621.9944369144278,
-  "decode_mb_per_sec": 902.6611280670002,
-  "original_size": 7724800,
-  "compressed_size": 3997992,
-  "array_shape": [
-   30175,
-   128
-  ],
-  "array_dtype": "int16",
-  "timestamp": 1797631755.307852,
   "system_version": "Apple M1 Pro"
  },
  {
@@ -4591,6 +4591,24 @@
  },
  {
   "dataset": "ecephys-frank-pippin-256",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.025564150609845,
+  "encode_time": 0.021693268514893674,
+  "decode_time": 0.014882578721476926,
+  "encode_mb_per_sec": 679.1916445709572,
+  "decode_mb_per_sec": 990.0089893351379,
+  "original_size": 15449600,
+  "compressed_size": 7627307,
+  "array_shape": [
+   30175,
+   256
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797631934.3819242,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-frank-pippin-256",
   "algorithm": "blosc2-zstd1-bytedelta-1ch",
   "compression_ratio": 2.6568525264917318,
   "encode_time": 0.05544094746518466,
@@ -4605,24 +4623,6 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797631933.628483,
-  "system_version": "Apple M1 Pro"
- },
- {
-  "dataset": "ecephys-frank-pippin-256",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.025564150609845,
-  "encode_time": 0.021693268514893674,
-  "decode_time": 0.014882578721476926,
-  "encode_mb_per_sec": 679.1916445709572,
-  "decode_mb_per_sec": 990.0089893351379,
-  "original_size": 15449600,
-  "compressed_size": 7627307,
-  "array_shape": [
-   30175,
-   256
-  ],
-  "array_dtype": "int16",
-  "timestamp": 1797631934.3819242,
   "system_version": "Apple M1 Pro"
  },
  {
@@ -4915,6 +4915,24 @@
  },
  {
   "dataset": "ecephys-frank-wilbur-512",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.234512702002578,
+  "encode_time": 0.0375189361628145,
+  "decode_time": 0.030740017956122755,
+  "encode_mb_per_sec": 779.7885262668195,
+  "decode_mb_per_sec": 951.750775788752,
+  "original_size": 30678016,
+  "compressed_size": 13729175,
+  "array_shape": [
+   29959,
+   512
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797632290.4204009,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-frank-wilbur-512",
   "algorithm": "blosc2-zstd1-bytedelta-1ch",
   "compression_ratio": 2.7810786487416914,
   "encode_time": 0.09908102508634328,
@@ -4929,24 +4947,6 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797632289.014822,
-  "system_version": "Apple M1 Pro"
- },
- {
-  "dataset": "ecephys-frank-wilbur-512",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.234512702002578,
-  "encode_time": 0.0375189361628145,
-  "decode_time": 0.030740017956122755,
-  "encode_mb_per_sec": 779.7885262668195,
-  "decode_mb_per_sec": 951.750775788752,
-  "original_size": 30678016,
-  "compressed_size": 13729175,
-  "array_shape": [
-   29959,
-   512
-  ],
-  "array_dtype": "int16",
-  "timestamp": 1797632290.4204009,
   "system_version": "Apple M1 Pro"
  },
  {
@@ -5239,14 +5239,14 @@
  },
  {
   "dataset": "ecephys-froemke-v118-16",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 1.9259777212527094,
-  "encode_time": 0.0027773944195359944,
-  "decode_time": 0.0020835013594478367,
-  "encode_mb_per_sec": 329.63533638227466,
-  "decode_mb_per_sec": 439.41768484980986,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.6725393316788357,
+  "encode_time": 0.001732523599639535,
+  "decode_time": 0.0007569541999449332,
+  "encode_mb_per_sec": 528.4357130491513,
+  "decode_mb_per_sec": 1209.488425873854,
   "original_size": 960000,
-  "compressed_size": 498448,
+  "compressed_size": 573977,
   "array_shape": [
    30000,
    16
@@ -5257,14 +5257,14 @@
  },
  {
   "dataset": "ecephys-froemke-v118-16",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.6725393316788357,
-  "encode_time": 0.001732523599639535,
-  "decode_time": 0.0007569541999449332,
-  "encode_mb_per_sec": 528.4357130491513,
-  "decode_mb_per_sec": 1209.488425873854,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.9259777212527094,
+  "encode_time": 0.0027773944195359944,
+  "decode_time": 0.0020835013594478367,
+  "encode_mb_per_sec": 329.63533638227466,
+  "decode_mb_per_sec": 439.41768484980986,
   "original_size": 960000,
-  "compressed_size": 573977,
+  "compressed_size": 498448,
   "array_shape": [
    30000,
    16
@@ -5563,14 +5563,14 @@
  },
  {
   "dataset": "ecephys-ibl-cshl047-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 3.508345390309769,
-  "encode_time": 0.04231234861848255,
-  "decode_time": 0.03744116382052501,
-  "encode_mb_per_sec": 519.2965403107422,
-  "decode_mb_per_sec": 586.8582599442256,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.2978471389703743,
+  "encode_time": 0.015509405344103774,
+  "decode_time": 0.016929494387780627,
+  "encode_mb_per_sec": 1416.7310585091755,
+  "decode_mb_per_sec": 1297.8920543462555,
   "original_size": 23040000,
-  "compressed_size": 6567198,
+  "compressed_size": 10026776,
   "array_shape": [
    30000,
    384
@@ -5581,14 +5581,14 @@
  },
  {
   "dataset": "ecephys-ibl-cshl047-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.2978471389703743,
-  "encode_time": 0.015509405344103774,
-  "decode_time": 0.016929494387780627,
-  "encode_mb_per_sec": 1416.7310585091755,
-  "decode_mb_per_sec": 1297.8920543462555,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.508345390309769,
+  "encode_time": 0.04231234861848255,
+  "decode_time": 0.03744116382052501,
+  "encode_mb_per_sec": 519.2965403107422,
+  "decode_mb_per_sec": 586.8582599442256,
   "original_size": 23040000,
-  "compressed_size": 10026776,
+  "compressed_size": 6567198,
   "array_shape": [
    30000,
    384
@@ -5905,6 +5905,24 @@
  },
  {
   "dataset": "ecephys-ibl-cshl047-lf",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.295726614512089,
+  "encode_time": 0.0017885464942082763,
+  "decode_time": 0.0016692749845484893,
+  "encode_mb_per_sec": 1023.7668930773536,
+  "decode_mb_per_sec": 1096.9161488963841,
+  "original_size": 1920000,
+  "compressed_size": 836336,
+  "array_shape": [
+   2500,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797630859.100908,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-cshl047-lf",
   "algorithm": "blosc2-zstd1-bytedelta-1ch",
   "compression_ratio": 3.19112963468297,
   "encode_time": 0.005270063139808674,
@@ -5919,24 +5937,6 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797630858.9217741,
-  "system_version": "Apple M1 Pro"
- },
- {
-  "dataset": "ecephys-ibl-cshl047-lf",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.295726614512089,
-  "encode_time": 0.0017885464942082763,
-  "decode_time": 0.0016692749845484893,
-  "encode_mb_per_sec": 1023.7668930773536,
-  "decode_mb_per_sec": 1096.9161488963841,
-  "original_size": 1920000,
-  "compressed_size": 836336,
-  "array_shape": [
-   2500,
-   384
-  ],
-  "array_dtype": "int16",
-  "timestamp": 1797630859.100908,
   "system_version": "Apple M1 Pro"
  },
  {
@@ -6247,14 +6247,14 @@
  },
  {
   "dataset": "ecephys-ibl-zad025-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 3.003504362179451,
-  "encode_time": 0.05819629168448349,
-  "decode_time": 0.04428113892984887,
-  "encode_mb_per_sec": 377.56110593999296,
-  "decode_mb_per_sec": 496.20801950937965,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.925230954111733,
+  "encode_time": 0.035477761179208755,
+  "decode_time": 0.024989898689091204,
+  "encode_mb_per_sec": 619.3360437545525,
+  "decode_mb_per_sec": 879.2615177584406,
   "original_size": 23040000,
-  "compressed_size": 7671039,
+  "compressed_size": 11967395,
   "array_shape": [
    30000,
    384
@@ -6265,14 +6265,14 @@
  },
  {
   "dataset": "ecephys-ibl-zad025-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.925230954111733,
-  "encode_time": 0.035477761179208755,
-  "decode_time": 0.024989898689091204,
-  "encode_mb_per_sec": 619.3360437545525,
-  "decode_mb_per_sec": 879.2615177584406,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.003504362179451,
+  "encode_time": 0.05819629168448349,
+  "decode_time": 0.04428113892984887,
+  "encode_mb_per_sec": 377.56110593999296,
+  "decode_mb_per_sec": 496.20801950937965,
   "original_size": 23040000,
-  "compressed_size": 11967395,
+  "compressed_size": 7671039,
   "array_shape": [
    30000,
    384
@@ -6589,14 +6589,14 @@
  },
  {
   "dataset": "ecephys-jazayeri-perle-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 3.455895355488636,
-  "encode_time": 0.05925847641192376,
-  "decode_time": 0.044338879222050306,
-  "encode_mb_per_sec": 370.79347260400954,
-  "decode_mb_per_sec": 495.561832764431,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.088851599556849,
+  "encode_time": 0.036458563758060336,
+  "decode_time": 0.02754026954062283,
+  "encode_mb_per_sec": 602.6747623908317,
+  "decode_mb_per_sec": 797.8373711117673,
   "original_size": 23040000,
-  "compressed_size": 6666868,
+  "compressed_size": 11029984,
   "array_shape": [
    30000,
    384
@@ -6607,14 +6607,14 @@
  },
  {
   "dataset": "ecephys-jazayeri-perle-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.088851599556849,
-  "encode_time": 0.036458563758060336,
-  "decode_time": 0.02754026954062283,
-  "encode_mb_per_sec": 602.6747623908317,
-  "decode_mb_per_sec": 797.8373711117673,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.455895355488636,
+  "encode_time": 0.05925847641192376,
+  "decode_time": 0.044338879222050306,
+  "encode_mb_per_sec": 370.79347260400954,
+  "decode_mb_per_sec": 495.561832764431,
   "original_size": 23040000,
-  "compressed_size": 11029984,
+  "compressed_size": 6666868,
   "array_shape": [
    30000,
    384
@@ -6931,6 +6931,24 @@
  },
  {
   "dataset": "ecephys-jazayeri-perle-lf",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.3319841361111124,
+  "encode_time": 0.0025826180508981148,
+  "decode_time": 0.0020036319425950446,
+  "encode_mb_per_sec": 708.9916710150942,
+  "decode_mb_per_sec": 913.867786080747,
+  "original_size": 1920000,
+  "compressed_size": 823333,
+  "array_shape": [
+   2500,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797630937.880846,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-jazayeri-perle-lf",
   "algorithm": "blosc2-zstd1-bytedelta-1ch",
   "compression_ratio": 4.340476141943667,
   "encode_time": 0.008618803477535646,
@@ -6945,24 +6963,6 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797630937.655371,
-  "system_version": "Apple M1 Pro"
- },
- {
-  "dataset": "ecephys-jazayeri-perle-lf",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.3319841361111124,
-  "encode_time": 0.0025826180508981148,
-  "decode_time": 0.0020036319425950446,
-  "encode_mb_per_sec": 708.9916710150942,
-  "decode_mb_per_sec": 913.867786080747,
-  "original_size": 1920000,
-  "compressed_size": 823333,
-  "array_shape": [
-   2500,
-   384
-  ],
-  "array_dtype": "int16",
-  "timestamp": 1797630937.880846,
   "system_version": "Apple M1 Pro"
  },
  {
@@ -7273,6 +7273,24 @@
  },
  {
   "dataset": "ecephys-jazayeri-perle-vprobe",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.3143149945031003,
+  "encode_time": 0.006650322147955497,
+  "decode_time": 0.00415754159912467,
+  "encode_mb_per_sec": 550.6664629962082,
+  "decode_mb_per_sec": 880.8352935713311,
+  "original_size": 3840000,
+  "compressed_size": 1659238,
+  "array_shape": [
+   30000,
+   64
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797631646.227874,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-jazayeri-perle-vprobe",
   "algorithm": "blosc2-zstd1-bytedelta-1ch",
   "compression_ratio": 2.6843149813413314,
   "encode_time": 0.010362959699705243,
@@ -7287,24 +7305,6 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797631645.968148,
-  "system_version": "Apple M1 Pro"
- },
- {
-  "dataset": "ecephys-jazayeri-perle-vprobe",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.3143149945031003,
-  "encode_time": 0.006650322147955497,
-  "decode_time": 0.00415754159912467,
-  "encode_mb_per_sec": 550.6664629962082,
-  "decode_mb_per_sec": 880.8352935713311,
-  "original_size": 3840000,
-  "compressed_size": 1659238,
-  "array_shape": [
-   30000,
-   64
-  ],
-  "array_dtype": "int16",
-  "timestamp": 1797631646.227874,
   "system_version": "Apple M1 Pro"
  },
  {
@@ -7597,14 +7597,14 @@
  },
  {
   "dataset": "ecephys-keyes-ceanpx01-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 2.6078807878531616,
-  "encode_time": 0.06180922645144164,
-  "decode_time": 0.04688485423102975,
-  "encode_mb_per_sec": 355.49152628955943,
-  "decode_mb_per_sec": 468.6514784012672,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.9518881264476504,
+  "encode_time": 0.03650196107725302,
+  "decode_time": 0.028447895776480436,
+  "encode_mb_per_sec": 601.9582400928242,
+  "decode_mb_per_sec": 772.3824785721445,
   "original_size": 23040000,
-  "compressed_size": 8834759,
+  "compressed_size": 11803955,
   "array_shape": [
    30000,
    384
@@ -7615,14 +7615,14 @@
  },
  {
   "dataset": "ecephys-keyes-ceanpx01-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.9518881264476504,
-  "encode_time": 0.03650196107725302,
-  "decode_time": 0.028447895776480436,
-  "encode_mb_per_sec": 601.9582400928242,
-  "decode_mb_per_sec": 772.3824785721445,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 2.6078807878531616,
+  "encode_time": 0.06180922645144164,
+  "decode_time": 0.04688485423102975,
+  "encode_mb_per_sec": 355.49152628955943,
+  "decode_mb_per_sec": 468.6514784012672,
   "original_size": 23040000,
-  "compressed_size": 11803955,
+  "compressed_size": 8834759,
   "array_shape": [
    30000,
    384
@@ -7939,6 +7939,24 @@
  },
  {
   "dataset": "ecephys-keyes-ceanpx01-lf",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.164718341863332,
+  "encode_time": 0.0029826242942363025,
+  "decode_time": 0.0022715305288632712,
+  "encode_mb_per_sec": 613.9072530986808,
+  "decode_mb_per_sec": 806.088522356908,
+  "original_size": 1920000,
+  "compressed_size": 886951,
+  "array_shape": [
+   2500,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797631097.321984,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-keyes-ceanpx01-lf",
   "algorithm": "blosc2-zstd1-bytedelta-1ch",
   "compression_ratio": 3.271653761336834,
   "encode_time": 0.007058388134464621,
@@ -7953,24 +7971,6 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797631097.069213,
-  "system_version": "Apple M1 Pro"
- },
- {
-  "dataset": "ecephys-keyes-ceanpx01-lf",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.164718341863332,
-  "encode_time": 0.0029826242942363025,
-  "decode_time": 0.0022715305288632712,
-  "encode_mb_per_sec": 613.9072530986808,
-  "decode_mb_per_sec": 806.088522356908,
-  "original_size": 1920000,
-  "compressed_size": 886951,
-  "array_shape": [
-   2500,
-   384
-  ],
-  "array_dtype": "int16",
-  "timestamp": 1797631097.321984,
   "system_version": "Apple M1 Pro"
  },
  {
@@ -8281,14 +8281,14 @@
  },
  {
   "dataset": "ecephys-lemerre-147463-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 3.4672781717367256,
-  "encode_time": 0.0560382598079741,
-  "decode_time": 0.04323282769570748,
-  "encode_mb_per_sec": 392.1009739648151,
-  "decode_mb_per_sec": 508.2400902539537,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.0839680473790136,
+  "encode_time": 0.03360740975476802,
+  "decode_time": 0.026010701541478436,
+  "encode_mb_per_sec": 653.8039203358317,
+  "decode_mb_per_sec": 844.7544644253792,
   "original_size": 23040000,
-  "compressed_size": 6644981,
+  "compressed_size": 11055831,
   "array_shape": [
    30000,
    384
@@ -8299,14 +8299,14 @@
  },
  {
   "dataset": "ecephys-lemerre-147463-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.0839680473790136,
-  "encode_time": 0.03360740975476802,
-  "decode_time": 0.026010701541478436,
-  "encode_mb_per_sec": 653.8039203358317,
-  "decode_mb_per_sec": 844.7544644253792,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.4672781717367256,
+  "encode_time": 0.0560382598079741,
+  "decode_time": 0.04323282769570748,
+  "encode_mb_per_sec": 392.1009739648151,
+  "decode_mb_per_sec": 508.2400902539537,
   "original_size": 23040000,
-  "compressed_size": 11055831,
+  "compressed_size": 6644981,
   "array_shape": [
    30000,
    384
@@ -8623,14 +8623,14 @@
  },
  {
   "dataset": "ecephys-mohapatra-m509-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 3.2057921688925597,
-  "encode_time": 0.04885044167749584,
-  "decode_time": 0.038892993206779164,
-  "encode_mb_per_sec": 449.7944234580431,
-  "decode_mb_per_sec": 564.9515359535276,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.9139627447816299,
+  "encode_time": 0.017790104200442632,
+  "decode_time": 0.009927251298601428,
+  "encode_mb_per_sec": 1235.1055397108523,
+  "decode_mb_per_sec": 2213.367586765488,
   "original_size": 23040000,
-  "compressed_size": 7186991,
+  "compressed_size": 12037851,
   "array_shape": [
    30000,
    384
@@ -8641,14 +8641,14 @@
  },
  {
   "dataset": "ecephys-mohapatra-m509-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.9139627447816299,
-  "encode_time": 0.017790104200442632,
-  "decode_time": 0.009927251298601428,
-  "encode_mb_per_sec": 1235.1055397108523,
-  "decode_mb_per_sec": 2213.367586765488,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.2057921688925597,
+  "encode_time": 0.04885044167749584,
+  "decode_time": 0.038892993206779164,
+  "encode_mb_per_sec": 449.7944234580431,
+  "decode_mb_per_sec": 564.9515359535276,
   "original_size": 23040000,
-  "compressed_size": 12037851,
+  "compressed_size": 7186991,
   "array_shape": [
    30000,
    384
@@ -8965,14 +8965,14 @@
  },
  {
   "dataset": "ecephys-npultra-zye0031-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 3.219479205548232,
-  "encode_time": 0.0564673583333691,
-  "decode_time": 0.043349362319956224,
-  "encode_mb_per_sec": 389.1213773500605,
-  "decode_mb_per_sec": 506.87380561270015,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.0562635780294625,
+  "encode_time": 0.03500868041689197,
+  "decode_time": 0.02698046521594127,
+  "encode_mb_per_sec": 627.6345177351504,
+  "decode_mb_per_sec": 814.3913040097458,
   "original_size": 23040000,
-  "compressed_size": 7156436,
+  "compressed_size": 11204789,
   "array_shape": [
    30000,
    384
@@ -8983,14 +8983,14 @@
  },
  {
   "dataset": "ecephys-npultra-zye0031-ap",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.0562635780294625,
-  "encode_time": 0.03500868041689197,
-  "decode_time": 0.02698046521594127,
-  "encode_mb_per_sec": 627.6345177351504,
-  "decode_mb_per_sec": 814.3913040097458,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.219479205548232,
+  "encode_time": 0.0564673583333691,
+  "decode_time": 0.043349362319956224,
+  "encode_mb_per_sec": 389.1213773500605,
+  "decode_mb_per_sec": 506.87380561270015,
   "original_size": 23040000,
-  "compressed_size": 11204789,
+  "compressed_size": 7156436,
   "array_shape": [
    30000,
    384
@@ -9307,6 +9307,24 @@
  },
  {
   "dataset": "ecephys-npultra-zye0031-lf",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.21285005098007,
+  "encode_time": 0.0025643285596743228,
+  "decode_time": 0.0020610742503777146,
+  "encode_mb_per_sec": 714.0483931328009,
+  "decode_mb_per_sec": 888.3982162042144,
+  "original_size": 1920000,
+  "compressed_size": 867659,
+  "array_shape": [
+   2500,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797631018.2243252,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-npultra-zye0031-lf",
   "algorithm": "blosc2-zstd1-bytedelta-1ch",
   "compression_ratio": 3.0780870608068085,
   "encode_time": 0.007821620721369982,
@@ -9321,24 +9339,6 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797631017.9997702,
-  "system_version": "Apple M1 Pro"
- },
- {
-  "dataset": "ecephys-npultra-zye0031-lf",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 2.21285005098007,
-  "encode_time": 0.0025643285596743228,
-  "decode_time": 0.0020610742503777146,
-  "encode_mb_per_sec": 714.0483931328009,
-  "decode_mb_per_sec": 888.3982162042144,
-  "original_size": 1920000,
-  "compressed_size": 867659,
-  "array_shape": [
-   2500,
-   384
-  ],
-  "array_dtype": "int16",
-  "timestamp": 1797631018.2243252,
   "system_version": "Apple M1 Pro"
  },
  {
@@ -9649,14 +9649,14 @@
  },
  {
   "dataset": "ecephys-xiao-ephys77-32",
-  "algorithm": "blosc2-zstd1-bytedelta-1ch",
-  "compression_ratio": 1.9789954371786451,
-  "encode_time": 0.00512784441622595,
-  "decode_time": 0.004436197193960349,
-  "encode_mb_per_sec": 357.0807807089515,
-  "decode_mb_per_sec": 412.7532225106867,
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.7092016025545442,
+  "encode_time": 0.0029371914298584063,
+  "decode_time": 0.001441133472447594,
+  "encode_mb_per_sec": 623.403251448364,
+  "decode_mb_per_sec": 1270.5656502379138,
   "original_size": 1920000,
-  "compressed_size": 970189,
+  "compressed_size": 1123331,
   "array_shape": [
    30000,
    32
@@ -9667,14 +9667,14 @@
  },
  {
   "dataset": "ecephys-xiao-ephys77-32",
-  "algorithm": "blosc2-zstd1-bytedelta-2000",
-  "compression_ratio": 1.7092016025545442,
-  "encode_time": 0.0029371914298584063,
-  "decode_time": 0.001441133472447594,
-  "encode_mb_per_sec": 623.403251448364,
-  "decode_mb_per_sec": 1270.5656502379138,
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.9789954371786451,
+  "encode_time": 0.00512784441622595,
+  "decode_time": 0.004436197193960349,
+  "encode_mb_per_sec": 357.0807807089515,
+  "decode_mb_per_sec": 412.7532225106867,
   "original_size": 1920000,
-  "compressed_size": 1123331,
+  "compressed_size": 970189,
   "array_shape": [
    30000,
    32

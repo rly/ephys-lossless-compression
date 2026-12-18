@@ -120,7 +120,7 @@ Table 2. Neuropixels AP band. Ratios are harmonic means over recordings, and spe
 | blosc2-zstd9-bitshuffle | 8 | 2.44 | 2.28 to 2.75 | 35 | 963 |
 | pcodec-8-tm | 8 | 2.42 | 1.96 to 2.75 | 135 | 1,271 |
 | blosc2-zstd6-bitshuffle | 8 | 2.31 | 2.15 to 2.54 | 331 | 1,134 |
-| blosc2-zstd1-bytedelta-2000 | 8 | 2.05 | 1.91 to 2.30 | 672 | 904 |
+| blosc2-zstd1-bytedelta | 8 | 2.05 | 1.91 to 2.30 | 672 | 904 |
 | gzip-4 | 8 | 1.87 | 1.52 to 2.17 | 68 | 330 |
 
 gzip, the codec of almost all compressed ecephys data on DANDI, gave a ratio of 1.87. Blosc2 with zstd and bitshuffle, with the default block shape of the HDF5-Blosc2 filter, gave 2.31 to 2.44, and pcodec on time-major chunks 2.42. All of these see each chunk with the channels interleaved. Codecs that model each channel's time series did much better: WavPack (3.36), muxpred's per-channel model (3.35), pcodec on transposed chunks (3.26 at level 8, 3.27 at level 12) and deltazz with its time difference alone (3.23 with blocks of 2000 samples by all channels, 3.24 with one-channel blocks) were within about 4% of each other. Their order depended on one recording, the noisiest (DANDI 001765, rats under anesthesia), on which WavPack gave 2.56, while muxpred's per-channel model gave 2.12, pcodec 2.08 and deltazz 2.06. On each of the other seven recordings, muxpred's per-channel model gave a higher ratio than WavPack. These codecs differed in speed by a factor of almost 30: deltazz decoded at a median of 2.1 GB/s and encoded at 1.4 GB/s, pcodec decoded at 780 MB/s, and WavPack at 75 MB/s.
@@ -150,7 +150,7 @@ Table 3. Wideband recordings from other probes.
 | blosc2-zstd1-bytedelta-1ch | 8 | 1.89 | 1.68 to 2.72 | 334 | 435 |
 | blosc2-zstd6-bitshuffle-1ch | 8 | 1.79 | 1.67 to 2.49 | 122 | 514 |
 | pcodec-8-tm | 8 | 1.74 | 1.49 to 2.19 | 103 | 1,014 |
-| blosc2-zstd1-bytedelta-2000 | 8 | 1.69 | 1.56 to 2.19 | 578 | 1,202 |
+| blosc2-zstd1-bytedelta | 8 | 1.69 | 1.56 to 2.19 | 578 | 1,202 |
 | blosc2-zstd9-bitshuffle | 8 | 1.68 | 1.56 to 2.16 | 22 | 671 |
 | mtscomp | 8 | 1.65 | 1.48 to 2.37 | 17 | 176 |
 | blosc2-zstd6-bitshuffle | 8 | 1.63 | 1.49 to 2.07 | 202 | 843 |
@@ -181,7 +181,7 @@ Table 4. Neuropixels LF band (four recordings).
 | blosc2-zstd9-bitshuffle | 4 | 2.81 | 2.45 to 3.24 | 28 | 733 |
 | blosc2-zstd6-bitshuffle | 4 | 2.56 | 2.31 to 2.79 | 256 | 1,096 |
 | pcodec-8-tm | 4 | 2.48 | 2.32 to 2.74 | 142 | 1,199 |
-| blosc2-zstd1-bytedelta-2000 | 4 | 2.25 | 2.16 to 2.33 | 746 | 945 |
+| blosc2-zstd1-bytedelta | 4 | 2.25 | 2.16 to 2.33 | 746 | 945 |
 | gzip-4 | 4 | 2.01 | 1.83 to 2.36 | 69 | 318 |
 
 On the four Neuropixels LF-band recordings, muxpred's Neuropixels 1.0 model gave 4.94, 19% more than pcodec on transposed chunks and than its own per-channel model (both 4.14). Signals shared across channels are strong in the LF band, so the multichannel stage gained more there than on the AP band. The Haar mode of deltazz used the same shared signals: with the sampled choice, deltazz gave 4.71, 5% less than muxpred and 14% more than WavPack (4.12), at a median decoding speed of 1.5 GB/s. With the time difference alone, deltazz gave 3.95.
