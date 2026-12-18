@@ -30,22 +30,30 @@ class Recording:
     channels: int | None = None
     raw: bool = True
     notes: str = ""
+    start: int | None = None
+    samples: int | None = None
+    channel_range: list[int] | None = None
+    whole_segment: bool = False
+    group_name: str | None = None
     extra: dict = field(default_factory=dict)
 
     @property
     def segment_samples(self) -> int:
-        return int(round(self.seconds * self.rate))
+        """Rows in one segment: `samples` if given, else `seconds` of data."""
+        return self.samples if self.samples is not None else int(round(self.seconds * self.rate))
 
     @property
     def chunk_samples(self) -> int:
-        """Rows in one benchmark chunk: one second of data."""
-        return int(round(self.rate))
+        """Rows in one benchmark chunk: the whole segment if `whole_segment`, else one second of data."""
+        return self.segment_samples if self.whole_segment else int(round(self.rate))
 
     @property
     def group(self) -> str:
         """The group the recording is summarized in."""
+        if self.group_name:
+            return self.group_name
         if not self.raw:
-            return "Preprocessed"
+            return "Not as acquired"
         if self.band == "lf":
             return "Neuropixels LF band" if "Neuropixels" in self.probe else "LFP, other probes"
         if "Neuropixels" in self.probe:
@@ -67,8 +75,10 @@ def load(path: Path = MANIFEST) -> list[Recording]:
     known = set(Recording.__dataclass_fields__)
     for r in m["recording"]:
         r = dict(r)
+        if "group" in r:
+            r["group_name"] = r.pop("group")
         seconds = r.pop("seconds", defaults["seconds"][r["band"]])
-        positions = r.pop("positions", defaults["positions"])
+        positions = r.pop("positions", [0.0] if "start" in r else defaults["positions"])
         extra = {k: r.pop(k) for k in list(r) if k not in known}
         out.append(Recording(seconds=seconds, positions=positions, extra=extra, **r))
     ids = [r.id for r in out]

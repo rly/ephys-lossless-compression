@@ -41,9 +41,14 @@ def http_range(url: str, start: int, stop: int) -> bytes:
 
 
 def starts(n_rows: int, rec: manifest.Recording) -> list[int]:
+    """First row of each segment: `start` if the manifest gives it, else the given fractions of the recording."""
     n = rec.segment_samples
     if n_rows < n:
         raise ValueError(f"{rec.id}: recording has {n_rows} rows, fewer than one segment ({n})")
+    if rec.start is not None:
+        if rec.start + n > n_rows:
+            raise ValueError(f"{rec.id}: segment at row {rec.start} runs past the end ({n_rows} rows)")
+        return [rec.start]
     return [min(int(n_rows * p), n_rows - n) for p in rec.positions]
 
 
@@ -54,8 +59,10 @@ def extract_dandi(rec: manifest.Recording):
         if d.dtype != np.int16 or d.ndim != 2:
             raise ValueError(f"{rec.id}: expected 2D int16 data, found {d.dtype} {d.shape}")
         conversion = float(d.attrs.get("conversion", 1.0))
+        c0, c1 = rec.channel_range if rec.channel_range else (0, d.shape[1])
         for pos, s in zip(rec.positions, starts(d.shape[0], rec)):
-            yield pos, s, d.shape, d[s:s + rec.segment_samples], dict(conversion=conversion, source_chunks=d.chunks)
+            yield pos, s, d.shape, d[s:s + rec.segment_samples, c0:c1], dict(conversion=conversion, source_chunks=d.chunks,
+                                                                              channel_range=[c0, c1])
 
 
 def extract_s3(rec: manifest.Recording):

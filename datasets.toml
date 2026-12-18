@@ -158,7 +158,7 @@ rate = 30000.0
 probe = "Neuropixels Phase 3a"
 lab = "Allen Institute"
 raw = false
-notes = "Not raw: the median across channels is exactly 0 at every sample, so the stored values were common-median referenced."
+notes = "Common-median referenced: the median across channels is exactly 0 at every sample."
 
 [[recording]]
 id = "allen-vc-715093703-lf"
@@ -184,6 +184,8 @@ band = "wideband"
 rate = 30000.0
 probe = "Plexon V-Probe"
 lab = "Jazayeri"
+raw = false
+notes = "Stored in whole microvolts (conversion 1e-6 V): the value histogram has the period of 0.195 µV codes rounded to 1 µV, so about five codes were merged into each stored value, and ratios are higher than for raw codes."
 
 [[recording]]
 id = "frank-despereaux-128"
@@ -195,6 +197,8 @@ band = "wideband"
 rate = 30174.84892086331
 probe = "polymer probes (SpikeGadgets)"
 lab = "Frank"
+raw = false
+notes = "Stored in whole microvolts: each 0.195 µV Intan code was multiplied by 0.195 and truncated to int16 (as trodes_to_nwb does), which merges about five codes into each stored value (the value 0 holds codes -5 to 5). The stored values have about 2.4 bits per sample less noise than the codes, so ratios are higher than for raw codes."
 
 [[recording]]
 id = "frank-pippin-256"
@@ -206,6 +210,8 @@ band = "wideband"
 rate = 30174.84892086331
 probe = "polymer probes (SpikeGadgets)"
 lab = "Frank"
+raw = false
+notes = "Stored in whole microvolts: each 0.195 µV Intan code was multiplied by 0.195 and truncated to int16 (as trodes_to_nwb does), which merges about five codes into each stored value (the value 0 holds codes -5 to 5). The stored values have about 2.4 bits per sample less noise than the codes, so ratios are higher than for raw codes."
 
 [[recording]]
 id = "frank-wilbur-512"
@@ -217,6 +223,8 @@ band = "wideband"
 rate = 29959.314285714285
 probe = "polymer probes (SpikeGadgets)"
 lab = "Frank"
+raw = false
+notes = "Stored in whole microvolts: each 0.195 µV Intan code was multiplied by 0.195 and truncated to int16 (as trodes_to_nwb does), which merges about five codes into each stored value (the value 0 holds codes -5 to 5). The stored values have about 2.4 bits per sample less noise than the codes, so ratios are higher than for raw codes."
 
 [[recording]]
 id = "buzsaki-ms21-128"
@@ -316,3 +324,57 @@ band = "wideband"
 rate = 30000.0
 probe = "not stated"
 lab = "Froemke"
+
+# Single channels used by benchcompress (https://concept-collection.github.io/benchcompress/): the first 500,000
+# samples of one channel, compressed as a single chunk, so that ratios can be compared with benchcompress directly.
+
+[[recording]]
+id = "ecephys-000409-ch101"
+source = "dandi"
+dandiset = "000409"
+asset = "c04f6b30-82bf-40e1-9210-34f0bcd8be24"
+series = "acquisition/ElectricalSeriesAp"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "Churchland lab (IBL)"
+start = 0
+samples = 500000
+channel_range = [101, 102]
+whole_segment = true
+group = "Single channels (benchcompress)"
+notes = "benchcompress dataset ecephys-000409-ch101: the first 500,000 samples of channel 101."
+
+[[recording]]
+id = "ecephys-000876-ch45"
+source = "dandi"
+dandiset = "000876"
+asset = "7e1de06d-d478-40e2-9b64-9dd04eafaa4c"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "not stated"
+start = 0
+samples = 500000
+channel_range = [45, 46]
+whole_segment = true
+group = "Single channels (benchcompress)"
+notes = "benchcompress dataset ecephys-000876-ch45: the first 500,000 samples of channel 45."
+
+[[recording]]
+id = "ecephys-001290-ch0"
+source = "dandi"
+dandiset = "001290"
+asset = "78c99d23-da88-4ecd-9086-c488a126eac5"
+series = "acquisition/ElectricalSeriesAPImec"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels (subtype not stated)"
+lab = "Movshon lab"
+start = 0
+samples = 500000
+channel_range = [0, 1]
+whole_segment = true
+group = "Single channels (benchcompress)"
+notes = "benchcompress dataset ecephys-001290-ch0: the first 500,000 samples of channel 0. Pig-tailed macaque."

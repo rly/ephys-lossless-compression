@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Preprocessed"]
+GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Not as acquired", "Single channels (benchcompress)"]
 
 
 def main():

@@ -71,7 +71,10 @@ def benchcompress_records(table, env):
     out = []
     for a in table:
         n = a["chunks"]
-        out.append(dict(dataset=f"ecephys-{a['recording']}", algorithm=a["codec"],
+        rec = a["recording"]
+        # Recordings that reproduce a benchcompress dataset carry its name, which already starts with "ecephys-".
+        name = rec if rec.startswith("ecephys-") else f"ecephys-{rec}"
+        out.append(dict(dataset=name, algorithm=a["codec"],
                         compression_ratio=a["ratio"], encode_time=a["encode_s"] / n, decode_time=a["decode_s"] / n,
                         encode_mb_per_sec=a["raw_bytes"] / a["encode_s"] / 2**20,
                         decode_mb_per_sec=a["raw_bytes"] / a["decode_s"] / 2**20,

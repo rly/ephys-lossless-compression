@@ -1,0 +1,230 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazz": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0"
+  }
+ },
+ "rows": [
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "gzip-4",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 428837,
+   "encode_s": 0.013260999694466591,
+   "decode_s": 0.0027187499217689037
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 383798,
+   "encode_s": 0.006615791004151106,
+   "decode_s": 0.0019215424545109272
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 384049,
+   "encode_s": 0.0652985000051558,
+   "decode_s": 0.0010208752937614918
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 385427,
+   "encode_s": 0.00558879179880023,
+   "decode_s": 0.0009847921319305897
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 319647,
+   "encode_s": 0.001440250314772129,
+   "decode_s": 0.000768749974668026
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "blosc2-zstd1-bytedelta-2000",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 341249,
+   "encode_s": 0.0020253751426935196,
+   "decode_s": 0.00125400023534894
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "deltazz-zstd1-2000",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 337501,
+   "encode_s": 0.0018041250295937061,
+   "decode_s": 0.001253833994269371
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "deltazz-zstd1-1ch",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 318241,
+   "encode_s": 0.0010867500677704811,
+   "decode_s": 0.0009913751855492592
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "deltazz-zstd6-2000",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 334120,
+   "encode_s": 0.007681666873395443,
+   "decode_s": 0.0012982082553207874
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "pcodec-8-tm",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 315036,
+   "encode_s": 0.006325040943920612,
+   "decode_s": 0.0009420420974493027
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "pcodec-8-cm",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 315036,
+   "encode_s": 0.006340708117932081,
+   "decode_s": 0.0009262501262128353
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "pcodec-12-cm",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 314076,
+   "encode_s": 0.0070779998786747456,
+   "decode_s": 0.0009456668049097061
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "wavpack-3",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 320888,
+   "encode_s": 0.019273083191365004,
+   "decode_s": 0.030389790888875723
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "mtscomp",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 438119,
+   "encode_s": 0.11905862530693412,
+   "decode_s": 0.005143124610185623
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "muxpred-perchannel",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 313150,
+   "encode_s": 0.12704262463375926,
+   "decode_s": 0.02110270783305168
+  }
+ ]
+}

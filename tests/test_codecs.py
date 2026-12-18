@@ -55,7 +55,7 @@ def test_manifest_entries_are_complete():
         else:
             raise AssertionError(f"{rec.id}: unknown source {rec.source}")
         assert rec.band in ("ap", "wideband", "lf"), rec.id
-        assert rec.segment_samples >= 2 * rec.chunk_samples, rec.id
+        assert rec.whole_segment or rec.segment_samples >= 2 * rec.chunk_samples, rec.id
         assert not rec.extra, f"{rec.id}: unknown fields {rec.extra}"
 
 
@@ -66,3 +66,11 @@ def test_segment_starts_stay_inside_the_recording():
     assert s[0] == 0 and s[1] == 1000 and s[2] == 2000 - 1000
     with pytest.raises(ValueError):
         starts(999, rec)
+
+
+def test_fixed_start_is_used_and_checked():
+    rec = manifest.Recording(id="t", source="dandi", band="ap", rate=100.0, probe="", lab="", seconds=10,
+                             positions=[0.0], start=300, samples=500)
+    assert starts(2000, rec) == [300]
+    with pytest.raises(ValueError):
+        starts(799, rec)

@@ -132,13 +132,14 @@ a { color: var(--series-1); }
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 const DATA = JSON.parse(document.getElementById("data").textContent);
-const GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Preprocessed"];
+const GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Not as acquired", "Single channels (benchcompress)"];
 const NOTES = {
   "Neuropixels AP band": "AP band (high-pass) of Neuropixels probes, 30 kHz, 10-bit samples.",
   "Wideband, other probes": "Wideband recordings from silicon and polymer probes with Intan or SpikeGadgets acquisition, 20 to 30 kHz, 16 to 512 channels.",
   "Neuropixels LF band": "LF band (low-pass) of Neuropixels probes, 2.5 kHz, 10-bit samples.",
   "LFP, other probes": "Local field potential series downsampled from wideband recordings of other probes.",
-  "Preprocessed": "Series whose stored values are not the converter's output codes, shown separately: the Allen Visual Coding AP band was common-median referenced, and its LF band was rescaled to units of 0.195 µV."
+  "Single channels (benchcompress)": "The three raw single-channel arrays of benchcompress (the first 500,000 samples of one Neuropixels channel), each compressed as one chunk, so that ratios can be compared with the benchcompress results directly.",
+  "Not as acquired": "Series whose stored values are not the converter's output codes, so their ratios are not comparable with those of raw recordings. The Allen Visual Coding AP band was common-median referenced and its LF band rescaled (losslessly) to units of 0.195 µV. The Frank lab recordings and the Jazayeri V-probe were converted from 0.195 µV codes to whole microvolts, which discards about 2.4 bits of noise per sample and raises every codec's ratio. The Notes column of the Recordings table describes each series, and the group mean mixes these different kinds of processing."
 };
 const codecInfo = Object.fromEntries(DATA.codecs.map(c => [c.name, c]));
 const recInfo = Object.fromEntries(DATA.recordings.map(r => [r.id, r]));
