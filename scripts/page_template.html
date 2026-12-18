@@ -70,7 +70,9 @@ p, li { max-width: 80ch; }
 .slider input { width: 220px; accent-color: var(--series-1); }
 .slider output { font-variant-numeric: tabular-nums; min-width: 3.5ch; }
 .chart .handle-hit { fill: transparent; cursor: ew-resize; }
-.chart .handle-hit.handle { fill: var(--text-secondary); }
+.chart .grip rect { fill: var(--text-secondary); }
+.chart .grip path { fill: none; stroke: var(--surface-1); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.chart .grip:hover rect, .chart .grip:focus rect { fill: var(--text-primary); }
 #chart-scatter.dragging { cursor: ew-resize; user-select: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--text-secondary); margin: 4px 0 0; }
 .chart .legend svg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
@@ -98,7 +100,7 @@ a { color: var(--series-1); }
 <p class="muted">muxpred-np1 runs only on 384-channel Neuropixels recordings, so in groups with other recordings its mean is over fewer recordings than the other codecs' means (see the Recordings column of the summary).</p>
 
 <h2>Compression ratio and speed</h2>
-<p>Each point is one codec: its mean compression ratio over the group's recordings and its median speed. Filled points are within the chosen distance of the highest mean ratio in the group, and the fastest of them is labeled in bold. The distance can be changed with the slider or by dragging the dashed line. The dotted line joins the codecs that no other codec beats on both ratio and speed.</p>
+<p>Each point is one codec: its mean compression ratio over the group's recordings and its median speed. Filled points are within the chosen distance of the highest mean ratio in the group, and the fastest of them is labeled in bold. The distance can be changed with the slider or by dragging the handle at the top of the dashed line. The dotted line joins the codecs that no other codec beats on both ratio and speed.</p>
 <div class="controls">
   <div class="slider"><label class="lbl" for="threshold">Ratio within</label><input type="range" id="threshold" min="0" max="40" step="1" value="10"><output id="threshold-out" for="threshold">10%</output><span class="lbl">of the highest</span></div>
   <div class="filters" role="group" aria-label="Speed" id="speeds"><span class="lbl">Speed</span></div>
@@ -215,7 +217,7 @@ function drawScatter(svg, rows) {
   svg.append(grid, axis);
   svg.append(el("line", {class: "cut", x1: sx(cut), x2: sx(cut), y1: T, y2: H - B}));
   scatterGeom = {L, R: W - R, x0, x1, top};
-  svg.append(el("text", {class: "callout", x: sx(cut) + 4, y: T + 12}, `${fmt(cut, 2)} (${Math.round(threshold * 100)}% below ${fmt(top, 2)})`));
+  svg.append(el("text", {class: "callout", x: sx(cut) + 18, y: T + 12}, `${fmt(cut, 2)} (${Math.round(threshold * 100)}% below ${fmt(top, 2)})`));
   const front = frontier(rows);
   svg.append(el("path", {class: "frontier", d: front.map((s, i) => `${i ? "L" : "M"}${sx(s.ratio_mean)},${sy(spd(s))}`).join(" ")}));
   const inside = rows.filter(s => s.ratio_mean >= cut - 1e-12);
@@ -238,7 +240,13 @@ function drawScatter(svg, rows) {
   });
   // The drag strip lies under the points, so points next to the line keep their tooltips; the grip is on top.
   svg.insertBefore(el("rect", {class: "handle-hit", x: sx(cut) - 8, y: T, width: 16, height: H - B - T}), labelLayer);
-  svg.append(el("rect", {class: "handle handle-hit", x: sx(cut) - 4, y: H - B - 22, width: 8, height: 22, rx: 3}));
+  const grip = el("g", {class: "grip handle-hit", transform: `translate(${sx(cut)} ${T + 8})`, "aria-hidden": "true"});
+  grip.append(el("rect", {x: -12, y: -8, width: 24, height: 16, rx: 8}),
+              el("path", {d: "M-6,0 H6 M-3,-3 L-6,0 L-3,3 M3,-3 L6,0 L3,3"}));
+  const gt = document.createElementNS("http://www.w3.org/2000/svg", "title");
+  gt.textContent = "Drag to change the threshold";
+  grip.append(gt);
+  svg.append(grip);
   // Each label goes to the right of its point unless that would cover another point, then to the left.
   // Labels on the same side whose boxes overlap horizontally are pushed apart vertically.
   const pts = rows.map(s => [sx(s.ratio_mean), sy(spd(s))]);
@@ -340,7 +348,7 @@ function dragTo(evt) {
   render();
 }
 scatter.addEventListener("pointerdown", e => {
-  if (!e.target.classList.contains("handle-hit")) return;
+  if (!e.target.closest(".handle-hit")) return;
   dragging = true; scatter.classList.add("dragging"); try { scatter.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events have no active pointer */ } hideTip(); e.preventDefault();
 });
 scatter.addEventListener("pointermove", e => { if (dragging) dragTo(e); });
