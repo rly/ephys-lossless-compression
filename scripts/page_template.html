@@ -134,7 +134,7 @@ a { color: var(--series-1); }
 <main>
 <h1>Lossless compression of extracellular electrophysiology recordings</h1>
 <p>Compression ratio and single-threaded speed of lossless codecs on raw multichannel recordings from public archives (DANDI and the Allen Institute's open data on AWS). Every multichannel recording is represented by three segments taken at 20%, 50% and 80% of its length. Each segment is compressed in chunks of one second of all channels, every chunk is decoded and checked to be identical to the original, and all compressed bytes are counted.</p>
-<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop. The two new codecs (deltazz and muxpred) have been tested only on macOS on Apple silicon, and files written with deltazz can be read only with its own build, because its filter ID is not registered. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
+<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop. The two new codecs (deltazz and muxpred) have been tested on macOS on Apple silicon and on Linux, and files written with deltazz can be read only with its own build, because its filter ID is not registered. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
 <p class="muted" id="machine"></p>
 
 <div class="filters" role="group" aria-label="Recording group" id="filters"></div>
@@ -765,7 +765,7 @@ function drawGrid() {
     `In the example block, which is from the AP band, the Haar mode changes the compressed size from ${kB(t)} to ${kB(h)} (${change}% ${h <= t ? "smaller" : "larger"}). ` +
     "The mode helps most where neighboring channels share more of their signal, as in the LF band, and on some recordings it makes the data larger. " +
     "The mode is therefore chosen while the data are written: the first chunk, and every 64th chunk after it, is compressed in both modes, and the mode that gave the smaller chunk is used until the next trial. " +
-    "In this benchmark, whose recordings are cut into 10-second segments, the first chunk of each segment was tried. " +
+    "In this benchmark, whose recordings are cut into segments of 10 or 20 seconds, the first chunk of each segment was tried. " +
     "This configuration is deltazz-sampled. The table gives the harmonic mean of the ratios in each group of multichannel recordings without the Haar mode (deltazz) and with the mode chosen this way (deltazz-sampled).";
   const by = (g, c) => DATA.groups.find(s => s.group === g && s.codec === c);
   table(document.getElementById("dz-haar-table"), ["Group<", "deltazz", "deltazz-sampled", "Change"],

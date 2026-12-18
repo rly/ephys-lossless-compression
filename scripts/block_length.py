@@ -2,9 +2,9 @@
 
 Every block spans all channels of the chunk, and its length is set either as a number of samples, as a target size
 in bytes, from which the number of samples is the target divided by the bytes in one sample of all channels, or by
-blosc2_deltazz.time_blocks (the largest divisor of the chunk length up to 2000 samples). Blosc2 extends a chunk to a
-whole number of blocks, and padded_rows is the number of rows by which each chunk was extended. The
-filter uses its time difference alone, followed by a byte shuffle and zstd level 1, as in the benchmark's deltazz
+blosc2_deltazz.time_blocks (the largest divisor of the chunk length up to 2000 samples, or nearly equal blocks if
+that divisor is short). Blosc2 extends a chunk to a whole number of blocks, and padded_rows is the number of rows
+by which each chunk was extended. The filter uses its time difference alone, followed by a byte shuffle and zstd level 1, as in the benchmark's deltazz
 configuration. Each recording's segments are cut into the benchmark's chunks, and every chunk is encoded, decoded,
 compared with the original and timed as in python -m elc.run. All lengths are measured once in each of three rounds,
 and the fastest encoding and decoding totals of each length are kept, so that slow periods of the machine affect all

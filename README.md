@@ -21,7 +21,7 @@ The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle
 
 ## Running it
 
-The deltazz filter and muxpred are C libraries built from their own repositories. They have been built and tested only on macOS on Apple silicon.
+The deltazz filter and muxpred are C libraries built from their own repositories. They have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation). All timings are from macOS on Apple silicon.
 
 ```bash
 conda env create -f environment.yml
@@ -39,8 +39,10 @@ python -m elc.summarize        # results/summary.csv, summary.json, benchcompres
 python -m elc.bounds           # results/bounds.json, order-0 entropy after simple predictors
 python scripts/explainer_data.py  # results/explainer.json, the data for the page's explanation of deltazz and muxpred
 python scripts/make_page.py    # docs/index.html
+python scripts/tables.py       # paper/tables.md, the result tables of the draft
 python scripts/subset_reads.py # results/subset_reads.csv, reads of a few channels from HDF5 files
 python scripts/block_length.py # results/block_length.csv, deltazz's ratio and speed by block length
+python scripts/scan_dandi.py   # results/dandi_scan.csv and .jsonl, a census of raw recordings on DANDI (slow)
 python scripts/readme_figures.py  # figures of the page's explanation, for the READMEs of blosc2-deltazz and muxpred
 ```
 
@@ -48,7 +50,7 @@ python scripts/readme_figures.py  # figures of the page's explanation, for the R
 
 `notebooks/not_as_acquired.ipynb` shows, for each of the six series in the "Not as acquired" group, which software wrote the stored values, the line of code that changed them, and the pattern that the change left in the values. It reads the extracted segments and the files' metadata from DANDI, and is run with `jupyter execute --inplace notebooks/not_as_acquired.ipynb`.
 
-`elc.run` and `elc.extract` take recording IDs, and `elc.run` takes `--codecs`, to run a subset.
+`elc.extract` takes recording IDs as arguments, and `elc.run` takes `--recordings` and `--codecs`, to run a subset.
 
 ## Results format
 

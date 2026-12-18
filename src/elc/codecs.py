@@ -69,7 +69,7 @@ DZ = bd.Deltazz
 
 def deltazz_sampled_codec(name, every, blocks):
     """deltazz with the mode chosen by bd.ModeSampler, which tries both modes on chunks 0, every, 2 * every, ... of
-    each segment and uses the winner up to the next trial. Segments of 10 chunks are tried on their first chunk only."""
+    each segment and uses the winner up to the next trial. Segments shorter than `every` chunks are tried on their first chunk only."""
     sampler = bd.ModeSampler(every)
 
     def enc(x, index):
@@ -164,8 +164,8 @@ def all_codecs():
         blosc2_codec("blosc2-zstd1-bytedelta",
                      "Blosc2 shuffle then bytedelta (stock filters), zstd level 1, blocks of up to 2000 samples x all "
                      "channels", (F.SHUFFLE, F.BYTEDELTA), 1, upto, filters_meta=(0, 2)),
-        # deltazz configurations use zstd level 1 and blocks of up to 2000 samples by all channels, with a length that
-        # divides the chunk length (blosc2_deltazz.time_blocks), unless the name says otherwise. At zstd levels up to
+        # deltazz configurations use zstd level 1 and blocks of up to 2000 samples by all channels, chosen by
+        # blosc2_deltazz.time_blocks to divide the chunk length where possible, unless the name says otherwise. At zstd levels up to
         # 5, Blosc2 compresses each byte stream of a shuffled block separately, so the high bytes, which deltazz makes
         # nearly constant, are compressed on their own.
         blosc2_codec("deltazz", "Blosc2 deltazz then shuffle, zstd level 1, blocks of up to 2000 samples x all "

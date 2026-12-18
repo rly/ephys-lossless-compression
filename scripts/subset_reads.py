@@ -31,10 +31,10 @@ from elc import manifest  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORDINGS = ["ibl-cshl047-ap", "buzsaki-ms21-128", "ibl-cshl047-lf"]
-# Block shapes as functions of the chunk shape (rows, channels); None for gzip.
+# Block shapes as functions of the chunk shape (rows, channels); None for gzip. deltazz uses its time difference alone.
 CONFIGS = {
     "gzip-4": None,
-    "deltazz": lambda r, c: (min(2000, r), c),
+    "deltazz": lambda r, c: bd.time_blocks((r, c)),
     "deltazz-64ch": lambda r, c: (r, min(64, c)),
     "deltazz-16ch": lambda r, c: (r, min(16, c)),
     "deltazz-1ch": lambda r, c: (r, 1),
@@ -56,7 +56,8 @@ def write(path, x, rows, config):
         if CONFIGS[config] is None:
             f.create_dataset("x", data=x, chunks=(rows, x.shape[1]), compression="gzip", compression_opts=4)
         else:
-            bd.write_dataset(f, "x", x, (rows, x.shape[1]), CONFIGS[config](rows, x.shape[1]))
+            bd.write_dataset(f, "x", x, (rows, x.shape[1]), CONFIGS[config](rows, x.shape[1]),
+                             filters_meta=(bd.Deltazz.TIME,))
 
 
 def read_h5py(path, c0, c1):
@@ -124,7 +125,7 @@ def main(argv=None):
                         print(f"{rid:18s} {config:20s} {name:6s} {k:4d} channels  {t * 1e3:8.1f} ms", flush=True)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows_out[0]))
+        w = csv.DictWriter(f, fieldnames=list(rows_out[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows_out)
     print(f"wrote {args.out}")
