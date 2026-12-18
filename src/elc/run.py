@@ -41,7 +41,10 @@ def run_chunked(codec, x, rows):
     nbytes = enc_s = dec_s = 0
     for i in range(n):
         c = np.ascontiguousarray(x[i * rows:(i + 1) * rows])
-        b, te = timed(codec.encode, c)
+        if codec.encode_indexed is not None:
+            b, te = timed(codec.encode_indexed, c, i)
+        else:
+            b, te = timed(codec.encode, c)
         y, td = timed(codec.decode, b, c.shape, c.dtype)
         if not np.array_equal(y, c):
             raise AssertionError(f"{codec.name}: chunk {i} differs after decoding")

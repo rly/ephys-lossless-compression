@@ -29,6 +29,7 @@ class Codec:
     family: str
     description: str
     encode: Callable | None = None          # (chunk) -> bytes
+    encode_indexed: Callable | None = None  # (chunk, index of the chunk in its segment) -> bytes, used if given
     decode: Callable | None = None          # (bytes, shape, dtype) -> array
     run_segment: Callable | None = None     # (segment, rate) -> (nbytes, encode_s, decode_s, decoded)
     applies: Callable = field(default=lambda rec, chunk_shape: True)
@@ -58,10 +59,28 @@ def blosc2_codec(name, description, filters, clevel, blocks, codec=bd.Codec.ZSTD
         bs = blocks(x.shape) if blocks else bd.default_blocks(x.shape, x.dtype, codec, clevel)
         return bd.encode_chunk(x, bs, filters=filters, filters_meta=filters_meta, codec=codec, clevel=clevel)
     return Codec(name=name, family=family, description=description, encode=enc, decode=_b2_decode,
-                 params=dict(filters=list(filters), clevel=clevel, codec=codec))
+                 params=dict(filters=list(filters), clevel=clevel, codec=codec,
+                             filters_meta=list(filters_meta) if filters_meta else None))
 
 
 F = bd.Filter
+DZ = bd.Deltazz
+
+
+def deltazz_sampled_codec(name, every, blocks):
+    """deltazz with the mode chosen by bd.ModeSampler, which tries both modes on chunks 0, every, 2 * every, ... of
+    each segment and uses the winner up to the next trial. Segments of 10 chunks are tried on their first chunk only."""
+    sampler = bd.ModeSampler(every)
+
+    def enc(x, index):
+        return sampler.encode(index, x, blocks(x.shape), filters=(F.DELTAZZ, F.SHUFFLE), codec=bd.Codec.ZSTD,
+                              clevel=1)
+    return Codec(name=name, family="deltazz",
+                 description=f"Blosc2 deltazz, with or without a Haar transform across channels as chosen by trials "
+                             f"of both on every {every}th chunk of a segment (starting with the first), then shuffle, "
+                             f"zstd level 1, blocks of 2000 samples x all channels",
+                 encode_indexed=enc, decode=_b2_decode,
+                 params=dict(filters=[F.DELTAZZ, F.SHUFFLE], clevel=1, codec=bd.Codec.ZSTD, trial_every=every))
 
 
 # --- numcodecs-style codecs
@@ -151,6 +170,14 @@ def all_codecs():
                      (F.DELTAZZ, F.SHUFFLE), 1, one, family="deltazz"),
         blosc2_codec("deltazz-zstd1-64ch", "Blosc2 deltazz then shuffle, zstd level 1, blocks of 64 channels",
                      (F.DELTAZZ, F.SHUFFLE), 1, group(64), family="deltazz"),
+        blosc2_codec("deltazz-haar-zstd1-2000", "Blosc2 deltazz with a Haar transform across channels, then shuffle, "
+                     "zstd level 1, blocks of 2000 samples x all channels", (F.DELTAZZ, F.SHUFFLE), 1, full(2000),
+                     filters_meta=(DZ.TIME_HAAR,), family="deltazz"),
+        blosc2_codec("deltazz-auto-zstd1-2000", "Blosc2 deltazz, with or without a Haar transform across channels, "
+                     "whichever compresses each chunk better, then shuffle, zstd level 1, blocks of 2000 samples x "
+                     "all channels", (F.DELTAZZ, F.SHUFFLE), 1, full(2000), filters_meta=(DZ.AUTO,),
+                     family="deltazz"),
+        deltazz_sampled_codec("deltazz-sampled-zstd1-2000", 64, full(2000)),
         blosc2_codec("deltazz-zstd6-2000", "Blosc2 deltazz then shuffle, zstd level 6, blocks of 2000 samples x all "
                      "channels", (F.DELTAZZ, F.SHUFFLE), 6, full(2000), family="deltazz"),
         pcodec_codec(8, False),
