@@ -23,6 +23,14 @@ Table 1. Recordings.
 | npultra-zye0031-lf | Neuropixels LF band | Neuropixels Ultra | 384 | 2500 | DANDI 000957 |
 | keyes-ceanpx01-lf | Neuropixels LF band | Neuropixels 1.0 | 384 | 2500 | DANDI 001203 |
 | buzsaki-ms21-lfp | LFP, other probes | silicon probes (Intan) | 128 | 1250 | DANDI 000059 |
+| aind-682745-np1-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND open data (AWS) |
+| aind-741753-ultra-ap | Neuropixels AP band, rescaled | Neuropixels Ultra (NP1110) | 384 | 30000 | AIND open data (AWS) |
+| aind-790025-opto-ap | Neuropixels AP band, rescaled | Neuropixels Opto (NP1300) | 384 | 30000 | AIND open data (AWS) |
+| aind-890751-np2004 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank (NP2004) | 384 | 30000 | AIND open data (AWS) |
+| aind-796263-np2014 | Neuropixels AP band, rescaled | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | AIND open data (AWS) |
+| aind-836656-np2020 | Neuropixels AP band, rescaled | Neuropixels 2.0 Quad Base (NP2020) | 384 | 30000 | AIND open data (AWS) |
+| allen-vbn-1044385384-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | Allen Brain Observatory (AWS) |
+| allen-dg-1187475832-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | Allen Brain Observatory (AWS) |
 | allen-vc-715093703-ap | Not as acquired | Neuropixels Phase 3a | 384 | 30000 | Allen Brain Observatory (AWS) |
 | allen-vc-715093703-lf | Not as acquired | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
 | jazayeri-perle-vprobe | Not as acquired | Plexon V-Probe | 64 | 30000 | DANDI 000620 |
@@ -37,142 +45,166 @@ Neuropixels AP band (8 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| muxpred-np1 | 8 | 3.76 | 3.34 to 4.19 | 18 | 88 |
-| deltazz-auto | 8 | 3.44 | 2.79 to 3.90 | 644 | 1,950 |
-| deltazz-sampled | 8 | 3.44 | 2.79 to 3.90 | 1,219 | 2,166 |
-| deltazz-haar | 8 | 3.42 | 2.79 to 3.83 | 1,272 | 1,905 |
-| wavpack-3 | 8 | 3.36 | 2.56 to 3.85 | 52 | 75 |
-| muxpred-perchannel | 8 | 3.35 | 2.12 to 4.14 | 33 | 70 |
-| pcodec-12-cm | 8 | 3.27 | 2.08 to 3.97 | 138 | 770 |
-| pcodec-8-cm | 8 | 3.26 | 2.07 to 3.95 | 140 | 778 |
-| deltazz-1ch | 8 | 3.24 | 2.02 to 3.98 | 514 | 576 |
-| deltazz-64ch | 8 | 3.23 | 2.04 to 3.91 | 984 | 1,631 |
-| deltazz | 8 | 3.23 | 2.06 to 3.90 | 1,381 | 2,137 |
-| blosc2-zstd1-bytedelta-1ch | 8 | 2.88 | 1.75 to 3.51 | 402 | 526 |
-| blosc2-zstd6-bitshuffle-1ch | 8 | 2.71 | 1.91 to 3.36 | 174 | 525 |
-| mtscomp | 8 | 2.46 | 1.58 to 3.04 | 9 | 234 |
-| blosc2-zstd9-bitshuffle | 8 | 2.44 | 2.28 to 2.75 | 35 | 963 |
-| pcodec-8-tm | 8 | 2.42 | 1.96 to 2.75 | 135 | 1,271 |
-| blosc2-zstd6-bitshuffle | 8 | 2.31 | 2.15 to 2.54 | 331 | 1,134 |
-| blosc2-zstd1-bytedelta | 8 | 2.05 | 1.91 to 2.30 | 672 | 904 |
-| gzip-4 | 8 | 1.87 | 1.52 to 2.17 | 68 | 330 |
+| muxpred-np1 | 8 | 3.76 | 3.34 to 4.19 | 17 | 87 |
+| deltazz-auto | 8 | 3.44 | 2.79 to 3.90 | 641 | 1,937 |
+| deltazz-sampled | 8 | 3.44 | 2.79 to 3.90 | 1,150 | 1,919 |
+| deltazz-haar | 8 | 3.42 | 2.79 to 3.83 | 1,245 | 1,929 |
+| wavpack-3 | 8 | 3.36 | 2.56 to 3.85 | 50 | 75 |
+| muxpred-perchannel | 8 | 3.35 | 2.12 to 4.14 | 33 | 71 |
+| pcodec-12-cm | 8 | 3.27 | 2.08 to 3.97 | 134 | 764 |
+| pcodec-8-cm | 8 | 3.26 | 2.07 to 3.95 | 135 | 772 |
+| deltazz-1ch | 8 | 3.24 | 2.02 to 3.98 | 515 | 558 |
+| deltazz-64ch | 8 | 3.23 | 2.04 to 3.91 | 997 | 1,566 |
+| deltazz | 8 | 3.23 | 2.06 to 3.90 | 1,374 | 2,283 |
+| blosc2-zstd1-bytedelta-1ch | 8 | 2.88 | 1.75 to 3.51 | 400 | 522 |
+| blosc2-zstd6-bitshuffle-1ch | 8 | 2.71 | 1.91 to 3.36 | 174 | 524 |
+| mtscomp | 8 | 2.46 | 1.58 to 3.04 | 9 | 232 |
+| blosc2-zstd9-bitshuffle | 8 | 2.44 | 2.28 to 2.75 | 32 | 942 |
+| pcodec-8-tm | 8 | 2.42 | 1.96 to 2.75 | 130 | 1,259 |
+| blosc2-zstd6-bitshuffle | 8 | 2.31 | 2.15 to 2.54 | 332 | 1,148 |
+| blosc2-zstd1-bytedelta | 8 | 2.05 | 1.91 to 2.30 | 675 | 885 |
+| gzip-4 | 8 | 1.87 | 1.52 to 2.17 | 68 | 328 |
 
 Wideband, other probes (8 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| muxpred-perchannel | 8 | 2.21 | 1.95 to 3.26 | 28 | 43 |
-| wavpack-3 | 8 | 2.17 | 1.93 to 3.09 | 51 | 81 |
-| pcodec-12-cm | 8 | 2.17 | 1.93 to 3.14 | 52 | 806 |
-| pcodec-8-cm | 8 | 2.16 | 1.93 to 3.12 | 108 | 817 |
-| deltazz-auto | 8 | 2.12 | 1.81 to 3.10 | 323 | 1,201 |
-| deltazz-sampled | 8 | 2.12 | 1.81 to 3.10 | 716 | 1,235 |
-| deltazz-1ch | 8 | 2.12 | 1.80 to 3.12 | 415 | 449 |
-| deltazz-64ch | 8 | 2.11 | 1.81 to 3.07 | 642 | 821 |
-| deltazz | 8 | 2.11 | 1.81 to 3.10 | 745 | 1,203 |
-| deltazz-haar | 8 | 2.04 | 1.76 to 2.44 | 608 | 1,064 |
-| blosc2-zstd1-bytedelta-1ch | 8 | 1.89 | 1.68 to 2.72 | 334 | 435 |
-| blosc2-zstd6-bitshuffle-1ch | 8 | 1.79 | 1.67 to 2.49 | 122 | 514 |
-| pcodec-8-tm | 8 | 1.74 | 1.49 to 2.19 | 103 | 1,014 |
-| blosc2-zstd1-bytedelta | 8 | 1.69 | 1.56 to 2.19 | 578 | 1,202 |
-| blosc2-zstd9-bitshuffle | 8 | 1.68 | 1.56 to 2.16 | 22 | 671 |
-| mtscomp | 8 | 1.65 | 1.48 to 2.37 | 17 | 176 |
-| blosc2-zstd6-bitshuffle | 8 | 1.63 | 1.49 to 2.07 | 202 | 843 |
-| gzip-4 | 8 | 1.30 | 1.24 to 1.52 | 34 | 223 |
+| muxpred-perchannel | 8 | 2.21 | 1.95 to 3.26 | 28 | 40 |
+| wavpack-3 | 8 | 2.17 | 1.93 to 3.09 | 49 | 80 |
+| pcodec-12-cm | 8 | 2.17 | 1.93 to 3.14 | 50 | 790 |
+| pcodec-8-cm | 8 | 2.16 | 1.93 to 3.12 | 103 | 785 |
+| deltazz-auto | 8 | 2.12 | 1.81 to 3.10 | 335 | 1,194 |
+| deltazz-sampled | 8 | 2.12 | 1.81 to 3.10 | 591 | 1,145 |
+| deltazz-1ch | 8 | 2.12 | 1.80 to 3.12 | 409 | 443 |
+| deltazz-64ch | 8 | 2.11 | 1.81 to 3.07 | 666 | 835 |
+| deltazz | 8 | 2.11 | 1.81 to 3.10 | 737 | 1,208 |
+| deltazz-haar | 8 | 2.04 | 1.76 to 2.44 | 591 | 1,097 |
+| blosc2-zstd1-bytedelta-1ch | 8 | 1.89 | 1.68 to 2.72 | 306 | 419 |
+| blosc2-zstd6-bitshuffle-1ch | 8 | 1.79 | 1.67 to 2.49 | 119 | 501 |
+| pcodec-8-tm | 8 | 1.74 | 1.49 to 2.19 | 96 | 991 |
+| blosc2-zstd1-bytedelta | 8 | 1.69 | 1.56 to 2.19 | 527 | 1,150 |
+| blosc2-zstd9-bitshuffle | 8 | 1.68 | 1.56 to 2.16 | 21 | 655 |
+| mtscomp | 8 | 1.65 | 1.48 to 2.37 | 16 | 174 |
+| blosc2-zstd6-bitshuffle | 8 | 1.63 | 1.49 to 2.07 | 194 | 853 |
+| gzip-4 | 8 | 1.30 | 1.24 to 1.52 | 33 | 218 |
 
 Neuropixels LF band (4 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| muxpred-np1 | 4 | 4.94 | 4.43 to 5.63 | 18 | 80 |
-| deltazz-auto | 4 | 4.71 | 4.14 to 5.14 | 407 | 1,465 |
-| deltazz-sampled | 4 | 4.71 | 4.14 to 5.14 | 721 | 1,498 |
-| deltazz-haar | 4 | 4.69 | 4.14 to 5.11 | 755 | 1,466 |
-| muxpred-perchannel | 4 | 4.14 | 3.43 to 5.47 | 34 | 73 |
-| pcodec-12-cm | 4 | 4.14 | 3.43 to 5.73 | 144 | 827 |
-| wavpack-3 | 4 | 4.12 | 3.59 to 4.79 | 36 | 65 |
-| pcodec-8-cm | 4 | 4.11 | 3.41 to 5.66 | 148 | 849 |
-| deltazz | 4 | 3.95 | 3.41 to 5.14 | 849 | 1,624 |
-| deltazz-64ch | 4 | 3.94 | 3.39 to 5.00 | 629 | 1,387 |
-| deltazz-1ch | 4 | 3.78 | 3.26 to 4.95 | 405 | 465 |
-| blosc2-zstd1-bytedelta-1ch | 4 | 3.41 | 3.08 to 4.34 | 259 | 367 |
-| mtscomp | 4 | 3.10 | 2.56 to 4.26 | 10 | 246 |
-| blosc2-zstd6-bitshuffle-1ch | 4 | 2.84 | 2.45 to 3.84 | 88 | 426 |
-| blosc2-zstd9-bitshuffle | 4 | 2.81 | 2.45 to 3.24 | 28 | 733 |
-| blosc2-zstd6-bitshuffle | 4 | 2.56 | 2.31 to 2.79 | 256 | 1,096 |
-| pcodec-8-tm | 4 | 2.48 | 2.32 to 2.74 | 142 | 1,199 |
-| blosc2-zstd1-bytedelta | 4 | 2.25 | 2.16 to 2.33 | 746 | 945 |
-| gzip-4 | 4 | 2.01 | 1.83 to 2.36 | 69 | 318 |
+| muxpred-np1 | 4 | 4.94 | 4.43 to 5.63 | 17 | 77 |
+| deltazz-auto | 4 | 4.71 | 4.14 to 5.14 | 345 | 1,182 |
+| deltazz-sampled | 4 | 4.71 | 4.14 to 5.14 | 606 | 1,180 |
+| deltazz-haar | 4 | 4.69 | 4.14 to 5.11 | 664 | 1,155 |
+| muxpred-perchannel | 4 | 4.14 | 3.43 to 5.47 | 33 | 71 |
+| pcodec-12-cm | 4 | 4.14 | 3.43 to 5.73 | 137 | 837 |
+| wavpack-3 | 4 | 4.12 | 3.59 to 4.79 | 36 | 64 |
+| pcodec-8-cm | 4 | 4.11 | 3.41 to 5.66 | 140 | 848 |
+| deltazz | 4 | 3.95 | 3.41 to 5.14 | 731 | 1,254 |
+| deltazz-64ch | 4 | 3.94 | 3.39 to 5.00 | 531 | 1,223 |
+| deltazz-1ch | 4 | 3.78 | 3.26 to 4.95 | 373 | 424 |
+| blosc2-zstd1-bytedelta-1ch | 4 | 3.41 | 3.08 to 4.34 | 247 | 345 |
+| mtscomp | 4 | 3.10 | 2.56 to 4.26 | 10 | 232 |
+| blosc2-zstd6-bitshuffle-1ch | 4 | 2.84 | 2.45 to 3.84 | 87 | 400 |
+| blosc2-zstd9-bitshuffle | 4 | 2.81 | 2.45 to 3.24 | 27 | 637 |
+| blosc2-zstd6-bitshuffle | 4 | 2.56 | 2.31 to 2.79 | 233 | 975 |
+| pcodec-8-tm | 4 | 2.48 | 2.32 to 2.74 | 132 | 1,183 |
+| blosc2-zstd1-bytedelta | 4 | 2.25 | 2.16 to 2.33 | 664 | 806 |
+| gzip-4 | 4 | 2.01 | 1.83 to 2.36 | 68 | 310 |
 
 LFP, other probes (1 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | wavpack-3 | 1 | 2.04 | 2.04 to 2.04 | 33 | 77 |
-| muxpred-perchannel | 1 | 2.01 | 2.01 to 2.01 | 26 | 42 |
-| deltazz-haar | 1 | 1.88 | 1.88 to 1.88 | 270 | 892 |
-| deltazz-auto | 1 | 1.88 | 1.88 to 1.88 | 116 | 842 |
-| deltazz-sampled | 1 | 1.88 | 1.88 to 1.88 | 365 | 933 |
-| pcodec-12-cm | 1 | 1.81 | 1.81 to 1.81 | 32 | 830 |
-| pcodec-8-cm | 1 | 1.81 | 1.81 to 1.81 | 93 | 851 |
-| deltazz-64ch | 1 | 1.72 | 1.72 to 1.72 | 285 | 1,016 |
-| deltazz | 1 | 1.71 | 1.71 to 1.71 | 285 | 1,028 |
-| deltazz-1ch | 1 | 1.63 | 1.63 to 1.63 | 160 | 367 |
-| blosc2-zstd1-bytedelta-1ch | 1 | 1.55 | 1.55 to 1.55 | 151 | 337 |
-| blosc2-zstd1-bytedelta | 1 | 1.50 | 1.50 to 1.50 | 353 | 1,041 |
-| pcodec-8-tm | 1 | 1.50 | 1.50 to 1.50 | 92 | 1,089 |
-| blosc2-zstd9-bitshuffle | 1 | 1.50 | 1.50 to 1.50 | 19 | 408 |
-| blosc2-zstd6-bitshuffle | 1 | 1.46 | 1.46 to 1.46 | 150 | 409 |
-| blosc2-zstd6-bitshuffle-1ch | 1 | 1.41 | 1.41 to 1.41 | 57 | 553 |
-| mtscomp | 1 | 1.41 | 1.41 to 1.41 | 25 | 177 |
-| gzip-4 | 1 | 1.22 | 1.22 to 1.22 | 35 | 226 |
+| muxpred-perchannel | 1 | 2.01 | 2.01 to 2.01 | 23 | 36 |
+| deltazz-haar | 1 | 1.88 | 1.88 to 1.88 | 253 | 905 |
+| deltazz-auto | 1 | 1.88 | 1.88 to 1.88 | 130 | 826 |
+| deltazz-sampled | 1 | 1.88 | 1.88 to 1.88 | 257 | 909 |
+| pcodec-12-cm | 1 | 1.81 | 1.81 to 1.81 | 32 | 834 |
+| pcodec-8-cm | 1 | 1.81 | 1.81 to 1.81 | 90 | 847 |
+| deltazz-64ch | 1 | 1.72 | 1.72 to 1.72 | 337 | 1,118 |
+| deltazz | 1 | 1.71 | 1.71 to 1.71 | 259 | 1,003 |
+| deltazz-1ch | 1 | 1.63 | 1.63 to 1.63 | 158 | 369 |
+| blosc2-zstd1-bytedelta-1ch | 1 | 1.55 | 1.55 to 1.55 | 155 | 337 |
+| blosc2-zstd1-bytedelta | 1 | 1.50 | 1.50 to 1.50 | 235 | 888 |
+| pcodec-8-tm | 1 | 1.50 | 1.50 to 1.50 | 90 | 1,087 |
+| blosc2-zstd9-bitshuffle | 1 | 1.50 | 1.50 to 1.50 | 18 | 469 |
+| blosc2-zstd6-bitshuffle | 1 | 1.46 | 1.46 to 1.46 | 150 | 439 |
+| blosc2-zstd6-bitshuffle-1ch | 1 | 1.41 | 1.41 to 1.41 | 56 | 544 |
+| mtscomp | 1 | 1.41 | 1.41 to 1.41 | 25 | 178 |
+| gzip-4 | 1 | 1.22 | 1.22 to 1.22 | 35 | 225 |
+
+Neuropixels AP band, rescaled (8 recordings).
+
+| Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
+|---|---|---|---|---|---|
+| pcodec-12-cm | 8 | 3.20 | 2.63 to 3.55 | 124 | 765 |
+| pcodec-8-cm | 8 | 3.17 | 2.54 to 3.54 | 129 | 772 |
+| muxpred-np1 | 8 | 3.07 | 1.83 to 4.02 | 17 | 85 |
+| deltazz-auto | 8 | 3.05 | 2.00 to 3.56 | 638 | 1,959 |
+| deltazz-sampled | 8 | 3.05 | 2.00 to 3.56 | 1,150 | 1,962 |
+| deltazz-64ch | 8 | 2.96 | 2.00 to 3.53 | 975 | 1,558 |
+| deltazz | 8 | 2.95 | 2.00 to 3.53 | 1,342 | 2,254 |
+| deltazz-1ch | 8 | 2.95 | 1.99 to 3.53 | 511 | 557 |
+| deltazz-haar | 8 | 2.91 | 1.78 to 3.55 | 1,215 | 1,940 |
+| wavpack-3 | 8 | 2.83 | 1.73 to 3.57 | 48 | 74 |
+| muxpred-perchannel | 8 | 2.83 | 1.73 to 3.70 | 32 | 66 |
+| pcodec-8-tm | 8 | 2.66 | 1.87 to 3.24 | 130 | 1,063 |
+| blosc2-zstd1-bytedelta-1ch | 8 | 2.56 | 1.94 to 3.17 | 328 | 437 |
+| blosc2-zstd9-bitshuffle | 8 | 2.53 | 1.76 to 3.08 | 24 | 984 |
+| blosc2-zstd6-bitshuffle-1ch | 8 | 2.52 | 1.82 to 2.97 | 187 | 563 |
+| mtscomp | 8 | 2.40 | 1.93 to 2.69 | 9 | 224 |
+| blosc2-zstd6-bitshuffle | 8 | 2.38 | 1.68 to 2.83 | 300 | 1,187 |
+| blosc2-zstd1-bytedelta | 8 | 2.21 | 1.69 to 2.57 | 689 | 1,006 |
+| gzip-4 | 8 | 2.08 | 1.44 to 2.49 | 72 | 354 |
 
 Not as acquired (6 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| pcodec-12-cm | 6 | 2.89 | 2.60 to 3.22 | 111 | 769 |
-| pcodec-8-cm | 6 | 2.86 | 2.59 to 3.20 | 123 | 777 |
-| deltazz-auto | 6 | 2.80 | 2.39 to 3.16 | 580 | 1,432 |
-| deltazz-sampled | 6 | 2.80 | 2.39 to 3.16 | 1,025 | 1,469 |
-| deltazz-64ch | 6 | 2.71 | 2.38 to 3.16 | 897 | 1,228 |
-| deltazz | 6 | 2.70 | 2.39 to 3.16 | 1,199 | 1,510 |
-| deltazz-1ch | 6 | 2.70 | 2.20 to 3.18 | 405 | 477 |
-| deltazz-haar | 6 | 2.62 | 2.08 to 3.10 | 1,119 | 1,417 |
-| muxpred-perchannel | 6 | 2.57 | 1.78 to 3.36 | 29 | 58 |
-| wavpack-3 | 6 | 2.55 | 1.83 to 3.26 | 53 | 77 |
-| blosc2-zstd1-bytedelta-1ch | 6 | 2.46 | 2.12 to 2.78 | 334 | 463 |
-| mtscomp | 6 | 2.18 | 1.99 to 2.42 | 10 | 205 |
-| pcodec-8-tm | 6 | 2.16 | 1.88 to 2.74 | 122 | 1,029 |
+| pcodec-12-cm | 6 | 2.89 | 2.60 to 3.22 | 108 | 785 |
+| pcodec-8-cm | 6 | 2.86 | 2.59 to 3.20 | 119 | 796 |
+| deltazz-auto | 6 | 2.80 | 2.39 to 3.16 | 598 | 1,457 |
+| deltazz-sampled | 6 | 2.80 | 2.39 to 3.16 | 1,070 | 1,489 |
+| deltazz-64ch | 6 | 2.71 | 2.38 to 3.16 | 978 | 1,256 |
+| deltazz | 6 | 2.70 | 2.39 to 3.16 | 1,260 | 1,579 |
+| deltazz-1ch | 6 | 2.70 | 2.20 to 3.18 | 409 | 490 |
+| deltazz-haar | 6 | 2.62 | 2.08 to 3.10 | 1,116 | 1,482 |
+| muxpred-perchannel | 6 | 2.57 | 1.78 to 3.36 | 30 | 61 |
+| wavpack-3 | 6 | 2.55 | 1.83 to 3.26 | 50 | 77 |
+| blosc2-zstd1-bytedelta-1ch | 6 | 2.46 | 2.12 to 2.78 | 333 | 475 |
+| mtscomp | 6 | 2.18 | 1.99 to 2.42 | 10 | 214 |
+| pcodec-8-tm | 6 | 2.16 | 1.88 to 2.74 | 117 | 1,035 |
 | blosc2-zstd6-bitshuffle-1ch | 6 | 2.14 | 1.70 to 2.66 | 125 | 453 |
-| muxpred-np1 | 2 | 2.08 | 2.00 to 2.16 | 15 | 44 |
-| blosc2-zstd9-bitshuffle | 6 | 2.02 | 1.65 to 2.64 | 20 | 886 |
-| blosc2-zstd1-bytedelta | 6 | 1.94 | 1.66 to 2.31 | 615 | 972 |
-| blosc2-zstd6-bitshuffle | 6 | 1.89 | 1.54 to 2.56 | 266 | 940 |
-| gzip-4 | 6 | 1.68 | 1.49 to 2.21 | 53 | 237 |
+| muxpred-np1 | 2 | 2.08 | 2.00 to 2.16 | 15 | 42 |
+| blosc2-zstd9-bitshuffle | 6 | 2.02 | 1.65 to 2.64 | 22 | 887 |
+| blosc2-zstd1-bytedelta | 6 | 1.94 | 1.66 to 2.31 | 643 | 1,014 |
+| blosc2-zstd6-bitshuffle | 6 | 1.89 | 1.54 to 2.56 | 284 | 981 |
+| gzip-4 | 6 | 1.68 | 1.49 to 2.21 | 54 | 239 |
 
 Single channels (benchcompress) (3 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| muxpred-perchannel | 3 | 3.55 | 3.19 to 3.94 | 8 | 51 |
-| pcodec-12-cm | 3 | 3.50 | 3.18 to 3.82 | 149 | 1,057 |
-| pcodec-8-tm | 3 | 3.49 | 3.17 to 3.81 | 158 | 1,063 |
-| pcodec-8-cm | 3 | 3.49 | 3.17 to 3.81 | 164 | 1,070 |
-| deltazz-1ch | 3 | 3.46 | 3.14 to 3.77 | 521 | 783 |
-| deltazz-64ch | 3 | 3.46 | 3.14 to 3.77 | 758 | 549 |
-| wavpack-3 | 3 | 3.41 | 3.12 to 3.67 | 49 | 33 |
-| blosc2-zstd1-bytedelta-1ch | 3 | 3.37 | 3.13 to 3.77 | 694 | 1,301 |
-| deltazz | 3 | 3.26 | 2.96 to 3.52 | 347 | 775 |
-| deltazz-haar | 3 | 3.26 | 2.96 to 3.52 | 533 | 794 |
-| deltazz-auto | 3 | 3.26 | 2.96 to 3.52 | 261 | 826 |
-| deltazz-sampled | 3 | 3.26 | 2.96 to 3.52 | 282 | 795 |
-| blosc2-zstd1-bytedelta | 3 | 3.12 | 2.93 to 3.50 | 475 | 797 |
-| blosc2-zstd9-bitshuffle | 3 | 2.85 | 2.60 to 3.19 | 16 | 879 |
-| blosc2-zstd6-bitshuffle | 3 | 2.83 | 2.61 to 3.14 | 151 | 515 |
-| blosc2-zstd6-bitshuffle-1ch | 3 | 2.82 | 2.59 to 3.13 | 179 | 989 |
-| mtscomp | 3 | 2.51 | 2.28 to 2.75 | 9 | 214 |
-| gzip-4 | 3 | 2.45 | 2.22 to 2.88 | 75 | 368 |
+| muxpred-perchannel | 3 | 3.55 | 3.19 to 3.94 | 8 | 49 |
+| pcodec-12-cm | 3 | 3.50 | 3.18 to 3.82 | 121 | 1,052 |
+| pcodec-8-tm | 3 | 3.49 | 3.17 to 3.81 | 136 | 1,073 |
+| pcodec-8-cm | 3 | 3.49 | 3.17 to 3.81 | 136 | 1,071 |
+| deltazz-1ch | 3 | 3.46 | 3.14 to 3.77 | 421 | 628 |
+| deltazz-64ch | 3 | 3.46 | 3.14 to 3.77 | 866 | 667 |
+| wavpack-3 | 3 | 3.41 | 3.12 to 3.67 | 43 | 33 |
+| blosc2-zstd1-bytedelta-1ch | 3 | 3.37 | 3.13 to 3.77 | 744 | 803 |
+| deltazz | 3 | 3.26 | 2.96 to 3.52 | 461 | 793 |
+| deltazz-haar | 3 | 3.26 | 2.96 to 3.52 | 552 | 818 |
+| deltazz-auto | 3 | 3.26 | 2.96 to 3.52 | 221 | 799 |
+| deltazz-sampled | 3 | 3.26 | 2.96 to 3.52 | 212 | 813 |
+| blosc2-zstd1-bytedelta | 3 | 3.12 | 2.93 to 3.50 | 371 | 843 |
+| blosc2-zstd9-bitshuffle | 3 | 2.85 | 2.60 to 3.19 | 16 | 701 |
+| blosc2-zstd6-bitshuffle | 3 | 2.83 | 2.61 to 3.14 | 126 | 502 |
+| blosc2-zstd6-bitshuffle-1ch | 3 | 2.82 | 2.59 to 3.13 | 140 | 636 |
+| mtscomp | 3 | 2.51 | 2.28 to 2.75 | 8 | 218 |
+| gzip-4 | 3 | 2.45 | 2.22 to 2.88 | 77 | 367 |
 
 Order-0 entropy bounds (compression ratio of an ideal memoryless coder).
 
@@ -192,6 +224,14 @@ Order-0 entropy bounds (compression ratio of an ideal memoryless coder).
 | dwiel-np07-ap | 2.08 | 2.04 | 2.14 |
 | allen-vc-715093703-ap | 2.73 | 2.74 | 2.15 |
 | allen-vc-715093703-lf | 2.67 | 3.10 | 1.83 |
+| aind-682745-np1-ap | 2.95 | 3.22 | 3.30 |
+| aind-741753-ultra-ap | 3.20 | 3.57 | 3.64 |
+| aind-790025-opto-ap | 2.60 | 3.32 | 3.41 |
+| aind-890751-np2004 | 2.59 | 3.36 | 3.57 |
+| aind-796263-np2014 | 2.47 | 3.16 | 3.36 |
+| aind-836656-np2020 | 2.59 | 3.56 | 3.72 |
+| allen-vbn-1044385384-ap | 2.61 | 2.66 | 1.73 |
+| allen-dg-1187475832-ap | 2.94 | 3.00 | 1.91 |
 | jazayeri-perle-vprobe | 2.48 | 3.23 | 3.38 |
 | frank-despereaux-128 | 1.83 | 2.66 | 3.00 |
 | frank-pippin-256 | 1.81 | 2.92 | 2.96 |
