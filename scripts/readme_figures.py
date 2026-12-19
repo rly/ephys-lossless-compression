@@ -23,7 +23,8 @@ WIDTH = 800
 # finished, and the steps object holds elements a step keeps for a later one.
 FIGURES = {
     "deltazz-bytes": "steps => [() => click('dz-steps', 3), () => [clone('#dz-svg')]]",
-    "deltazz-blocks": ("steps => [() => click('dz-layout', 0), () => { const a = clone('#dz-grid'); click('dz-layout', 1); "
+    "deltazz-blocks": ("steps => [() => f.contentWindow.drawDzGrid('one'), () => { const a = clone('#dz-grid'); "
+                       "f.contentWindow.drawDzGrid('all'); "
                        "return [heading('Blocks one channel wide'), a, heading('Blocks of all channels'), clone('#dz-grid')]; }]"),
     "muxpred-slots": "steps => [() => click('mx-steps', 0), () => [clone('#mx-svg')]]",
     "muxpred-stages": ("steps => [() => click('mx-steps', 2), () => { steps.a = clone('#mx-svg'); click('mx-steps', 3); }, "
@@ -80,7 +81,8 @@ def render(name, out_dir, tmp):
     page = (ROOT / "docs" / "index.html").as_uri()
     pad = 16
     for scheme, suffix in (("light", ""), ("dark", "-dark")):
-        flags = ["--force-dark-mode"] if scheme == "dark" else []
+        # Chrome otherwise follows the system appearance; preferredColorScheme 1 is light.
+        flags = ["--force-dark-mode"] if scheme == "dark" else ["--blink-settings=preferredColorScheme=1"]
         height = 3000
         for measuring in (True, False):
             html = HARNESS.format(page=page, width=WIDTH, height=height, plan=FIGURES[name], inner=WIDTH - 2 * pad, pad=pad)

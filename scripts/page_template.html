@@ -176,7 +176,6 @@ a { color: var(--series-1); }
 
 <h4 class="sub">Where the difference is taken</h4>
 <p class="muted" id="dz-grid-caption" aria-live="polite"></p>
-<div class="filters" role="group" aria-label="Block shape" id="dz-layout"></div>
 <div class="chart"><svg id="dz-grid" role="img" aria-labelledby="dz-grid-caption"></svg></div>
 
 <h4 class="sub">The Haar mode</h4>
@@ -607,7 +606,7 @@ const DZ_CAPTIONS = [
   `Channel ${DZ.channel} of ${recLabel}, around a spike: ${DZ.raw.length} samples (${fmt(DZ.raw.length * MS, 0)} ms) in converter steps, each stored in 16 bits. The values range from ${num(Math.min(...DZ.raw))} to ${num(Math.max(...DZ.raw))}. Move the pointer over the plot to see the values at each step.`,
   `deltazz replaces each sample with its difference from the channel's previous sample. Neighboring samples are close, so the differences are small: ${share(DZ.diff, 15)}% of them lie between −15 and 15, compared with ${share(DZ.raw, 15)}% of the samples.`,
   `Zigzag coding maps each signed difference to a value of zero or more (0, −1, 1, −2, 2 become 0, 1, 2, 3, 4), so that differences of either sign near zero become small numbers, here at most ${Math.max(...DZ.zigzag)}. Every value below 256 has a high byte of zero.`,
-  `A byte shuffle stores the high bytes of a block together and the low bytes together, and zstd compresses them. The strips show both bytes of ${DZ.strip_raw_high.length} consecutive values. Without deltazz, the high byte flips between 0 and 255 as the values cross zero, and with it the high byte is always 0. In one block of ${DZ.block_shape[0]} samples by ${DZ.block_shape[1]} channels (${fmt(DZ.block_bytes / 1e6, 2)} MB), the compressed high bytes shrink from ${kB(dzS.shuffle.high)} to ${kB(dzS.deltazz.high)}, and the low bytes from ${kB(dzS.shuffle.low)} to ${kB(dzS.deltazz.low)}, because the differences take fewer distinct values than the samples.`,
+  `A byte shuffle stores the high bytes of a block together and the low bytes together, and zstd compresses them. The strips show both bytes of ${DZ.strip_raw_high.length} consecutive values, whose samples are plotted above them. Without deltazz, the high byte flips between 0 and 255 as the values cross zero, and with it the high byte is always 0. In one block of ${DZ.block_shape[0]} samples by ${DZ.block_shape[1]} channels (${fmt(DZ.block_bytes / 1e6, 2)} MB), the compressed high bytes shrink from ${kB(dzS.shuffle.high)} to ${kB(dzS.deltazz.high)}, and the low bytes from ${kB(dzS.shuffle.low)} to ${kB(dzS.deltazz.low)}, because the differences take fewer distinct values than the samples.`,
 ];
 let dzStep = 0, dzShown = null;
 const dzSvg = document.getElementById("dz-svg"), dzTween = makeTween();
@@ -618,7 +617,7 @@ function drawDzLine(vals) {
   dzShown = vals;
   dzSvg.replaceChildren();
   dzSvg.setAttribute("viewBox", `0 0 ${DZW} ${DZH}`);
-  axisY(dzSvg, niceTicks(dzLo, dzHi, 6), dzSy, DZL, DZR);
+  axisY(dzSvg, niceTicks(dzLo, dzHi, 6), dzSy, DZL, DZR, v => num(v));
   axisX(dzSvg, niceTicks(0, (DZ.raw.length - 1) * MS, 8), v => dzSx(v / MS), DZB);
   dzSvg.append(el("text", {class: "small", x: (DZL + DZR) / 2, y: DZH - 4, "text-anchor": "middle"}, "Time (ms)"));
   dzSvg.append(el("text", {class: "small", x: 14, y: (DZT + DZB) / 2, transform: `rotate(-90 14 ${(DZT + DZB) / 2})`, "text-anchor": "middle"},
@@ -631,32 +630,52 @@ function drawDzLine(vals) {
 function drawDzBytes() {
   dzShown = null;
   dzSvg.replaceChildren();
-  const H = 300;
+  const off = 96, H = 300 + off;
   dzSvg.setAttribute("viewBox", `0 0 ${DZW} ${H}`);
   const x0 = 160, n = DZ.strip_raw_high.length, cw = (DZR - x0) / n, ch = 18;
-  const rows = [["Without deltazz", DZ.strip_raw_high, DZ.strip_raw_low, 8], ["With deltazz", DZ.strip_zz_high, DZ.strip_zz_low, 78]];
-  rows.forEach(([title, hi, lo, y]) => {
+  // The sample values of the strip, one point above each column of bytes.
+  const s0 = DZ.strip_start, vals = DZ.raw.slice(s0, s0 + n);
+  const lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), lt = 10, lb = 76;
+  const cx = i => x0 + i * cw + cw / 2, ly0 = v => lb - (lb - lt) * (v - lo) / (hi - lo);
+  dzSvg.append(el("text", {x: 0, y: lt + 12, "font-weight": 600}, "Samples"));
+  axisY(dzSvg, niceTicks(lo, hi, 3), ly0, x0, DZR, v => num(v));
+  dzSvg.append(el("line", {class: "zero", x1: x0, x2: DZR, y1: ly0(0), y2: ly0(0)}));
+  dzSvg.append(el("path", {class: "trace", d: pathOf(vals, cx, ly0)}));
+  const rows = [["Without deltazz", DZ.strip_raw_high, DZ.strip_raw_low, 8 + off], ["With deltazz", DZ.strip_zz_high, DZ.strip_zz_low, 78 + off]];
+  rows.forEach(([title, hiB, loB, y]) => {
     dzSvg.append(el("text", {x: 0, y: y + 12, "font-weight": 600}, title));
-    [["high byte", hi, y + 18], ["low byte", lo, y + 18 + ch + 2]].forEach(([lab, v, yy]) => {
+    [["high byte", hiB, y + 18], ["low byte", loB, y + 18 + ch + 2]].forEach(([lab, v, yy]) => {
       dzSvg.append(el("text", {class: "small", x: x0 - 8, y: yy + 13, "text-anchor": "end"}, lab));
       v.forEach((b, i) => {
         const r = el("rect", {class: b === 0 ? "cell zero-byte" : "cell", x: x0 + i * cw, y: yy, width: cw - 1, height: ch, rx: 2});
         if (b !== 0) r.setAttribute("fill", ramp(b / 255));
-        const k = DZ.strip_start + i;
-        r.addEventListener("pointermove", e => showTip(e, [`${title}, value ${i + 1} of ${n}`, `sample ${num(DZ.raw[k])}, difference ${num(DZ.diff[k])}, zigzag ${DZ.zigzag[k]}`, `${lab}: ${b}`]));
-        r.addEventListener("pointerleave", hideTip);
         dzSvg.append(r);
       });
     });
   });
+  // One hover target per column: a crosshair through the line and both strips, and the column's values.
+  const hx = el("g"), bottom = 78 + off + 18 + 2 * ch + 2;
+  dzSvg.append(hx);
+  for (let i = 0; i < n; ++i) {
+    const k = s0 + i, r = el("rect", {class: "hit", x: x0 + i * cw, y: lt, width: cw, height: bottom - lt});
+    r.addEventListener("pointermove", e => {
+      hx.replaceChildren(el("line", {class: "xhair", x1: cx(i), x2: cx(i), y1: lt, y2: bottom}),
+        el("circle", {class: "xdot", cx: cx(i), cy: ly0(vals[i]), r: 4}));
+      showTip(e, [`${fmt(k * MS, 2)} ms`,
+        `sample ${num(DZ.raw[k])} → high byte ${DZ.strip_raw_high[i]}, low byte ${DZ.strip_raw_low[i]}`,
+        `difference ${num(DZ.diff[k])} → zigzag ${DZ.zigzag[k]} → high byte ${DZ.strip_zz_high[i]}, low byte ${DZ.strip_zz_low[i]}`]);
+    });
+    r.addEventListener("pointerleave", () => { hx.replaceChildren(); hideTip(); });
+    dzSvg.append(r);
+  }
   // Byte value legend.
-  const ly = 156;
+  const ly = 156 + off;
   dzSvg.append(el("rect", {class: "cell zero-byte", x: x0, y: ly, width: 14, height: 12, rx: 2}));
   dzSvg.append(el("text", {class: "small", x: x0 + 20, y: ly + 10}, "byte 0"));
   for (let i = 0; i < 16; ++i) dzSvg.append(el("rect", {x: x0 + 80 + i * 8, y: ly, width: 8, height: 12, fill: ramp(i / 15)}));
   dzSvg.append(el("text", {class: "small", x: x0 + 80 + 16 * 8 + 6, y: ly + 10}, "bytes 1 to 255"));
   // Compressed size of each byte stream of one block.
-  const by = 196, bh = 22, xs = v => x0 + (DZR - 210 - x0) * v / (dzS.shuffle.high + dzS.shuffle.low);
+  const by = 196 + off, bh = 22, xs = v => x0 + (DZR - 210 - x0) * v / (dzS.shuffle.high + dzS.shuffle.low);
   dzSvg.append(el("text", {class: "small", x: x0, y: by - 8}, `Compressed size of one block's byte streams (zstd level 1)`));
   [["Shuffle only", dzS.shuffle, by], ["deltazz and shuffle", dzS.deltazz, by + bh + 10]].forEach(([lab, s, y]) => {
     dzSvg.append(el("text", {x: x0 - 8, y: y + 15, "text-anchor": "end"}, lab));
@@ -697,27 +716,21 @@ dzSvg.addEventListener("pointermove", e => {
 });
 dzSvg.addEventListener("pointerleave", () => { const g = dzSvg.querySelector("#dz-xhair"); if (g) g.replaceChildren(); hideTip(); });
 
-// Where the difference is taken: a block of 6 samples by 4 channels, as one-channel blocks or one all-channel block.
+// Where the difference is taken: a block of 6 samples by 4 channels, stored row after row. The page shows one block
+// of all channels. scripts/readme_figures.py also draws the same values as blocks one channel wide, through
+// window.drawDzGrid("one"), for the figure in the blosc2-deltazz README.
 const GR = 6, GC = 4;
 let gLayout = "all", gSel = [3, 2];
 const gSvg = document.getElementById("dz-grid");
-const gPressed = (() => {
-  const c = document.getElementById("dz-layout"), opts = [["one", "Blocks one channel wide"], ["all", "Blocks of all channels"]];
-  opts.forEach(([k, l]) => {
-    const b = el("button", {type: "button", "data-k": k}, l);
-    b.addEventListener("click", () => { gLayout = k; drawGrid(); });
-    c.append(b);
-  });
-  return () => c.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === gLayout)));
-})();
 const memIndex = (t, c) => gLayout === "all" ? t * GC + c : c * GR + t;
+window.drawDzGrid = layout => { gLayout = layout; drawGrid(); };
 function drawGrid() {
-  gPressed();
-  const [t, c] = gSel, first = t === 0;
-  const back = gLayout === "all" ? GC : 1;
+  const [t, c] = gSel, first = t === 0, back = gLayout === "all" ? GC : 1;
   document.getElementById("dz-grid-caption").textContent = first
     ? `Sample t0 is the first row of its block, so it is stored as it is. Select another cell to see which value it is subtracted from.`
-    : `Select a cell. The value of channel ${c} at sample t${t} (blue) is replaced by its difference from the value ${back} position${back > 1 ? "s" : ""} earlier in the block's memory (orange), which is the same channel at sample t${t - 1} in both layouts. In a block of all channels, that value is one row (${GC} values) back, and the filter subtracts whole rows at a time, which is faster.`;
+    : gLayout === "one"
+    ? `Select a cell. In blocks one channel wide, the value of channel ${c} at sample t${t} (blue) is replaced by its difference from the previous value in the block's memory (orange), which is the same channel at sample t${t - 1}.`
+    : `Select a cell. The values of a block are stored row after row, one row per sample. The value of channel ${c} at sample t${t} (blue) is replaced by its difference from the value ${GC} positions earlier in the block's memory (orange), one row back, which is the same channel at sample t${t - 1}. Because every value is subtracted from the value one row back, the filter subtracts whole rows at a time.`;
   gSvg.replaceChildren();
   gSvg.setAttribute("viewBox", "0 0 760 210");
   const x0 = 70, y0 = 30, cw = 46, chh = 24;
@@ -767,8 +780,8 @@ function drawGrid() {
 {
   const t = DZ.frames.deltazz, h = DZ.frames.haar, change = Math.round(100 * Math.abs(h / t - 1));
   document.getElementById("dz-haar-caption").textContent =
-    `In the example block, which is from the AP band, the Haar mode changes the compressed size from ${kB(t)} to ${kB(h)} (${change}% ${h <= t ? "smaller" : "larger"}). ` +
-    "The mode helps most where neighboring channels share more of their signal, as in the LF band, and on some recordings it makes the data larger. " +
+    `In the block of step 4 (the first ${DZ.block_shape[0]} samples of the example second, all ${DZ.block_shape[1]} channels of the AP band), the Haar mode changes the compressed size from ${kB(t)} to ${kB(h)} (${change}% ${h <= t ? "smaller" : "larger"}). ` +
+    "The mode helps most where neighboring channels share more of their signal, as in the LF band, though on some recordings the compressed data are larger with it. " +
     "The mode is therefore chosen while the data are written: the first chunk, and every 64th chunk after it, is compressed in both modes, and the mode that gave the smaller chunk is used until the next trial. " +
     "In this benchmark, whose recordings are cut into segments of 10 or 20 seconds, the first chunk of each segment was tried. " +
     "This configuration is deltazz-sampled. The table gives the harmonic mean of the ratios in each group of multichannel recordings without the Haar mode (deltazz) and with the mode chosen this way (deltazz-sampled).";
