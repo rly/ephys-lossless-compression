@@ -1,0 +1,100 @@
+# Avenues explored
+
+This is a record of ideas that were tried during this work, so that they are not repeated by accident and so that a question of the form "has X been tried?" can be answered by pointing to an entry. Most entries were quick explorations on a few chunks of one or a few recordings, made to decide whether an idea was worth pursuing. They are not complete measurements, and a number from this page should be measured again on more data before it is relied on. Results that were measured on the whole benchmark are in the [draft paper](../paper/draft.md), and open work is in [TODO.md](../TODO.md).
+
+All of this was done in December 2026 on one Apple silicon laptop, on one thread unless stated otherwise.
+
+## Data and scripts
+
+Two kinds of data were used.
+
+- **The pilot set.** Before the benchmark existed, 12 segments of 10 seconds were taken from the AP bands of two IBL sessions in DANDI 000409 (sub-CSHL047 and sub-CSH-ZAD-025, probes 00 and 01, at 20%, 50% and 80% of each recording, with each start rounded down to the files' 13,020-sample chunk grid). They were split into 120 chunks of one second by 384 channels. The benchmark holds only two of these four series (`ibl-cshl047-ap` and `ibl-zad025-ap`) and starts its segments at other positions, so its numbers differ slightly from the pilot's. The scripts are in [pilot/scripts](pilot/scripts). They were written for one-off use: each takes a directory of `.npy` files written by `pilot/scripts/extract.py` (or a single file), several assume 384 channels in Neuropixels 1.0 order, and some take every third or fourth file of the directory. The C helpers that some of them load are in [pilot/c](pilot/c) and are built with `pilot/c/build.sh`.
+- **The benchmark's segments.** Scripts in this directory (`*.py`) read the segments that `python -m elc.extract` writes and are run from the repository's root, for example `python explored/plain_zstd.py`. Their results are in [results](results).
+
+## Codecs and byte layout
+
+**A survey of the codecs in use (pilot set).** Compression ratios were gzip level 4 1.93, Blosc2 zstd level 6 with bitshuffle 2.29, mtscomp with IBL's settings 2.59, WavPack level 3 (as used by the Allen Institute) 3.44, and pcodec level 8 3.46 when the chunk was given to it channel by channel. WavPack decoded at 73 MB/s and pcodec at 759 MB/s. Given the chunk in its stored order (time-major), pcodec reached only 2.46 and gzip 1.93 instead of 2.58, so the order in which samples are given to a codec mattered more than the codec. The benchmark repeats this comparison on all recordings (draft, Section 5). Scripts: `pilot/scripts/bench.py`, `summarize.py`.
+
+**pcodec settings.** On the pilot set, level 12 raised pcodec's ratio by 0.4% over level 8 (3.475 against 3.460). On 4 chunks, its Conv1 mode with order 4 raised the ratio by about 1.6% over the automatic settings, and on all 120 chunks it gave 3.517 against 3.460, but it decoded at 216 MB/s instead of about 1,000 MB/s. Orders 2 to 16 were within 0.2% of each other. pcodec's lookback mode was not tried. Scripts: `pilot/scripts/pcodec_levels.py`, `pcodec_knobs.py`, `pcodec_refs.py`.
+
+**Stock Blosc2 with blocks one channel wide.** Blosc2's blocks can be given any shape when chunks are written with HDF5's direct chunk write, and stock hdf5plugin still reads them. With zstd level 6 and bitshuffle, blocks of (30000, 1) raised the ratio from 2.29 to 2.73 on the pilot set, blocks of (8192, 1) gave 2.68, and blocks of (30000, 4) gave 2.59. Script: `pilot/scripts/b2nd_blocks.py`.
+
+**Blosc2's bytedelta filter.** Shuffle, bytedelta and zstd level 1 with one-channel blocks gave 3.21 on the pilot set, and zstd level 6 gave no more (3.12 to 3.19) at a tenth of the encoding speed. Shuffle and zstd without bytedelta gave 2.87. On the benchmark's recordings bytedelta gives a lower ratio than this, because its result depends on the offset of the signal: the high byte of a value changes whenever the value crosses a multiple of 256 (draft, Sections 5.1 and 6). Script: `pilot/scripts/bytedelta_h5.py`.
+
+**Bit packing of time differences.** Packing the zigzagged time differences of each channel in blocks of n samples, with the number of bits of each block's largest value gave a ratio of 2.92 at best (n = 32), which is below byte shuffle and zstd. The comparison with Sprintz, which packs bits in a similar way, is in the draft (Section 5.11). Script: `pilot/scripts/bitpack_estimate.py`.
+
+**Knowing that the values are 10-bit codes.** In the IBL AP data, each channel took 90 to 171 distinct values in 10 seconds, the greatest common divisor of the values was 1, and the offsets of the channels had a standard deviation of 17 to 39. Storing each value in 10 bits would limit the ratio to 1.6, so the bit depth of the converter gave nothing to exploit. In CSHL047 probe 01, 0.78% of the samples were at −512, the converter's lower limit. Value grids that are left by rescaling are a separate matter; they are described in the notebooks and in TODO.md.
+
+## deltazz
+
+**The origin of deltazz.** A time difference for each channel, zigzag coding, a byte shuffle and zstd level 1 gave 3.45 on the pilot set, as high as pcodec, and encoded at 584 MB/s. Zstd level 6 gave 3.41, bitshuffle gave 3.24 (level 1) and 3.37 (level 6), and LZ4HC gave 2.27. Script: `pilot/scripts/delta_blosc2.py`.
+
+**Zigzag.** In blocks of 2000 samples by 384 channels, the time difference without zigzag gave 2.58 and with zigzag 3.42, because without zigzag the high bytes of small negative differences are 255 and those of small positive ones are 0 (an entropy of 0.99 bits per high byte, against 0.00 with zigzag). numcodecs' Delta filter, which does not zigzag, gave 2.65 against 3.52 on one IBL chunk. The page's explainer shows the same effect. Script: `pilot/scripts/zigzag_effect.py`.
+
+**A Python user-defined filter.** python-blosc2 accepts filters written in Python (filter IDs 160 to 255), and a deltazz written this way gave 3.46 on 3 pilot segments. It cannot be used for NWB files, because HDF5 readers cannot run it, and python-blosc2 refuses to use more than one thread with it. deltazz was therefore written in C as a Blosc2 filter (ID 37, unregistered). Script: `pilot/scripts/udfilter.py`.
+
+**Decoding speed with a compiled inverse.** On 60 pilot chunks, Blosc2 decoded zstd and unshuffled at 2,668 MB/s, and an inverse of zigzag and the time difference in C ran at 2,327 MB/s, so the whole pipeline decoded at 1,243 MB/s against 837 MB/s for pcodec (including pcodec's transpose back to time-major order). Scripts: `pilot/scripts/decode_speed.py`, `pilot/c/inv.c`.
+
+**Block shape, and a faster copy for narrow blocks.** Through h5py with a local build of the filter, on the pilot set, deltazz gave 3.45 with blocks of (30000, 1), 3.44 with (30000, 16), and 3.42 with (2000, 384). The wide blocks encoded at 1,453 MB/s and decoded at 1,751 MB/s, against 518 and 511 MB/s for one-channel blocks. A patch to c-blosc2 that copies narrow blocks into place faster raised the decoding speed of one-channel blocks to 780 MB/s and did not change wide blocks. Blocks of 2000 samples by all channels were therefore chosen, and the narrow-copy patch is kept in blosc2-deltazz as patch 0002. Script: `pilot/scripts/h5_codec_bench.py` (it needs the prototype's encoder library and HDF5 plugin, which became blosc2-deltazz, and does not run as it is).
+
+**Transposing each block.** Storing each (2000, 384) block channel by channel raised the ratio from 3.417 to 3.427 (0.3%), which was not worth a transpose in the decoder. Script: `pilot/scripts/transpose_blocks.py`.
+
+**Blocks of 16 or 64 channels.** On 7 recordings, blocks of 1, 16 or 64 channels at full chunk height and blocks of 2000 samples by 16 or all channels gave ratios within 0.5% of each other on the AP-band and wideband series. On the LF and LFP series, one-channel blocks gave ratios 1% to 5% lower than the other shapes. deltazz with 64-channel blocks was added to the benchmark because it allows a few channels to be read without decompressing whole chunks (draft, Section 5.10). A difference in decoding speed on the LF band that was first reported (35% faster with 64-channel blocks) came from padding of the last block and disappeared when block lengths were chosen to divide the chunk. Script: `channel_blocks.py`.
+
+**zstd level 6.** deltazz with zstd level 6 gave 0.94 to 1.16 times the ratio of level 1 (2.6% lower on the AP band) and encoded 4 to 12 times more slowly, so it was dropped from the benchmark. The likely reason that level 6 is often worse is that c-blosc2 splits a block into separate streams for each byte only at levels up to 5 (`stune.c`), so at level 6 the high and low bytes are compressed together.
+
+**Block length.** Measured on all recordings (`scripts/block_length.py`, draft Section 5.8).
+
+**The Haar mode and the choice of mode.** Measured on all recordings (draft, Section 5.9, and `scripts/mode_choice.py`). The configurations deltazz-auto, deltazz-haar and deltazz-1ch are in the draft but not on the page, because each was on a Pareto frontier of ratio and speed by a small margin or on none. For example, deltazz-haar was on the encoding frontier of the Neuropixels AP band only, where it encoded 4% faster for a 0.8% lower ratio.
+
+**Rewriting a deltazz dataset through h5py.** When part of a chunk that was written by `blosc2_deltazz.write_dataset` is assigned through h5py, the chunk is compressed again with the filter pipeline in the dataset's `cd_values`, which does not include deltazz. The values stay correct, but in a synthetic test the chunk grew from 1.33 MB to 2.05 MB, the size of shuffle and zstd alone. This is documented in the blosc2-deltazz README. Script: `h5py_rewrite.py`.
+
+**deltazz's transform without Blosc2.** On the middle segment of six recordings, zstd level 1 without a byte shuffle compressed the zigzagged differences 12% to 27% less than deltazz in Blosc2. With a byte shuffle over the whole chunk, or with the high and low bytes compressed as two zstd streams, the ratio equaled that of deltazz in Blosc2 or exceeded it by up to 0.3%. zstd alone decoded the two streams at 2.5 to 3.4 GB/s, while deltazz in Blosc2 decoded at 1.8 to 2.7 GB/s including the inverse transform, and the inverse transform in NumPy ran at 300 to 570 MB/s. So Blosc2 adds nothing to the ratio, and its value is in speed and integration (a SIMD shuffle, blocks that fit in the cache, threads, a chunk format, and the HDF5 filter). Given a `bytes` object, numcodecs' Blosc uses a type size of 1 and so shuffles nothing, which gave 2.67 instead of 3.52 in a first attempt. Script: `plain_zstd.py`, results: `results/plain_zstd.csv`.
+
+**Reordering channels.** An order learned from the correlation of the channels' time differences changed the gain of the Haar mode by at most 1.3 percentage points over index order on 12 recordings, and was sometimes worse. A random order cut the gain on the Neuropixels LF band from 23.5% to 6.9%, so index order already follows the probe in these files. On the Buzsáki wideband recordings, the Haar mode lowered the ratio by 1.6% to 3.0% in every order, so their channel order is not why the mode fails there. The likely reason is that the signal that channels share is slow and the time difference removes it. Sorting channels by noise level into blocks of 64 or 16 channels raised the ratio by at most 0.4% over the same blocks in index order. Script: `channel_order.py haar|groups`, results: `results/channel_haar.csv`, `results/channel_groups.csv`.
+
+**How close deltazz comes to the entropy of its values.** On four chunks of each of six recordings, zigzag values of 64 or more were at most 1% of the values of the Neuropixels and Frank lab recordings, and deltazz came within 1.5% (Neuropixels) and 2% (Frank lab) of the order-0 entropy of the values of each block. An ideal coder with separate statistics for each channel would be 2% to 4% smaller, and Golomb-Rice codes with the best parameter for each channel and block 0.2% to 1.7% smaller, so coding tricks are not worth pursuing for these recordings. On buzsaki-cgm32-128, where 9% of the values were 256 or more, deltazz took 8.84 bits per sample against an entropy of 8.25. On allen-vbn-1044385384-ap, whose values lie on a grid of about 12 codes, it took 8.01 bits against 6.07. These two cases are the subject of a TODO item. Script: `coding_headroom.py`, results: `results/coding_headroom.csv`.
+
+## Prediction (muxpred)
+
+**Fixed predictors along time.** On 5 chunks of each recording's middle segment, the second-order prediction 2x(t−1) − x(t−2) left residuals with 0.3 to 1.3 bits more entropy than the first difference on 32 of 35 recordings. Milder combinations of the two previous samples saved at most 0.15 bits per sample, except on the Ultra LF band, where (7x(t−1) − 3x(t−2))/4 saved 0.46 bits. Draft, Section 5.7. Script: `fixed_predictors.py`.
+
+**Entropy after simple predictors (pilot set).** In bits per sample, on 36 chunks: raw values 5.16, first difference 4.57, second difference 5.09, linear prediction of order 4 (LPC4) 4.53, LPC16 4.52, LPC32 4.51, and LPC16 followed by subtracting the median of the channels that the same converter slot sampled at the same time 4.38. Adding the simultaneously sampled partner channel gave nothing more (4.428 against 4.439). Scripts: `pilot/scripts/entropy.py`, `acquisition.py`.
+
+**Are the IBL NWB data corrected for the sampling stagger?** No. The common signal of each group of channels sampled in the same converter slot lagged that of slot 0 by k/13 samples (slot 11 by 0.84 to 0.86 samples, against 0.85 expected) on all four pilot series. So the stagger is present in these files, and a predictor that knows the sampling order can use it. Script: `pilot/scripts/acquisition.py`.
+
+**A common signal that a decoder can use.** The median of the slot that is being predicted is not available to a decoder. Subtracting the mean of the previous slot, scaled by a gain, gave 4.42 bits per sample against 4.44 for the median of the same slot, so a causal estimate keeps almost all of the gain. Script: `pilot/scripts/causal_cm.py`.
+
+**A limit set by Gaussian noise (wrong).** After LPC16 and the slot median, the residuals had 0.067 bits (1.5%) more entropy than Gaussian noise of the same robust width (about 4.4 codes), which suggested that no lossless codec could exceed a ratio of about 3.7 on these data. muxpred later reached 3.725 on the same chunks by predicting from neighboring channels, so the noise is partly shared between nearby sites and the estimate was not a limit. Script: `pilot/scripts/gauss_gap.py`.
+
+**Neighboring channels and earlier samples.** Predicting each channel's residual from the residuals of channels within 1 to 4 rows of the probe, at lags of 0 to 12 samples, lowered the entropy from 4.38 to between 4.25 and 4.30 bits per sample, depending on the neighborhood and lags. Neighbors within 2 rows at lags 0 to 3 were chosen. Longer lags were slightly better in entropy (4.2524 at lags 0 to 6) but gave only 0.05% in the codec (3.8222 against 3.8202 on 2 chunks) and decoded more slowly. Scripts: `pilot/scripts/neighbors.py`, `neighbors2.py`, `mimo.py`, `run_codec2.py`.
+
+**An adaptive LMS stage after the fixed prediction.** It lowered the entropy by about 0.1% (4.1855 to 4.1812 bits on 2 chunks) and was not adopted. Script: `pilot/scripts/lms_sweep.py`, `pilot/c/lms.c`.
+
+**Contexts for the entropy coder.** Choosing the coding statistics by the recent energy of the signal changed the entropy by 0.01 bits or less, and in the range coder, 2 to 4 contexts gave a lower ratio than one (3.698 to 3.707 against 3.712 on 4 chunks), probably because each context had less data to adapt to. Scripts: `pilot/scripts/context.py`, `rc_sweep.py`.
+
+**pcodec as the coder of the residuals.** pcodec without its own delta coded muxpred's residuals within 1.2% of their order-0 entropy (3.692 against 3.736 on 4 chunks). An adaptive range coder starting from a Gaussian of each channel's width reached 3.722, so it was used. Scripts: `pilot/scripts/pcodec_knobs.py`, `rc_sweep.py`.
+
+**The muxpred prototype.** On the 120 pilot chunks it gave 3.7251 against 3.4602 for pcodec, and its per-channel path alone gave 3.5277, so prediction from neighboring channels added 5.6% to the ratio. The first prototype encoded at 2.4 MB/s and decoded at 38 MB/s. Fitting the predictors from normal equations, wrapping the prediction in 32-bit integers and vectorizing the decoder over the 16 channels of a slot raised this to 19 and 95 MB/s (199 MB/s on 4 threads) with the same output, and the remaining time in decoding was in the adaptive range decoder. Replacing it with an rANS coder is in TODO.md. Scripts: `pilot/scripts/npxcodec*.py`, `run_codec3.py`, `single_vs_multi.py`, `profile*.py`, `pilot/c/npxpred.c`, `npxfast.c`, `rc.c`.
+
+**Linear prediction of order 32 for single channels.** On the three benchcompress arrays, LPC32 with the range coder gave ratios 0.2% to 0.4% higher than LPC16 (for example 3.951 against 3.937 on DANDI 001290). This was not pursued, and it is a cheap lead. Script: `pilot/scripts/bench_single.py`.
+
+**Changes to muxpred that came from the benchmark.** On the Allen Visual Coding LF band, storing the low bits of values that lie on a grid without coding them raised muxpred-perchannel from 0.86 to 1.78 and muxpred-np1 from 1.55 to 2.00. Removing a common step from the values raised buzsaki-yutamouse33-96 from 2.32 to 3.26. On the Buzsáki 1.25 kHz LFP, the LPC coefficients needed values up to about 11.5, and a limit on their size had held the ratio at 1.46. With the limit raised, the ratio was 2.01. pcodec still reaches 3.02 on the Allen LF band, so grids that are not an exact common step are a TODO item.
+
+## Data sources
+
+The census of DANDI and of other repositories is in [SOURCES.md](../SOURCES.md) and `results/dandi_scan.csv`, and the evidence that some series were not stored as acquired is in the two notebooks. Other findings:
+
+- The AIND recordings were first taken to be the converter's codes, which was wrong. An integer offset had been subtracted from each channel and the values divided by 12, 15 or 3 before storage (TODO.md and `notebooks/rescaled_codes.ipynb`). In the same first check, WavPack's ratios were computed against the size of int64 arrays and came out 4 times too high.
+- Datasets that were looked at and set aside, besides those in SOURCES.md: Zenodo 11586428 (a Plexon file at 1 kHz), Zenodo 14744139 (not found), OpenNeuro ds004752 (2 kHz), Zenodo 8251984 (upsampled), Zenodo 22180105 (10 kHz), and CARMEN recordings at 7.5 kHz.
+- GIN's raw file endpoint ignores HTTP Range requests and sends the whole file, so segments cannot be read from it without downloading the file. Dryad requires a login for downloads. The DANDI API sorts dandisets by size (`ordering=-size`) but ignores the ordering of assets.
+
+## Pitfalls in measurement
+
+- python-blosc2 uses all cores by default. Two early measurements of decoding speed were made with 10 threads (one gave 12,509 MB/s for Blosc2), and the scripts here set one thread.
+- numcodecs' Blosc compresses a `bytes` object with a type size of 1, so its shuffle does nothing unless the type size is given.
+- The size of the uncompressed data must be taken from the int16 array, not from a copy converted to a wider type.
+
+## Related work that was looked at
+
+Besides the work cited in the draft, these were read during the project, without checking their numbers: multichannel coding in MPEG-4 ALS (gains of about 1% to 2% over coding channels separately), Capurro et al. (arXiv 1605.04418) on lossless EEG compression with prediction across channels, the entries of the Neuralink compression challenge (lossless ratios of about 3.4 to 3.6 on a different implant), EphyPress (a commercial codec for electrophysiology), OpenZL, and recent papers on codecs written by language models (none of which compared against pcodec on numerical data). No published comparison of pcodec on neural recordings was found.

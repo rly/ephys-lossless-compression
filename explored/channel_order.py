@@ -12,7 +12,7 @@ all chunks of its middle segment:
   16 channels by the whole chunk with the channels in index order and sorted by the spread (interquartile range) of
   their time differences, so that each block, and the zstd tables built for it, holds channels with similar noise.
 
-Usage: python scripts/channel_order.py [haar|groups] [--recordings ID ...] [--out results/channel_<kind>.csv]
+Usage: python explored/channel_order.py [haar|groups] [--recordings ID ...] [--out explored/results/channel_<kind>.csv]
 """
 import argparse
 import csv
@@ -86,7 +86,7 @@ def main():
     ap.add_argument("--recordings", nargs="*")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
-    out_path = a.out or ROOT / "results" / f"channel_{a.kind}.csv"
+    out_path = a.out or ROOT / "explored" / "results" / f"channel_{a.kind}.csv"
     rng = np.random.default_rng(0)
     out = [measure(a.kind, rec, rng) for rec in manifest.select(a.recordings or RECORDINGS[a.kind])]
     with open(out_path, "w", newline="") as fh:

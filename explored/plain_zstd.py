@@ -13,7 +13,7 @@ Every transformed chunk is checked to invert to the original, and every Blosc2 c
 for the interleaved stream, the two streams (zstd alone, without the unshuffle or the inverse transform), the inverse
 transform in NumPy, and deltazz in Blosc2 (everything), each as the faster of two runs on one thread.
 
-Usage: python scripts/plain_zstd.py [--recordings ID ...] [--out results/plain_zstd.csv]
+Usage: python explored/plain_zstd.py [--recordings ID ...] [--out explored/results/plain_zstd.csv]
 """
 import argparse
 import csv
@@ -90,7 +90,7 @@ def measure(rec):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--recordings", nargs="*", default=RECORDINGS)
-    ap.add_argument("--out", type=Path, default=ROOT / "results" / "plain_zstd.csv")
+    ap.add_argument("--out", type=Path, default=ROOT / "explored" / "results" / "plain_zstd.csv")
     a = ap.parse_args()
     out = [measure(rec) for rec in manifest.select(a.recordings)]
     with open(a.out, "w", newline="") as fh:

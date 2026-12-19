@@ -14,7 +14,7 @@ channel's difference from its previous sample, zigzag-coded) are summarized as b
 It also records the share of zigzag values of at least 64 and at least 256. The first sample of each chunk is left
 out of the entropies and Rice codes, because deltazz stores it as it is.
 
-Usage: python scripts/coding_headroom.py [--recordings ID ...] [--chunks 4] [--out results/coding_headroom.csv]
+Usage: python explored/coding_headroom.py [--recordings ID ...] [--chunks 4] [--out explored/results/coding_headroom.csv]
 """
 import argparse
 import csv
@@ -80,7 +80,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--recordings", nargs="*", default=RECORDINGS)
     ap.add_argument("--chunks", type=int, default=4, help="chunks per recording, from the start of the middle segment")
-    ap.add_argument("--out", type=Path, default=ROOT / "results" / "coding_headroom.csv")
+    ap.add_argument("--out", type=Path, default=ROOT / "explored" / "results" / "coding_headroom.csv")
     a = ap.parse_args()
     out = [measure(rec, a.chunks) for rec in manifest.select(a.recordings)]
     with open(a.out, "w", newline="") as fh:

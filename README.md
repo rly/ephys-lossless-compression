@@ -2,7 +2,7 @@
 
 A benchmark of lossless compression codecs for raw multichannel extracellular electrophysiology recordings, using public data from DANDI and the Allen Institute's open data on AWS, so that anyone can reproduce it.
 
-Results are shown on a single page, https://rly.github.io/ephys-lossless-compression/ (built from [docs/index.html](docs/index.html)), and are in `results/`. A first draft of a paper is in [paper/draft.md](paper/draft.md), and open work is in [TODO.md](TODO.md).
+Results are shown on a single page, https://rly.github.io/ephys-lossless-compression/ (built from [docs/index.html](docs/index.html)), and are in `results/`. A first draft of a paper is in [paper/draft.md](paper/draft.md), open work is in [TODO.md](TODO.md), and ideas that were tried, with the scripts that tried them, are in [explored/README.md](explored/README.md).
 
 This is preliminary work from December 2026 that has not been reviewed by anyone other than the author, and the results will change as recordings and codecs are added. All timings are from one laptop.
 
@@ -43,9 +43,6 @@ python scripts/tables.py       # paper/tables.md, the result tables of the draft
 python scripts/subset_reads.py # results/subset_reads.csv, reads of a few channels from HDF5 files
 python scripts/block_length.py # results/block_length.csv, deltazz's ratio and speed by block length
 python scripts/mode_choice.py  # results/mode_choice.csv, deltazz's mode chosen every 64 chunks or once per recording, estimated from results/raw
-python scripts/plain_zstd.py   # results/plain_zstd.csv, deltazz's transform with zstd outside Blosc2, with and without a byte shuffle
-python scripts/coding_headroom.py  # results/coding_headroom.csv, deltazz's size against the entropy of the values it codes
-python scripts/channel_order.py haar|groups  # results/channel_haar.csv and channel_groups.csv, deltazz with channels reordered
 scripts/sprintz/build.sh <dir>  # builds Sprintz's x86_64 size tool from the authors' code (Rosetta 2 on Apple silicon)
 python scripts/sprintz/run.py <dir>/spz_cli  # results/sprintz.csv, Sprintz's compressed sizes (no timings)
 python scripts/scan_dandi.py   # results/dandi_scan.csv and .jsonl, a census of raw recordings on DANDI (slow)
