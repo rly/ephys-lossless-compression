@@ -1,4 +1,4 @@
-"""Write each AP segment with several HDF5 codec settings using the locally built Blosc2 plugin (deltazz filter,
+"""Write each AP segment with several HDF5 codec settings using the locally built Blosc2 plugin (deltazig filter,
 optional fast narrow-block copy), then read it back in 1 s batches through h5py, single-threaded.
 
 Run with HDF5_PLUGIN_PATH pointing at the local plugin directory; hdf5plugin is deliberately not imported, so the
@@ -19,7 +19,7 @@ import numpy as np
 SEGS, ENC, OUT = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
 assert "HDF5_PLUGIN_PATH" in os.environ
 CHUNK, NC = 30_000, 384
-ZSTD, SHUFFLE, BITSHUFFLE, BYTEDELTA, DELTAZZ = 5, 1, 2, 35, 37
+ZSTD, SHUFFLE, BITSHUFFLE, BYTEDELTA, DELTAZIG = 5, 1, 2, 35, 37
 
 lib = ctypes.CDLL(ENC)
 lib.b2enc.restype = ctypes.c_int64
@@ -48,15 +48,15 @@ CONFIGS = {
     "gzip 4": ("h5py", dict(compression="gzip", compression_opts=4)),
     "Blosc2 zstd6 bitshuffle, default blocks": ("h5py", dict(compression=32026, compression_opts=(0, 0, 0, 0, 6, BITSHUFFLE, ZSTD))),
     "Blosc2 zstd1 shuffle+bytedelta, (30000,1)": ("direct", ((30000, 1), [SHUFFLE, BYTEDELTA], [0, 2], 1)),
-    "deltazz+shuffle zstd1, (30000,1)": ("direct", ((30000, 1), [DELTAZZ, SHUFFLE], [0, 0], 1)),
-    "deltazz+shuffle zstd1, (7500,1)": ("direct", ((7500, 1), [DELTAZZ, SHUFFLE], [0, 0], 1)),
-    "deltazz+shuffle zstd1, (2000,1)": ("direct", ((2000, 1), [DELTAZZ, SHUFFLE], [0, 0], 1)),
-    "deltazz+shuffle zstd1, (30000,16)": ("direct", ((30000, 16), [DELTAZZ, SHUFFLE], [0, 0], 1)),
-    "deltazz+shuffle zstd1, (3750,16)": ("direct", ((3750, 16), [DELTAZZ, SHUFFLE], [0, 0], 1)),
-    "deltazz+shuffle zstd1, (512,384)": ("direct", ((512, 384), [DELTAZZ, SHUFFLE], [0, 0], 1)),
-    "deltazz+shuffle zstd1, (2000,384)": ("direct", ((2000, 384), [DELTAZZ, SHUFFLE], [0, 0], 1)),
-    "deltazz+shuffle zstd1, (7500,384)": ("direct", ((7500, 384), [DELTAZZ, SHUFFLE], [0, 0], 1)),
-    "deltazz+shuffle zstd1, (30000,384)": ("direct", ((30000, 384), [DELTAZZ, SHUFFLE], [0, 0], 1)),
+    "deltazig+shuffle zstd1, (30000,1)": ("direct", ((30000, 1), [DELTAZIG, SHUFFLE], [0, 0], 1)),
+    "deltazig+shuffle zstd1, (7500,1)": ("direct", ((7500, 1), [DELTAZIG, SHUFFLE], [0, 0], 1)),
+    "deltazig+shuffle zstd1, (2000,1)": ("direct", ((2000, 1), [DELTAZIG, SHUFFLE], [0, 0], 1)),
+    "deltazig+shuffle zstd1, (30000,16)": ("direct", ((30000, 16), [DELTAZIG, SHUFFLE], [0, 0], 1)),
+    "deltazig+shuffle zstd1, (3750,16)": ("direct", ((3750, 16), [DELTAZIG, SHUFFLE], [0, 0], 1)),
+    "deltazig+shuffle zstd1, (512,384)": ("direct", ((512, 384), [DELTAZIG, SHUFFLE], [0, 0], 1)),
+    "deltazig+shuffle zstd1, (2000,384)": ("direct", ((2000, 384), [DELTAZIG, SHUFFLE], [0, 0], 1)),
+    "deltazig+shuffle zstd1, (7500,384)": ("direct", ((7500, 384), [DELTAZIG, SHUFFLE], [0, 0], 1)),
+    "deltazig+shuffle zstd1, (30000,384)": ("direct", ((30000, 384), [DELTAZIG, SHUFFLE], [0, 0], 1)),
 }
 only = sys.argv[4:] or list(CONFIGS)
 

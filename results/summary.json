@@ -7,7 +7,7 @@
    "numpy": "2.5.5",
    "h5py": "3.16.0",
    "hdf5plugin": "7.1.0",
-   "blosc2-deltazz": "0.1.0",
+   "blosc2-deltazig": "0.1.0",
    "numcodecs": "0.17.1",
    "pcodec": "1.1.0",
    "wavpack-numcodecs": "0.3.3",
@@ -913,34 +913,34 @@
    "description": "Blosc2 shuffle then bytedelta (stock filters), zstd level 1, blocks of up to 2000 samples x all channels"
   },
   {
-   "name": "deltazz",
-   "family": "deltazz",
-   "description": "Blosc2 deltazz then shuffle, zstd level 1, blocks of up to 2000 samples x all channels"
+   "name": "deltazig",
+   "family": "deltazig",
+   "description": "Blosc2 deltazig then shuffle, zstd level 1, blocks of up to 2000 samples x all channels"
   },
   {
-   "name": "deltazz-1ch",
-   "family": "deltazz",
-   "description": "Blosc2 deltazz then shuffle, zstd level 1, one-channel blocks"
+   "name": "deltazig-1ch",
+   "family": "deltazig",
+   "description": "Blosc2 deltazig then shuffle, zstd level 1, one-channel blocks"
   },
   {
-   "name": "deltazz-64ch",
-   "family": "deltazz",
-   "description": "Blosc2 deltazz then shuffle, zstd level 1, blocks of 64 channels"
+   "name": "deltazig-64ch",
+   "family": "deltazig",
+   "description": "Blosc2 deltazig then shuffle, zstd level 1, blocks of 64 channels"
   },
   {
-   "name": "deltazz-haar",
-   "family": "deltazz",
-   "description": "Blosc2 deltazz with a Haar transform across channels, then shuffle, zstd level 1, blocks of up to 2000 samples x all channels"
+   "name": "deltazig-haar",
+   "family": "deltazig",
+   "description": "Blosc2 deltazig with a Haar transform across channels, then shuffle, zstd level 1, blocks of up to 2000 samples x all channels"
   },
   {
-   "name": "deltazz-auto",
-   "family": "deltazz",
-   "description": "Blosc2 deltazz, with or without a Haar transform across channels, whichever compresses each chunk better, then shuffle, zstd level 1, blocks of up to 2000 samples x all channels"
+   "name": "deltazig-auto",
+   "family": "deltazig",
+   "description": "Blosc2 deltazig, with or without a Haar transform across channels, whichever compresses each chunk better, then shuffle, zstd level 1, blocks of up to 2000 samples x all channels"
   },
   {
-   "name": "deltazz-sampled",
-   "family": "deltazz",
-   "description": "Blosc2 deltazz, with or without a Haar transform across channels as chosen by trials of both on every 64th chunk of a segment (starting with the first), then shuffle, zstd level 1, blocks of up to 2000 samples x all channels"
+   "name": "deltazig-sampled",
+   "family": "deltazig",
+   "description": "Blosc2 deltazig, with or without a Haar transform across channels as chosen by trials of both on every 64th chunk of a segment (starting with the first), then shuffle, zstd level 1, blocks of up to 2000 samples x all channels"
   },
   {
    "name": "pcodec-8-tm",
@@ -1076,7 +1076,7 @@
   },
   {
    "recording": "aind-595262-np2",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1095,7 +1095,7 @@
   },
   {
    "recording": "aind-595262-np2",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1114,7 +1114,7 @@
   },
   {
    "recording": "aind-595262-np2",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1133,7 +1133,7 @@
   },
   {
    "recording": "aind-595262-np2",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1152,7 +1152,7 @@
   },
   {
    "recording": "aind-595262-np2",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1171,7 +1171,7 @@
   },
   {
    "recording": "aind-595262-np2",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1437,7 +1437,7 @@
   },
   {
    "recording": "aind-602454-np2",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1456,7 +1456,7 @@
   },
   {
    "recording": "aind-602454-np2",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1475,7 +1475,7 @@
   },
   {
    "recording": "aind-602454-np2",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1494,7 +1494,7 @@
   },
   {
    "recording": "aind-602454-np2",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1513,7 +1513,7 @@
   },
   {
    "recording": "aind-602454-np2",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1532,7 +1532,7 @@
   },
   {
    "recording": "aind-602454-np2",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1798,7 +1798,7 @@
   },
   {
    "recording": "aind-612962b-np2",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1817,7 +1817,7 @@
   },
   {
    "recording": "aind-612962b-np2",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1836,7 +1836,7 @@
   },
   {
    "recording": "aind-612962b-np2",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1855,7 +1855,7 @@
   },
   {
    "recording": "aind-612962b-np2",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1874,7 +1874,7 @@
   },
   {
    "recording": "aind-612962b-np2",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -1893,7 +1893,7 @@
   },
   {
    "recording": "aind-612962b-np2",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2159,7 +2159,7 @@
   },
   {
    "recording": "aind-612962c-np2",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2178,7 +2178,7 @@
   },
   {
    "recording": "aind-612962c-np2",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2197,7 +2197,7 @@
   },
   {
    "recording": "aind-612962c-np2",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2216,7 +2216,7 @@
   },
   {
    "recording": "aind-612962c-np2",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2235,7 +2235,7 @@
   },
   {
    "recording": "aind-612962c-np2",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2254,7 +2254,7 @@
   },
   {
    "recording": "aind-612962c-np2",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2520,7 +2520,7 @@
   },
   {
    "recording": "aind-618197-np2",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2539,7 +2539,7 @@
   },
   {
    "recording": "aind-618197-np2",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2558,7 +2558,7 @@
   },
   {
    "recording": "aind-618197-np2",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2577,7 +2577,7 @@
   },
   {
    "recording": "aind-618197-np2",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2596,7 +2596,7 @@
   },
   {
    "recording": "aind-618197-np2",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2615,7 +2615,7 @@
   },
   {
    "recording": "aind-618197-np2",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2881,7 +2881,7 @@
   },
   {
    "recording": "aind-618318-np2",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2900,7 +2900,7 @@
   },
   {
    "recording": "aind-618318-np2",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2919,7 +2919,7 @@
   },
   {
    "recording": "aind-618318-np2",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2938,7 +2938,7 @@
   },
   {
    "recording": "aind-618318-np2",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2957,7 +2957,7 @@
   },
   {
    "recording": "aind-618318-np2",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -2976,7 +2976,7 @@
   },
   {
    "recording": "aind-618318-np2",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3242,7 +3242,7 @@
   },
   {
    "recording": "aind-618384-np2",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3261,7 +3261,7 @@
   },
   {
    "recording": "aind-618384-np2",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3280,7 +3280,7 @@
   },
   {
    "recording": "aind-618384-np2",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3299,7 +3299,7 @@
   },
   {
    "recording": "aind-618384-np2",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3318,7 +3318,7 @@
   },
   {
    "recording": "aind-618384-np2",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3337,7 +3337,7 @@
   },
   {
    "recording": "aind-618384-np2",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3603,7 +3603,7 @@
   },
   {
    "recording": "aind-621362-np2",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3622,7 +3622,7 @@
   },
   {
    "recording": "aind-621362-np2",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3641,7 +3641,7 @@
   },
   {
    "recording": "aind-621362-np2",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3660,7 +3660,7 @@
   },
   {
    "recording": "aind-621362-np2",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3679,7 +3679,7 @@
   },
   {
    "recording": "aind-621362-np2",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3698,7 +3698,7 @@
   },
   {
    "recording": "aind-621362-np2",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3964,7 +3964,7 @@
   },
   {
    "recording": "aind-625749-np1-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -3983,7 +3983,7 @@
   },
   {
    "recording": "aind-625749-np1-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4002,7 +4002,7 @@
   },
   {
    "recording": "aind-625749-np1-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4021,7 +4021,7 @@
   },
   {
    "recording": "aind-625749-np1-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4040,7 +4040,7 @@
   },
   {
    "recording": "aind-625749-np1-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4059,7 +4059,7 @@
   },
   {
    "recording": "aind-625749-np1-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4325,7 +4325,7 @@
   },
   {
    "recording": "aind-634568-np1-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4344,7 +4344,7 @@
   },
   {
    "recording": "aind-634568-np1-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4363,7 +4363,7 @@
   },
   {
    "recording": "aind-634568-np1-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4382,7 +4382,7 @@
   },
   {
    "recording": "aind-634568-np1-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4401,7 +4401,7 @@
   },
   {
    "recording": "aind-634568-np1-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4420,7 +4420,7 @@
   },
   {
    "recording": "aind-634568-np1-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4686,7 +4686,7 @@
   },
   {
    "recording": "aind-634569-np1-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4705,7 +4705,7 @@
   },
   {
    "recording": "aind-634569-np1-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4724,7 +4724,7 @@
   },
   {
    "recording": "aind-634569-np1-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4743,7 +4743,7 @@
   },
   {
    "recording": "aind-634569-np1-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4762,7 +4762,7 @@
   },
   {
    "recording": "aind-634569-np1-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -4781,7 +4781,7 @@
   },
   {
    "recording": "aind-634569-np1-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5047,7 +5047,7 @@
   },
   {
    "recording": "aind-634571-np1-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5066,7 +5066,7 @@
   },
   {
    "recording": "aind-634571-np1-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5085,7 +5085,7 @@
   },
   {
    "recording": "aind-634571-np1-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5104,7 +5104,7 @@
   },
   {
    "recording": "aind-634571-np1-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5123,7 +5123,7 @@
   },
   {
    "recording": "aind-634571-np1-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5142,7 +5142,7 @@
   },
   {
    "recording": "aind-634571-np1-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5408,7 +5408,7 @@
   },
   {
    "recording": "aind-682745-np1-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5427,7 +5427,7 @@
   },
   {
    "recording": "aind-682745-np1-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5446,7 +5446,7 @@
   },
   {
    "recording": "aind-682745-np1-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5465,7 +5465,7 @@
   },
   {
    "recording": "aind-682745-np1-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5484,7 +5484,7 @@
   },
   {
    "recording": "aind-682745-np1-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5503,7 +5503,7 @@
   },
   {
    "recording": "aind-682745-np1-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5769,7 +5769,7 @@
   },
   {
    "recording": "aind-741753-ultra-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5788,7 +5788,7 @@
   },
   {
    "recording": "aind-741753-ultra-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5807,7 +5807,7 @@
   },
   {
    "recording": "aind-741753-ultra-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5826,7 +5826,7 @@
   },
   {
    "recording": "aind-741753-ultra-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5845,7 +5845,7 @@
   },
   {
    "recording": "aind-741753-ultra-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -5864,7 +5864,7 @@
   },
   {
    "recording": "aind-741753-ultra-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6130,7 +6130,7 @@
   },
   {
    "recording": "aind-790025-opto-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6149,7 +6149,7 @@
   },
   {
    "recording": "aind-790025-opto-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6168,7 +6168,7 @@
   },
   {
    "recording": "aind-790025-opto-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6187,7 +6187,7 @@
   },
   {
    "recording": "aind-790025-opto-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6206,7 +6206,7 @@
   },
   {
    "recording": "aind-790025-opto-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6225,7 +6225,7 @@
   },
   {
    "recording": "aind-790025-opto-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6491,7 +6491,7 @@
   },
   {
    "recording": "aind-796263-np2014",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6510,7 +6510,7 @@
   },
   {
    "recording": "aind-796263-np2014",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6529,7 +6529,7 @@
   },
   {
    "recording": "aind-796263-np2014",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6548,7 +6548,7 @@
   },
   {
    "recording": "aind-796263-np2014",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6567,7 +6567,7 @@
   },
   {
    "recording": "aind-796263-np2014",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6586,7 +6586,7 @@
   },
   {
    "recording": "aind-796263-np2014",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6852,7 +6852,7 @@
   },
   {
    "recording": "aind-836656-np2020",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6871,7 +6871,7 @@
   },
   {
    "recording": "aind-836656-np2020",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6890,7 +6890,7 @@
   },
   {
    "recording": "aind-836656-np2020",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6909,7 +6909,7 @@
   },
   {
    "recording": "aind-836656-np2020",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6928,7 +6928,7 @@
   },
   {
    "recording": "aind-836656-np2020",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -6947,7 +6947,7 @@
   },
   {
    "recording": "aind-836656-np2020",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7213,7 +7213,7 @@
   },
   {
    "recording": "aind-890751-np2004",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7232,7 +7232,7 @@
   },
   {
    "recording": "aind-890751-np2004",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7251,7 +7251,7 @@
   },
   {
    "recording": "aind-890751-np2004",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7270,7 +7270,7 @@
   },
   {
    "recording": "aind-890751-np2004",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7289,7 +7289,7 @@
   },
   {
    "recording": "aind-890751-np2004",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7308,7 +7308,7 @@
   },
   {
    "recording": "aind-890751-np2004",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7574,7 +7574,7 @@
   },
   {
    "recording": "allen-dg-1187475832-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7593,7 +7593,7 @@
   },
   {
    "recording": "allen-dg-1187475832-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7612,7 +7612,7 @@
   },
   {
    "recording": "allen-dg-1187475832-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7631,7 +7631,7 @@
   },
   {
    "recording": "allen-dg-1187475832-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7650,7 +7650,7 @@
   },
   {
    "recording": "allen-dg-1187475832-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7669,7 +7669,7 @@
   },
   {
    "recording": "allen-dg-1187475832-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7935,7 +7935,7 @@
   },
   {
    "recording": "allen-vbn-1044385384-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7954,7 +7954,7 @@
   },
   {
    "recording": "allen-vbn-1044385384-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7973,7 +7973,7 @@
   },
   {
    "recording": "allen-vbn-1044385384-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -7992,7 +7992,7 @@
   },
   {
    "recording": "allen-vbn-1044385384-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8011,7 +8011,7 @@
   },
   {
    "recording": "allen-vbn-1044385384-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8030,7 +8030,7 @@
   },
   {
    "recording": "allen-vbn-1044385384-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8296,7 +8296,7 @@
   },
   {
    "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8315,7 +8315,7 @@
   },
   {
    "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8334,7 +8334,7 @@
   },
   {
    "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8353,7 +8353,7 @@
   },
   {
    "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8372,7 +8372,7 @@
   },
   {
    "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8391,7 +8391,7 @@
   },
   {
    "recording": "allen-vc-715093703-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -8657,7 +8657,7 @@
   },
   {
    "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -8676,7 +8676,7 @@
   },
   {
    "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -8695,7 +8695,7 @@
   },
   {
    "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -8714,7 +8714,7 @@
   },
   {
    "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -8733,7 +8733,7 @@
   },
   {
    "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -8752,7 +8752,7 @@
   },
   {
    "recording": "allen-vc-715093703-lf",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -9018,7 +9018,7 @@
   },
   {
    "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -9037,7 +9037,7 @@
   },
   {
    "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -9056,7 +9056,7 @@
   },
   {
    "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -9075,7 +9075,7 @@
   },
   {
    "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -9094,7 +9094,7 @@
   },
   {
    "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -9113,7 +9113,7 @@
   },
   {
    "recording": "buzsaki-cgm32-128",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -9360,7 +9360,7 @@
   },
   {
    "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 230400000,
@@ -9379,7 +9379,7 @@
   },
   {
    "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 230400000,
@@ -9398,7 +9398,7 @@
   },
   {
    "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 230400000,
@@ -9417,7 +9417,7 @@
   },
   {
    "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 230400000,
@@ -9436,7 +9436,7 @@
   },
   {
    "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 230400000,
@@ -9455,7 +9455,7 @@
   },
   {
    "recording": "buzsaki-e1513f1-128",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 230400000,
@@ -9702,7 +9702,7 @@
   },
   {
    "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -9721,7 +9721,7 @@
   },
   {
    "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -9740,7 +9740,7 @@
   },
   {
    "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -9759,7 +9759,7 @@
   },
   {
    "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -9778,7 +9778,7 @@
   },
   {
    "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -9797,7 +9797,7 @@
   },
   {
    "recording": "buzsaki-fcamk3-32",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -10044,7 +10044,7 @@
   },
   {
    "recording": "buzsaki-ms21-128",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -10063,7 +10063,7 @@
   },
   {
    "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -10082,7 +10082,7 @@
   },
   {
    "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -10101,7 +10101,7 @@
   },
   {
    "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -10120,7 +10120,7 @@
   },
   {
    "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -10139,7 +10139,7 @@
   },
   {
    "recording": "buzsaki-ms21-128",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 153600000,
@@ -10386,7 +10386,7 @@
   },
   {
    "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 19200000,
@@ -10405,7 +10405,7 @@
   },
   {
    "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 19200000,
@@ -10424,7 +10424,7 @@
   },
   {
    "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 19200000,
@@ -10443,7 +10443,7 @@
   },
   {
    "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 19200000,
@@ -10462,7 +10462,7 @@
   },
   {
    "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 19200000,
@@ -10481,7 +10481,7 @@
   },
   {
    "recording": "buzsaki-ms21-lfp",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 19200000,
@@ -10728,7 +10728,7 @@
   },
   {
    "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 76800000,
@@ -10747,7 +10747,7 @@
   },
   {
    "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 76800000,
@@ -10766,7 +10766,7 @@
   },
   {
    "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 76800000,
@@ -10785,7 +10785,7 @@
   },
   {
    "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 76800000,
@@ -10804,7 +10804,7 @@
   },
   {
    "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 76800000,
@@ -10823,7 +10823,7 @@
   },
   {
    "recording": "buzsaki-ymv07-64",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 76800000,
@@ -11070,7 +11070,7 @@
   },
   {
    "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -11089,7 +11089,7 @@
   },
   {
    "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -11108,7 +11108,7 @@
   },
   {
    "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -11127,7 +11127,7 @@
   },
   {
    "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -11146,7 +11146,7 @@
   },
   {
    "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -11165,7 +11165,7 @@
   },
   {
    "recording": "buzsaki-yutamouse33-96",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -11412,7 +11412,7 @@
   },
   {
    "recording": "dwiel-np07-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -11431,7 +11431,7 @@
   },
   {
    "recording": "dwiel-np07-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -11450,7 +11450,7 @@
   },
   {
    "recording": "dwiel-np07-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -11469,7 +11469,7 @@
   },
   {
    "recording": "dwiel-np07-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -11488,7 +11488,7 @@
   },
   {
    "recording": "dwiel-np07-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -11507,7 +11507,7 @@
   },
   {
    "recording": "dwiel-np07-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -11773,7 +11773,7 @@
   },
   {
    "recording": "ecephys-000409-ch101",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -11792,7 +11792,7 @@
   },
   {
    "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -11811,7 +11811,7 @@
   },
   {
    "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -11830,7 +11830,7 @@
   },
   {
    "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -11849,7 +11849,7 @@
   },
   {
    "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -11868,7 +11868,7 @@
   },
   {
    "recording": "ecephys-000409-ch101",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12115,7 +12115,7 @@
   },
   {
    "recording": "ecephys-000876-ch45",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12134,7 +12134,7 @@
   },
   {
    "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12153,7 +12153,7 @@
   },
   {
    "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12172,7 +12172,7 @@
   },
   {
    "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12191,7 +12191,7 @@
   },
   {
    "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12210,7 +12210,7 @@
   },
   {
    "recording": "ecephys-000876-ch45",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12457,7 +12457,7 @@
   },
   {
    "recording": "ecephys-001290-ch0",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12476,7 +12476,7 @@
   },
   {
    "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12495,7 +12495,7 @@
   },
   {
    "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12514,7 +12514,7 @@
   },
   {
    "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12533,7 +12533,7 @@
   },
   {
    "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12552,7 +12552,7 @@
   },
   {
    "recording": "ecephys-001290-ch0",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 1,
    "chunks": 1,
    "raw_bytes": 1000000,
@@ -12799,7 +12799,7 @@
   },
   {
    "recording": "frank-despereaux-128",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 208569600,
@@ -12818,7 +12818,7 @@
   },
   {
    "recording": "frank-despereaux-128",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 208569600,
@@ -12837,7 +12837,7 @@
   },
   {
    "recording": "frank-despereaux-128",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 208569600,
@@ -12856,7 +12856,7 @@
   },
   {
    "recording": "frank-despereaux-128",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 208569600,
@@ -12875,7 +12875,7 @@
   },
   {
    "recording": "frank-despereaux-128",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 208569600,
@@ -12894,7 +12894,7 @@
   },
   {
    "recording": "frank-despereaux-128",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 208569600,
@@ -13141,7 +13141,7 @@
   },
   {
    "recording": "frank-pippin-256",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 417139200,
@@ -13160,7 +13160,7 @@
   },
   {
    "recording": "frank-pippin-256",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 417139200,
@@ -13179,7 +13179,7 @@
   },
   {
    "recording": "frank-pippin-256",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 417139200,
@@ -13198,7 +13198,7 @@
   },
   {
    "recording": "frank-pippin-256",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 417139200,
@@ -13217,7 +13217,7 @@
   },
   {
    "recording": "frank-pippin-256",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 417139200,
@@ -13236,7 +13236,7 @@
   },
   {
    "recording": "frank-pippin-256",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 27,
    "raw_bytes": 417139200,
@@ -13483,7 +13483,7 @@
   },
   {
    "recording": "frank-wilbur-512",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 920340480,
@@ -13502,7 +13502,7 @@
   },
   {
    "recording": "frank-wilbur-512",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 920340480,
@@ -13521,7 +13521,7 @@
   },
   {
    "recording": "frank-wilbur-512",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 920340480,
@@ -13540,7 +13540,7 @@
   },
   {
    "recording": "frank-wilbur-512",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 920340480,
@@ -13559,7 +13559,7 @@
   },
   {
    "recording": "frank-wilbur-512",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 920340480,
@@ -13578,7 +13578,7 @@
   },
   {
    "recording": "frank-wilbur-512",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 920340480,
@@ -13825,7 +13825,7 @@
   },
   {
    "recording": "froemke-v118-16",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 28800000,
@@ -13844,7 +13844,7 @@
   },
   {
    "recording": "froemke-v118-16",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 28800000,
@@ -13863,7 +13863,7 @@
   },
   {
    "recording": "froemke-v118-16",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 28800000,
@@ -13882,7 +13882,7 @@
   },
   {
    "recording": "froemke-v118-16",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 28800000,
@@ -13901,7 +13901,7 @@
   },
   {
    "recording": "froemke-v118-16",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 28800000,
@@ -13920,7 +13920,7 @@
   },
   {
    "recording": "froemke-v118-16",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 28800000,
@@ -14167,7 +14167,7 @@
   },
   {
    "recording": "ibl-cshl047-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14186,7 +14186,7 @@
   },
   {
    "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14205,7 +14205,7 @@
   },
   {
    "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14224,7 +14224,7 @@
   },
   {
    "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14243,7 +14243,7 @@
   },
   {
    "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14262,7 +14262,7 @@
   },
   {
    "recording": "ibl-cshl047-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14528,7 +14528,7 @@
   },
   {
    "recording": "ibl-cshl047-lf",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -14547,7 +14547,7 @@
   },
   {
    "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -14566,7 +14566,7 @@
   },
   {
    "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -14585,7 +14585,7 @@
   },
   {
    "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -14604,7 +14604,7 @@
   },
   {
    "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -14623,7 +14623,7 @@
   },
   {
    "recording": "ibl-cshl047-lf",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -14889,7 +14889,7 @@
   },
   {
    "recording": "ibl-swc054-p0-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14908,7 +14908,7 @@
   },
   {
    "recording": "ibl-swc054-p0-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14927,7 +14927,7 @@
   },
   {
    "recording": "ibl-swc054-p0-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14946,7 +14946,7 @@
   },
   {
    "recording": "ibl-swc054-p0-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14965,7 +14965,7 @@
   },
   {
    "recording": "ibl-swc054-p0-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -14984,7 +14984,7 @@
   },
   {
    "recording": "ibl-swc054-p0-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15250,7 +15250,7 @@
   },
   {
    "recording": "ibl-swc054-p1-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15269,7 +15269,7 @@
   },
   {
    "recording": "ibl-swc054-p1-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15288,7 +15288,7 @@
   },
   {
    "recording": "ibl-swc054-p1-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15307,7 +15307,7 @@
   },
   {
    "recording": "ibl-swc054-p1-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15326,7 +15326,7 @@
   },
   {
    "recording": "ibl-swc054-p1-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15345,7 +15345,7 @@
   },
   {
    "recording": "ibl-swc054-p1-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15611,7 +15611,7 @@
   },
   {
    "recording": "ibl-zad025-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15630,7 +15630,7 @@
   },
   {
    "recording": "ibl-zad025-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15649,7 +15649,7 @@
   },
   {
    "recording": "ibl-zad025-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15668,7 +15668,7 @@
   },
   {
    "recording": "ibl-zad025-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15687,7 +15687,7 @@
   },
   {
    "recording": "ibl-zad025-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15706,7 +15706,7 @@
   },
   {
    "recording": "ibl-zad025-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15972,7 +15972,7 @@
   },
   {
    "recording": "ibl-zad026-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -15991,7 +15991,7 @@
   },
   {
    "recording": "ibl-zad026-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16010,7 +16010,7 @@
   },
   {
    "recording": "ibl-zad026-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16029,7 +16029,7 @@
   },
   {
    "recording": "ibl-zad026-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16048,7 +16048,7 @@
   },
   {
    "recording": "ibl-zad026-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16067,7 +16067,7 @@
   },
   {
    "recording": "ibl-zad026-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16333,7 +16333,7 @@
   },
   {
    "recording": "ibl-zad029-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16352,7 +16352,7 @@
   },
   {
    "recording": "ibl-zad029-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16371,7 +16371,7 @@
   },
   {
    "recording": "ibl-zad029-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16390,7 +16390,7 @@
   },
   {
    "recording": "ibl-zad029-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16409,7 +16409,7 @@
   },
   {
    "recording": "ibl-zad029-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16428,7 +16428,7 @@
   },
   {
    "recording": "ibl-zad029-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16694,7 +16694,7 @@
   },
   {
    "recording": "jazayeri-perle-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16713,7 +16713,7 @@
   },
   {
    "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16732,7 +16732,7 @@
   },
   {
    "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16751,7 +16751,7 @@
   },
   {
    "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16770,7 +16770,7 @@
   },
   {
    "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -16789,7 +16789,7 @@
   },
   {
    "recording": "jazayeri-perle-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -17055,7 +17055,7 @@
   },
   {
    "recording": "jazayeri-perle-lf",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -17074,7 +17074,7 @@
   },
   {
    "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -17093,7 +17093,7 @@
   },
   {
    "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -17112,7 +17112,7 @@
   },
   {
    "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -17131,7 +17131,7 @@
   },
   {
    "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -17150,7 +17150,7 @@
   },
   {
    "recording": "jazayeri-perle-lf",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -17416,7 +17416,7 @@
   },
   {
    "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -17435,7 +17435,7 @@
   },
   {
    "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -17454,7 +17454,7 @@
   },
   {
    "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -17473,7 +17473,7 @@
   },
   {
    "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -17492,7 +17492,7 @@
   },
   {
    "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -17511,7 +17511,7 @@
   },
   {
    "recording": "jazayeri-perle-vprobe",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 115200000,
@@ -17758,7 +17758,7 @@
   },
   {
    "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -17777,7 +17777,7 @@
   },
   {
    "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -17796,7 +17796,7 @@
   },
   {
    "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -17815,7 +17815,7 @@
   },
   {
    "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -17834,7 +17834,7 @@
   },
   {
    "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -17853,7 +17853,7 @@
   },
   {
    "recording": "keyes-ceanpx01-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18119,7 +18119,7 @@
   },
   {
    "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -18138,7 +18138,7 @@
   },
   {
    "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -18157,7 +18157,7 @@
   },
   {
    "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -18176,7 +18176,7 @@
   },
   {
    "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -18195,7 +18195,7 @@
   },
   {
    "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -18214,7 +18214,7 @@
   },
   {
    "recording": "keyes-ceanpx01-lf",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -18480,7 +18480,7 @@
   },
   {
    "recording": "lemerre-147463-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18499,7 +18499,7 @@
   },
   {
    "recording": "lemerre-147463-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18518,7 +18518,7 @@
   },
   {
    "recording": "lemerre-147463-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18537,7 +18537,7 @@
   },
   {
    "recording": "lemerre-147463-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18556,7 +18556,7 @@
   },
   {
    "recording": "lemerre-147463-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18575,7 +18575,7 @@
   },
   {
    "recording": "lemerre-147463-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18841,7 +18841,7 @@
   },
   {
    "recording": "mohapatra-m509-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18860,7 +18860,7 @@
   },
   {
    "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18879,7 +18879,7 @@
   },
   {
    "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18898,7 +18898,7 @@
   },
   {
    "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18917,7 +18917,7 @@
   },
   {
    "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -18936,7 +18936,7 @@
   },
   {
    "recording": "mohapatra-m509-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -19202,7 +19202,7 @@
   },
   {
    "recording": "npultra-zye0031-ap",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -19221,7 +19221,7 @@
   },
   {
    "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -19240,7 +19240,7 @@
   },
   {
    "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -19259,7 +19259,7 @@
   },
   {
    "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -19278,7 +19278,7 @@
   },
   {
    "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -19297,7 +19297,7 @@
   },
   {
    "recording": "npultra-zye0031-ap",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 691200000,
@@ -19563,7 +19563,7 @@
   },
   {
    "recording": "npultra-zye0031-lf",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -19582,7 +19582,7 @@
   },
   {
    "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -19601,7 +19601,7 @@
   },
   {
    "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -19620,7 +19620,7 @@
   },
   {
    "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -19639,7 +19639,7 @@
   },
   {
    "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -19658,7 +19658,7 @@
   },
   {
    "recording": "npultra-zye0031-lf",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 60,
    "raw_bytes": 115200000,
@@ -19924,7 +19924,7 @@
   },
   {
    "recording": "xiao-ephys77-32",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -19943,7 +19943,7 @@
   },
   {
    "recording": "xiao-ephys77-32",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -19962,7 +19962,7 @@
   },
   {
    "recording": "xiao-ephys77-32",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -19981,7 +19981,7 @@
   },
   {
    "recording": "xiao-ephys77-32",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -20000,7 +20000,7 @@
   },
   {
    "recording": "xiao-ephys77-32",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -20019,7 +20019,7 @@
   },
   {
    "recording": "xiao-ephys77-32",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "segments": 3,
    "chunks": 30,
    "raw_bytes": 57600000,
@@ -20233,7 +20233,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "recordings": 1,
    "ratio_hmean": 1.7143544415307364,
    "ratio_min": 1.7143544415307364,
@@ -20243,7 +20243,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "recordings": 1,
    "ratio_hmean": 1.6265788404458317,
    "ratio_min": 1.6265788404458317,
@@ -20253,7 +20253,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "recordings": 1,
    "ratio_hmean": 1.7158656895407352,
    "ratio_min": 1.7158656895407352,
@@ -20263,7 +20263,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "recordings": 1,
    "ratio_hmean": 1.8841493482756844,
    "ratio_min": 1.8841493482756844,
@@ -20273,7 +20273,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "recordings": 1,
    "ratio_hmean": 1.8841493482756844,
    "ratio_min": 1.8841493482756844,
@@ -20283,7 +20283,7 @@
   },
   {
    "group": "LFP, other probes",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "recordings": 1,
    "ratio_hmean": 1.8841493482756844,
    "ratio_min": 1.8841493482756844,
@@ -20413,7 +20413,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "recordings": 12,
    "ratio_hmean": 3.2926517353641223,
    "ratio_min": 2.0593803186971487,
@@ -20423,7 +20423,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "recordings": 12,
    "ratio_hmean": 3.3197798961754126,
    "ratio_min": 2.0210943772242125,
@@ -20433,7 +20433,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "recordings": 12,
    "ratio_hmean": 3.307989749066851,
    "ratio_min": 2.043417827753902,
@@ -20443,7 +20443,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "recordings": 12,
    "ratio_hmean": 3.4335787138307916,
    "ratio_min": 2.788848215854528,
@@ -20453,7 +20453,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "recordings": 12,
    "ratio_hmean": 3.4582181227177746,
    "ratio_min": 2.788848215854528,
@@ -20463,7 +20463,7 @@
   },
   {
    "group": "Neuropixels AP band",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "recordings": 12,
    "ratio_hmean": 3.457229942683897,
    "ratio_min": 2.788848215854528,
@@ -20603,7 +20603,7 @@
   },
   {
    "group": "Neuropixels AP band, rescaled",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "recordings": 20,
    "ratio_hmean": 2.3556414146409046,
    "ratio_min": 1.7581019311788253,
@@ -20613,7 +20613,7 @@
   },
   {
    "group": "Neuropixels AP band, rescaled",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "recordings": 20,
    "ratio_hmean": 2.3575547882413557,
    "ratio_min": 1.738064602000481,
@@ -20623,7 +20623,7 @@
   },
   {
    "group": "Neuropixels AP band, rescaled",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "recordings": 20,
    "ratio_hmean": 2.3615252165281215,
    "ratio_min": 1.7592735816847485,
@@ -20633,7 +20633,7 @@
   },
   {
    "group": "Neuropixels AP band, rescaled",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "recordings": 20,
    "ratio_hmean": 2.19443207001685,
    "ratio_min": 1.6967724971559912,
@@ -20643,7 +20643,7 @@
   },
   {
    "group": "Neuropixels AP band, rescaled",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "recordings": 20,
    "ratio_hmean": 2.379677732294588,
    "ratio_min": 1.7581019311788253,
@@ -20653,7 +20653,7 @@
   },
   {
    "group": "Neuropixels AP band, rescaled",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "recordings": 20,
    "ratio_hmean": 2.379659156075859,
    "ratio_min": 1.7581019311788253,
@@ -20793,7 +20793,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "recordings": 4,
    "ratio_hmean": 3.948834857626722,
    "ratio_min": 3.405202114263981,
@@ -20803,7 +20803,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "recordings": 4,
    "ratio_hmean": 3.781750764470905,
    "ratio_min": 3.255830713760336,
@@ -20813,7 +20813,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "recordings": 4,
    "ratio_hmean": 3.9412744968107365,
    "ratio_min": 3.390525394579015,
@@ -20823,7 +20823,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "recordings": 4,
    "ratio_hmean": 4.689414519880584,
    "ratio_min": 4.1443622391327235,
@@ -20833,7 +20833,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "recordings": 4,
    "ratio_hmean": 4.7146090982338125,
    "ratio_min": 4.1443622391327235,
@@ -20843,7 +20843,7 @@
   },
   {
    "group": "Neuropixels LF band",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "recordings": 4,
    "ratio_hmean": 4.7146090982338125,
    "ratio_min": 4.1443622391327235,
@@ -20983,7 +20983,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "recordings": 6,
    "ratio_hmean": 2.7024889514478208,
    "ratio_min": 2.391976364449658,
@@ -20993,7 +20993,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "recordings": 6,
    "ratio_hmean": 2.6975373473986832,
    "ratio_min": 2.1994197044942165,
@@ -21003,7 +21003,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "recordings": 6,
    "ratio_hmean": 2.709696796635174,
    "ratio_min": 2.3809235445354435,
@@ -21013,7 +21013,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "recordings": 6,
    "ratio_hmean": 2.6182460618217527,
    "ratio_min": 2.080570796410564,
@@ -21023,7 +21023,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "recordings": 6,
    "ratio_hmean": 2.7983820688048233,
    "ratio_min": 2.391976364449658,
@@ -21033,7 +21033,7 @@
   },
   {
    "group": "Not as acquired",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "recordings": 6,
    "ratio_hmean": 2.7983820688048233,
    "ratio_min": 2.391976364449658,
@@ -21173,7 +21173,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "recordings": 3,
    "ratio_hmean": 3.257604878589066,
    "ratio_min": 2.962954183839455,
@@ -21183,7 +21183,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "recordings": 3,
    "ratio_hmean": 3.45549267838693,
    "ratio_min": 3.142272680138637,
@@ -21193,7 +21193,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "recordings": 3,
    "ratio_hmean": 3.45549267838693,
    "ratio_min": 3.142272680138637,
@@ -21203,7 +21203,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "recordings": 3,
    "ratio_hmean": 3.257604878589066,
    "ratio_min": 2.962954183839455,
@@ -21213,7 +21213,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "recordings": 3,
    "ratio_hmean": 3.257604878589066,
    "ratio_min": 2.962954183839455,
@@ -21223,7 +21223,7 @@
   },
   {
    "group": "Single channels (benchcompress)",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "recordings": 3,
    "ratio_hmean": 3.257604878589066,
    "ratio_min": 2.962954183839455,
@@ -21353,7 +21353,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz",
+   "codec": "deltazig",
    "recordings": 8,
    "ratio_hmean": 2.1118487650103313,
    "ratio_min": 1.8119973690647575,
@@ -21363,7 +21363,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-1ch",
+   "codec": "deltazig-1ch",
    "recordings": 8,
    "ratio_hmean": 2.1168765634230793,
    "ratio_min": 1.7992651477830996,
@@ -21373,7 +21373,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-64ch",
+   "codec": "deltazig-64ch",
    "recordings": 8,
    "ratio_hmean": 2.1129076968930396,
    "ratio_min": 1.81398071785736,
@@ -21383,7 +21383,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-haar",
+   "codec": "deltazig-haar",
    "recordings": 8,
    "ratio_hmean": 2.0426340536764367,
    "ratio_min": 1.7613869509459583,
@@ -21393,7 +21393,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-auto",
+   "codec": "deltazig-auto",
    "recordings": 8,
    "ratio_hmean": 2.1190890570514718,
    "ratio_min": 1.8119973690647575,
@@ -21403,7 +21403,7 @@
   },
   {
    "group": "Wideband, other probes",
-   "codec": "deltazz-sampled",
+   "codec": "deltazig-sampled",
    "recordings": 8,
    "ratio_hmean": 2.118146237071323,
    "ratio_min": 1.8119973690647575,

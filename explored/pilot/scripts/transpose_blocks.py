@@ -14,7 +14,7 @@ for seg in sorted(Path(sys.argv[1]).glob("*.npy")):
     x = np.load(seg)
     for i in range(0, x.shape[0], B0):
         blk = x[i:i + B0]
-        e = np.diff(blk, axis=0, prepend=np.int16(0))  # first row kept, as deltazz does per block
+        e = np.diff(blk, axis=0, prepend=np.int16(0))  # first row kept, as deltazig does per block
         z = ((e << 1) ^ (e >> 15)).view(np.uint16)
         for layout, a in (("time-major", np.ascontiguousarray(z)), ("channel-major (transposed)", np.ascontiguousarray(z.T))):
             for split in ("forward-compat", "always"):

@@ -1,4 +1,4 @@
-"""deltazz with blocks of 16 or 64 channels at full chunk height, against one-channel blocks and blocks of 2000
+"""deltazig with blocks of 16 or 64 channels at full chunk height, against one-channel blocks and blocks of 2000
 samples by 16 or all channels.
 
 For each recording, every segment is compressed in one-second chunks with each block shape, and the compression ratio
@@ -22,7 +22,7 @@ SHAPES = [("1ch", lambda s: (s[0], 1)), ("16ch", lambda s: (s[0], min(16, s[1]))
 
 
 def main():
-    codecs = [(n, blosc2_codec(f"deltazz-{n}", "", (F.DELTAZZ, F.SHUFFLE), 1, b, family="deltazz")) for n, b in SHAPES]
+    codecs = [(n, blosc2_codec(f"deltazig-{n}", "", (F.DELTAZIG, F.SHUFFLE), 1, b, family="deltazig")) for n, b in SHAPES]
     recs = {r.id: r for r in manifest.load()}
     print(f"{'recording':22s} " + " ".join(f"{n:>20s}" for n, _ in SHAPES))
     print(f"{'':22s} " + " ".join(f"{'ratio  enc  dec':>20s}" for _ in SHAPES))

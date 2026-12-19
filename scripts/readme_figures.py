@@ -1,6 +1,6 @@
-"""Render static figures of the page's explanation of deltazz and muxpred, for the codecs' READMEs.
+"""Render static figures of the page's explanation of deltazig and muxpred, for the codecs' READMEs.
 
-    python scripts/readme_figures.py [--deltazz-dir ../blosc2-deltazz/docs] [--muxpred-dir ../muxpred/docs]
+    python scripts/readme_figures.py [--deltazig-dir ../blosc2-deltazig/docs] [--muxpred-dir ../muxpred/docs]
 
 Each figure is taken from docs/index.html: the page is loaded in headless Chrome, the figure is set to the step it
 shows, its elements are moved into an otherwise empty page, and a screenshot is taken at twice the pixel density, once
@@ -22,9 +22,9 @@ WIDTH = 800
 # presses the i-th button of a button group, each step runs after the page's animations from the previous step have
 # finished, and the steps object holds elements a step keeps for a later one.
 FIGURES = {
-    "deltazz-bytes": ("steps => [() => click('dz-steps', 3), () => { steps.a = clone('#dz-svg'); click('dz-steps', 5); }, "
+    "deltazig-bytes": ("steps => [() => click('dz-steps', 3), () => { steps.a = clone('#dz-svg'); click('dz-steps', 5); }, "
                       "() => [steps.a, clone('#dz-svg')]]"),
-    "deltazz-blocks": ("steps => [() => f.contentWindow.drawDzGrid('one'), () => { const a = clone('#dz-grid'); "
+    "deltazig-blocks": ("steps => [() => f.contentWindow.drawDzGrid('one'), () => { const a = clone('#dz-grid'); "
                        "f.contentWindow.drawDzGrid('all'); "
                        "return [heading('Blocks one channel wide'), a, heading('Blocks of all channels'), clone('#dz-grid')]; }]"),
     "muxpred-slots": "steps => [() => click('mx-steps', 0), () => [clone('#mx-svg')]]",
@@ -101,12 +101,12 @@ def render(name, out_dir, tmp):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--deltazz-dir", type=Path, default=ROOT.parent / "blosc2-deltazz" / "docs")
+    ap.add_argument("--deltazig-dir", type=Path, default=ROOT.parent / "blosc2-deltazig" / "docs")
     ap.add_argument("--muxpred-dir", type=Path, default=ROOT.parent / "muxpred" / "docs")
     args = ap.parse_args(argv)
     with tempfile.TemporaryDirectory() as t:
         for name in FIGURES:
-            out = args.deltazz_dir if name.startswith("deltazz") else args.muxpred_dir
+            out = args.deltazig_dir if name.startswith("deltazig") else args.muxpred_dir
             out.mkdir(parents=True, exist_ok=True)
             render(name, out, Path(t))
 

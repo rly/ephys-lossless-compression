@@ -20,7 +20,7 @@ def backward(src, dst, meta, schunk):
     dst[:] = np.cumsum(e, dtype=np.int16).view(np.uint8)
 
 
-blosc2.register_filter(FID, forward, backward, "deltazz")
+blosc2.register_filter(FID, forward, backward, "deltazig")
 cp = dict(codec=blosc2.Codec.ZSTD, clevel=1, filters=[FID, blosc2.Filter.SHUFFLE], filters_meta=[0, 0], typesize=2,
           nthreads=1)
 raw = comp = 0

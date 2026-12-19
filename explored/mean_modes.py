@@ -1,8 +1,8 @@
-"""deltazz's mean-reference modes (TIME_MEAN and TIME_SLOT_MEAN) on every recording, next to deltazz and its
+"""deltazig's mean-reference modes (TIME_MEAN and TIME_SLOT_MEAN) on every recording, next to deltazig and its
 sampled choice between the plain difference and the Haar mode.
 
-The configurations are those of the benchmark's deltazz (zstd level 1, a byte shuffle, blocks of up to 2000 samples
-by all channels), with the deltazz mode fixed to TIME_MEAN or TIME_SLOT_MEAN, or chosen by blosc2_deltazz.ModeSampler
+The configurations are those of the benchmark's deltazig (zstd level 1, a byte shuffle, blocks of up to 2000 samples
+by all channels), with the deltazig mode fixed to TIME_MEAN or TIME_SLOT_MEAN, or chosen by blosc2_deltazig.ModeSampler
 from two modes (TIME, TIME_HAAR) or from all four, trying them on the first of every 64 chunks of a segment. Every
 segment is compressed in one-second chunks and decoded, and the ratio and speeds of each recording are written.
 
@@ -12,7 +12,7 @@ import argparse
 import csv
 from pathlib import Path
 
-import blosc2_deltazz as bd
+import blosc2_deltazig as bd
 import numpy as np
 
 from elc import manifest
@@ -20,7 +20,7 @@ from elc.codecs import Codec, blosc2_codec, _b2_decode
 from elc.run import run_chunked
 
 ROOT = Path(__file__).resolve().parents[1]
-F, DZ = bd.Filter, bd.Deltazz
+F, DZ = bd.Filter, bd.Deltazig
 
 
 def blocks(shape):
@@ -31,16 +31,16 @@ def sampled(name, modes):
     sampler = bd.ModeSampler(64, modes)
 
     def enc(x, index):
-        return sampler.encode(index, x, blocks(x.shape), filters=(F.DELTAZZ, F.SHUFFLE), codec=bd.Codec.ZSTD, clevel=1)
-    return Codec(name=name, family="deltazz", description="", encode_indexed=enc, decode=_b2_decode, params={})
+        return sampler.encode(index, x, blocks(x.shape), filters=(F.DELTAZIG, F.SHUFFLE), codec=bd.Codec.ZSTD, clevel=1)
+    return Codec(name=name, family="deltazig", description="", encode_indexed=enc, decode=_b2_decode, params={})
 
 
 def configurations():
-    fixed = lambda name, mode: blosc2_codec(name, "", (F.DELTAZZ, F.SHUFFLE), 1, blocks, filters_meta=(mode,),
-                                            family="deltazz")
-    return [fixed("deltazz", DZ.TIME), sampled("deltazz-sampled", (DZ.TIME, DZ.TIME_HAAR)),
-            fixed("deltazz-mean", DZ.TIME_MEAN), fixed("deltazz-slotmean", DZ.TIME_SLOT_MEAN),
-            sampled("deltazz-sampled4", (DZ.TIME, DZ.TIME_HAAR, DZ.TIME_MEAN, DZ.TIME_SLOT_MEAN))]
+    fixed = lambda name, mode: blosc2_codec(name, "", (F.DELTAZIG, F.SHUFFLE), 1, blocks, filters_meta=(mode,),
+                                            family="deltazig")
+    return [fixed("deltazig", DZ.TIME), sampled("deltazig-sampled", (DZ.TIME, DZ.TIME_HAAR)),
+            fixed("deltazig-mean", DZ.TIME_MEAN), fixed("deltazig-slotmean", DZ.TIME_SLOT_MEAN),
+            sampled("deltazig-sampled4", (DZ.TIME, DZ.TIME_HAAR, DZ.TIME_MEAN, DZ.TIME_SLOT_MEAN))]
 
 
 def main():

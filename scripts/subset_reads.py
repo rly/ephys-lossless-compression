@@ -1,4 +1,4 @@
-"""Time reads of a few channels over a time window from HDF5 files compressed with gzip and with deltazz.
+"""Time reads of a few channels over a time window from HDF5 files compressed with gzip and with deltazig.
 
 For each recording, the middle segment is written to one HDF5 file per configuration, with one-second chunks of all
 channels. Each file is then read in two ways:
@@ -6,7 +6,7 @@ channels. Each file is then read in two ways:
 - h5py: a slice of the dataset, read through the HDF5 filter pipeline, which decompresses every chunk it touches
   whole.
 - blocks: each chunk's compressed bytes are read with a direct chunk read, and only the Blosc2 blocks that overlap the
-  requested channels are decompressed (blosc2_deltazz.decode_slice). This applies to the Blosc2 files only.
+  requested channels are decompressed (blosc2_deltazig.decode_slice). This applies to the Blosc2 files only.
 
 The time is the faster of three reads of the whole segment. The files are read right after they are written, so they
 are in the operating system's cache, and the times measure decompression and copying, not disk access.
@@ -19,7 +19,7 @@ import tempfile
 import time
 from pathlib import Path
 
-import blosc2_deltazz as bd
+import blosc2_deltazig as bd
 
 bd.use_plugin()
 
@@ -31,13 +31,13 @@ from elc import manifest  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORDINGS = ["ibl-cshl047-ap", "buzsaki-ms21-128", "ibl-cshl047-lf"]
-# Block shapes as functions of the chunk shape (rows, channels); None for gzip. deltazz uses its time difference alone.
+# Block shapes as functions of the chunk shape (rows, channels); None for gzip. deltazig uses its time difference alone.
 CONFIGS = {
     "gzip-4": None,
-    "deltazz": lambda r, c: bd.time_blocks((r, c)),
-    "deltazz-64ch": lambda r, c: (r, min(64, c)),
-    "deltazz-16ch": lambda r, c: (r, min(16, c)),
-    "deltazz-1ch": lambda r, c: (r, 1),
+    "deltazig": lambda r, c: bd.time_blocks((r, c)),
+    "deltazig-64ch": lambda r, c: (r, min(64, c)),
+    "deltazig-16ch": lambda r, c: (r, min(16, c)),
+    "deltazig-1ch": lambda r, c: (r, 1),
 }
 REPEATS = 3
 
@@ -57,7 +57,7 @@ def write(path, x, rows, config):
             f.create_dataset("x", data=x, chunks=(rows, x.shape[1]), compression="gzip", compression_opts=4)
         else:
             bd.write_dataset(f, "x", x, (rows, x.shape[1]), CONFIGS[config](rows, x.shape[1]),
-                             filters_meta=(bd.Deltazz.TIME,))
+                             filters_meta=(bd.Deltazig.TIME,))
 
 
 def read_h5py(path, c0, c1):

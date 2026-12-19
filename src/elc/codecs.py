@@ -4,7 +4,7 @@ Every codec compresses one chunk, an int16 array of shape (samples, channels) ho
 and must reproduce it exactly. mtscomp is the exception: it writes a whole segment as one file of one-second chunks,
 which is how it is used, so it is run on segments.
 
-Blosc2 configurations are encoded and decoded with the blosc2-deltazz chunk library, which calls c-blosc2 the way the
+Blosc2 configurations are encoded and decoded with the blosc2-deltazig chunk library, which calls c-blosc2 the way the
 HDF5-Blosc2 filter does (B2ND frames with an explicit block shape), single-threaded.
 """
 import tempfile
@@ -20,7 +20,7 @@ import numpy as np
 from numcodecs.pcodec import PCodec
 from wavpack_numcodecs.wavpack import WavPack
 
-import blosc2_deltazz as bd
+import blosc2_deltazig as bd
 
 
 @dataclass
@@ -64,23 +64,23 @@ def blosc2_codec(name, description, filters, clevel, blocks, codec=bd.Codec.ZSTD
 
 
 F = bd.Filter
-DZ = bd.Deltazz
+DZ = bd.Deltazig
 
 
-def deltazz_sampled_codec(name, every, blocks):
-    """deltazz with the mode chosen by bd.ModeSampler, which tries both modes on chunks 0, every, 2 * every, ... of
+def deltazig_sampled_codec(name, every, blocks):
+    """deltazig with the mode chosen by bd.ModeSampler, which tries both modes on chunks 0, every, 2 * every, ... of
     each segment and uses the winner up to the next trial. Segments shorter than `every` chunks are tried on their first chunk only."""
     sampler = bd.ModeSampler(every)
 
     def enc(x, index):
-        return sampler.encode(index, x, blocks(x.shape), filters=(F.DELTAZZ, F.SHUFFLE), codec=bd.Codec.ZSTD,
+        return sampler.encode(index, x, blocks(x.shape), filters=(F.DELTAZIG, F.SHUFFLE), codec=bd.Codec.ZSTD,
                               clevel=1)
-    return Codec(name=name, family="deltazz",
-                 description=f"Blosc2 deltazz, with or without a Haar transform across channels as chosen by trials "
+    return Codec(name=name, family="deltazig",
+                 description=f"Blosc2 deltazig, with or without a Haar transform across channels as chosen by trials "
                              f"of both on every {every}th chunk of a segment (starting with the first), then shuffle, "
                              f"zstd level 1, blocks of up to 2000 samples x all channels",
                  encode_indexed=enc, decode=_b2_decode,
-                 params=dict(filters=[F.DELTAZZ, F.SHUFFLE], clevel=1, codec=bd.Codec.ZSTD, trial_every=every))
+                 params=dict(filters=[F.DELTAZIG, F.SHUFFLE], clevel=1, codec=bd.Codec.ZSTD, trial_every=every))
 
 
 # --- numcodecs-style codecs
@@ -164,24 +164,24 @@ def all_codecs():
         blosc2_codec("blosc2-zstd1-bytedelta",
                      "Blosc2 shuffle then bytedelta (stock filters), zstd level 1, blocks of up to 2000 samples x all "
                      "channels", (F.SHUFFLE, F.BYTEDELTA), 1, upto, filters_meta=(0, 2)),
-        # deltazz configurations use zstd level 1 and blocks of up to 2000 samples by all channels, chosen by
-        # blosc2_deltazz.time_blocks to divide the chunk length where possible, unless the name says otherwise. At zstd levels up to
-        # 5, Blosc2 compresses each byte stream of a shuffled block separately, so the high bytes, which deltazz makes
+        # deltazig configurations use zstd level 1 and blocks of up to 2000 samples by all channels, chosen by
+        # blosc2_deltazig.time_blocks to divide the chunk length where possible, unless the name says otherwise. At zstd levels up to
+        # 5, Blosc2 compresses each byte stream of a shuffled block separately, so the high bytes, which deltazig makes
         # nearly constant, are compressed on their own.
-        blosc2_codec("deltazz", "Blosc2 deltazz then shuffle, zstd level 1, blocks of up to 2000 samples x all "
-                     "channels", (F.DELTAZZ, F.SHUFFLE), 1, upto, family="deltazz"),
-        blosc2_codec("deltazz-1ch", "Blosc2 deltazz then shuffle, zstd level 1, one-channel blocks",
-                     (F.DELTAZZ, F.SHUFFLE), 1, one, family="deltazz"),
-        blosc2_codec("deltazz-64ch", "Blosc2 deltazz then shuffle, zstd level 1, blocks of 64 channels",
-                     (F.DELTAZZ, F.SHUFFLE), 1, group(64), family="deltazz"),
-        blosc2_codec("deltazz-haar", "Blosc2 deltazz with a Haar transform across channels, then shuffle, "
-                     "zstd level 1, blocks of up to 2000 samples x all channels", (F.DELTAZZ, F.SHUFFLE), 1, upto,
-                     filters_meta=(DZ.TIME_HAAR,), family="deltazz"),
-        blosc2_codec("deltazz-auto", "Blosc2 deltazz, with or without a Haar transform across channels, "
+        blosc2_codec("deltazig", "Blosc2 deltazig then shuffle, zstd level 1, blocks of up to 2000 samples x all "
+                     "channels", (F.DELTAZIG, F.SHUFFLE), 1, upto, family="deltazig"),
+        blosc2_codec("deltazig-1ch", "Blosc2 deltazig then shuffle, zstd level 1, one-channel blocks",
+                     (F.DELTAZIG, F.SHUFFLE), 1, one, family="deltazig"),
+        blosc2_codec("deltazig-64ch", "Blosc2 deltazig then shuffle, zstd level 1, blocks of 64 channels",
+                     (F.DELTAZIG, F.SHUFFLE), 1, group(64), family="deltazig"),
+        blosc2_codec("deltazig-haar", "Blosc2 deltazig with a Haar transform across channels, then shuffle, "
+                     "zstd level 1, blocks of up to 2000 samples x all channels", (F.DELTAZIG, F.SHUFFLE), 1, upto,
+                     filters_meta=(DZ.TIME_HAAR,), family="deltazig"),
+        blosc2_codec("deltazig-auto", "Blosc2 deltazig, with or without a Haar transform across channels, "
                      "whichever compresses each chunk better, then shuffle, zstd level 1, blocks of up to 2000 "
-                     "samples x all channels", (F.DELTAZZ, F.SHUFFLE), 1, upto, filters_meta=(DZ.AUTO,),
-                     family="deltazz"),
-        deltazz_sampled_codec("deltazz-sampled", 64, upto),
+                     "samples x all channels", (F.DELTAZIG, F.SHUFFLE), 1, upto, filters_meta=(DZ.AUTO,),
+                     family="deltazig"),
+        deltazig_sampled_codec("deltazig-sampled", 64, upto),
         pcodec_codec(8, False),
         pcodec_codec(8, True),
         pcodec_codec(12, True),

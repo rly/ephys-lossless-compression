@@ -1,6 +1,6 @@
-"""Rewrite part of a deltazz dataset through h5py and compare the chunk sizes before and after.
+"""Rewrite part of a deltazig dataset through h5py and compare the chunk sizes before and after.
 
-A synthetic (60000, 64) int16 random walk is written with blosc2_deltazz.write_dataset in chunks of (30000, 64).
+A synthetic (60000, 64) int16 random walk is written with blosc2_deltazig.write_dataset in chunks of (30000, 64).
 The first chunk is then assigned the same values through h5py, which compresses it with the filter's cd_values, and
 the sizes of both chunks are printed, along with the size of the same chunk compressed with shuffle and zstd alone.
 
@@ -8,7 +8,7 @@ Usage: python explored/h5py_rewrite.py OUT.h5
 """
 import sys
 
-import blosc2_deltazz as bd
+import blosc2_deltazig as bd
 import h5py
 import numpy as np
 

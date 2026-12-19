@@ -1,8 +1,8 @@
-"""Subtract a reference shared by channels from deltazz's time differences, before zigzag, shuffle and zstd.
+"""Subtract a reference shared by channels from deltazig's time differences, before zigzag, shuffle and zstd.
 
 Every one-second chunk of each segment is differenced along time, a reference is subtracted from each channel's
-differences, and the result is zigzagged and compressed as deltazz would compress it in Blosc2 (blocks of 2000 rows,
-the high and low bytes of each block as two zstd level 1 streams, which gives the same sizes as deltazz in Blosc2).
+differences, and the result is zigzagged and compressed as deltazig would compress it in Blosc2 (blocks of 2000 rows,
+the high and low bytes of each block as two zstd level 1 streams, which gives the same sizes as deltazig in Blosc2).
 References that a decoder cannot compute from the data it has already decoded (a mean or median of the same row)
 are compressed in the same way and counted. The references are:
 

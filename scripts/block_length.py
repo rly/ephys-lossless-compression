@@ -1,10 +1,10 @@
-"""Measure deltazz's compression ratio and speed as a function of the length of its blocks.
+"""Measure deltazig's compression ratio and speed as a function of the length of its blocks.
 
 Every block spans all channels of the chunk, and its length is set either as a number of samples, as a target size
 in bytes, from which the number of samples is the target divided by the bytes in one sample of all channels, or by
-blosc2_deltazz.time_blocks (the largest divisor of the chunk length up to 2000 samples, or nearly equal blocks if
+blosc2_deltazig.time_blocks (the largest divisor of the chunk length up to 2000 samples, or nearly equal blocks if
 that divisor is short). Blosc2 extends a chunk to a whole number of blocks, and padded_rows is the number of rows
-by which each chunk was extended. The filter uses its time difference alone, followed by a byte shuffle and zstd level 1, as in the benchmark's deltazz
+by which each chunk was extended. The filter uses its time difference alone, followed by a byte shuffle and zstd level 1, as in the benchmark's deltazig
 configuration. Each recording's segments are cut into the benchmark's chunks, and every chunk is encoded, decoded,
 compared with the original and timed as in python -m elc.run. All lengths are measured once in each of three rounds,
 and the fastest encoding and decoding totals of each length are kept, so that slow periods of the machine affect all
@@ -21,7 +21,7 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
-import blosc2_deltazz as bd
+import blosc2_deltazig as bd
 import numpy as np
 
 from elc import codecs, manifest, run
@@ -44,8 +44,8 @@ def lengths(chunk_rows, channels):
 
 
 def codec(samples):
-    return codecs.blosc2_codec(f"deltazz-{samples}", "", (codecs.F.DELTAZZ, codecs.F.SHUFFLE), 1,
-                               lambda shape: (min(samples, shape[0]), shape[1]), family="deltazz")
+    return codecs.blosc2_codec(f"deltazig-{samples}", "", (codecs.F.DELTAZIG, codecs.F.SHUFFLE), 1,
+                               lambda shape: (min(samples, shape[0]), shape[1]), family="deltazig")
 
 
 def measure(rec):

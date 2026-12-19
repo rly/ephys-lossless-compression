@@ -1,20 +1,20 @@
-"""Compute the data for the page's explanations of deltazz and muxpred, from one second of a Neuropixels 1.0 recording.
+"""Compute the data for the page's explanations of deltazig and muxpred, from one second of a Neuropixels 1.0 recording.
 
     python scripts/explainer_data.py      # results/explainer.json
 
-deltazz: one channel's samples around a spike, their differences and zigzag codes, the high and low bytes of 48 of
+deltazig: one channel's samples around a spike, their differences and zigzag codes, the high and low bytes of 48 of
 them with and without the filter, the histograms, order-0 entropies and sizes after zstd level 1 of the byte streams
-of one block (2000 samples by all channels), and the compressed sizes of that block with a byte shuffle only, with deltazz, and with deltazz's Haar
+of one block (2000 samples by all channels), and the compressed sizes of that block with a byte shuffle only, with deltazig, and with deltazig's Haar
 mode. muxpred: the residuals after its per-channel and multichannel stages, computed with the codec's own C
 functions, for 8 neighboring channels, histograms over all channels, the correlation of residuals between neighboring rows, and
-order-0 entropies and coded sizes. deltazz's Haar mode, from one second of the LF band of another Neuropixels 1.0
+order-0 entropies and coded sizes. deltazig's Haar mode, from one second of the LF band of another Neuropixels 1.0
 recording: the time differences of 16 neighboring channels at one sample and the row after each level of the integer
 Haar transform, and the median magnitude and compressed sizes of one block of all channels in both modes.
 """
 import json
 from pathlib import Path
 
-import blosc2_deltazz as bd
+import blosc2_deltazig as bd
 import numpy as np
 from muxpred import common, np1, perchannel
 from muxpred._lib import lib
@@ -27,9 +27,9 @@ RECORDING = "ibl-zad025-ap"
 # A channel whose values lie around zero, so that the high byte of its raw values alternates between 0x00 and 0xFF,
 # and whose largest spike in the second (about -70) is of a typical size.
 DZ_CHANNEL = 68
-WINDOW = 240           # samples shown for deltazz
+WINDOW = 240           # samples shown for deltazig
 STRIP = 48             # values whose bytes are shown
-BLOCK = 2000           # deltazz block length, samples by all channels
+BLOCK = 2000           # deltazig block length, samples by all channels
 HAAR_RECORDING = "ibl-cshl047-lf"
 HAAR_CHANNELS = range(96, 112)   # 16 neighboring channels, so that the transform has 4 levels without unpaired values
 MUX_CHANNELS = range(96, 104)
@@ -47,7 +47,7 @@ def zigzag(d):
     return ((d << 1) ^ (d >> 15)).astype(np.uint16)
 
 
-def deltazz_data(x):
+def deltazig_data(x):
     # The window around the channel's largest negative peak (a spike).
     ch = DZ_CHANNEL
     t = int(np.argmin(x[:, ch]))
@@ -65,7 +65,7 @@ def deltazz_data(x):
     zb = zigzag(d)
     z = Zstd(level=1)
     streams = {}
-    for name, v in (("shuffle", block.view(np.uint16)), ("deltazz", zb)):
+    for name, v in (("shuffle", block.view(np.uint16)), ("deltazig", zb)):
         lo, hi = (v & 0xFF).astype(np.uint8), (v >> 8).astype(np.uint8)
         streams[name] = dict(high=len(z.encode(hi.tobytes())), low=len(z.encode(lo.tobytes())),
                              high_zero=float(np.mean(hi == 0)),
@@ -74,8 +74,8 @@ def deltazz_data(x):
                              low_hist=np.bincount(lo.ravel(), minlength=256).tolist(),
                              high_entropy=entropy(hi), low_entropy=entropy(lo))
     frames = {"shuffle": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters=(bd.Filter.SHUFFLE,))),
-              "deltazz": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters_meta=[bd.Deltazz.TIME, 0])),
-              "haar": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters_meta=[bd.Deltazz.TIME_HAAR, 0]))}
+              "deltazig": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters_meta=[bd.Deltazig.TIME, 0])),
+              "haar": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters_meta=[bd.Deltazig.TIME_HAAR, 0]))}
     return dict(channel=int(ch), start=t0, raw=raw.tolist(), diff=diff.tolist(), zigzag=zz.tolist(),
                 strip_start=s0, strip_raw_high=(strip_raw >> 8).tolist(), strip_raw_low=(strip_raw & 0xFF).tolist(),
                 strip_zz_high=(strip_zz >> 8).tolist(), strip_zz_low=(strip_zz & 0xFF).tolist(),
@@ -83,7 +83,7 @@ def deltazz_data(x):
 
 
 def haar_levels(row):
-    """The row after each level of deltazz's integer Haar transform, laid out as the filter stores it: at a level of
+    """The row after each level of deltazig's integer Haar transform, laid out as the filter stores it: at a level of
     length n, the pairs (2j, 2j + 1) become a low value e + (h >> 1) at position j and a high value h = o - e at
     position n - n // 2 + j, and an unpaired last value moves to position n // 2. The next level transforms the low
     values. Returns the row before the first level and after every level."""
@@ -113,8 +113,8 @@ def haar_data(x, rec):
     # The filter's own output must match this transform: the transformed and zigzag-coded block, compressed with a
     # byte shuffle alone, has the size of the block compressed with the Haar mode.
     zz = ((h << 1) ^ (h >> 63)).astype(np.uint16)
-    frames = {"time": len(bd.encode_chunk(block, blocks, filters_meta=[bd.Deltazz.TIME, 0])),
-              "haar": len(bd.encode_chunk(block, blocks, filters_meta=[bd.Deltazz.TIME_HAAR, 0]))}
+    frames = {"time": len(bd.encode_chunk(block, blocks, filters_meta=[bd.Deltazig.TIME, 0])),
+              "haar": len(bd.encode_chunk(block, blocks, filters_meta=[bd.Deltazig.TIME_HAAR, 0]))}
     mine = len(bd.encode_chunk(np.ascontiguousarray(zz.view(np.int16)), blocks, filters=(bd.Filter.SHUFFLE,)))
     if mine != frames["haar"]:
         raise AssertionError(f"Haar transform differs from the filter's: {mine} and {frames['haar']} bytes")
@@ -179,13 +179,13 @@ def main():
     hrec = {r.id: r for r in manifest.load()}[HAAR_RECORDING]
     hseg = np.load(hrec.segment_paths()[len(hrec.positions) // 2])
     haar = haar_data(np.ascontiguousarray(hseg[:int(hrec.rate)]), hrec)
-    out = dict(recording=RECORDING, dandiset=rec.dandiset, rate=rec.rate, deltazz=deltazz_data(x), muxpred=muxpred_data(x),
+    out = dict(recording=RECORDING, dandiset=rec.dandiset, rate=rec.rate, deltazig=deltazig_data(x), muxpred=muxpred_data(x),
                haar=haar)
     path = ROOT / "results" / "explainer.json"
     path.write_text(json.dumps(out, separators=(",", ":")))
     print(f"wrote {path} ({path.stat().st_size // 1024} KiB)")
     m = out["muxpred"]
-    print("deltazz channel", out["deltazz"]["channel"], "streams", out["deltazz"]["streams"], "frames", out["deltazz"]["frames"])
+    print("deltazig channel", out["deltazig"]["channel"], "streams", out["deltazig"]["streams"], "frames", out["deltazig"]["frames"])
     print("haar sample", haar["sample"], "levels", haar["levels"][0], "->", haar["levels"][-1], "frames", haar["frames"],
           "median |v|", haar["median_abs"])
     print("muxpred entropy", m["entropy"], "coded", m["coded"], "slots", m["slot"])

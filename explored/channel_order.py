@@ -1,4 +1,4 @@
-"""Measure whether reordering channels changes the gain of deltazz's Haar mode or of narrower blocks.
+"""Measure whether reordering channels changes the gain of deltazig's Haar mode or of narrower blocks.
 
 Two measurements, each with a channel order fitted on the first chunk of a recording's first segment and evaluated on
 all chunks of its middle segment:
@@ -8,7 +8,7 @@ all chunks of its middle segment:
   is the leaf order of an average-linkage clustering of the channels by the correlation of their time differences,
   with optimal leaf ordering, so that the pairs and pairs of pairs that the Haar transform combines are channels whose
   differences are most alike. Channels whose differences are constant go last.
-- groups: the compression ratio of deltazz (time difference alone) in blocks of all channels, and in blocks of 64 and
+- groups: the compression ratio of deltazig (time difference alone) in blocks of all channels, and in blocks of 64 and
   16 channels by the whole chunk with the channels in index order and sorted by the spread (interquartile range) of
   their time differences, so that each block, and the zstd tables built for it, holds channels with similar noise.
 
@@ -18,7 +18,7 @@ import argparse
 import csv
 from pathlib import Path
 
-import blosc2_deltazz as bd
+import blosc2_deltazig as bd
 import numpy as np
 from scipy.cluster.hierarchy import leaves_list, linkage, optimal_leaf_ordering
 from scipy.spatial.distance import pdist
@@ -66,14 +66,14 @@ def measure(kind, rec, rng):
     raw = (x.shape[0] // rows) * rows * x.shape[1] * x.dtype.itemsize
     row = dict(group=rec.group, recording=rec.id, channels=x.shape[1], raw_bytes=raw)
     if kind == "haar":
-        H = bd.Deltazz.TIME_HAAR
-        row.update(time_bytes=compressed(x, rows, bd.Deltazz.TIME), haar_index_bytes=compressed(x, rows, H),
+        H = bd.Deltazig.TIME_HAAR
+        row.update(time_bytes=compressed(x, rows, bd.Deltazig.TIME), haar_index_bytes=compressed(x, rows, H),
                    haar_learned_bytes=compressed(np.ascontiguousarray(x[:, learned_order(fit)]), rows, H),
                    haar_random_bytes=compressed(np.ascontiguousarray(x[:, rng.permutation(x.shape[1])]), rows, H))
     else:
         q75, q25 = np.percentile(fit, [75, 25], axis=0)
         xs = np.ascontiguousarray(x[:, np.argsort(q75 - q25, kind="stable")])
-        T = bd.Deltazz.TIME
+        T = bd.Deltazig.TIME
         row.update(all_bytes=compressed(x, rows, T),
                    g64_index_bytes=compressed(x, rows, T, (rows, 64)), g64_sorted_bytes=compressed(xs, rows, T, (rows, 64)),
                    g16_index_bytes=compressed(x, rows, T, (rows, 16)), g16_sorted_bytes=compressed(xs, rows, T, (rows, 16)))

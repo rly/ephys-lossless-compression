@@ -1,10 +1,10 @@
-"""Measure how close deltazz's coding comes to the order-0 entropy of its zigzagged time differences.
+"""Measure how close deltazig's coding comes to the order-0 entropy of its zigzagged time differences.
 
-For the first chunks of a recording's middle segment, the values that deltazz codes without the Haar mode (each
+For the first chunks of a recording's middle segment, the values that deltazig codes without the Haar mode (each
 channel's difference from its previous sample, zigzag-coded) are summarized as bits per sample in six ways:
 
-- deltazz: the size of the chunk compressed by Blosc2 with deltazz, shuffle and zstd level 1, in the benchmark's
-  blocks (blosc2_deltazz.time_blocks);
+- deltazig: the size of the chunk compressed by Blosc2 with deltazig, shuffle and zstd level 1, in the benchmark's
+  blocks (blosc2_deltazig.time_blocks);
 - entropy_block: the order-0 entropy of the values of each block, all channels together, which is the size an
   ideal coder with one table per block would reach;
 - entropy_channel: the same for each channel of each block separately (one table per channel and block);
@@ -12,7 +12,7 @@ channel's difference from its previous sample, zigzag-coded) are summarized as b
   256 or 64 samples, plus 4 bits per parameter, which is a size a simple coder can reach.
 
 It also records the share of zigzag values of at least 64 and at least 256. The first sample of each chunk is left
-out of the entropies and Rice codes, because deltazz stores it as it is.
+out of the entropies and Rice codes, because deltazig stores it as it is.
 
 Usage: python explored/coding_headroom.py [--recordings ID ...] [--chunks 4] [--out explored/results/coding_headroom.csv]
 """
@@ -20,7 +20,7 @@ import argparse
 import csv
 from pathlib import Path
 
-import blosc2_deltazz as bd
+import blosc2_deltazig as bd
 import numpy as np
 
 from elc import manifest
@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RECORDINGS = ["ibl-zad025-ap", "jazayeri-perle-ap", "ibl-cshl047-lf", "buzsaki-cgm32-128", "allen-vbn-1044385384-ap",
               "frank-wilbur-512"]
 PARTITIONS = [2000, 256, 64]
-FIELDS = ["group", "recording", "chunks", "samples", "share_ge_64", "share_ge_256", "deltazz", "entropy_block",
+FIELDS = ["group", "recording", "chunks", "samples", "share_ge_64", "share_ge_256", "deltazig", "entropy_block",
           "entropy_channel"] + [f"rice_{p}" for p in PARTITIONS]
 
 
@@ -65,7 +65,7 @@ def measure(rec, nchunks):
         acc["samples"] += z.size
         acc["share_ge_64"] += int((z >= 64).sum())
         acc["share_ge_256"] += int((z >= 256).sum())
-        acc["deltazz"] += 8 * len(bd.encode_chunk(c, blocks, filters_meta=[bd.Deltazz.TIME, 0])) * z.size / c.size
+        acc["deltazig"] += 8 * len(bd.encode_chunk(c, blocks, filters_meta=[bd.Deltazig.TIME, 0])) * z.size / c.size
         acc["entropy_block"] += sum(entropy_bits(z[s:s + B]) for s in range(0, z.shape[0], B))
         acc["entropy_channel"] += sum(entropy_bits(z[s:s + B, j]) for s in range(0, z.shape[0], B)
                                       for j in range(z.shape[1]))
@@ -89,7 +89,7 @@ def main():
         for r in out:
             w.writerow({k: f"{v:.5f}" if isinstance(v, float) else v for k, v in r.items()})
     print(f"wrote {a.out.relative_to(ROOT)}")
-    print(f"{'recording':26s} {'>=64':>6s} {'>=256':>7s} | bits per sample: deltazz, entropy per block, per channel, "
+    print(f"{'recording':26s} {'>=64':>6s} {'>=256':>7s} | bits per sample: deltazig, entropy per block, per channel, "
           f"Rice per {', '.join(map(str, PARTITIONS))} samples")
     for r in out:
         print(f"{r['recording']:26s} {100 * r['share_ge_64']:5.1f}% {100 * r['share_ge_256']:6.2f}% | "

@@ -23,7 +23,7 @@ from . import codecs as codec_mod
 from . import manifest
 
 RAW = manifest.REPO / "results" / "raw"
-PACKAGES = ["numpy", "h5py", "hdf5plugin", "blosc2-deltazz", "numcodecs", "pcodec", "wavpack-numcodecs", "mtscomp",
+PACKAGES = ["numpy", "h5py", "hdf5plugin", "blosc2-deltazig", "numcodecs", "pcodec", "wavpack-numcodecs", "mtscomp",
             "muxpred"]
 
 
