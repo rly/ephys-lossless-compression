@@ -1,5 +1,4109 @@
 [
  {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.5302779405167903,
+  "encode_time": 0.0405302416998893,
+  "decode_time": 0.01854185146900515,
+  "encode_mb_per_sec": 542.1299091354792,
+  "decode_mb_per_sec": 1185.030323791011,
+  "original_size": 23040000,
+  "compressed_size": 15056088,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714225.665631,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.8724874919758954,
+  "encode_time": 0.06929701386640469,
+  "decode_time": 0.05389878880232572,
+  "encode_mb_per_sec": 317.0794096894322,
+  "decode_mb_per_sec": 407.6651208357373,
+  "original_size": 23040000,
+  "compressed_size": 12304488,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714224.308274,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.4104350136639565,
+  "encode_time": 0.09349335144894819,
+  "decode_time": 0.01963419169187546,
+  "encode_mb_per_sec": 235.01838269214377,
+  "decode_mb_per_sec": 1119.1016464962083,
+  "original_size": 23040000,
+  "compressed_size": 16335385,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714205.4924428,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 1.6728252386113855,
+  "encode_time": 0.17874907640119395,
+  "decode_time": 0.04061810551211238,
+  "encode_mb_per_sec": 122.92458619860727,
+  "decode_mb_per_sec": 540.9571907150549,
+  "original_size": 23040000,
+  "compressed_size": 13773106,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714221.635466,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 1.509521345195271,
+  "encode_time": 1.0964110512907306,
+  "decode_time": 0.02772938337487479,
+  "encode_mb_per_sec": 20.040527887905796,
+  "decode_mb_per_sec": 792.3961363637504,
+  "original_size": 23040000,
+  "compressed_size": 15263116,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714217.03852,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "deltazz",
+  "compression_ratio": 2.000277289596838,
+  "encode_time": 0.036384312498072786,
+  "decode_time": 0.027007483427102366,
+  "encode_mb_per_sec": 603.904670485772,
+  "decode_mb_per_sec": 813.5765892186071,
+  "original_size": 23040000,
+  "compressed_size": 11518403,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714227.118305,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 2.0094690939917568,
+  "encode_time": 0.06557079999086758,
+  "decode_time": 0.056915567923958105,
+  "encode_mb_per_sec": 335.0981878070766,
+  "decode_mb_per_sec": 386.05704996841126,
+  "original_size": 23040000,
+  "compressed_size": 11465715,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714229.767448,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 2.0021384356317404,
+  "encode_time": 0.04385984985468288,
+  "decode_time": 0.030686137452721595,
+  "encode_mb_per_sec": 500.97426969768793,
+  "decode_mb_per_sec": 716.0450312084232,
+  "original_size": 23040000,
+  "compressed_size": 11507695,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714231.457165,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 2.000277289596838,
+  "encode_time": 0.07400304710802932,
+  "decode_time": 0.026864710993443928,
+  "encode_mb_per_sec": 296.91556102986425,
+  "decode_mb_per_sec": 817.9003397937992,
+  "original_size": 23040000,
+  "compressed_size": 11518403,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714235.133728,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 1.8062342882017552,
+  "encode_time": 0.03718301099725067,
+  "decode_time": 0.026612690230831505,
+  "encode_mb_per_sec": 590.9326776044217,
+  "decode_mb_per_sec": 825.6458125584048,
+  "original_size": 23040000,
+  "compressed_size": 12755820,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714232.922165,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 2.000277289596838,
+  "encode_time": 0.04012755970470607,
+  "decode_time": 0.02679691252609094,
+  "encode_mb_per_sec": 547.570208896184,
+  "decode_mb_per_sec": 819.9696972032215,
+  "original_size": 23040000,
+  "compressed_size": 11518403,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714236.663917,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.2059620439463352,
+  "encode_time": 0.6577565817628056,
+  "decode_time": 0.11406262780850132,
+  "encode_mb_per_sec": 33.40545250206799,
+  "decode_mb_per_sec": 192.6367704493858,
+  "original_size": 23040000,
+  "compressed_size": 19105078,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714203.019349,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "mtscomp",
+  "compression_ratio": 1.746177012965046,
+  "encode_time": 1.7223092527594417,
+  "decode_time": 0.11981394306446115,
+  "encode_mb_per_sec": 12.757671837851388,
+  "decode_mb_per_sec": 183.38980996709608,
+  "original_size": 23040000,
+  "compressed_size": 13194538,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714287.4031339,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 1.9870826004277282,
+  "encode_time": 1.5143269778074075,
+  "decode_time": 0.5335083263460547,
+  "encode_mb_per_sec": 14.509849307323433,
+  "decode_mb_per_sec": 41.185217108959726,
+  "original_size": 23040000,
+  "compressed_size": 11594887,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714322.954141,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 1.961021441823198,
+  "encode_time": 0.8568781486401955,
+  "decode_time": 0.5564111111530413,
+  "encode_mb_per_sec": 25.64268476780396,
+  "decode_mb_per_sec": 39.48996669830413,
+  "original_size": 23040000,
+  "compressed_size": 11748979,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714301.910254,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 2.2592716625909564,
+  "encode_time": 0.2880910374224186,
+  "decode_time": 0.029934488857785862,
+  "encode_mb_per_sec": 76.26983625242809,
+  "decode_mb_per_sec": 734.0247683663049,
+  "original_size": 23040000,
+  "compressed_size": 10197976,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714253.614579,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 2.215209216254877,
+  "encode_time": 0.22041085975555083,
+  "decode_time": 0.029313395684584975,
+  "encode_mb_per_sec": 99.68953559896742,
+  "decode_mb_per_sec": 749.5773088327243,
+  "original_size": 23040000,
+  "compressed_size": 10400823,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714247.110882,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.3183163319798072,
+  "encode_time": 0.22576041800590854,
+  "decode_time": 0.019600715255364776,
+  "encode_mb_per_sec": 97.32731912918827,
+  "decode_mb_per_sec": 1121.012981604639,
+  "original_size": 23040000,
+  "compressed_size": 17476837,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714241.80752,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-595262-np2",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 1.9144865658632986,
+  "encode_time": 0.4300936653589209,
+  "decode_time": 0.2833549958188087,
+  "encode_mb_per_sec": 51.088072249711985,
+  "decode_mb_per_sec": 77.54462273201074,
+  "original_size": 23040000,
+  "compressed_size": 12034558,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714268.4412,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.5048497375097483,
+  "encode_time": 0.042069074930623174,
+  "decode_time": 0.018384176415080826,
+  "encode_mb_per_sec": 522.2994868852115,
+  "decode_mb_per_sec": 1195.1939403701267,
+  "original_size": 23040000,
+  "compressed_size": 15310498,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714607.593905,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.680983112467182,
+  "encode_time": 0.07705497774295508,
+  "decode_time": 0.05589893483556807,
+  "encode_mb_per_sec": 285.15557195146806,
+  "decode_mb_per_sec": 393.0782637385599,
+  "original_size": 23040000,
+  "compressed_size": 13706265,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714606.168844,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.3940464017420642,
+  "encode_time": 0.09179437914863228,
+  "decode_time": 0.020028616720810532,
+  "encode_mb_per_sec": 239.3682102737702,
+  "decode_mb_per_sec": 1097.063095084821,
+  "original_size": 23040000,
+  "compressed_size": 16527426,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714587.999269,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 1.5731075838376387,
+  "encode_time": 0.14527683604198197,
+  "decode_time": 0.04006797908805311,
+  "encode_mb_per_sec": 151.24679782846013,
+  "decode_mb_per_sec": 548.3844393976808,
+  "original_size": 23040000,
+  "compressed_size": 14646169,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714603.2120261,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 1.4788852574586573,
+  "encode_time": 0.9927359013352544,
+  "decode_time": 0.027150512672960758,
+  "encode_mb_per_sec": 22.133435710793005,
+  "decode_mb_per_sec": 809.290657405619,
+  "original_size": 23040000,
+  "compressed_size": 15579301,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714599.220802,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "deltazz",
+  "compression_ratio": 1.7600640145875084,
+  "encode_time": 0.042117419404288134,
+  "decode_time": 0.02773224995471537,
+  "encode_mb_per_sec": 521.6999654960551,
+  "decode_mb_per_sec": 792.3142293135124,
+  "original_size": 23040000,
+  "compressed_size": 13090432,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714609.207655,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 1.738064602000481,
+  "encode_time": 0.07510243899499376,
+  "decode_time": 0.060307077753047146,
+  "encode_mb_per_sec": 292.5691434796767,
+  "decode_mb_per_sec": 364.3462271539062,
+  "original_size": 23040000,
+  "compressed_size": 13256124,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714612.13344,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 1.762556722349519,
+  "encode_time": 0.04785666672202448,
+  "decode_time": 0.03133056811057031,
+  "encode_mb_per_sec": 459.13469857038325,
+  "decode_mb_per_sec": 701.3168791722886,
+  "original_size": 23040000,
+  "compressed_size": 13071919,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714613.9374359,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 1.7600640145875084,
+  "encode_time": 0.08132066386751831,
+  "decode_time": 0.02735264734365046,
+  "encode_mb_per_sec": 270.19769889970706,
+  "decode_mb_per_sec": 803.3100406678058,
+  "original_size": 23040000,
+  "compressed_size": 13090432,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714617.890244,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 1.7499371818882503,
+  "encode_time": 0.04048590837046504,
+  "decode_time": 0.028034068007643024,
+  "encode_mb_per_sec": 542.7235582548846,
+  "decode_mb_per_sec": 783.7840817112065,
+  "original_size": 23040000,
+  "compressed_size": 13166186,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714615.5206661,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 1.7600640145875084,
+  "encode_time": 0.045152459759265184,
+  "decode_time": 0.027269816460708775,
+  "encode_mb_per_sec": 486.63254155253986,
+  "decode_mb_per_sec": 805.7500600218159,
+  "original_size": 23040000,
+  "compressed_size": 13090432,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714619.583741,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.2293577525093575,
+  "encode_time": 0.6781223195915421,
+  "decode_time": 0.11301855131362876,
+  "encode_mb_per_sec": 32.4022018081265,
+  "decode_mb_per_sec": 194.41636788482128,
+  "original_size": 23040000,
+  "compressed_size": 18741493,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714585.5014248,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "mtscomp",
+  "compression_ratio": 1.5667718340348427,
+  "encode_time": 1.40077970973216,
+  "decode_time": 0.13697213754057885,
+  "encode_mb_per_sec": 15.68601836344513,
+  "decode_mb_per_sec": 160.41697709134797,
+  "original_size": 23040000,
+  "compressed_size": 14705395,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714667.589877,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 1.9530038941829602,
+  "encode_time": 1.5057050736465802,
+  "decode_time": 0.5272509776211033,
+  "encode_mb_per_sec": 14.592934987451223,
+  "decode_mb_per_sec": 41.67399811971546,
+  "original_size": 23040000,
+  "compressed_size": 11797211,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714702.5564108,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 1.810185944594388,
+  "encode_time": 0.8729673597651223,
+  "decode_time": 0.5941068637340019,
+  "encode_mb_per_sec": 25.1700776715316,
+  "decode_mb_per_sec": 36.984350108161294,
+  "original_size": 23040000,
+  "compressed_size": 12727974,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714682.274273,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 2.0651159934153993,
+  "encode_time": 0.3029567707640429,
+  "decode_time": 0.030177467999358974,
+  "encode_mb_per_sec": 72.52736485996328,
+  "decode_mb_per_sec": 728.1146400508732,
+  "original_size": 23040000,
+  "compressed_size": 11156758,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714637.272937,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 2.0085852548065186,
+  "encode_time": 0.23946182928048074,
+  "decode_time": 0.03001814157081147,
+  "encode_mb_per_sec": 91.75849159768804,
+  "decode_mb_per_sec": 731.9792332302609,
+  "original_size": 23040000,
+  "compressed_size": 11470760,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714630.3087418,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.3807501885452138,
+  "encode_time": 0.23513580155558883,
+  "decode_time": 0.018375800053278605,
+  "encode_mb_per_sec": 93.44666403259484,
+  "decode_mb_per_sec": 1195.7387534851657,
+  "original_size": 23040000,
+  "compressed_size": 16686581,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714624.8724391,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-602454-np2",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 1.81339387830129,
+  "encode_time": 0.433367047427843,
+  "decode_time": 0.2874972918070853,
+  "encode_mb_per_sec": 50.70218508863094,
+  "decode_mb_per_sec": 76.42735036524783,
+  "original_size": 23040000,
+  "compressed_size": 12705458,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714651.960456,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.472658955157931,
+  "encode_time": 0.039893483246366185,
+  "decode_time": 0.018040477763861418,
+  "encode_mb_per_sec": 550.7830969360502,
+  "decode_mb_per_sec": 1217.964210128376,
+  "original_size": 23040000,
+  "compressed_size": 15645170,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714992.350998,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.741360413637593,
+  "encode_time": 0.07448462780254582,
+  "decode_time": 0.055402477908258634,
+  "encode_mb_per_sec": 294.9958521407687,
+  "decode_mb_per_sec": 396.60060487519496,
+  "original_size": 23040000,
+  "compressed_size": 13231034,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714990.9739132,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.3850270722597418,
+  "encode_time": 0.08617840688675642,
+  "decode_time": 0.0195893125453343,
+  "encode_mb_per_sec": 254.967074047602,
+  "decode_mb_per_sec": 1121.665510167857,
+  "original_size": 23040000,
+  "compressed_size": 16635053,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714970.5043142,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 1.5431052624722816,
+  "encode_time": 0.20354367210529745,
+  "decode_time": 0.040754333371296525,
+  "encode_mb_per_sec": 107.95057405976777,
+  "decode_mb_per_sec": 539.148955028067,
+  "original_size": 23040000,
+  "compressed_size": 14930932,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714988.191945,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 1.4603693812084702,
+  "encode_time": 1.0899548971559851,
+  "decode_time": 0.02717056393933793,
+  "encode_mb_per_sec": 20.159234393398442,
+  "decode_mb_per_sec": 808.6934190639921,
+  "original_size": 23040000,
+  "compressed_size": 15776830,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714983.018092,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "deltazz",
+  "compression_ratio": 1.8396849752406401,
+  "encode_time": 0.039316341668988265,
+  "decode_time": 0.02736086801936229,
+  "encode_mb_per_sec": 558.868280141422,
+  "decode_mb_per_sec": 803.0686831445096,
+  "original_size": 23040000,
+  "compressed_size": 12523883,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714993.888959,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 1.8378915565541527,
+  "encode_time": 0.07084592790342867,
+  "decode_time": 0.05940683474764228,
+  "encode_mb_per_sec": 310.1470599686592,
+  "decode_mb_per_sec": 369.86747978307403,
+  "original_size": 23040000,
+  "compressed_size": 12536104,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714996.688134,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 1.8469899988511091,
+  "encode_time": 0.04633039447168509,
+  "decode_time": 0.030707914025212328,
+  "encode_mb_per_sec": 474.2600726922071,
+  "decode_mb_per_sec": 715.5372465859987,
+  "original_size": 23040000,
+  "compressed_size": 12474350,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714998.434141,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 1.8396849752406401,
+  "encode_time": 0.07869436796754599,
+  "decode_time": 0.027210147213190795,
+  "encode_mb_per_sec": 279.2151054451781,
+  "decode_mb_per_sec": 807.5169927543873,
+  "original_size": 23040000,
+  "compressed_size": 12523883,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715002.2941241,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 1.7427706566386418,
+  "encode_time": 0.0398029292623202,
+  "decode_time": 0.027417326423649985,
+  "encode_mb_per_sec": 552.0361605848093,
+  "decode_mb_per_sec": 801.4149851987955,
+  "original_size": 23040000,
+  "compressed_size": 13220328,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714999.9804852,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 1.8396849752406401,
+  "encode_time": 0.043225759624813995,
+  "decode_time": 0.027280640276148915,
+  "encode_mb_per_sec": 508.3231952593951,
+  "decode_mb_per_sec": 805.4303721460082,
+  "original_size": 23040000,
+  "compressed_size": 12523883,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715003.9060538,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.210226981081862,
+  "encode_time": 0.6652623999087761,
+  "decode_time": 0.11442762217484415,
+  "encode_mb_per_sec": 33.028555729307705,
+  "decode_mb_per_sec": 192.022309232521,
+  "original_size": 23040000,
+  "compressed_size": 19037751,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797714968.138528,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "mtscomp",
+  "compression_ratio": 1.6307121878558357,
+  "encode_time": 1.5156388736329973,
+  "decode_time": 0.12953139586995047,
+  "encode_mb_per_sec": 14.497289976029306,
+  "decode_mb_per_sec": 169.6318958228517,
+  "original_size": 23040000,
+  "compressed_size": 14128796,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715052.969766,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 1.902044069964842,
+  "encode_time": 1.4794765568648776,
+  "decode_time": 0.5204220388860752,
+  "encode_mb_per_sec": 14.851642054107106,
+  "decode_mb_per_sec": 42.220841179268355,
+  "original_size": 23040000,
+  "compressed_size": 12113284,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715087.355551,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 1.84187900437806,
+  "encode_time": 0.8565042292388777,
+  "decode_time": 0.5772653653441618,
+  "encode_mb_per_sec": 25.653879455476524,
+  "decode_mb_per_sec": 38.063354514435574,
+  "original_size": 23040000,
+  "compressed_size": 12508965,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715067.292577,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 2.1352402346678443,
+  "encode_time": 0.31573693482205273,
+  "decode_time": 0.03002557219006121,
+  "encode_mb_per_sec": 69.591656302053,
+  "decode_mb_per_sec": 731.7980856755557,
+  "original_size": 23040000,
+  "compressed_size": 10790354,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715021.645546,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 2.0823390229772554,
+  "encode_time": 0.23025565412826837,
+  "decode_time": 0.029558916684860985,
+  "encode_mb_per_sec": 95.42721690456169,
+  "decode_mb_per_sec": 743.3512020842633,
+  "original_size": 23040000,
+  "compressed_size": 11064480,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715014.361941,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.3293587506880327,
+  "encode_time": 0.22682341791999835,
+  "decode_time": 0.018694193040331205,
+  "encode_mb_per_sec": 96.87119809538297,
+  "decode_mb_per_sec": 1175.3733473595664,
+  "original_size": 23040000,
+  "compressed_size": 17331664,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715008.983551,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962b-np2",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 1.843804846658711,
+  "encode_time": 0.4311740499921143,
+  "decode_time": 0.28438909179531036,
+  "encode_mb_per_sec": 50.960061836749816,
+  "decode_mb_per_sec": 77.26265487642144,
+  "original_size": 23040000,
+  "compressed_size": 12495899,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715036.134442,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.480348064611316,
+  "encode_time": 0.040727963810786603,
+  "decode_time": 0.018591088879232606,
+  "encode_mb_per_sec": 539.4980302005829,
+  "decode_mb_per_sec": 1181.8918403722341,
+  "original_size": 23040000,
+  "compressed_size": 15563907,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715376.75457,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.7661776339185666,
+  "encode_time": 0.07556857236971458,
+  "decode_time": 0.05651809715976318,
+  "encode_mb_per_sec": 290.7644747144373,
+  "decode_mb_per_sec": 388.7720456668692,
+  "original_size": 23040000,
+  "compressed_size": 13045120,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715375.322916,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.3972587202998605,
+  "encode_time": 0.08828946530508498,
+  "decode_time": 0.02015546793118119,
+  "encode_mb_per_sec": 248.8706458247686,
+  "decode_mb_per_sec": 1090.158577564332,
+  "original_size": 23040000,
+  "compressed_size": 16489430,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715356.998006,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 1.636466283556304,
+  "encode_time": 0.14945989440505703,
+  "decode_time": 0.040085625074182944,
+  "encode_mb_per_sec": 147.0137279131956,
+  "decode_mb_per_sec": 548.1430365458225,
+  "original_size": 23040000,
+  "compressed_size": 14079116,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715372.442666,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 1.4826044997329704,
+  "encode_time": 1.0275929764223595,
+  "decode_time": 0.02773604717416068,
+  "encode_mb_per_sec": 21.382645419103017,
+  "decode_mb_per_sec": 792.2057570795473,
+  "original_size": 23040000,
+  "compressed_size": 15540219,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715368.342509,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "deltazz",
+  "compression_ratio": 1.851855632485618,
+  "encode_time": 0.04014391669382652,
+  "decode_time": 0.028034238827725252,
+  "encode_mb_per_sec": 547.3470966369118,
+  "decode_mb_per_sec": 783.779305906088,
+  "original_size": 23040000,
+  "compressed_size": 12441574,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715378.352903,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 1.8554045144493627,
+  "encode_time": 0.07154439721877376,
+  "decode_time": 0.06070443340577185,
+  "encode_mb_per_sec": 307.11917500416394,
+  "decode_mb_per_sec": 361.9613101917333,
+  "original_size": 23040000,
+  "compressed_size": 12417777,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715381.213517,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 1.857315902986081,
+  "encode_time": 0.04649926386773586,
+  "decode_time": 0.0314801431261003,
+  "encode_mb_per_sec": 472.5377225863144,
+  "decode_mb_per_sec": 697.984636282749,
+  "original_size": 23040000,
+  "compressed_size": 12404997,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715383.032753,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 1.851855632485618,
+  "encode_time": 0.07919512763619423,
+  "decode_time": 0.02785774030101796,
+  "encode_mb_per_sec": 277.4495970375572,
+  "decode_mb_per_sec": 788.7451032486324,
+  "original_size": 23040000,
+  "compressed_size": 12441574,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715386.994506,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 1.7582730217959461,
+  "encode_time": 0.03970485567115247,
+  "decode_time": 0.02779124315517644,
+  "encode_mb_per_sec": 553.3997260179997,
+  "decode_mb_per_sec": 790.6323631264886,
+  "original_size": 23040000,
+  "compressed_size": 13103767,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715384.616408,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 1.851855632485618,
+  "encode_time": 0.04462586808949709,
+  "decode_time": 0.0282180597850432,
+  "encode_mb_per_sec": 492.3748756199853,
+  "decode_mb_per_sec": 778.6735309720502,
+  "original_size": 23040000,
+  "compressed_size": 12441574,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715388.695321,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.235911292960454,
+  "encode_time": 0.6785604014216612,
+  "decode_time": 0.11358193893296023,
+  "encode_mb_per_sec": 32.38128279216528,
+  "decode_mb_per_sec": 193.45202640860867,
+  "original_size": 23040000,
+  "compressed_size": 18642114,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715354.573738,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "mtscomp",
+  "compression_ratio": 1.6536600672152528,
+  "encode_time": 1.585871230531484,
+  "decode_time": 0.13248656392097474,
+  "encode_mb_per_sec": 13.855258754291263,
+  "decode_mb_per_sec": 165.84818565531066,
+  "original_size": 23040000,
+  "compressed_size": 13932730,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715439.495858,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 1.9448386144105339,
+  "encode_time": 1.545473392913118,
+  "decode_time": 0.5326800111370782,
+  "encode_mb_per_sec": 14.217427715518903,
+  "decode_mb_per_sec": 41.249259950821816,
+  "original_size": 23040000,
+  "compressed_size": 11846741,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715475.236054,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 1.8711232563517528,
+  "encode_time": 0.8747804220921049,
+  "decode_time": 0.5838623083662242,
+  "encode_mb_per_sec": 25.117910386529566,
+  "decode_mb_per_sec": 37.63328431233102,
+  "original_size": 23040000,
+  "compressed_size": 12313459,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715454.201171,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 2.1553251536249163,
+  "encode_time": 0.2966492695113023,
+  "decode_time": 0.030349130431811016,
+  "encode_mb_per_sec": 74.0694770164025,
+  "decode_mb_per_sec": 723.9962376967791,
+  "original_size": 23040000,
+  "compressed_size": 10689802,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715407.101587,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 2.1037597885436528,
+  "encode_time": 0.24279075410837928,
+  "decode_time": 0.03058813054425021,
+  "encode_mb_per_sec": 90.50038305903377,
+  "decode_mb_per_sec": 718.3392989059379,
+  "original_size": 23040000,
+  "compressed_size": 10951820,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715400.1714728,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.3872533084742036,
+  "encode_time": 0.23908963192564744,
+  "decode_time": 0.018469588815545043,
+  "encode_mb_per_sec": 91.90133454566988,
+  "decode_mb_per_sec": 1189.6667797772834,
+  "original_size": 23040000,
+  "compressed_size": 16608358,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715394.295973,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-612962c-np2",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 1.8492144838119224,
+  "encode_time": 0.443151727768903,
+  "decode_time": 0.2859820292331278,
+  "encode_mb_per_sec": 49.58269340531244,
+  "decode_mb_per_sec": 76.83229715139986,
+  "original_size": 23040000,
+  "compressed_size": 12459344,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715421.93452,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.4542272658249913,
+  "encode_time": 0.03959649720539649,
+  "decode_time": 0.017872480660056075,
+  "encode_mb_per_sec": 554.9141414207065,
+  "decode_mb_per_sec": 1229.4127865029711,
+  "original_size": 23040000,
+  "compressed_size": 15843465,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715762.971909,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.755986134375782,
+  "encode_time": 0.07446709306289752,
+  "decode_time": 0.05582854868844152,
+  "encode_mb_per_sec": 295.0653147080835,
+  "decode_mb_per_sec": 393.5738393025631,
+  "original_size": 23040000,
+  "compressed_size": 13120832,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715761.571218,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.3903008013941627,
+  "encode_time": 0.09115776664887866,
+  "decode_time": 0.02054176797779898,
+  "encode_mb_per_sec": 241.03987030127936,
+  "decode_mb_per_sec": 1069.657503373005,
+  "original_size": 23040000,
+  "compressed_size": 16571953,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715742.61687,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 1.6266279561218522,
+  "encode_time": 0.15318776109876733,
+  "decode_time": 0.04051018892787397,
+  "encode_mb_per_sec": 143.43610803106654,
+  "decode_mb_per_sec": 542.3982664983625,
+  "original_size": 23040000,
+  "compressed_size": 14164271,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715758.704565,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 1.4697820497580891,
+  "encode_time": 1.0537662486856183,
+  "decode_time": 0.028427712448562185,
+  "encode_mb_per_sec": 20.85154679930857,
+  "decode_mb_per_sec": 772.9308606789193,
+  "original_size": 23040000,
+  "compressed_size": 15675793,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715754.400625,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "deltazz",
+  "compression_ratio": 1.8393360111958084,
+  "encode_time": 0.039976127756138645,
+  "decode_time": 0.028136190259829164,
+  "encode_mb_per_sec": 549.644437401167,
+  "decode_mb_per_sec": 780.9392830759673,
+  "original_size": 23040000,
+  "compressed_size": 12526259,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715764.587334,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 1.84123201757034,
+  "encode_time": 0.07207122226245702,
+  "decode_time": 0.06056643046128253,
+  "encode_mb_per_sec": 304.8742002734965,
+  "decode_mb_per_sec": 362.7860529777491,
+  "original_size": 23040000,
+  "compressed_size": 12513360,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715767.576863,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 1.8421254464722292,
+  "encode_time": 0.04680803613737226,
+  "decode_time": 0.03161589998441438,
+  "encode_mb_per_sec": 469.42059661538957,
+  "decode_mb_per_sec": 694.9875303512414,
+  "original_size": 23040000,
+  "compressed_size": 12507291,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715769.3950038,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 1.8393360111958084,
+  "encode_time": 0.0802561014269789,
+  "decode_time": 0.028222672129049897,
+  "encode_mb_per_sec": 273.78175440021647,
+  "decode_mb_per_sec": 778.5462747655035,
+  "original_size": 23040000,
+  "compressed_size": 12526259,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715773.349271,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 1.723851822096786,
+  "encode_time": 0.04011516116249065,
+  "decode_time": 0.02729809023439884,
+  "encode_mb_per_sec": 547.7394484593359,
+  "decode_mb_per_sec": 804.9155109873525,
+  "original_size": 23040000,
+  "compressed_size": 13365417,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715770.956403,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 1.8393360111958084,
+  "encode_time": 0.043866362608969214,
+  "decode_time": 0.02814827086403966,
+  "encode_mb_per_sec": 500.8998910136972,
+  "decode_mb_per_sec": 780.6041215153571,
+  "original_size": 23040000,
+  "compressed_size": 12526259,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715775.023523,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.2297417066851786,
+  "encode_time": 0.6806017193943262,
+  "decode_time": 0.11376652639980117,
+  "encode_mb_per_sec": 32.28416212282518,
+  "decode_mb_per_sec": 193.13814832302378,
+  "original_size": 23040000,
+  "compressed_size": 18735641,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715740.0403042,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "mtscomp",
+  "compression_ratio": 1.6452634286927097,
+  "encode_time": 1.5441315500065684,
+  "decode_time": 0.12791539720880488,
+  "encode_mb_per_sec": 14.22978259197316,
+  "decode_mb_per_sec": 171.77491318056542,
+  "original_size": 23040000,
+  "compressed_size": 14003836,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715824.826582,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 1.898622293519689,
+  "encode_time": 1.496516498690471,
+  "decode_time": 0.5278149623734255,
+  "encode_mb_per_sec": 14.682535253856008,
+  "decode_mb_per_sec": 41.629468310628326,
+  "original_size": 23040000,
+  "compressed_size": 12135115,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715859.714302,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 1.8604464827698042,
+  "encode_time": 0.8726257777617623,
+  "decode_time": 0.5853873235794406,
+  "encode_mb_per_sec": 25.179930286220365,
+  "decode_mb_per_sec": 37.535244384256266,
+  "original_size": 23040000,
+  "compressed_size": 12384124,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715839.244575,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 2.146725381469327,
+  "encode_time": 0.2903011193498969,
+  "decode_time": 0.030000136171778043,
+  "encode_mb_per_sec": 75.6891888643274,
+  "decode_mb_per_sec": 732.4185505087902,
+  "original_size": 23040000,
+  "compressed_size": 10732625,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715792.93038,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 2.096823628001234,
+  "encode_time": 0.23602020543379088,
+  "decode_time": 0.02987616116491457,
+  "encode_mb_per_sec": 93.09650506241864,
+  "decode_mb_per_sec": 735.4578163075333,
+  "original_size": 23040000,
+  "compressed_size": 10988048,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715785.942454,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.3756642607940042,
+  "encode_time": 0.23140848611171047,
+  "decode_time": 0.01802996809904774,
+  "encode_mb_per_sec": 94.95181710576028,
+  "decode_mb_per_sec": 1218.6741612238623,
+  "original_size": 23040000,
+  "compressed_size": 16748272,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715780.448506,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618197-np2",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 1.8346656344973709,
+  "encode_time": 0.4311934972026696,
+  "decode_time": 0.28628985841448107,
+  "encode_mb_per_sec": 50.95776349259834,
+  "decode_mb_per_sec": 76.74968429440035,
+  "original_size": 23040000,
+  "compressed_size": 12558146,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797715807.834393,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.5051925713912215,
+  "encode_time": 0.04161775433458388,
+  "decode_time": 0.01856772236836453,
+  "encode_mb_per_sec": 527.9635242534212,
+  "decode_mb_per_sec": 1183.3791896542332,
+  "original_size": 23040000,
+  "compressed_size": 15307011,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716170.145677,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.8002174465776684,
+  "encode_time": 0.07370008477009833,
+  "decode_time": 0.055816000094637275,
+  "encode_mb_per_sec": 298.136105522022,
+  "decode_mb_per_sec": 393.66232285984074,
+  "original_size": 23040000,
+  "compressed_size": 12798453,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716168.6891048,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.396151683615013,
+  "encode_time": 0.09212400143345197,
+  "decode_time": 0.020588333206251263,
+  "encode_mb_per_sec": 238.51174404177925,
+  "decode_mb_per_sec": 1067.2382280722177,
+  "original_size": 23040000,
+  "compressed_size": 16502504,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716144.185764,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 1.5605474530510923,
+  "encode_time": 0.2837048527784646,
+  "decode_time": 0.042532794348274665,
+  "encode_mb_per_sec": 77.44899685292904,
+  "decode_mb_per_sec": 516.605047627004,
+  "original_size": 23040000,
+  "compressed_size": 14764049,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716165.745632,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 1.4764473138597993,
+  "encode_time": 1.490862274961546,
+  "decode_time": 0.029061543103307486,
+  "encode_mb_per_sec": 14.738220034822964,
+  "decode_mb_per_sec": 756.0732811706512,
+  "original_size": 23040000,
+  "compressed_size": 15605026,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716159.143711,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "deltazz",
+  "compression_ratio": 1.9223320664668115,
+  "encode_time": 0.03900162495362262,
+  "decode_time": 0.027703892982875306,
+  "encode_mb_per_sec": 563.3779688956035,
+  "decode_mb_per_sec": 793.1252211947983,
+  "original_size": 23040000,
+  "compressed_size": 11985442,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716171.744957,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 1.915948551159955,
+  "encode_time": 0.07023438052274286,
+  "decode_time": 0.060013743101929626,
+  "encode_mb_per_sec": 312.847583853679,
+  "decode_mb_per_sec": 366.1270754713767,
+  "original_size": 23040000,
+  "compressed_size": 12025375,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716174.615942,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 1.9220653660171947,
+  "encode_time": 0.04592251946839194,
+  "decode_time": 0.0316149124254783,
+  "encode_mb_per_sec": 478.4723596257297,
+  "decode_mb_per_sec": 695.0092397628262,
+  "original_size": 23040000,
+  "compressed_size": 11987105,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716176.4310882,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 1.9223320664668115,
+  "encode_time": 0.07906143736715118,
+  "decode_time": 0.02788937926913301,
+  "encode_mb_per_sec": 277.9187551063839,
+  "decode_mb_per_sec": 787.8503152746238,
+  "original_size": 23040000,
+  "compressed_size": 11985442,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716180.428372,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 1.7930228531294565,
+  "encode_time": 0.0390339958636711,
+  "decode_time": 0.027170932044585545,
+  "encode_mb_per_sec": 562.9107592966142,
+  "decode_mb_per_sec": 808.6824630801937,
+  "original_size": 23040000,
+  "compressed_size": 12849808,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716177.9905212,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 1.9223320664668115,
+  "encode_time": 0.04347779309997956,
+  "decode_time": 0.028319855546578766,
+  "encode_mb_per_sec": 505.3765309447211,
+  "decode_mb_per_sec": 775.8745878438793,
+  "original_size": 23040000,
+  "compressed_size": 11985442,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716182.16095,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.2117971694318568,
+  "encode_time": 0.6648747903294862,
+  "decode_time": 0.11374432633941373,
+  "encode_mb_per_sec": 33.04781076014508,
+  "decode_mb_per_sec": 193.17584408063985,
+  "original_size": 23040000,
+  "compressed_size": 19013082,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716141.672887,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "mtscomp",
+  "compression_ratio": 1.6911767528612138,
+  "encode_time": 1.5950364486314357,
+  "decode_time": 0.1280591764021665,
+  "encode_mb_per_sec": 13.775645232968097,
+  "decode_mb_per_sec": 171.5820518866641,
+  "original_size": 23040000,
+  "compressed_size": 13623649,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716234.5150578,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 1.937921700712907,
+  "encode_time": 1.5066569374874235,
+  "decode_time": 0.5216000652095923,
+  "encode_mb_per_sec": 14.583715578041742,
+  "decode_mb_per_sec": 42.12548601038004,
+  "original_size": 23040000,
+  "compressed_size": 11889025,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716269.37668,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 1.8789166727530302,
+  "encode_time": 0.8620951875112951,
+  "decode_time": 0.5750296181688707,
+  "encode_mb_per_sec": 25.487505983452802,
+  "decode_mb_per_sec": 38.211346956301,
+  "original_size": 23040000,
+  "compressed_size": 12262385,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716249.073411,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 2.198243103176846,
+  "encode_time": 0.4200640332419425,
+  "decode_time": 0.03037143321707845,
+  "encode_mb_per_sec": 52.30787335069104,
+  "decode_mb_per_sec": 723.4645824236029,
+  "original_size": 23040000,
+  "compressed_size": 10481097,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716201.897486,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 2.148286788528566,
+  "encode_time": 0.23431554171256722,
+  "decode_time": 0.03015052913688123,
+  "encode_mb_per_sec": 93.77378935006224,
+  "decode_mb_per_sec": 728.765195139552,
+  "original_size": 23040000,
+  "compressed_size": 10724825,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716193.620084,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.3039645650346046,
+  "encode_time": 0.2364480931777507,
+  "decode_time": 0.022696681910504897,
+  "encode_mb_per_sec": 92.9280331877406,
+  "decode_mb_per_sec": 968.0999335779654,
+  "original_size": 23040000,
+  "compressed_size": 17669191,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716187.8637571,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618318-np2",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 1.8755988138205126,
+  "encode_time": 0.4342587652926644,
+  "decode_time": 0.28460929011926056,
+  "encode_mb_per_sec": 50.598071947244975,
+  "decode_mb_per_sec": 77.20287781467971,
+  "original_size": 23040000,
+  "compressed_size": 12284076,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716216.993713,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.4512382468834537,
+  "encode_time": 0.038318138911078374,
+  "decode_time": 0.017430508354057867,
+  "encode_mb_per_sec": 573.4270211032447,
+  "decode_mb_per_sec": 1260.5860829575122,
+  "original_size": 23040000,
+  "compressed_size": 15876097,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716548.735272,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.6857023441381187,
+  "encode_time": 0.07494069583093127,
+  "decode_time": 0.05462076254189015,
+  "encode_mb_per_sec": 293.2005902316553,
+  "decode_mb_per_sec": 402.2766293888441,
+  "original_size": 23040000,
+  "compressed_size": 13667893,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716547.381867,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.3788362460500965,
+  "encode_time": 0.08984492789022624,
+  "decode_time": 0.020446218037977814,
+  "encode_mb_per_sec": 244.56201107809324,
+  "decode_mb_per_sec": 1074.6562620621037,
+  "original_size": 23040000,
+  "compressed_size": 16709743,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716530.319872,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 1.5759240214015133,
+  "encode_time": 0.15040810698022444,
+  "decode_time": 0.039382168122877675,
+  "encode_mb_per_sec": 146.08691440341676,
+  "decode_mb_per_sec": 557.9341437333351,
+  "original_size": 23040000,
+  "compressed_size": 14619994,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716544.552922,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 1.4517662326189482,
+  "encode_time": 0.9416832154151052,
+  "decode_time": 0.026987762407710156,
+  "encode_mb_per_sec": 23.333384189410438,
+  "decode_mb_per_sec": 814.1711016294784,
+  "original_size": 23040000,
+  "compressed_size": 15870323,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716540.476875,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "deltazz",
+  "compression_ratio": 1.7581019311788253,
+  "encode_time": 0.041769197288279734,
+  "decode_time": 0.027736145878831546,
+  "encode_mb_per_sec": 526.0492821624188,
+  "decode_mb_per_sec": 792.2029378555336,
+  "original_size": 23040000,
+  "compressed_size": 13105042,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716550.3671758,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 1.7451072030185992,
+  "encode_time": 0.07423573907775184,
+  "decode_time": 0.06042964030057192,
+  "encode_mb_per_sec": 295.98487902149975,
+  "decode_mb_per_sec": 363.60726525443255,
+  "original_size": 23040000,
+  "compressed_size": 13202627,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716553.3301692,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 1.7592735816847485,
+  "encode_time": 0.048758934655537205,
+  "decode_time": 0.03157496664983531,
+  "encode_mb_per_sec": 450.63856307009615,
+  "decode_mb_per_sec": 695.8885022326574,
+  "original_size": 23040000,
+  "compressed_size": 13096314,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716555.183479,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 1.7581019311788253,
+  "encode_time": 0.0825241721700877,
+  "decode_time": 0.027243924994642534,
+  "encode_mb_per_sec": 266.2572149734859,
+  "decode_mb_per_sec": 806.5158105640387,
+  "original_size": 23040000,
+  "compressed_size": 13105042,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716559.20718,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 1.6967724971559912,
+  "encode_time": 0.04243813202095528,
+  "decode_time": 0.025501456918815772,
+  "encode_mb_per_sec": 517.7573847772152,
+  "decode_mb_per_sec": 861.6235660554706,
+  "original_size": 23040000,
+  "compressed_size": 13578720,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716556.772244,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 1.7581019311788253,
+  "encode_time": 0.04491652903767924,
+  "decode_time": 0.02723201393770675,
+  "encode_mb_per_sec": 489.1886510546651,
+  "decode_mb_per_sec": 806.8685738874277,
+  "original_size": 23040000,
+  "compressed_size": 13105042,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716560.884614,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.2160836970730513,
+  "encode_time": 0.676874383399263,
+  "decode_time": 0.11394177068335315,
+  "encode_mb_per_sec": 32.461940928615626,
+  "decode_mb_per_sec": 192.84109873158394,
+  "original_size": 23040000,
+  "compressed_size": 18946064,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716527.8831959,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "mtscomp",
+  "compression_ratio": 1.5709703944583473,
+  "encode_time": 1.418978837536027,
+  "decode_time": 0.1343670736066997,
+  "encode_mb_per_sec": 15.484837172169685,
+  "decode_mb_per_sec": 163.5270878512637,
+  "original_size": 23040000,
+  "compressed_size": 14666094,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716610.322792,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 1.8811201466293965,
+  "encode_time": 1.4779877153690903,
+  "decode_time": 0.5260766249460479,
+  "encode_mb_per_sec": 14.866602760979566,
+  "decode_mb_per_sec": 41.76702633813738,
+  "original_size": 23040000,
+  "compressed_size": 12248021,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716645.58444,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 1.795938807095508,
+  "encode_time": 0.8582783123943954,
+  "decode_time": 0.5957443930674344,
+  "encode_mb_per_sec": 25.600852232536827,
+  "decode_mb_per_sec": 36.8826908078224,
+  "original_size": 23040000,
+  "compressed_size": 12828944,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716625.3596532,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 2.067258259433985,
+  "encode_time": 0.3081789331510663,
+  "decode_time": 0.02977927918545902,
+  "encode_mb_per_sec": 71.29837210264213,
+  "decode_mb_per_sec": 737.8505071650314,
+  "original_size": 23040000,
+  "compressed_size": 11145196,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716579.457818,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 2.0104277443310186,
+  "encode_time": 0.23439467086767157,
+  "decode_time": 0.029794308310374617,
+  "encode_mb_per_sec": 93.74213231325874,
+  "decode_mb_per_sec": 737.4783136800979,
+  "original_size": 23040000,
+  "compressed_size": 11460247,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716571.905459,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.3546664342828383,
+  "encode_time": 0.2268418376489232,
+  "decode_time": 0.018201226399590573,
+  "encode_mb_per_sec": 96.86333208077104,
+  "decode_mb_per_sec": 1207.2074577619817,
+  "original_size": 23040000,
+  "compressed_size": 17007876,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716566.131061,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-618384-np2",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 1.7889842734305925,
+  "encode_time": 0.4268042971069614,
+  "decode_time": 0.2857516945184519,
+  "encode_mb_per_sec": 51.48180653039075,
+  "decode_mb_per_sec": 76.89422905095374,
+  "original_size": 23040000,
+  "compressed_size": 12878816,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716594.3917272,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.4592792649689725,
+  "encode_time": 0.03848640408056478,
+  "decode_time": 0.018016176500047245,
+  "encode_mb_per_sec": 570.9199592667571,
+  "decode_mb_per_sec": 1219.6070708977777,
+  "original_size": 23040000,
+  "compressed_size": 15788616,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716931.884771,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 1.7175668463001712,
+  "encode_time": 0.0743036471772939,
+  "decode_time": 0.05457376246340573,
+  "encode_mb_per_sec": 295.7143704880549,
+  "decode_mb_per_sec": 402.62307853034133,
+  "original_size": 23040000,
+  "compressed_size": 13414325,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716930.538086,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.3826407924245638,
+  "encode_time": 0.09578769026945035,
+  "decode_time": 0.020903023658320308,
+  "encode_mb_per_sec": 229.3891437218187,
+  "decode_mb_per_sec": 1051.1711898318563,
+  "original_size": 23040000,
+  "compressed_size": 16663764,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716912.661603,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 1.592293758939879,
+  "encode_time": 0.16389668194266657,
+  "decode_time": 0.03945836651449402,
+  "encode_mb_per_sec": 134.06407005656376,
+  "decode_mb_per_sec": 556.8567123002648,
+  "original_size": 23040000,
+  "compressed_size": 14469691,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716927.738213,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 1.4575312373436675,
+  "encode_time": 1.0307828583133718,
+  "decode_time": 0.02811363755414883,
+  "encode_mb_per_sec": 21.316474243618067,
+  "decode_mb_per_sec": 781.5657510586856,
+  "original_size": 23040000,
+  "compressed_size": 15807551,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716923.508063,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "deltazz",
+  "compression_ratio": 1.789811266318142,
+  "encode_time": 0.039929702722777925,
+  "decode_time": 0.027178494445979594,
+  "encode_mb_per_sec": 550.2834920297487,
+  "decode_mb_per_sec": 808.4574476218025,
+  "original_size": 23040000,
+  "compressed_size": 12872865,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716933.450347,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 1.7922819485199786,
+  "encode_time": 0.07221086101296047,
+  "decode_time": 0.05937626655213535,
+  "encode_mb_per_sec": 304.2846455750794,
+  "decode_mb_per_sec": 370.057895619067,
+  "original_size": 23040000,
+  "compressed_size": 12855120,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716936.3472698,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 1.796780613656365,
+  "encode_time": 0.04709195817510287,
+  "decode_time": 0.031031266413629056,
+  "encode_mb_per_sec": 466.5904137665858,
+  "decode_mb_per_sec": 708.0811964654308,
+  "original_size": 23040000,
+  "compressed_size": 12822934,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716938.168604,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 1.789811266318142,
+  "encode_time": 0.08064650003798306,
+  "decode_time": 0.02734700278379023,
+  "encode_mb_per_sec": 272.4564145951935,
+  "decode_mb_per_sec": 803.4758479281744,
+  "original_size": 23040000,
+  "compressed_size": 12872865,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716942.081082,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 1.7483183217702218,
+  "encode_time": 0.039874608255922796,
+  "decode_time": 0.027783279151966173,
+  "encode_mb_per_sec": 551.0438148752542,
+  "decode_mb_per_sec": 790.8589957944195,
+  "original_size": 23040000,
+  "compressed_size": 13178378,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716939.7246149,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 1.789811266318142,
+  "encode_time": 0.044567661142597595,
+  "decode_time": 0.02722187228500843,
+  "encode_mb_per_sec": 493.0179346790676,
+  "decode_mb_per_sec": 807.1691770481464,
+  "original_size": 23040000,
+  "compressed_size": 12872865,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716943.7649221,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.2101219918692723,
+  "encode_time": 0.6783392750968535,
+  "decode_time": 0.11347467211696009,
+  "encode_mb_per_sec": 32.391838504209765,
+  "decode_mb_per_sec": 193.63489525973202,
+  "original_size": 23040000,
+  "compressed_size": 19039402,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716910.164284,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "mtscomp",
+  "compression_ratio": 1.5948015155764277,
+  "encode_time": 1.4445309610882153,
+  "decode_time": 0.1314461569612225,
+  "encode_mb_per_sec": 15.210927866473167,
+  "decode_mb_per_sec": 167.160887453576,
+  "original_size": 23040000,
+  "compressed_size": 14446938,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716992.048157,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 1.9311498315034055,
+  "encode_time": 1.521323356917128,
+  "decode_time": 0.5336807916872204,
+  "encode_mb_per_sec": 14.443120293982926,
+  "decode_mb_per_sec": 41.17190761266472,
+  "original_size": 23040000,
+  "compressed_size": 11930715,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797717027.211948,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 1.8267384656635857,
+  "encode_time": 0.854686316770191,
+  "decode_time": 0.5871344001032412,
+  "encode_mb_per_sec": 25.708445097182985,
+  "decode_mb_per_sec": 37.423554549241786,
+  "original_size": 23040000,
+  "compressed_size": 12612642,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797717006.7456079,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 2.096950275247477,
+  "encode_time": 0.30830752073476714,
+  "decode_time": 0.029802394472062586,
+  "encode_mb_per_sec": 71.26863528218239,
+  "decode_mb_per_sec": 737.2782167083134,
+  "original_size": 23040000,
+  "compressed_size": 10987385,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716961.269727,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 2.0424484918617365,
+  "encode_time": 0.23045803755521774,
+  "decode_time": 0.029457793043305477,
+  "encode_mb_per_sec": 95.34341471919959,
+  "decode_mb_per_sec": 745.9030015486331,
+  "original_size": 23040000,
+  "compressed_size": 11280578,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716954.3926861,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.3387424727112687,
+  "encode_time": 0.2258676069788635,
+  "decode_time": 0.018326025114705165,
+  "encode_mb_per_sec": 97.28113094170332,
+  "decode_mb_per_sec": 1198.9864748340165,
+  "original_size": 23040000,
+  "compressed_size": 17210180,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716948.907132,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-621362-np2",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 1.8155115224201963,
+  "encode_time": 0.43002823321148753,
+  "decode_time": 0.2854952180913339,
+  "encode_mb_per_sec": 51.09584569809831,
+  "decode_mb_per_sec": 76.9633074658737,
+  "original_size": 23040000,
+  "compressed_size": 12690638,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797716975.89802,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.7063925989487,
+  "encode_time": 0.03261751242292424,
+  "decode_time": 0.01826767357997596,
+  "encode_mb_per_sec": 673.645983945642,
+  "decode_mb_per_sec": 1202.816338588688,
+  "original_size": 23040000,
+  "compressed_size": 13502168,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712548.733713,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 2.420664252544371,
+  "encode_time": 0.07218652783582608,
+  "decode_time": 0.05398101803536216,
+  "encode_mb_per_sec": 304.38721612947563,
+  "decode_mb_per_sec": 407.04412494788517,
+  "original_size": 23040000,
+  "compressed_size": 9518048,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712547.545872,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.9863189694625443,
+  "encode_time": 0.11948072087640564,
+  "decode_time": 0.02085017217323184,
+  "encode_mb_per_sec": 183.9012695004507,
+  "decode_mb_per_sec": 1053.835722191745,
+  "original_size": 23040000,
+  "compressed_size": 11599345,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712525.577039,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 2.042654352376748,
+  "encode_time": 0.1559329680322359,
+  "decode_time": 0.04595160549506545,
+  "encode_mb_per_sec": 140.91090888142148,
+  "decode_mb_per_sec": 478.16950057075917,
+  "original_size": 23040000,
+  "compressed_size": 11279441,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712544.830581,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 2.101575185329925,
+  "encode_time": 1.4376909903095414,
+  "decode_time": 0.02788342091565331,
+  "encode_mb_per_sec": 15.28329550515524,
+  "decode_mb_per_sec": 788.0186694619275,
+  "original_size": 23040000,
+  "compressed_size": 10963205,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712540.594795,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "deltazz",
+  "compression_ratio": 2.752004193238982,
+  "encode_time": 0.032336927857249974,
+  "decode_time": 0.019698282036309443,
+  "encode_mb_per_sec": 679.4911485406832,
+  "decode_mb_per_sec": 1115.4605365837615,
+  "original_size": 23040000,
+  "compressed_size": 8372080,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712549.936199,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 2.7516040772944375,
+  "encode_time": 0.06404411521119376,
+  "decode_time": 0.05299252642629047,
+  "encode_mb_per_sec": 343.08626448413446,
+  "decode_mb_per_sec": 414.63688810086626,
+  "original_size": 23040000,
+  "compressed_size": 8373297,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712552.4274611,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 2.762083711636303,
+  "encode_time": 0.03902353327721357,
+  "decode_time": 0.024406334695716698,
+  "encode_mb_per_sec": 563.0616811120525,
+  "decode_mb_per_sec": 900.2849679782598,
+  "original_size": 23040000,
+  "compressed_size": 8341528,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712553.854819,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 2.752004193238982,
+  "encode_time": 0.06432683472521603,
+  "decode_time": 0.02068323881054918,
+  "encode_mb_per_sec": 341.5783839490978,
+  "decode_mb_per_sec": 1062.3411764115576,
+  "original_size": 23040000,
+  "compressed_size": 8372080,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712556.903007,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 2.2522917581857063,
+  "encode_time": 0.030122718137378494,
+  "decode_time": 0.02151423611988624,
+  "encode_mb_per_sec": 729.4380324441805,
+  "decode_mb_per_sec": 1021.307757689339,
+  "original_size": 23040000,
+  "compressed_size": 10229580,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712555.0471082,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 2.752004193238982,
+  "encode_time": 0.036033140122890474,
+  "decode_time": 0.019808102787161868,
+  "encode_mb_per_sec": 609.7902146485872,
+  "decode_mb_per_sec": 1109.276162694442,
+  "original_size": 23040000,
+  "compressed_size": 8372080,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712558.1727722,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.4632856393458558,
+  "encode_time": 0.47647500682311755,
+  "decode_time": 0.09863084303215146,
+  "encode_mb_per_sec": 46.11502373755553,
+  "decode_mb_per_sec": 222.77672556075996,
+  "original_size": 23040000,
+  "compressed_size": 15745387,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712522.612767,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "mtscomp",
+  "compression_ratio": 2.393794296082051,
+  "encode_time": 2.8191111569448064,
+  "decode_time": 0.10459232083521783,
+  "encode_mb_per_sec": 7.794178741718268,
+  "decode_mb_per_sec": 210.0790581424929,
+  "original_size": 23040000,
+  "compressed_size": 9624887,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712615.7633421,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 2.1081592699444447,
+  "encode_time": 1.4759601486846805,
+  "decode_time": 0.5230355958454311,
+  "encode_mb_per_sec": 14.887025418390325,
+  "decode_mb_per_sec": 42.009867826459406,
+  "original_size": 23040000,
+  "compressed_size": 10928965,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712651.762835,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 1.9784488584838116,
+  "encode_time": 0.853791368038704,
+  "decode_time": 0.5713553083439668,
+  "encode_mb_per_sec": 25.73539282843152,
+  "decode_mb_per_sec": 38.45707903491122,
+  "original_size": 23040000,
+  "compressed_size": 11645486,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712630.0421429,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 3.202650727251922,
+  "encode_time": 0.2000991750198106,
+  "decode_time": 0.029986051314820846,
+  "encode_mb_per_sec": 109.80882978565315,
+  "decode_mb_per_sec": 732.7625774834794,
+  "original_size": 23040000,
+  "compressed_size": 7194040,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712572.1812968,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 3.150762537867384,
+  "encode_time": 0.18932056808844208,
+  "decode_time": 0.029649511072784664,
+  "encode_mb_per_sec": 116.060586928597,
+  "decode_mb_per_sec": 741.0798847934035,
+  "original_size": 23040000,
+  "compressed_size": 7312515,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712567.431413,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.8892652853943492,
+  "encode_time": 0.21283180151755612,
+  "decode_time": 0.022481635864824056,
+  "encode_mb_per_sec": 103.23953513210061,
+  "decode_mb_per_sec": 977.3602055524601,
+  "original_size": 23040000,
+  "compressed_size": 12195216,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712562.932281,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-625749-np1-ap",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 1.9977979249249853,
+  "encode_time": 0.4219204292011758,
+  "decode_time": 0.28372949729673563,
+  "encode_mb_per_sec": 52.07772539386384,
+  "decode_mb_per_sec": 77.44226969471602,
+  "original_size": 23040000,
+  "compressed_size": 11532697,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712586.389906,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.662496807023593,
+  "encode_time": 0.03432718614737193,
+  "decode_time": 0.01881478199114402,
+  "encode_mb_per_sec": 640.0948844355603,
+  "decode_mb_per_sec": 1167.8400664085486,
+  "original_size": 23040000,
+  "compressed_size": 13858673,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712967.58394,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 2.510720498650014,
+  "encode_time": 0.07124073177886506,
+  "decode_time": 0.053629637447496256,
+  "encode_mb_per_sec": 308.4282783366722,
+  "decode_mb_per_sec": 409.71107200773764,
+  "original_size": 23040000,
+  "compressed_size": 9176648,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712966.3696551,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.7332349327984042,
+  "encode_time": 0.0868313876291116,
+  "decode_time": 0.024117580723638336,
+  "encode_mb_per_sec": 253.04969608286342,
+  "decode_mb_per_sec": 911.0638625732458,
+  "original_size": 23040000,
+  "compressed_size": 13293062,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712944.484145,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 2.1554262797343036,
+  "encode_time": 0.1446570263399432,
+  "decode_time": 0.0445271386920164,
+  "encode_mb_per_sec": 151.894842621501,
+  "decode_mb_per_sec": 493.4666114968586,
+  "original_size": 23040000,
+  "compressed_size": 10689300,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712963.610262,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 2.0559610956002516,
+  "encode_time": 1.372169009782374,
+  "decode_time": 0.0273447681684047,
+  "encode_mb_per_sec": 16.013083004610973,
+  "decode_mb_per_sec": 803.5415080018172,
+  "original_size": 23040000,
+  "compressed_size": 11206437,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712959.626011,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "deltazz",
+  "compression_ratio": 2.8945607865198393,
+  "encode_time": 0.03195252219835917,
+  "decode_time": 0.01726499154853324,
+  "encode_mb_per_sec": 687.6657846787551,
+  "decode_mb_per_sec": 1272.6711269005343,
+  "original_size": 23040000,
+  "compressed_size": 7959756,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712968.712204,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 2.966307624854697,
+  "encode_time": 0.060249934733534856,
+  "decode_time": 0.04946539162968596,
+  "encode_mb_per_sec": 364.69178509782046,
+  "decode_mb_per_sec": 444.20261370807424,
+  "original_size": 23040000,
+  "compressed_size": 7767232,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712971.073024,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 2.913825876139636,
+  "encode_time": 0.038577406806871294,
+  "decode_time": 0.022648138785734774,
+  "encode_mb_per_sec": 569.5731794519246,
+  "decode_mb_per_sec": 970.1749206800059,
+  "original_size": 23040000,
+  "compressed_size": 7907130,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712972.442591,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 2.8945607865198393,
+  "encode_time": 0.06541274439853927,
+  "decode_time": 0.01838385689382752,
+  "encode_mb_per_sec": 335.90787929837524,
+  "decode_mb_per_sec": 1195.2147134792722,
+  "original_size": 23040000,
+  "compressed_size": 7959756,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712975.52578,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 2.191011070872732,
+  "encode_time": 0.03204547497443855,
+  "decode_time": 0.022929906783004602,
+  "encode_mb_per_sec": 685.6711054377178,
+  "decode_mb_per_sec": 958.2531868941523,
+  "original_size": 23040000,
+  "compressed_size": 10515693,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712973.6986911,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 2.8945607865198393,
+  "encode_time": 0.03552416263458629,
+  "decode_time": 0.01728751106808583,
+  "encode_mb_per_sec": 618.5270706031348,
+  "decode_mb_per_sec": 1271.0132860341785,
+  "original_size": 23040000,
+  "compressed_size": 7959756,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712976.741067,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.4681214223501031,
+  "encode_time": 0.4662964819930494,
+  "decode_time": 0.09984120555842917,
+  "encode_mb_per_sec": 47.121642771320595,
+  "decode_mb_per_sec": 220.0760310044648,
+  "original_size": 23040000,
+  "compressed_size": 15693524,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712942.074878,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "mtscomp",
+  "compression_ratio": 2.5098993232611324,
+  "encode_time": 2.8208565389116607,
+  "decode_time": 0.10363665971284111,
+  "encode_mb_per_sec": 7.789356157217929,
+  "decode_mb_per_sec": 212.0162528480014,
+  "original_size": 23040000,
+  "compressed_size": 9179651,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713034.757024,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 2.1220389187279634,
+  "encode_time": 1.5031190762917201,
+  "decode_time": 0.5464831361547112,
+  "encode_mb_per_sec": 14.618040976638916,
+  "decode_mb_per_sec": 40.20738206966274,
+  "original_size": 23040000,
+  "compressed_size": 10857482,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713070.2203672,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 2.079133974764012,
+  "encode_time": 0.8967614458718648,
+  "decode_time": 0.5987605846176545,
+  "encode_mb_per_sec": 24.502231168777968,
+  "decode_mb_per_sec": 36.69689825029297,
+  "original_size": 23040000,
+  "compressed_size": 11081536,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713049.615545,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 3.3252446468648635,
+  "encode_time": 0.192723077799504,
+  "decode_time": 0.029998118057847023,
+  "encode_mb_per_sec": 114.0115470387976,
+  "decode_mb_per_sec": 732.4678237357729,
+  "original_size": 23040000,
+  "compressed_size": 6928813,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712990.921869,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 3.269479001993427,
+  "encode_time": 0.18288494852992396,
+  "decode_time": 0.029578995844349264,
+  "encode_mb_per_sec": 120.14469439186678,
+  "decode_mb_per_sec": 742.8465917377526,
+  "original_size": 23040000,
+  "compressed_size": 7046994,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712986.081058,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.8507312274691312,
+  "encode_time": 0.2127480638679117,
+  "decode_time": 0.02123820693232119,
+  "encode_mb_per_sec": 103.28017021880915,
+  "decode_mb_per_sec": 1034.581512460974,
+  "original_size": 23040000,
+  "compressed_size": 12449133,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712981.566417,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634568-np1-ap",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 2.0247070501986744,
+  "encode_time": 0.4264704999513924,
+  "decode_time": 0.28375230701640247,
+  "encode_mb_per_sec": 51.522101182858755,
+  "decode_mb_per_sec": 77.43604441859166,
+  "original_size": 23040000,
+  "compressed_size": 11379424,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713005.474858,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.659808035852545,
+  "encode_time": 0.03370624993306895,
+  "decode_time": 0.018984556819001835,
+  "encode_mb_per_sec": 651.8867062824094,
+  "decode_mb_per_sec": 1157.3963226788285,
+  "original_size": 23040000,
+  "compressed_size": 13881123,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713391.2083158,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 2.5125480272628473,
+  "encode_time": 0.07132098198247452,
+  "decode_time": 0.0536086819289873,
+  "encode_mb_per_sec": 308.08123555280366,
+  "decode_mb_per_sec": 409.87122718491867,
+  "original_size": 23040000,
+  "compressed_size": 9169973,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713390.000291,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.7640785868527924,
+  "encode_time": 0.09489039437224468,
+  "decode_time": 0.02450690548866987,
+  "encode_mb_per_sec": 231.55827726675543,
+  "decode_mb_per_sec": 896.5904022504385,
+  "original_size": 23040000,
+  "compressed_size": 13060642,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713366.941887,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 2.154316905271653,
+  "encode_time": 0.1504444153358539,
+  "decode_time": 0.04536667504968742,
+  "encode_mb_per_sec": 146.05165768997128,
+  "decode_mb_per_sec": 484.3347286512546,
+  "original_size": 23040000,
+  "compressed_size": 10694805,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713387.2797718,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 2.0556652009464482,
+  "encode_time": 1.5048568110447378,
+  "decode_time": 0.02767213319117824,
+  "encode_mb_per_sec": 14.60116078070286,
+  "decode_mb_per_sec": 794.0355048957624,
+  "original_size": 23040000,
+  "compressed_size": 11208050,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713383.070772,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "deltazz",
+  "compression_ratio": 2.884964254157604,
+  "encode_time": 0.032849847168351216,
+  "decode_time": 0.017670323482404153,
+  "encode_mb_per_sec": 668.8815365682824,
+  "decode_mb_per_sec": 1243.4778724837747,
+  "original_size": 23040000,
+  "compressed_size": 7986234,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713392.3835552,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 2.957640642477083,
+  "encode_time": 0.06129281660541892,
+  "decode_time": 0.050178772195552786,
+  "encode_mb_per_sec": 358.48664602007193,
+  "decode_mb_per_sec": 437.88748286566044,
+  "original_size": 23040000,
+  "compressed_size": 7789993,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713394.8100102,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 2.9174530466069033,
+  "encode_time": 0.03870878615416586,
+  "decode_time": 0.02301217356386284,
+  "encode_mb_per_sec": 567.6400226679618,
+  "decode_mb_per_sec": 954.8275041912926,
+  "original_size": 23040000,
+  "compressed_size": 7897299,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713396.191373,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 2.884964254157604,
+  "encode_time": 0.0662497139380624,
+  "decode_time": 0.01901422090207537,
+  "encode_mb_per_sec": 331.6641679470871,
+  "decode_mb_per_sec": 1155.5906688557363,
+  "original_size": 23040000,
+  "compressed_size": 7986234,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713399.386871,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 2.196074455273692,
+  "encode_time": 0.03247714734946688,
+  "decode_time": 0.022905798659970365,
+  "encode_mb_per_sec": 676.5574578815551,
+  "decode_mb_per_sec": 959.261738749101,
+  "original_size": 23040000,
+  "compressed_size": 10491447,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713397.472136,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 2.884964254157604,
+  "encode_time": 0.03666504862097402,
+  "decode_time": 0.017932066709424058,
+  "encode_mb_per_sec": 599.280706733624,
+  "decode_mb_per_sec": 1225.327599213784,
+  "original_size": 23040000,
+  "compressed_size": 7986234,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713400.702898,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.4547444410535952,
+  "encode_time": 0.48350313760650654,
+  "decode_time": 0.10155439449784656,
+  "encode_mb_per_sec": 45.44470250756096,
+  "decode_mb_per_sec": 216.3634213826751,
+  "original_size": 23040000,
+  "compressed_size": 15837833,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713364.31428,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "mtscomp",
+  "compression_ratio": 2.507704988883161,
+  "encode_time": 2.81286342915458,
+  "decode_time": 0.10599517084968586,
+  "encode_mb_per_sec": 7.811490605003881,
+  "decode_mb_per_sec": 207.29865402226596,
+  "original_size": 23040000,
+  "compressed_size": 9187683,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713460.172769,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 2.1419291926736985,
+  "encode_time": 1.644085561033959,
+  "decode_time": 0.6078468235209584,
+  "encode_mb_per_sec": 13.36466712607188,
+  "decode_mb_per_sec": 36.14834428635027,
+  "original_size": 23040000,
+  "compressed_size": 10756658,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713503.037695,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 2.0962894085235426,
+  "encode_time": 0.9264462084198991,
+  "decode_time": 0.6228636610476921,
+  "encode_mb_per_sec": 23.71714196712562,
+  "decode_mb_per_sec": 35.27683122987259,
+  "original_size": 23040000,
+  "compressed_size": 10990848,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713477.273372,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 3.3356225040107943,
+  "encode_time": 0.19851794719385604,
+  "decode_time": 0.030128951417282224,
+  "encode_mb_per_sec": 110.68347502376366,
+  "decode_mb_per_sec": 729.2871214029805,
+  "original_size": 23040000,
+  "compressed_size": 6907256,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713415.8989272,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 3.27896785340619,
+  "encode_time": 0.1919808055429409,
+  "decode_time": 0.029917338831971087,
+  "encode_mb_per_sec": 114.4523599005595,
+  "decode_mb_per_sec": 734.4455458892278,
+  "original_size": 23040000,
+  "compressed_size": 7026601,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713410.809695,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.8404410610612414,
+  "encode_time": 0.218206381968533,
+  "decode_time": 0.022801549918949605,
+  "encode_mb_per_sec": 100.69667097623488,
+  "decode_mb_per_sec": 963.6474857237341,
+  "original_size": 23040000,
+  "compressed_size": 12518738,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713406.0530791,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634569-np1-ap",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 2.026322670250021,
+  "encode_time": 0.42949611105335256,
+  "decode_time": 0.28463897368249796,
+  "encode_mb_per_sec": 51.15915065240376,
+  "decode_mb_per_sec": 77.19482671585767,
+  "original_size": 23040000,
+  "compressed_size": 11370351,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713430.53969,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.6850748621446276,
+  "encode_time": 0.03546872915079196,
+  "decode_time": 0.019420166639611124,
+  "encode_mb_per_sec": 619.4937562207352,
+  "decode_mb_per_sec": 1131.4350004176888,
+  "original_size": 23040000,
+  "compressed_size": 13672983,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713836.087668,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 2.3583392090792894,
+  "encode_time": 0.0759438998841991,
+  "decode_time": 0.05576337909636398,
+  "encode_mb_per_sec": 289.3274678216997,
+  "decode_mb_per_sec": 394.0338015031215,
+  "original_size": 23040000,
+  "compressed_size": 9769586,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713834.8590348,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 1.925376051054555,
+  "encode_time": 0.1170206069170187,
+  "decode_time": 0.02375368755310774,
+  "encode_mb_per_sec": 187.76740976553972,
+  "decode_mb_per_sec": 925.0208499574744,
+  "original_size": 23040000,
+  "compressed_size": 11966493,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713813.590471,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 2.0590067607570397,
+  "encode_time": 0.16216994581433633,
+  "decode_time": 0.04821480008152624,
+  "encode_mb_per_sec": 135.49154339088116,
+  "decode_mb_per_sec": 455.7243048368242,
+  "original_size": 23040000,
+  "compressed_size": 11189861,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713832.1925619,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 2.077193499055108,
+  "encode_time": 1.747792044499268,
+  "decode_time": 0.031071198700616757,
+  "encode_mb_per_sec": 12.571665101207754,
+  "decode_mb_per_sec": 707.1711800280125,
+  "original_size": 23040000,
+  "compressed_size": 11091889,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713828.240278,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "deltazz",
+  "compression_ratio": 2.6217751795466517,
+  "encode_time": 0.03416478050251802,
+  "decode_time": 0.022197202686220406,
+  "encode_mb_per_sec": 643.1376384338417,
+  "decode_mb_per_sec": 989.884021000547,
+  "original_size": 23040000,
+  "compressed_size": 8787938,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713837.3021371,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 2.6201890914500012,
+  "encode_time": 0.06971399993635714,
+  "decode_time": 0.05745191403354208,
+  "encode_mb_per_sec": 315.1828365903425,
+  "decode_mb_per_sec": 382.4529890713777,
+  "original_size": 23040000,
+  "compressed_size": 8793258,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713839.853695,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 2.637529757399082,
+  "encode_time": 0.042514063868050775,
+  "decode_time": 0.02739555557879309,
+  "encode_mb_per_sec": 516.8326490310517,
+  "decode_mb_per_sec": 802.0518578936593,
+  "original_size": 23040000,
+  "compressed_size": 8735446,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713841.32616,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 2.6217751795466517,
+  "encode_time": 0.0658915972802788,
+  "decode_time": 0.022240605453650156,
+  "encode_mb_per_sec": 333.46674169297097,
+  "decode_mb_per_sec": 987.9522522797967,
+  "original_size": 23040000,
+  "compressed_size": 8787938,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713844.27817,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 2.2505119694954043,
+  "encode_time": 0.031101031958435974,
+  "decode_time": 0.02202395419590175,
+  "encode_mb_per_sec": 706.4928353298594,
+  "decode_mb_per_sec": 997.6708112700626,
+  "original_size": 23040000,
+  "compressed_size": 10237670,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713842.481472,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 2.6217751795466517,
+  "encode_time": 0.037660137532899776,
+  "decode_time": 0.022111776471138,
+  "encode_mb_per_sec": 583.4459906261563,
+  "decode_mb_per_sec": 993.7083200293929,
+  "original_size": 23040000,
+  "compressed_size": 8787938,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713845.534146,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.4577282501857154,
+  "encode_time": 0.5118921847393115,
+  "decode_time": 0.10294981929473579,
+  "encode_mb_per_sec": 42.924383112412414,
+  "decode_mb_per_sec": 213.43074131188442,
+  "original_size": 23040000,
+  "compressed_size": 15805415,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713810.80414,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "mtscomp",
+  "compression_ratio": 2.3488231719670294,
+  "encode_time": 2.7564170833366615,
+  "decode_time": 0.10795431947335601,
+  "encode_mb_per_sec": 7.9714555474318685,
+  "decode_mb_per_sec": 203.53661027359843,
+  "original_size": 23040000,
+  "compressed_size": 9809167,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713903.2101052,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 2.157816013723935,
+  "encode_time": 1.5638888459031781,
+  "decode_time": 0.5505291126358013,
+  "encode_mb_per_sec": 14.050011487427891,
+  "decode_mb_per_sec": 39.9118879377699,
+  "original_size": 23040000,
+  "compressed_size": 10677462,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713938.2790022,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 2.0017050113214925,
+  "encode_time": 0.9008186236489564,
+  "decode_time": 0.5861133209429681,
+  "encode_mb_per_sec": 24.391876092653487,
+  "decode_mb_per_sec": 37.48875083516154,
+  "original_size": 23040000,
+  "compressed_size": 11510187,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713917.793452,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 3.1368240300216934,
+  "encode_time": 0.2177362180625399,
+  "decode_time": 0.031613955615709226,
+  "encode_mb_per_sec": 100.91410811447474,
+  "decode_mb_per_sec": 695.0302745121086,
+  "original_size": 23040000,
+  "compressed_size": 7345008,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713859.96845,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 3.0826765969289434,
+  "encode_time": 0.20374109296438594,
+  "decode_time": 0.031539193075150254,
+  "encode_mb_per_sec": 107.8459722106273,
+  "decode_mb_per_sec": 696.6778191707216,
+  "original_size": 23040000,
+  "compressed_size": 7474024,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713855.222783,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 1.8782383715360278,
+  "encode_time": 0.22564228465780617,
+  "decode_time": 0.023874962500606976,
+  "encode_mb_per_sec": 97.37827412677657,
+  "decode_mb_per_sec": 920.3221261370102,
+  "original_size": 23040000,
+  "compressed_size": 12266813,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713850.4842958,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-aind-634571-np1-ap",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 1.9901050090194485,
+  "encode_time": 0.4702078002039343,
+  "decode_time": 0.2908945319397996,
+  "encode_mb_per_sec": 46.72967194604219,
+  "decode_mb_per_sec": 75.53478610779534,
+  "original_size": 23040000,
+  "compressed_size": 11577278,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797713874.3137128,
+  "system_version": "Apple M1 Pro"
+ },
+ {
   "dataset": "ecephys-aind-682745-np1-ap",
   "algorithm": "blosc2-zstd1-bytedelta",
   "compression_ratio": 2.5508984698417816,
@@ -8982,6 +13086,690 @@
   "system_version": "Apple M1 Pro"
  },
  {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.9784467065492937,
+  "encode_time": 0.03621032079681754,
+  "decode_time": 0.028513361141085623,
+  "encode_mb_per_sec": 606.8064509368041,
+  "decode_mb_per_sec": 770.6091239569453,
+  "original_size": 23040000,
+  "compressed_size": 11645499,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711765.837595,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 2.693328310151344,
+  "encode_time": 0.06244334022824963,
+  "decode_time": 0.04857376523626347,
+  "encode_mb_per_sec": 351.8815004079407,
+  "decode_mb_per_sec": 452.3564550354434,
+  "original_size": 23040000,
+  "compressed_size": 8554471,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711764.4024599,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 2.300869414066527,
+  "encode_time": 0.06841799306372802,
+  "decode_time": 0.02029627642283837,
+  "encode_mb_per_sec": 321.1531830454826,
+  "decode_mb_per_sec": 1082.595437322448,
+  "original_size": 23040000,
+  "compressed_size": 10013606,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711747.212661,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 2.584167807303332,
+  "encode_time": 0.12778018874426683,
+  "decode_time": 0.04736425708979368,
+  "encode_mb_per_sec": 171.9566739252125,
+  "decode_mb_per_sec": 463.9079677391328,
+  "original_size": 23040000,
+  "compressed_size": 8915829,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711762.03085,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 2.375739427414764,
+  "encode_time": 1.0355390208618094,
+  "decode_time": 0.02401768200409909,
+  "encode_mb_per_sec": 21.2185690807804,
+  "decode_mb_per_sec": 914.8533254062542,
+  "original_size": 23040000,
+  "compressed_size": 9698033,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711758.382865,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "deltazz",
+  "compression_ratio": 3.0505707438234624,
+  "encode_time": 0.01721517221691708,
+  "decode_time": 0.011553640229006608,
+  "encode_mb_per_sec": 1276.3541353601922,
+  "decode_mb_per_sec": 1901.795089207934,
+  "original_size": 23040000,
+  "compressed_size": 7552685,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711766.582564,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 3.1697232292786235,
+  "encode_time": 0.04537512228513758,
+  "decode_time": 0.04195161381115516,
+  "encode_mb_per_sec": 484.2445627347003,
+  "decode_mb_per_sec": 523.7618831282565,
+  "original_size": 23040000,
+  "compressed_size": 7268773,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711768.5164359,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 3.127642695745466,
+  "encode_time": 0.024733161041513085,
+  "decode_time": 0.016905076413725812,
+  "encode_mb_per_sec": 888.388516660699,
+  "decode_mb_per_sec": 1299.7667512558326,
+  "original_size": 23040000,
+  "compressed_size": 7366570,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711769.530067,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 3.233696464533971,
+  "encode_time": 0.037017885983611144,
+  "decode_time": 0.014506361136833826,
+  "encode_mb_per_sec": 593.5686402980416,
+  "decode_mb_per_sec": 1514.6911098337494,
+  "original_size": 23040000,
+  "compressed_size": 7124973,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711771.578639,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 3.233696464533971,
+  "encode_time": 0.019307151312629382,
+  "decode_time": 0.01490748197150727,
+  "encode_mb_per_sec": 1138.0579089172534,
+  "decode_mb_per_sec": 1473.9347860353898,
+  "original_size": 23040000,
+  "compressed_size": 7124973,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711770.377284,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 3.233696464533971,
+  "encode_time": 0.021133215182150403,
+  "decode_time": 0.014754398648316661,
+  "encode_mb_per_sec": 1039.7214082483108,
+  "decode_mb_per_sec": 1489.2275025052868,
+  "original_size": 23040000,
+  "compressed_size": 7124973,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711772.4846048,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.8688254794973718,
+  "encode_time": 0.3565146763032923,
+  "decode_time": 0.07531864023767412,
+  "encode_mb_per_sec": 61.63184213854785,
+  "decode_mb_per_sec": 291.7293273041506,
+  "original_size": 23040000,
+  "compressed_size": 12328599,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711745.2280772,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "mtscomp",
+  "compression_ratio": 2.3966971349795068,
+  "encode_time": 2.513615101405109,
+  "decode_time": 0.10553465414171417,
+  "encode_mb_per_sec": 8.741456175099083,
+  "decode_mb_per_sec": 208.20323360793554,
+  "original_size": 23040000,
+  "compressed_size": 9613229,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711827.820338,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 3.5808223464202547,
+  "encode_time": 1.3412782735812168,
+  "decode_time": 0.2895363861384491,
+  "encode_mb_per_sec": 16.381877409624288,
+  "decode_mb_per_sec": 75.88910168787291,
+  "original_size": 23040000,
+  "compressed_size": 6434276,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711861.951763,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 3.310501648332393,
+  "encode_time": 0.7337290194351226,
+  "decode_time": 0.3554605985060334,
+  "encode_mb_per_sec": 29.946554747031993,
+  "decode_mb_per_sec": 61.814604325624146,
+  "original_size": 23040000,
+  "compressed_size": 6959670,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711842.477278,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 3.2070827680552227,
+  "encode_time": 0.1879671930956344,
+  "decode_time": 0.03194499593228102,
+  "encode_mb_per_sec": 116.89623007149285,
+  "decode_mb_per_sec": 687.8277992765752,
+  "original_size": 23040000,
+  "compressed_size": 7184098,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711785.868911,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 3.1959336331275057,
+  "encode_time": 0.18007183596491813,
+  "decode_time": 0.0311015654510508,
+  "encode_mb_per_sec": 122.02161505300998,
+  "decode_mb_per_sec": 706.480716688736,
+  "original_size": 23040000,
+  "compressed_size": 7209160,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711781.2447731,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 2.39153379597956,
+  "encode_time": 0.18284224023421605,
+  "decode_time": 0.01883269309376677,
+  "encode_mb_per_sec": 120.17275779302207,
+  "decode_mb_per_sec": 1166.7293753792703,
+  "original_size": 23040000,
+  "compressed_size": 9633984,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711776.760721,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p0-ap",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 3.283435376348389,
+  "encode_time": 0.46180449581394595,
+  "decode_time": 0.3062564040534198,
+  "encode_mb_per_sec": 47.5799964036133,
+  "decode_mb_per_sec": 71.74594868607986,
+  "original_size": 23040000,
+  "compressed_size": 7017040,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711801.404445,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 2.036154989607965,
+  "encode_time": 0.036673835928862294,
+  "decode_time": 0.028929305526738367,
+  "encode_mb_per_sec": 599.1371148799717,
+  "decode_mb_per_sec": 759.5293371177344,
+  "original_size": 23040000,
+  "compressed_size": 11315445,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712134.833964,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.114295384023552,
+  "encode_time": 0.06041145686370631,
+  "decode_time": 0.046776556968688966,
+  "encode_mb_per_sec": 363.7167085636139,
+  "decode_mb_per_sec": 469.73650208389506,
+  "original_size": 23040000,
+  "compressed_size": 7398142,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712133.327146,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 2.400116664004095,
+  "encode_time": 0.06008809177825848,
+  "decode_time": 0.01970772768060366,
+  "encode_mb_per_sec": 365.67405620210275,
+  "decode_mb_per_sec": 1114.925911607023,
+  "original_size": 23040000,
+  "compressed_size": 9599533,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712117.838426,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 2.982726814118118,
+  "encode_time": 0.12540275842572252,
+  "decode_time": 0.043455988898252446,
+  "encode_mb_per_sec": 175.2166900141567,
+  "decode_mb_per_sec": 505.63010547169057,
+  "original_size": 23040000,
+  "compressed_size": 7724475,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712131.00752,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 2.5237678355297306,
+  "encode_time": 0.8823360583279282,
+  "decode_time": 0.02431125830238064,
+  "encode_mb_per_sec": 24.902820237948003,
+  "decode_mb_per_sec": 903.8057996302216,
+  "original_size": 23040000,
+  "compressed_size": 9129207,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712127.3986602,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "deltazz",
+  "compression_ratio": 3.566446186988908,
+  "encode_time": 0.01644406942650676,
+  "decode_time": 0.009409295736501615,
+  "encode_mb_per_sec": 1336.2055145900517,
+  "decode_mb_per_sec": 2335.2073168198085,
+  "original_size": 23040000,
+  "compressed_size": 6460212,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712135.547192,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 3.6195133241763275,
+  "encode_time": 0.04456685543991625,
+  "decode_time": 0.040594252819816275,
+  "encode_mb_per_sec": 493.0268477124867,
+  "decode_mb_per_sec": 541.2750506217951,
+  "original_size": 23040000,
+  "compressed_size": 6365496,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712137.4251578,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 3.5923509679912433,
+  "encode_time": 0.02326661244345208,
+  "decode_time": 0.014835601424177487,
+  "encode_mb_per_sec": 944.3857073479454,
+  "decode_mb_per_sec": 1481.076204581184,
+  "original_size": 23040000,
+  "compressed_size": 6413627,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712138.373992,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 3.566446186988908,
+  "encode_time": 0.035099737470348676,
+  "decode_time": 0.010261129075661301,
+  "encode_mb_per_sec": 626.0062847638651,
+  "decode_mb_per_sec": 2141.3487821839844,
+  "original_size": 23040000,
+  "compressed_size": 6460212,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712140.221169,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 3.535238373318574,
+  "encode_time": 0.018103473618005714,
+  "decode_time": 0.011145897209644318,
+  "encode_mb_per_sec": 1213.7259795349992,
+  "decode_mb_per_sec": 1971.3672068487683,
+  "original_size": 23040000,
+  "compressed_size": 6517240,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712139.140393,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 3.566446186988908,
+  "encode_time": 0.018449683332194884,
+  "decode_time": 0.010366587558140357,
+  "encode_mb_per_sec": 1190.9503190039848,
+  "decode_mb_per_sec": 2119.565008906521,
+  "original_size": 23040000,
+  "compressed_size": 6460212,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712141.008388,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "gzip-4",
+  "compression_ratio": 2.0203757761562775,
+  "encode_time": 0.32874226523563266,
+  "decode_time": 0.06793506244818369,
+  "encode_mb_per_sec": 66.83854975036645,
+  "decode_mb_per_sec": 323.43616768968553,
+  "original_size": 23040000,
+  "compressed_size": 11403819,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712116.0332348,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "mtscomp",
+  "compression_ratio": 2.7207999630550637,
+  "encode_time": 2.679823543069263,
+  "decode_time": 0.09907864023310443,
+  "encode_mb_per_sec": 8.19929219102024,
+  "decode_mb_per_sec": 221.7698607722559,
+  "original_size": 23040000,
+  "compressed_size": 8468097,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712197.1881962,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 3.847680761712535,
+  "encode_time": 1.332185073569417,
+  "decode_time": 0.2625857931872209,
+  "encode_mb_per_sec": 16.49369647351409,
+  "decode_mb_per_sec": 83.67800855979185,
+  "original_size": 23040000,
+  "compressed_size": 5988022,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712228.930463,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 3.727720800960354,
+  "encode_time": 0.6966167942776035,
+  "decode_time": 0.31498298317504425,
+  "encode_mb_per_sec": 31.5419559655977,
+  "decode_mb_per_sec": 69.75823274170091,
+  "original_size": 23040000,
+  "compressed_size": 6180720,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712210.482053,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 3.6481796079891673,
+  "encode_time": 0.18135480823305747,
+  "decode_time": 0.03041167915798724,
+  "encode_mb_per_sec": 121.15838815678454,
+  "decode_mb_per_sec": 722.5071702175039,
+  "original_size": 23040000,
+  "compressed_size": 6315478,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712153.884842,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 3.6329590560310927,
+  "encode_time": 0.1734738735637317,
+  "decode_time": 0.0299993429488192,
+  "encode_mb_per_sec": 126.66262531993081,
+  "decode_mb_per_sec": 732.4379166399331,
+  "original_size": 23040000,
+  "compressed_size": 6341937,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712149.4881868,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 2.5867382704162267,
+  "encode_time": 0.1777023902783791,
+  "decode_time": 0.018257409784321985,
+  "encode_mb_per_sec": 123.64862518494435,
+  "decode_mb_per_sec": 1203.4925276677734,
+  "original_size": 23040000,
+  "compressed_size": 8906969,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712145.2080698,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-swc054-p1-ap",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 3.5930326978971143,
+  "encode_time": 0.47901842774202424,
+  "decode_time": 0.3149921334348619,
+  "encode_mb_per_sec": 45.87016903206361,
+  "decode_mb_per_sec": 69.75620632298676,
+  "original_size": 23040000,
+  "compressed_size": 6412410,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797712169.382025,
+  "system_version": "Apple M1 Pro"
+ },
+ {
   "dataset": "ecephys-ibl-zad025-ap",
   "algorithm": "blosc2-zstd1-bytedelta",
   "compression_ratio": 1.925230954111733,
@@ -9321,6 +14109,690 @@
   ],
   "array_dtype": "int16",
   "timestamp": 1797637441.797733,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.9931639494048827,
+  "encode_time": 0.03546867780387401,
+  "decode_time": 0.027190505589048067,
+  "encode_mb_per_sec": 619.4946530428622,
+  "decode_mb_per_sec": 808.10031935744,
+  "original_size": 23040000,
+  "compressed_size": 11559510,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711038.2454221,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.222075017709875,
+  "encode_time": 0.05763131656373541,
+  "decode_time": 0.04427836534256736,
+  "encode_mb_per_sec": 381.26243785703014,
+  "decode_mb_per_sec": 496.2391018729955,
+  "original_size": 23040000,
+  "compressed_size": 7150671,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711036.8889349,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 2.388241212445382,
+  "encode_time": 0.06532326247543097,
+  "decode_time": 0.019498036165411275,
+  "encode_mb_per_sec": 336.3680168035734,
+  "decode_mb_per_sec": 1126.916375761914,
+  "original_size": 23040000,
+  "compressed_size": 9647266,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711023.172149,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 3.055854562190365,
+  "encode_time": 0.12677002782002092,
+  "decode_time": 0.04345648052791754,
+  "encode_mb_per_sec": 173.32690248514592,
+  "decode_mb_per_sec": 505.6243852026675,
+  "original_size": 23040000,
+  "compressed_size": 7539625,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711034.7324202,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 2.5388588191777184,
+  "encode_time": 0.7359817166657497,
+  "decode_time": 0.02507771390179793,
+  "encode_mb_per_sec": 29.854894153544585,
+  "decode_mb_per_sec": 876.1825872981462,
+  "original_size": 23040000,
+  "compressed_size": 9074943,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711031.1706822,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "deltazz",
+  "compression_ratio": 3.6308104905083143,
+  "encode_time": 0.015892104199156164,
+  "decode_time": 0.010306599798301857,
+  "encode_mb_per_sec": 1382.614660377491,
+  "decode_mb_per_sec": 2131.9015659869006,
+  "original_size": 23040000,
+  "compressed_size": 6345690,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711038.8720798,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 3.697670163402623,
+  "encode_time": 0.04272930547595024,
+  "decode_time": 0.04007513184721271,
+  "encode_mb_per_sec": 514.2291924769778,
+  "decode_mb_per_sec": 548.2865616954479,
+  "original_size": 23040000,
+  "compressed_size": 6230950,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711040.6277251,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 3.6588150905097,
+  "encode_time": 0.022185502899810673,
+  "decode_time": 0.013841909682378173,
+  "encode_mb_per_sec": 990.4060480047766,
+  "decode_mb_per_sec": 1587.4006372092501,
+  "original_size": 23040000,
+  "compressed_size": 6297120,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711041.451046,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 3.6308104905083143,
+  "encode_time": 0.03383877634381254,
+  "decode_time": 0.010367041531329354,
+  "encode_mb_per_sec": 649.3336528115244,
+  "decode_mb_per_sec": 2119.472193064753,
+  "original_size": 23040000,
+  "compressed_size": 6345690,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711043.149289,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 3.591237791285261,
+  "encode_time": 0.0175206721915553,
+  "decode_time": 0.011664712398002545,
+  "encode_mb_per_sec": 1254.0989300964427,
+  "decode_mb_per_sec": 1883.686069599331,
+  "original_size": 23040000,
+  "compressed_size": 6415615,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711042.1489952,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 3.6308104905083143,
+  "encode_time": 0.01777060693129897,
+  "decode_time": 0.010404201333100598,
+  "encode_mb_per_sec": 1236.460652972975,
+  "decode_mb_per_sec": 2111.902254341693,
+  "original_size": 23040000,
+  "compressed_size": 6345690,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711043.81909,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.9966071024635454,
+  "encode_time": 0.3337166861320535,
+  "decode_time": 0.06795712914317846,
+  "encode_mb_per_sec": 65.84224632179554,
+  "decode_mb_per_sec": 323.33114313445975,
+  "original_size": 23040000,
+  "compressed_size": 11539576,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711021.3586109,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "mtscomp",
+  "compression_ratio": 2.783431062824882,
+  "encode_time": 2.6627316653262825,
+  "decode_time": 0.095756626346459,
+  "encode_mb_per_sec": 8.251922841540829,
+  "decode_mb_per_sec": 229.46355869410317,
+  "original_size": 23040000,
+  "compressed_size": 8277553,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711097.5550709,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 3.9372813860397082,
+  "encode_time": 1.3269892833040406,
+  "decode_time": 0.25842253617011013,
+  "encode_mb_per_sec": 16.558277091199095,
+  "decode_mb_per_sec": 85.02608393076137,
+  "original_size": 23040000,
+  "compressed_size": 5851753,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711129.639477,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 3.826317577262068,
+  "encode_time": 0.6769164180383086,
+  "decode_time": 0.3045418972770373,
+  "encode_mb_per_sec": 32.459925131785624,
+  "decode_mb_per_sec": 72.14986327484456,
+  "original_size": 23040000,
+  "compressed_size": 6021455,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711110.7561119,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 3.7156418237180717,
+  "encode_time": 0.16069894024791817,
+  "decode_time": 0.029900159609193604,
+  "encode_mb_per_sec": 136.73180554956804,
+  "decode_mb_per_sec": 734.8675236918775,
+  "original_size": 23040000,
+  "compressed_size": 6200812,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711055.858793,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 3.6999409551089246,
+  "encode_time": 0.1577472319205602,
+  "decode_time": 0.02975560541575154,
+  "encode_mb_per_sec": 139.29028092908274,
+  "decode_mb_per_sec": 738.4375462368672,
+  "original_size": 23040000,
+  "compressed_size": 6227126,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711051.8181949,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 2.5573923880029557,
+  "encode_time": 0.16454707348408798,
+  "decode_time": 0.01805789046920836,
+  "encode_mb_per_sec": 133.53416614926792,
+  "decode_mb_per_sec": 1216.7897622076594,
+  "original_size": 23040000,
+  "compressed_size": 9009176,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711047.7280462,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad026-ap",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 3.6687106706997574,
+  "encode_time": 0.47439037219931685,
+  "decode_time": 0.3191983847723653,
+  "encode_mb_per_sec": 46.31766902884806,
+  "decode_mb_per_sec": 68.83699071870207,
+  "original_size": 23040000,
+  "compressed_size": 6280135,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711069.679856,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "blosc2-zstd1-bytedelta",
+  "compression_ratio": 1.9887847101448861,
+  "encode_time": 0.03557348611454169,
+  "decode_time": 0.02781771537847817,
+  "encode_mb_per_sec": 617.6694681890635,
+  "decode_mb_per_sec": 789.8799722064762,
+  "original_size": 23040000,
+  "compressed_size": 11584964,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711392.56522,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "blosc2-zstd1-bytedelta-1ch",
+  "compression_ratio": 3.085269359570883,
+  "encode_time": 0.06127504186394314,
+  "decode_time": 0.04627660422896345,
+  "encode_mb_per_sec": 358.5906362787759,
+  "decode_mb_per_sec": 474.8113353625853,
+  "original_size": 23040000,
+  "compressed_size": 7467743,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711391.138557,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle",
+  "compression_ratio": 2.37727882742923,
+  "encode_time": 0.0645326332654804,
+  "decode_time": 0.019105163806428512,
+  "encode_mb_per_sec": 340.4890694543151,
+  "decode_mb_per_sec": 1150.0899166646575,
+  "original_size": 23040000,
+  "compressed_size": 9691753,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711376.1226099,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "blosc2-zstd6-bitshuffle-1ch",
+  "compression_ratio": 2.9271317732810753,
+  "encode_time": 0.1305679583766808,
+  "decode_time": 0.04418436257789533,
+  "encode_mb_per_sec": 168.28520965771855,
+  "decode_mb_per_sec": 497.2948565516376,
+  "original_size": 23040000,
+  "compressed_size": 7871186,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711388.795722,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "blosc2-zstd9-bitshuffle",
+  "compression_ratio": 2.503372354396383,
+  "encode_time": 0.6894308249776562,
+  "decode_time": 0.02451348051739236,
+  "encode_mb_per_sec": 31.870719228012632,
+  "decode_mb_per_sec": 896.3499179323132,
+  "original_size": 23040000,
+  "compressed_size": 9203584,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711385.196227,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "deltazz",
+  "compression_ratio": 3.5377246951650316,
+  "encode_time": 0.017538051415855686,
+  "decode_time": 0.010363591788336634,
+  "encode_mb_per_sec": 1252.8561884665878,
+  "decode_mb_per_sec": 2120.17770467652,
+  "original_size": 23040000,
+  "compressed_size": 6512660,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711393.271368,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "deltazz-1ch",
+  "compression_ratio": 3.569592150392495,
+  "encode_time": 0.0468422277054439,
+  "decode_time": 0.04149629852424065,
+  "encode_mb_per_sec": 469.0779522308327,
+  "decode_mb_per_sec": 529.5088244356147,
+  "original_size": 23040000,
+  "compressed_size": 6454518,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711395.181389,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "deltazz-64ch",
+  "compression_ratio": 3.5558430593683497,
+  "encode_time": 0.024078018063058457,
+  "decode_time": 0.014472499877835313,
+  "encode_mb_per_sec": 912.560834220463,
+  "decode_mb_per_sec": 1518.235027498684,
+  "original_size": 23040000,
+  "compressed_size": 6479476,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711396.07884,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "deltazz-auto",
+  "compression_ratio": 3.55721099445194,
+  "encode_time": 0.03568506382095317,
+  "decode_time": 0.011072183338304361,
+  "encode_mb_per_sec": 615.7381799916617,
+  "decode_mb_per_sec": 1984.4917283825416,
+  "original_size": 23040000,
+  "compressed_size": 6476984,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711397.9856799,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "deltazz-haar",
+  "compression_ratio": 3.539681594886299,
+  "encode_time": 0.01838945966834823,
+  "decode_time": 0.011720522105072935,
+  "encode_mb_per_sec": 1194.850563653,
+  "decode_mb_per_sec": 1874.7165060581801,
+  "original_size": 23040000,
+  "compressed_size": 6509060,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711396.838808,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "deltazz-sampled",
+  "compression_ratio": 3.545227799992014,
+  "encode_time": 0.01884150695987046,
+  "decode_time": 0.010740645804132025,
+  "encode_mb_per_sec": 1166.1835911956732,
+  "decode_mb_per_sec": 2045.7481468709188,
+  "original_size": 23040000,
+  "compressed_size": 6498877,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711398.709623,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "gzip-4",
+  "compression_ratio": 1.9873833132557397,
+  "encode_time": 0.33537314026616516,
+  "decode_time": 0.06939338191101949,
+  "encode_mb_per_sec": 65.5170423980932,
+  "decode_mb_per_sec": 316.6390748641521,
+  "original_size": 23040000,
+  "compressed_size": 11593133,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711374.279375,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "mtscomp",
+  "compression_ratio": 2.681555246953412,
+  "encode_time": 2.662814037470768,
+  "decode_time": 0.10038184165023267,
+  "encode_mb_per_sec": 8.251667574529682,
+  "decode_mb_per_sec": 218.89074646150476,
+  "original_size": 23040000,
+  "compressed_size": 8592028,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711451.886805,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "muxpred-np1",
+  "compression_ratio": 3.8354718419434017,
+  "encode_time": 1.3532294471903394,
+  "decode_time": 0.27361461680072047,
+  "encode_mb_per_sec": 16.237199312815,
+  "decode_mb_per_sec": 80.30512589904203,
+  "original_size": 23040000,
+  "compressed_size": 6007083,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711485.2190201,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "muxpred-perchannel",
+  "compression_ratio": 3.668648359545203,
+  "encode_time": 0.7033998848094295,
+  "decode_time": 0.3269957540556788,
+  "encode_mb_per_sec": 31.237787671735266,
+  "decode_mb_per_sec": 67.19553993431558,
+  "original_size": 23040000,
+  "compressed_size": 6280242,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711465.664912,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "pcodec-12-cm",
+  "compression_ratio": 3.5933111448796176,
+  "encode_time": 0.1650015376508236,
+  "decode_time": 0.03012282095539073,
+  "encode_mb_per_sec": 133.16637264616622,
+  "decode_mb_per_sec": 729.4355426584909,
+  "original_size": 23040000,
+  "compressed_size": 6411913,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711410.2831318,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "pcodec-8-cm",
+  "compression_ratio": 3.5758878996392296,
+  "encode_time": 0.16204579571882885,
+  "decode_time": 0.02985754025479158,
+  "encode_mb_per_sec": 135.595349157503,
+  "decode_mb_per_sec": 735.916490859417,
+  "original_size": 23040000,
+  "compressed_size": 6443155,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711406.313741,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "pcodec-8-tm",
+  "compression_ratio": 2.531562285760773,
+  "encode_time": 0.16760079304998118,
+  "decode_time": 0.018212847302978237,
+  "encode_mb_per_sec": 131.10114725678778,
+  "decode_mb_per_sec": 1206.4371860410286,
+  "original_size": 23040000,
+  "compressed_size": 9101099,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711402.480947,
+  "system_version": "Apple M1 Pro"
+ },
+ {
+  "dataset": "ecephys-ibl-zad029-ap",
+  "algorithm": "wavpack-3",
+  "compression_ratio": 3.573142437647191,
+  "encode_time": 0.47795916805043814,
+  "decode_time": 0.31522622231083613,
+  "encode_mb_per_sec": 45.971827132482716,
+  "decode_mb_per_sec": 69.70440494742012,
+  "original_size": 23040000,
+  "compressed_size": 6448105,
+  "array_shape": [
+   30000,
+   384
+  ],
+  "array_dtype": "int16",
+  "timestamp": 1797711424.279707,
   "system_version": "Apple M1 Pro"
  },
  {

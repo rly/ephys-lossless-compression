@@ -66,7 +66,7 @@ def main():
         w = csv.DictWriter(fh, FIELDS)
         w.writeheader()
         w.writerows(out)
-    print(f"wrote {a.out.relative_to(ROOT)} ({len(out)} rows)")
+    print(f"wrote {a.out} ({len(out)} rows)")
 
 
 if __name__ == "__main__":

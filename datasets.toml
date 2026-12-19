@@ -51,6 +51,50 @@ probe = "Neuropixels 1.0"
 lab = "International Brain Laboratory"
 
 [[recording]]
+id = "ibl-zad026-ap"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/ibl-np1/CSHZAD026_2020-09-04_probe00/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "International Brain Laboratory"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). IBL session CSHZAD026 of 2020-09-04, probe00: a 20-minute excerpt of the AP band that SpikeInterface decompressed from IBL's .cbin file and wrote as int16 with no other processing (provenance.json in the same folder). The values are the 10-bit converter codes (gain 2.34375 µV)."
+
+[[recording]]
+id = "ibl-zad029-ap"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/ibl-np1/CSHZAD029_2020-09-09_probe00/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "International Brain Laboratory"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). IBL session CSHZAD029 of 2020-09-09, probe00: a 20-minute excerpt of the AP band that SpikeInterface decompressed from IBL's .cbin file and wrote as int16 with no other processing (provenance.json in the same folder). The values are the 10-bit converter codes (gain 2.34375 µV)."
+
+[[recording]]
+id = "ibl-swc054-p0-ap"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/ibl-np1/SWC054_2020-10-05_probe00/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "International Brain Laboratory"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). IBL session SWC054 of 2020-10-05, probe00: a 20-minute excerpt of the AP band that SpikeInterface decompressed from IBL's .cbin file and wrote as int16 with no other processing (provenance.json in the same folder). The values are the 10-bit converter codes (gain 2.34375 µV)."
+
+[[recording]]
+id = "ibl-swc054-p1-ap"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/ibl-np1/SWC054_2020-10-05_probe01/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "International Brain Laboratory"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). IBL session SWC054 of 2020-10-05, probe01: a 20-minute excerpt of the AP band that SpikeInterface decompressed from IBL's .cbin file and wrote as int16 with no other processing (provenance.json in the same folder). The values are the 10-bit converter codes (gain 2.34375 µV)."
+
+[[recording]]
 id = "jazayeri-perle-ap"
 source = "dandi"
 dandiset = "000620"
@@ -174,8 +218,9 @@ lab = "Allen Institute"
 raw = false
 notes = "Values are the 10-bit converter codes multiplied by about 24 and rounded (all values of a channel fall within a few residues modulo 24), consistent with conversion to units of 0.195 µV. The rescaling is invertible, so no information is lost, but the stored values are not the converter's codes."
 
-# Allen Institute for Neural Dynamics (aind-open-data) and Allen Brain Observatory raw data. The values of all of
-# these were rescaled before storage without merging codes (see the notes), and they form a group of their own.
+# Allen Institute for Neural Dynamics (aind-open-data and the AIND ephys compression benchmark data) and Allen Brain
+# Observatory raw data. The values of all of these were rescaled before storage without merging codes (see the notes),
+# and they form a group of their own.
 
 [[recording]]
 id = "aind-682745-np1-ap"
@@ -248,6 +293,162 @@ lab = "Allen Institute for Neural Dynamics"
 raw = false
 group = "Neuropixels AP band, rescaled"
 notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 15 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 22 (4.6%) of the values in each channel's range never occur. One shank (384 channels) of a four-shank Quad Base probe. Neuropixels 2.0 records one wideband stream."
+
+[[recording]]
+id = "aind-625749-np1-ap"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np1/625749_2022-08-03_15-15-06_ProbeA/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 625749_2022-08-03_15-15-06, probe A, a 30-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
+
+[[recording]]
+id = "aind-634568-np1-ap"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np1/634568_2022-08-05_15-59-46_ProbeA/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634568_2022-08-05_15-59-46, probe A, a 29-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
+
+[[recording]]
+id = "aind-634569-np1-ap"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np1/634569_2022-08-09_16-14-38_ProbeA/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634569_2022-08-09_16-14-38, probe A, a 29-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
+
+[[recording]]
+id = "aind-634571-np1-ap"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np1/634571_2022-08-04_14-27-05_ProbeA/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634571_2022-08-04_14-27-05, probe A, a 30-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
+
+[[recording]]
+id = "aind-595262-np2"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np2/595262_2022-02-21_15-18-07_ProbeA/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 595262_2022-02-21_15-18-07, probe A, a 12-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The Open Ephys settings.xml of this session in aind-open-data names the probe an NP2000 (Neuropixels 2.0 single-shank). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value."
+
+[[recording]]
+id = "aind-602454-np2"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np2/602454_2022-03-22_16-30-03_ProbeB/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 602454_2022-03-22_16-30-03, probe B, a 15-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value."
+
+[[recording]]
+id = "aind-612962b-np2"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np2/612962_2022-04-13_19-18-04_ProbeB/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 612962_2022-04-13_19-18-04, probe B, a 17-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. The segments at 50% and 80% reach the limits ±30619 on 0.03% and 0.26% of their samples, during large low-frequency events (median channel SD 1766 and 4183, against 837 at 20%)."
+
+[[recording]]
+id = "aind-612962c-np2"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np2/612962_2022-04-14_17-17-10_ProbeC/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 612962_2022-04-14_17-17-10, probe C, a 18-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. The segments at 50% and 80% reach the limits ±30690 on a few samples."
+
+[[recording]]
+id = "aind-618197-np2"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np2/618197_2022-06-21_14-08-06_ProbeC/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 618197_2022-06-21_14-08-06, probe C, a 12-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. The segments at 50% and 80% reach the limits ±30690 on 0.09% and 0.12% of their samples, during large low-frequency events."
+
+[[recording]]
+id = "aind-618318-np2"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np2/618318_2022-04-13_14-59-07_ProbeB/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 618318_2022-04-13_14-59-07, probe B, a 16-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. All three segments hold large low-frequency signals (median channel SD 6600 to 7600, against 280 to 1030 in the segments at 20% of the other seven recordings of this probe type), and 0.3%, 1.2% and 1.9% of their samples are at the limits ±30619."
+
+[[recording]]
+id = "aind-618384-np2"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np2/618384_2022-04-14_15-11-00_ProbeB/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 618384_2022-04-14_15-11-00, probe B, a 21-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. The segments at 50% and 80% reach the limits ±30619 on 0.04% of their samples."
+
+[[recording]]
+id = "aind-621362-np2"
+source = "s3"
+url = "https://aind-benchmark-data.s3.us-west-2.amazonaws.com/ephys-compression/aind-np2/621362_2022-07-14_11-19-36_ProbeA/traces_cached_seg0.raw"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 621362_2022-07-14_11-19-36, probe A, a 40-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. All three segments reach the limits ±30690, on 0.46%, 0.13% and 0.11% of their samples."
 
 [[recording]]
 id = "allen-vbn-1044385384-ap"

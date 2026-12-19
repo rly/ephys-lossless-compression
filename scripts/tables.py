@@ -31,6 +31,8 @@ def write_tables():
                 src = f"DANDI {r['dandiset']}"
             elif "aind-open-data" in r["url"]:
                 src = "AIND open data (AWS)"
+            elif "aind-benchmark-data" in r["url"]:
+                src = "AIND ephys compression benchmark (AWS)"
             else:
                 src = "Allen Brain Observatory (AWS)"
             print(f"| {r['id']} | {g} | {r['probe']} | {chans.get(r['id'], '')} | {r['rate']:.0f} | {src} |")

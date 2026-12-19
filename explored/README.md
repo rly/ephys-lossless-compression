@@ -61,7 +61,7 @@ Two kinds of data were used.
 
 ## Prediction (muxpred)
 
-**Fixed predictors along time.** On 5 chunks of each recording's middle segment, the second-order prediction 2x(t−1) − x(t−2) left residuals with 0.3 to 1.3 bits more entropy than the first difference on 32 of 35 recordings. Milder combinations of the two previous samples saved at most 0.15 bits per sample, except on the Ultra LF band, where (7x(t−1) − 3x(t−2))/4 saved 0.46 bits. Draft, Section 5.7. Script: `fixed_predictors.py`.
+**Fixed predictors along time.** On 5 chunks of each recording's middle segment, the second-order prediction 2x(t−1) − x(t−2) left residuals with 0.3 to 1.5 bits more entropy than the first difference on 48 of 51 recordings. Milder combinations of the two previous samples saved at most 0.15 bits per sample, except on the Ultra LF band, where (7x(t−1) − 3x(t−2))/4 saved 0.46 bits. Draft, Section 5.7. Script: `fixed_predictors.py`.
 
 **Entropy after simple predictors (pilot set).** In bits per sample, on 36 chunks: raw values 5.16, first difference 4.57, second difference 5.09, linear prediction of order 4 (LPC4) 4.53, LPC16 4.52, LPC32 4.51, and LPC16 followed by subtracting the median of the channels that the same converter slot sampled at the same time 4.38. Adding the simultaneously sampled partner channel gave nothing more (4.428 against 4.439). Scripts: `pilot/scripts/entropy.py`, `acquisition.py`.
 
