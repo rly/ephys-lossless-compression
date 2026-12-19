@@ -3,8 +3,8 @@
     python scripts/explainer_data.py      # results/explainer.json
 
 deltazz: one channel's samples around a spike, their differences and zigzag codes, the high and low bytes of 48 of
-them with and without the filter, the sizes of the byte streams of one block (2000 samples by all channels) after
-zstd level 1, and the compressed sizes of that block with a byte shuffle only, with deltazz, and with deltazz's Haar
+them with and without the filter, the histograms, order-0 entropies and sizes after zstd level 1 of the byte streams
+of one block (2000 samples by all channels), and the compressed sizes of that block with a byte shuffle only, with deltazz, and with deltazz's Haar
 mode. muxpred: the residuals after its per-channel and multichannel stages, computed with the codec's own C
 functions, for 8 neighboring channels, histograms over all channels, the correlation of residuals between neighboring rows, and
 order-0 entropies and coded sizes. deltazz's Haar mode, from one second of the LF band of another Neuropixels 1.0
@@ -68,7 +68,11 @@ def deltazz_data(x):
     for name, v in (("shuffle", block.view(np.uint16)), ("deltazz", zb)):
         lo, hi = (v & 0xFF).astype(np.uint8), (v >> 8).astype(np.uint8)
         streams[name] = dict(high=len(z.encode(hi.tobytes())), low=len(z.encode(lo.tobytes())),
-                             high_zero=float(np.mean(hi == 0)))
+                             high_zero=float(np.mean(hi == 0)),
+                             # How often each byte value occurs in each stream, and the order-0 entropy in bits per byte.
+                             high_hist=np.bincount(hi.ravel(), minlength=256).tolist(),
+                             low_hist=np.bincount(lo.ravel(), minlength=256).tolist(),
+                             high_entropy=entropy(hi), low_entropy=entropy(lo))
     frames = {"shuffle": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters=(bd.Filter.SHUFFLE,))),
               "deltazz": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters_meta=[bd.Deltazz.TIME, 0])),
               "haar": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters_meta=[bd.Deltazz.TIME_HAAR, 0]))}

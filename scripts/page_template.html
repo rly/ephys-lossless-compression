@@ -113,6 +113,8 @@ h4.sub { font-size: 0.95rem; font-weight: 600; margin: 24px 0 4px; }
 .chart .seg-hi { fill: var(--series-2); }
 .chart .seg-lo { fill: var(--series-1); }
 .chart .bar0 { fill: var(--text-secondary); }
+.chart .link { stroke: var(--text-secondary); stroke-width: 0.75; opacity: 0.6; }
+.chart .link.hot { stroke: var(--series-1); stroke-width: 2; opacity: 1; }
 .chart .bar-prev { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; }
 .chart .hbar { fill: var(--series-1); }
 .chart .blk { fill: none; stroke: var(--text-primary); stroke-width: 2; }
@@ -601,16 +603,19 @@ document.getElementById("ex-source").replaceChildren(
 
 // deltazz: samples, differences, zigzag values and bytes of one channel.
 const DZ = EX.deltazz, MS = 1000 / EX.rate;
-const DZ_LABELS = ["1. Samples", "2. Differences", "3. Zigzag", "4. Bytes"];
+const DZ_LABELS = ["1. Samples", "2. Differences", "3. Zigzag", "4. Bytes", "5. Byte shuffle", "6. zstd"];
 const dzSeries = [DZ.raw, DZ.diff, DZ.zigzag];
 const dzLo = Math.min(...dzSeries.flat()), dzHi = Math.max(...dzSeries.flat());
 const share = (v, lim) => Math.round(100 * v.filter(x => Math.abs(x) <= lim).length / v.length);
 const dzS = DZ.streams;
+const DZ_SHUF_N = 12;
 const DZ_CAPTIONS = [
   `Channel ${DZ.channel} of ${recLabel}, around a spike: ${DZ.raw.length} samples (${fmt(DZ.raw.length * MS, 0)} ms) in converter steps, each stored in 16 bits. The values range from ${num(Math.min(...DZ.raw))} to ${num(Math.max(...DZ.raw))}. Move the pointer over the plot to see the values at each step.`,
   `deltazz replaces each sample with its difference from the channel's previous sample. Neighboring samples are close, so the differences are small: ${share(DZ.diff, 15)}% of them lie between −15 and 15, compared with ${share(DZ.raw, 15)}% of the samples.`,
   `Zigzag coding maps each signed difference to a value of zero or more (0, −1, 1, −2, 2 become 0, 1, 2, 3, 4), so that differences of either sign near zero become small numbers, here at most ${Math.max(...DZ.zigzag)}. Every value below 256 has a high byte of zero.`,
-  `A byte shuffle stores the high bytes of a block together and the low bytes together, and zstd compresses them. The strips show both bytes of ${DZ.strip_raw_high.length} consecutive values, whose samples are plotted above them. Without deltazz, the high byte flips between 0 and 255 as the values cross zero, and with it the high byte is always 0. In one block of ${DZ.block_shape[0]} samples by ${DZ.block_shape[1]} channels (${fmt(DZ.block_bytes / 1e6, 2)} MB), the compressed high bytes shrink from ${kB(dzS.shuffle.high)} to ${kB(dzS.deltazz.high)}, and the low bytes from ${kB(dzS.shuffle.low)} to ${kB(dzS.deltazz.low)}, because the differences take fewer distinct values than the samples.`,
+  `Each value is stored in two bytes: a high byte, which counts multiples of 256, and a low byte. Negative numbers are stored in two's complement, so a small negative sample such as −3 has a high byte of 255 and a low byte of 253, while 3 has a high byte of 0 and a low byte of 3. The strips show both bytes of ${DZ.strip_raw_high.length} consecutive values, whose samples are plotted above them. Without deltazz, the high byte switches between 0 and 255 whenever the signal crosses zero. With deltazz, the zigzag values are never negative and here all of them are below 256, so every high byte is 0. Move the pointer over a column to see its bytes.`,
+  `In memory, the two bytes of each value lie next to each other, the low byte first (on the little-endian processors in common use). Before a block is compressed, Blosc2 rearranges it so that the low bytes of all its values come first and the high bytes follow. This byte shuffle is shown here for ${DZ_SHUF_N} values. In a block of ${DZ.block_shape[0]} samples by ${DZ.block_shape[1]} channels, each of the two streams holds ${fmt(DZ.block_shape[0] * DZ.block_shape[1], 0)} bytes, and the two streams are compressed separately. The shuffle puts bytes that behave alike next to each other, so that with deltazz the high bytes form one long run of zeros.`,
+  `zstd replaces a sequence of bytes that occurred before by a short reference to it, and codes every other byte with a code whose length depends on how often its value occurs (a Huffman code). The size of a stream after zstd is therefore close to its entropy, the average number of bits per byte implied by the frequencies of its values. The histograms show how often each byte value occurs in one block. Without deltazz, 0 and 255 each make up about half of the high bytes and alternate whenever the noisy signal crosses zero, so each high byte costs about one bit (${fmt(dzS.shuffle.high_entropy, 2)} bits of entropy, ${kB(dzS.shuffle.high)} after zstd). With deltazz, every high byte is 0, so the stream is one repeated byte and takes ${kB(dzS.deltazz.high)}. Most of the space goes to the low bytes. Those of the zigzag values take fewer distinct values than those of the samples (${dzS.deltazz.low_hist.filter(c => c).length} against ${dzS.shuffle.low_hist.filter(c => c).length}) and cluster near zero, so they need ${fmt(dzS.deltazz.low_entropy, 2)} bits each instead of ${fmt(dzS.shuffle.low_entropy, 2)}, and zstd stores them in ${kB(dzS.deltazz.low)} instead of ${kB(dzS.shuffle.low)}.`,
 ];
 let dzStep = 0, dzShown = null;
 const dzSvg = document.getElementById("dz-svg"), dzTween = makeTween();
@@ -634,7 +639,7 @@ function drawDzLine(vals) {
 function drawDzBytes() {
   dzShown = null;
   dzSvg.replaceChildren();
-  const off = 96, H = 300 + off;
+  const off = 96, H = 180 + off;
   dzSvg.setAttribute("viewBox", `0 0 ${DZW} ${H}`);
   const x0 = 160, n = DZ.strip_raw_high.length, cw = (DZR - x0) / n, ch = 18;
   // The sample values of the strip, one point above each column of bytes.
@@ -678,8 +683,108 @@ function drawDzBytes() {
   dzSvg.append(el("text", {class: "small", x: x0 + 20, y: ly + 10}, "byte 0"));
   for (let i = 0; i < 16; ++i) dzSvg.append(el("rect", {x: x0 + 80 + i * 8, y: ly, width: 8, height: 12, fill: ramp(i / 15)}));
   dzSvg.append(el("text", {class: "small", x: x0 + 80 + 16 * 8 + 6, y: ly + 10}, "bytes 1 to 255"));
+}
+// The text color for a byte cell: dark on light fills and light on dark ones.
+function byteInk(b) {
+  if (b === 0) return "var(--text-primary)";
+  const [r, g, bl] = ramp(b / 255).match(/\d+/g).map(Number);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * bl > 140 ? "#191919" : "#ffffff";
+}
+function byteCell(svg, b, x, y, w, h) {
+  const r = el("rect", {class: b === 0 ? "cell zero-byte" : "cell", x, y, width: w - 1, height: h, rx: 2});
+  if (b !== 0) r.setAttribute("fill", ramp(b / 255));
+  svg.append(r);
+  svg.append(el("text", {x: x + (w - 1) / 2, y: y + h / 2 + 4, "text-anchor": "middle", "font-size": 10,
+                         style: `fill: ${byteInk(b)}`, "pointer-events": "none"}, String(b)));
+}
+// Step 5: the bytes of a few values in memory, and the same bytes after the byte shuffle.
+function drawDzShuffle() {
+  dzShown = null;
+  dzSvg.replaceChildren();
+  const n = DZ_SHUF_N, hiR = DZ.strip_raw_high;
+  // The window of n values in which the raw high bytes are most evenly split between 0 and 255 (the first such).
+  let s = 0, best = -1;
+  for (let k = 0; k + n <= hiR.length; ++k) {
+    const zeros = hiR.slice(k, k + n).filter(v => v === 0).length, even = Math.min(zeros, n - zeros);
+    if (even > best) { best = even; s = k; }
+  }
+  const x0 = 160, cw = (DZR - x0) / (2 * n), chh = 22, ph = 150;
+  const panels = [["Without deltazz", DZ.strip_raw_low, hiR, i => `sample ${num(DZ.raw[DZ.strip_start + i])}`],
+                  ["With deltazz", DZ.strip_zz_low, DZ.strip_zz_high, i => `zigzag value ${DZ.zigzag[DZ.strip_start + i]}`]];
+  panels.forEach(([title, lo, hi, what], p) => {
+    const py = 4 + p * ph, y1 = py + 22, y2 = y1 + chh + 52;
+    dzSvg.append(el("text", {x: 0, y: py + 14, "font-weight": 600}, title));
+    dzSvg.append(el("text", {class: "small", x: x0 - 8, y: y1 + 15, "text-anchor": "end"}, "in memory"));
+    dzSvg.append(el("text", {class: "small", x: x0 - 8, y: y2 + 15, "text-anchor": "end"}, "after the shuffle"));
+    const links = [];
+    for (let i = 0; i < n; ++i) {
+      const pair = [];
+      [[2 * i, i], [2 * i + 1, n + i]].forEach(([a, b2]) => {
+        const l = el("line", {class: "link", x1: x0 + a * cw + cw / 2, y1: y1 + chh, x2: x0 + b2 * cw + cw / 2, y2: y2});
+        dzSvg.append(l);
+        pair.push(l);
+      });
+      links.push(pair);
+    }
+    for (let i = 0; i < n; ++i) {
+      const b = [lo[s + i], hi[s + i]];
+      byteCell(dzSvg, b[0], x0 + 2 * i * cw, y1, cw, chh);
+      byteCell(dzSvg, b[1], x0 + (2 * i + 1) * cw, y1, cw, chh);
+      byteCell(dzSvg, b[0], x0 + i * cw, y2, cw, chh);
+      byteCell(dzSvg, b[1], x0 + (n + i) * cw, y2, cw, chh);
+      const tip = e => {
+        links.flat().forEach(l => l.classList.remove("hot"));
+        links[i].forEach(l => l.classList.add("hot"));
+        showTip(e, [`${title}, value ${i + 1}: ${what(s + i)}`, `low byte ${b[0]}, high byte ${b[1]}`]);
+      };
+      const leave = () => { links[i].forEach(l => l.classList.remove("hot")); hideTip(); };
+      [[2 * i, y1], [2 * i + 1, y1], [i, y2], [n + i, y2]].forEach(([k, y]) => {
+        const h = el("rect", {class: "hit", x: x0 + k * cw, y, width: cw, height: chh});
+        h.addEventListener("pointermove", tip);
+        h.addEventListener("pointerleave", leave);
+        dzSvg.append(h);
+      });
+    }
+    dzSvg.append(el("text", {class: "small", x: x0 + n * cw / 2, y: y2 + chh + 14, "text-anchor": "middle"}, "low bytes"));
+    dzSvg.append(el("text", {class: "small", x: x0 + 3 * n * cw / 2, y: y2 + chh + 14, "text-anchor": "middle"}, "high bytes"));
+  });
+  dzSvg.setAttribute("viewBox", `0 0 ${DZW} ${4 + 2 * ph}`);
+}
+// Step 6: how often each byte value occurs in each stream of one block, and the streams' sizes after zstd.
+function drawDzZstd() {
+  dzShown = null;
+  dzSvg.replaceChildren();
+  const x0 = 160, colW = 270, gap = 20, ph = 56, rowH = ph + 46;
+  const cols = [["Without deltazz", dzS.shuffle], ["With deltazz", dzS.deltazz]];
+  cols.forEach(([title], j) => dzSvg.append(el("text", {"font-weight": 600, x: x0 + j * (colW + gap), y: 14}, title)));
+  [["High bytes", "high"], ["Low bytes", "low"]].forEach(([lab, key], r) => {
+    const top = 28 + r * rowH;
+    dzSvg.append(el("text", {x: 0, y: top + ph / 2 + 4, "font-weight": 600}, lab));
+    cols.forEach(([title, s], j) => {
+      const px = x0 + j * (colW + gap), hist = s[`${key}_hist`], total = hist.reduce((a, b) => a + b, 0);
+      const peak = Math.max(...hist), bw = colW / 256;
+      dzSvg.append(el("line", {class: "zero", x1: px, x2: px + colW, y1: top + ph, y2: top + ph}));
+      hist.forEach((c, v) => {
+        if (!c) return;
+        const h = Math.max(ph * c / peak, 1);
+        dzSvg.append(el("rect", {class: "hbar", x: px + v * bw, y: top + ph - h, width: Math.max(bw, 1.2), height: h}));
+      });
+      [0, 128, 255].forEach(v => dzSvg.append(el("text", {class: "small", x: px + (v + 0.5) * bw, y: top + ph + 12,
+                                                           "text-anchor": "middle"}, String(v))));
+      dzSvg.append(el("text", {x: px, y: top + ph + 30},
+        `${fmt(s[`${key}_entropy`], 2)} bits per byte, ${kB(s[key])} after zstd`));
+      const hit = el("rect", {class: "hit", x: px, y: top, width: colW, height: ph});
+      hit.addEventListener("pointermove", e => {
+        const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(dzSvg.getScreenCTM().inverse());
+        const v = Math.max(0, Math.min(255, Math.floor((pt.x - px) / bw)));
+        showTip(e, [`${title}, ${lab.toLowerCase()}`, `byte value ${v}: ${fmt(100 * hist[v] / total, 2)}% of the bytes`]);
+      });
+      hit.addEventListener("pointerleave", hideTip);
+      dzSvg.append(hit);
+    });
+  });
   // Compressed size of each byte stream of one block.
-  const by = 196 + off, bh = 22, xs = v => x0 + (DZR - 210 - x0) * v / (dzS.shuffle.high + dzS.shuffle.low);
+  const by = 28 + 2 * rowH + 22, bh = 22, xs = v => x0 + (DZR - 210 - x0) * v / (dzS.shuffle.high + dzS.shuffle.low);
   dzSvg.append(el("text", {class: "small", x: x0, y: by - 8}, `Compressed size of one block's byte streams (zstd level 1)`));
   [["Shuffle only", dzS.shuffle, by], ["deltazz and shuffle", dzS.deltazz, by + bh + 10]].forEach(([lab, s, y]) => {
     dzSvg.append(el("text", {x: x0 - 8, y: y + 15, "text-anchor": "end"}, lab));
@@ -688,7 +793,7 @@ function drawDzBytes() {
     segs.forEach(([cls, x, w, tipText]) => {
       if (w <= 0) return;
       const r = el("rect", {class: cls, x, y, width: Math.max(w, 1), height: bh, rx: 3});
-      r.addEventListener("pointermove", e => showTip(e, [lab, tipText, `${(100 * s.high_zero).toFixed(1)}% of high bytes are 0`]));
+      r.addEventListener("pointermove", e => showTip(e, [lab, tipText]));
       r.addEventListener("pointerleave", hideTip);
       dzSvg.append(r);
     });
@@ -699,6 +804,7 @@ function drawDzBytes() {
   dzSvg.append(el("text", {class: "small", x: x0 + 18, y: lg}, "high bytes"));
   dzSvg.append(el("rect", {class: "seg-lo", x: x0 + 100, y: lg - 10, width: 12, height: 12, rx: 2}));
   dzSvg.append(el("text", {class: "small", x: x0 + 118, y: lg}, "low bytes"));
+  dzSvg.setAttribute("viewBox", `0 0 ${DZW} ${lg + 8}`);
 }
 const dzPressed = stepButtons(document.getElementById("dz-steps"), DZ_LABELS, i => setDzStep(i));
 function setDzStep(i) {
@@ -707,10 +813,10 @@ function setDzStep(i) {
   dzPressed(i);
   document.getElementById("dz-caption").textContent = DZ_CAPTIONS[i];
   hideTip();
-  if (i === 3) drawDzBytes(); else dzTween(prev, dzSeries[i], drawDzLine);
+  if (i >= 3) [drawDzBytes, drawDzShuffle, drawDzZstd][i - 3](); else dzTween(prev, dzSeries[i], drawDzLine);
 }
 dzSvg.addEventListener("pointermove", e => {
-  if (dzStep === 3 || !e.target.closest(".hit")) return;
+  if (dzStep >= 3 || !e.target.closest(".hit")) return;
   const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(dzSvg.getScreenCTM().inverse());
   const i = Math.max(0, Math.min(DZ.raw.length - 1, Math.round((pt.x - DZL) / (DZR - DZL) * (DZ.raw.length - 1))));
   const g = dzSvg.querySelector("#dz-xhair");

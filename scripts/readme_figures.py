@@ -22,7 +22,8 @@ WIDTH = 800
 # presses the i-th button of a button group, each step runs after the page's animations from the previous step have
 # finished, and the steps object holds elements a step keeps for a later one.
 FIGURES = {
-    "deltazz-bytes": "steps => [() => click('dz-steps', 3), () => [clone('#dz-svg')]]",
+    "deltazz-bytes": ("steps => [() => click('dz-steps', 3), () => { steps.a = clone('#dz-svg'); click('dz-steps', 5); }, "
+                      "() => [steps.a, clone('#dz-svg')]]"),
     "deltazz-blocks": ("steps => [() => f.contentWindow.drawDzGrid('one'), () => { const a = clone('#dz-grid'); "
                        "f.contentWindow.drawDzGrid('all'); "
                        "return [heading('Blocks one channel wide'), a, heading('Blocks of all channels'), clone('#dz-grid')]; }]"),
