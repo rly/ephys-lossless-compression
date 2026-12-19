@@ -7,7 +7,9 @@ them with and without the filter, the sizes of the byte streams of one block (20
 zstd level 1, and the compressed sizes of that block with a byte shuffle only, with deltazz, and with deltazz's Haar
 mode. muxpred: the residuals after its per-channel and multichannel stages, computed with the codec's own C
 functions, for 8 neighboring channels, histograms over all channels, the correlation of residuals between neighboring rows, and
-order-0 entropies and coded sizes.
+order-0 entropies and coded sizes. deltazz's Haar mode, from one second of the LF band of another Neuropixels 1.0
+recording: the time differences of 16 neighboring channels at one sample and the row after each level of the integer
+Haar transform, and the median magnitude and compressed sizes of one block of all channels in both modes.
 """
 import json
 from pathlib import Path
@@ -28,6 +30,8 @@ DZ_CHANNEL = 68
 WINDOW = 240           # samples shown for deltazz
 STRIP = 48             # values whose bytes are shown
 BLOCK = 2000           # deltazz block length, samples by all channels
+HAAR_RECORDING = "ibl-cshl047-lf"
+HAAR_CHANNELS = range(96, 112)   # 16 neighboring channels, so that the transform has 4 levels without unpaired values
 MUX_CHANNELS = range(96, 104)
 MUX_WINDOW = 150
 HIST_LIMIT = 40        # histograms cover -40..40, with values beyond counted in the end bins
@@ -72,6 +76,48 @@ def deltazz_data(x):
                 strip_start=s0, strip_raw_high=(strip_raw >> 8).tolist(), strip_raw_low=(strip_raw & 0xFF).tolist(),
                 strip_zz_high=(strip_zz >> 8).tolist(), strip_zz_low=(strip_zz & 0xFF).tolist(),
                 block_shape=list(block.shape), block_bytes=block.nbytes, streams=streams, frames=frames)
+
+
+def haar_levels(row):
+    """The row after each level of deltazz's integer Haar transform, laid out as the filter stores it: at a level of
+    length n, the pairs (2j, 2j + 1) become a low value e + (h >> 1) at position j and a high value h = o - e at
+    position n - n // 2 + j, and an unpaired last value moves to position n // 2. The next level transforms the low
+    values. Returns the row before the first level and after every level."""
+    buf, lo, out = [int(v) for v in row], [int(v) for v in row], []
+    out.append(list(buf))
+    n = len(buf)
+    while n >= 2:
+        m = n // 2
+        hi = [lo[2 * j + 1] - lo[2 * j] for j in range(m)]
+        low = [lo[2 * j] + (hi[j] >> 1) for j in range(m)] + ([lo[n - 1]] if n & 1 else [])
+        buf[n - m:n] = hi
+        buf[:len(low)] = low
+        lo, n = low, m + (n & 1)
+        out.append(list(buf))
+    return out
+
+
+def haar_data(x, rec):
+    blocks = bd.time_blocks(x.shape)
+    block = np.ascontiguousarray(x[:blocks[0]])
+    d = np.diff(block.astype(np.int64), axis=0, prepend=0)       # first row is kept as it is
+    # The sample of the block, after its first row, at which the 16 channels share the largest difference: the
+    # largest magnitude of their mean less twice their standard deviation.
+    w = d[1:, HAAR_CHANNELS.start:HAAR_CHANNELS.stop]
+    t = int(np.argmax(np.abs(w.mean(1)) - 2 * w.std(1))) + 1
+    h = np.array([haar_levels(r)[-1] for r in d])
+    # The filter's own output must match this transform: the transformed and zigzag-coded block, compressed with a
+    # byte shuffle alone, has the size of the block compressed with the Haar mode.
+    zz = ((h << 1) ^ (h >> 63)).astype(np.uint16)
+    frames = {"time": len(bd.encode_chunk(block, blocks, filters_meta=[bd.Deltazz.TIME, 0])),
+              "haar": len(bd.encode_chunk(block, blocks, filters_meta=[bd.Deltazz.TIME_HAAR, 0]))}
+    mine = len(bd.encode_chunk(np.ascontiguousarray(zz.view(np.int16)), blocks, filters=(bd.Filter.SHUFFLE,)))
+    if mine != frames["haar"]:
+        raise AssertionError(f"Haar transform differs from the filter's: {mine} and {frames['haar']} bytes")
+    return dict(recording=HAAR_RECORDING, dandiset=rec.dandiset, rate=rec.rate, channel0=HAAR_CHANNELS.start,
+                sample=t, levels=haar_levels(d[t, HAAR_CHANNELS.start:HAAR_CHANNELS.stop]),
+                block_shape=list(block.shape), frames=frames,
+                median_abs={"time": float(np.median(np.abs(d[1:]))), "haar": float(np.median(np.abs(h[1:])))})
 
 
 def muxpred_stages(x):
@@ -126,12 +172,18 @@ def main():
     rec = {r.id: r for r in manifest.load()}[RECORDING]
     seg = np.load(rec.segment_paths()[len(rec.positions) // 2])
     x = np.ascontiguousarray(seg[:int(rec.rate)])
-    out = dict(recording=RECORDING, dandiset=rec.dandiset, rate=rec.rate, deltazz=deltazz_data(x), muxpred=muxpred_data(x))
+    hrec = {r.id: r for r in manifest.load()}[HAAR_RECORDING]
+    hseg = np.load(hrec.segment_paths()[len(hrec.positions) // 2])
+    haar = haar_data(np.ascontiguousarray(hseg[:int(hrec.rate)]), hrec)
+    out = dict(recording=RECORDING, dandiset=rec.dandiset, rate=rec.rate, deltazz=deltazz_data(x), muxpred=muxpred_data(x),
+               haar=haar)
     path = ROOT / "results" / "explainer.json"
     path.write_text(json.dumps(out, separators=(",", ":")))
     print(f"wrote {path} ({path.stat().st_size // 1024} KiB)")
     m = out["muxpred"]
     print("deltazz channel", out["deltazz"]["channel"], "streams", out["deltazz"]["streams"], "frames", out["deltazz"]["frames"])
+    print("haar sample", haar["sample"], "levels", haar["levels"][0], "->", haar["levels"][-1], "frames", haar["frames"],
+          "median |v|", haar["median_abs"])
     print("muxpred entropy", m["entropy"], "coded", m["coded"], "slots", m["slot"])
 
 

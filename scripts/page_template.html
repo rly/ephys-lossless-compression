@@ -112,6 +112,7 @@ h4.sub { font-size: 0.95rem; font-weight: 600; margin: 24px 0 4px; }
 .chart .cell.zero-byte { fill: var(--surface-2); stroke: var(--grid); }
 .chart .seg-hi { fill: var(--series-2); }
 .chart .seg-lo { fill: var(--series-1); }
+.chart .bar0 { fill: var(--text-secondary); }
 .chart .bar-prev { fill: none; stroke: var(--text-secondary); stroke-width: 1.5; }
 .chart .hbar { fill: var(--series-1); }
 .chart .blk { fill: none; stroke: var(--text-primary); stroke-width: 2; }
@@ -179,7 +180,10 @@ a { color: var(--series-1); }
 <div class="chart"><svg id="dz-grid" role="img" aria-labelledby="dz-grid-caption"></svg></div>
 
 <h4 class="sub">The Haar mode</h4>
-<p class="muted">Neighboring channels of a probe often record a common signal, and deltazz has a second mode for this case. After taking the differences in time, it applies an integer Haar transform to each row of the block, that is, to the differences of all channels at one sample. Each pair of neighboring values is replaced by their difference and their rounded mean, and the means are transformed again in the same way until one value is left. A signal that neighboring channels share then ends up in a few values, and the other values hold the smaller differences between neighboring channels. The transform is exactly invertible, and the mode is stored in each chunk.</p>
+<p class="muted">Neighboring channels of a probe often record a common signal, and deltazz has a second mode for this case. After taking the differences in time, it applies an integer Haar transform to each row of the block, that is, to the differences of all channels at one sample. The transform is exactly invertible, and the mode is stored in each chunk.</p>
+<div class="filters steps" role="group" aria-label="Haar step" id="hr-steps"></div>
+<p class="caption" id="hr-caption" aria-live="polite"></p>
+<div class="chart"><svg id="hr-svg" role="img" aria-labelledby="hr-caption"></svg></div>
 <p class="muted" id="dz-haar-caption"></p>
 <div class="scroll"><table id="dz-haar-table"></table></div>
 
@@ -776,11 +780,124 @@ function drawGrid() {
   gSvg.append(el("text", {class: "small", x: mx, y: my + chh + 18}, gLayout === "all" ? "row after row: t0 of ch 0 to 3, then t1, ..." : "channel after channel, each in its own block"));
 }
 
-// The Haar mode: the example block's compressed sizes, and the gain of the sampled mode choice in each group.
+// The Haar mode, step by step on one sample of 16 neighboring channels of the LF band, then over whole blocks.
+const HAAR = EX.haar, HAAR_N = HAAR.levels[0].length, HAAR_L = HAAR.levels.length - 1;
+const hrCh = j => HAAR.channel0 + j;
+const hrPct = (a, b) => Math.round(100 * (1 - b / a));
+const HR_LABELS = ["1. Differences", "2. First level", "3. Every level", "4. Whole blocks"];
+const HR_CAPTIONS = [
+  `One sample of the LF band of ${HAAR.recording} (DANDI ${HAAR.dandiset}) at ${fmt(HAAR.sample / HAAR.rate * 1000, 1)} ms: the differences in time of channels ${hrCh(0)} to ${hrCh(HAAR_N - 1)}, which are neighbors on the probe. All of them lie between ${num(Math.min(...HAAR.levels[0]))} and ${num(Math.max(...HAAR.levels[0]))}, so most of each value is a signal that the channels share. This sample was chosen because its shared part is large, and step 4 gives the results for every sample of a block.`,
+  `The first level pairs neighboring channels. Each pair is replaced by the difference between its two values (blue), stored at the end of the row, and by their mean rounded down (orange), stored at the start. For channels ${hrCh(0)} and ${hrCh(1)}, ${num(HAAR.levels[0][0])} and ${num(HAAR.levels[0][1])} become the difference ${num(HAAR.levels[1][HAAR_N / 2])} and the mean ${num(HAAR.levels[1][0])}. The shared signal cancels in the differences and is carried on in the means. Move the pointer over a value to see where it comes from.`,
+  `The same step is repeated on the means until one value is left. That value (${num(HAAR.levels[HAAR_L][0])}) holds the shared signal, and the other ${HAAR_N - 1} values are differences between neighboring channels or groups of channels, here between ${num(Math.min(...HAAR.levels[HAAR_L].slice(1)))} and ${num(Math.max(...HAAR.levels[HAAR_L].slice(1)))}. The filter transforms all ${EX.haar.block_shape[1]} channels of each row this way and then zigzag-encodes the values, as in the time difference alone.`,
+  `Over all samples and channels of a block, the Haar mode lowered the median magnitude of the values from ${fmt(HAAR.median_abs.time, 0)} to ${fmt(HAAR.median_abs.haar, 0)} in an LF block of ${HAAR.block_shape[0]} samples by ${HAAR.block_shape[1]} channels, and its compressed size by ${hrPct(HAAR.frames.time, HAAR.frames.haar)}%. In the AP-band block used in the deltazz steps above (${DZ.block_shape[0]} samples by ${DZ.block_shape[1]} channels), where neighboring channels share less of their signal, the compressed size fell by ${hrPct(DZ.frames.deltazz, DZ.frames.haar)}%.`,
+];
+// At level k, low values (means) fill positions [0, HAAR_N >> k) and the level's high values (differences) the positions
+// [HAAR_N >> k, HAAR_N >> (k - 1)). Positions after those hold the differences of earlier levels.
+const hrKind = (k, p) => k === 0 ? "diff0" : p < HAAR_N >> k ? "low" : p < HAAR_N >> (k - 1) ? "high" : "old";
+function hrSource(k, p) {
+  const span = 1 << k, kind = hrKind(k, p);
+  if (kind === "low") return {pair: [2 * p, 2 * p + 1], a: p * span, b: (p + 1) * span - 1};
+  const j = p - (HAAR_N >> k);
+  return {pair: [2 * j, 2 * j + 1], a: j * span, mid: j * span + span / 2, b: (j + 1) * span - 1};
+}
+function hrTip(k, p) {
+  const v = HAAR.levels[k][p], kind = hrKind(k, p);
+  if (kind === "diff0") return [`channel ${hrCh(p)}`, `difference in time ${num(v)}`];
+  if (kind === "old") return [`difference from an earlier level: ${num(v)}`];
+  const s = hrSource(k, p), [x0, x1] = s.pair.map(i => HAAR.levels[k - 1][i]);
+  const par = v => v < 0 ? `(${num(v)})` : num(v);
+  const grp = (a, b) => a === b ? `channel ${hrCh(a)}` : b === a + 1 ? `channels ${hrCh(a)} and ${hrCh(b)}` : `channels ${hrCh(a)} to ${hrCh(b)}`;
+  if (kind === "low") return [`level ${k}: mean of ${grp(s.a, s.b)}`, `${num(x0)} + ⌊(${num(x1)} − ${par(x0)}) / 2⌋ = ${num(v)}`];
+  return [`level ${k}: ${grp(s.mid, s.b)} minus ${grp(s.a, s.mid - 1)}`, `${num(x1)} − ${par(x0)} = ${num(v)}`];
+}
+let hrStep = 0;
+const hrSvg = document.getElementById("hr-svg");
+function drawHaarRows(nrows) {
+  const x0 = 150, x1 = 740, cw = (x1 - x0) / HAAR_N, half = 30, rowH = 2 * half + 34, top = 26;
+  const H = top + nrows * rowH;
+  hrSvg.replaceChildren();
+  hrSvg.setAttribute("viewBox", `0 0 760 ${H}`);
+  const vmax = Math.max(...HAAR.levels.flat().map(Math.abs));
+  for (let j = 0; j < HAAR_N; ++j) hrSvg.append(el("text", {class: "small", x: x0 + j * cw + cw / 2, y: 12, "text-anchor": "middle"}, `${hrCh(j)}`));
+  hrSvg.append(el("text", {class: "small", x: x0 - 8, y: 12, "text-anchor": "end"}, "channel"));
+  const zeroY = r => top + r * rowH + half;
+  const links = el("g");
+  const bars = [];
+  for (let r = 0; r < nrows; ++r) {
+    const y0 = zeroY(r);
+    hrSvg.append(el("text", {x: 0, y: y0 + 4, "font-weight": 600}, r === 0 ? "Differences" : `Level ${r}`));
+    hrSvg.append(el("line", {class: "zero", x1: x0, x2: x1, y1: y0, y2: y0}));
+    bars.push([]);
+    HAAR.levels[r].forEach((v, p) => {
+      const kind = hrKind(r, p), h = half * Math.abs(v) / vmax;
+      const b = el("rect", {x: x0 + p * cw + 4, y: v < 0 ? y0 : y0 - h, width: cw - 8, height: Math.max(h, 1), rx: 2,
+                            class: kind === "low" ? "seg-hi" : kind === "diff0" ? "bar0" : "seg-lo", opacity: kind === "old" ? 0.3 : 1});
+      hrSvg.append(b);
+      bars[r].push(b);
+      hrSvg.append(el("text", {class: "small", x: x0 + p * cw + cw / 2, y: y0 + half + 14, "text-anchor": "middle",
+                               opacity: kind === "old" ? 0.5 : 1}, num(v)));
+    });
+  }
+  hrSvg.append(links);
+  // Hover targets: one per value, with lines to the two values of the previous row it was computed from.
+  for (let r = 0; r < nrows; ++r) HAAR.levels[r].forEach((v, p) => {
+    const hit = el("rect", {class: "hit", x: x0 + p * cw, y: zeroY(r) - half, width: cw, height: 2 * half + 16});
+    hit.addEventListener("pointermove", e => {
+      links.replaceChildren();
+      const kind = hrKind(r, p);
+      if (kind === "low" || kind === "high") hrSource(r, p).pair.forEach(i =>
+        links.append(el("line", {class: "xhair", x1: x0 + i * cw + cw / 2, y1: zeroY(r - 1) + half + 18,
+                                 x2: x0 + p * cw + cw / 2, y2: zeroY(r) - half})));
+      showTip(e, hrTip(r, p));
+    });
+    hit.addEventListener("pointerleave", () => { links.replaceChildren(); hideTip(); });
+    hrSvg.append(hit);
+  });
+  if (nrows > 1) {
+    const ly = H + 14;
+    hrSvg.append(el("rect", {class: "seg-hi", x: x0, y: ly - 10, width: 12, height: 12, rx: 2}));
+    hrSvg.append(el("text", {class: "small", x: x0 + 18, y: ly}, "mean, carried to the next level"));
+    hrSvg.append(el("rect", {class: "seg-lo", x: x0 + 220, y: ly - 10, width: 12, height: 12, rx: 2}));
+    hrSvg.append(el("text", {class: "small", x: x0 + 238, y: ly}, "difference, stored"));
+    hrSvg.setAttribute("viewBox", `0 0 760 ${H + 22}`);
+  }
+}
+function drawHaarBlocks() {
+  hrSvg.replaceChildren();
+  const x0 = 200, x1 = 580, bh = 22, rows = [
+    ["LF block", HAAR.frames.time, HAAR.frames.haar],
+    ["AP block", DZ.frames.deltazz, DZ.frames.haar]];
+  const vmax = Math.max(...rows.flatMap(r => [r[1], r[2]]));
+  const xs = v => (x1 - x0) * v / vmax;
+  hrSvg.append(el("text", {class: "small", x: x0, y: 12}, "Compressed size of one block of all channels (zstd level 1)"));
+  let y = 28;
+  rows.forEach(([lab, a, b]) => {
+    hrSvg.append(el("text", {x: 0, y: y + 15 + (bh + 6) / 2, "font-weight": 600}, lab));
+    [["Time difference", a, "seg-lo"], ["With Haar", b, "seg-hi"]].forEach(([k, v, cls], i) => {
+      const yy = y + i * (bh + 6);
+      hrSvg.append(el("text", {x: x0 - 8, y: yy + 15, "text-anchor": "end"}, k));
+      const r = el("rect", {class: cls, x: x0, y: yy, width: xs(v), height: bh, rx: 3});
+      r.addEventListener("pointermove", e => showTip(e, [`${lab}, ${k.toLowerCase()}`, kB(v)]));
+      r.addEventListener("pointerleave", hideTip);
+      hrSvg.append(r);
+      hrSvg.append(el("text", {x: x0 + xs(v) + 8, y: yy + 15}, kB(v) + (i ? ` (${hrPct(a, b)}% smaller)` : "")));
+    });
+    y += 2 * (bh + 6) + 18;
+  });
+  hrSvg.setAttribute("viewBox", `0 0 760 ${y}`);
+}
+const hrPressed = stepButtons(document.getElementById("hr-steps"), HR_LABELS, i => setHrStep(i));
+function setHrStep(i) {
+  hrStep = i;
+  hrPressed(i);
+  document.getElementById("hr-caption").textContent = HR_CAPTIONS[i];
+  hideTip();
+  if (i === 3) drawHaarBlocks(); else drawHaarRows([1, 2, HAAR_L + 1][i]);
+}
+
+// The gain of the sampled mode choice in each group.
 {
-  const t = DZ.frames.deltazz, h = DZ.frames.haar, change = Math.round(100 * Math.abs(h / t - 1));
   document.getElementById("dz-haar-caption").textContent =
-    `In the block of step 4 (the first ${DZ.block_shape[0]} samples of the example second, all ${DZ.block_shape[1]} channels of the AP band), the Haar mode changes the compressed size from ${kB(t)} to ${kB(h)} (${change}% ${h <= t ? "smaller" : "larger"}). ` +
     "The mode helps most where neighboring channels share more of their signal, as in the LF band, though on some recordings the compressed data are larger with it. " +
     "The mode is therefore chosen while the data are written: the first chunk, and every 64th chunk after it, is compressed in both modes, and the mode that gave the smaller chunk is used until the next trial. " +
     "In this benchmark, whose recordings are cut into segments of 10 or 20 seconds, the first chunk of each segment was tried. " +
@@ -904,9 +1021,10 @@ function setMxStep(i) {
 }
 setDzStep(0);
 drawGrid();
+setHrStep(0);
 setMxStep(0);
 // The sequential colors are computed when a figure is drawn, so the figures are redrawn when the color scheme changes.
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { setDzStep(dzStep); drawGrid(); setMxStep(mxStep); });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { setDzStep(dzStep); drawGrid(); setHrStep(hrStep); setMxStep(mxStep); });
 </script>
 </body>
 </html>
