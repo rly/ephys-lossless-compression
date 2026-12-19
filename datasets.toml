@@ -3,8 +3,10 @@
 #
 # source = "dandi": `asset` is a DANDI asset id and `series` the path of the ElectricalSeries in the NWB file.
 # source = "s3": `url` points at a flat int16 binary file with `channels` interleaved channels.
+# source = "zarr": `url` points at a 2D int16 zarr v2 array (samples by channels) whose chunks span all channels.
 #
 # `raw = false` marks series whose stored values were processed (for example re-referenced) after acquisition.
+# `group` overrides the group that is derived from `raw`, `band` and `probe`.
 #
 # `band` is "ap" for high-pass recordings from Neuropixels probes (300 Hz analog high-pass), "wideband" for
 # recordings that keep the low frequencies, and "lf" for Neuropixels LF-band or downsampled LFP series.
@@ -171,6 +173,107 @@ probe = "Neuropixels Phase 3a"
 lab = "Allen Institute"
 raw = false
 notes = "Values are the 10-bit converter codes multiplied by about 24 and rounded (all values of a channel fall within a few residues modulo 24), consistent with conversion to units of 0.195 µV. The rescaling is invertible, so no information is lost, but the stored values are not the converter's codes."
+
+# Allen Institute for Neural Dynamics (aind-open-data) and Allen Brain Observatory raw data. The values of all of
+# these were rescaled before storage without merging codes (see the notes), and they form a group of their own.
+
+[[recording]]
+id = "aind-682745-np1-ap"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_682745_2023-08-17_14-40-40/ecephys/ecephys_compressed/experiment1_Record%20Node%20101%23Neuropix-PXI-100.probeA-AP.zarr/traces_seg0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 17 (5.9%) of the values in each channel's range never occur. Recorded for OpenScope."
+
+[[recording]]
+id = "aind-741753-ultra-ap"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_741753_2024-08-07_11-33-59/ecephys/ecephys_compressed/experiment1_Record%20Node%20101%23Neuropix-PXI-100.ProbeA-AP.zarr/traces_seg0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels Ultra (NP1110)"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 30 (3.4%) of the values in each channel's range never occur."
+
+[[recording]]
+id = "aind-790025-opto-ap"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_790025_2025-06-25_10-16-16/ecephys/ecephys_compressed/experiment1_Record%20Node%20104%23Neuropix-PXI-100.ProbeA-AP.zarr/traces_seg0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels Opto (NP1300)"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so only 0.05% of the values in each channel's range never occur."
+
+[[recording]]
+id = "aind-890751-np2004"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_890751_2026-12-17_10-46-28/ecephys/ecephys_compressed/experiment1_Record%20Node%20101%23Neuropix-PXI-100.ProbeA.zarr/traces_seg0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank (NP2004)"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 15 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 22 (4.5%) of the values in each channel's range never occur. Neuropixels 2.0 records one wideband stream. The segments at 20% and 80% contain large low-frequency events (median channel SD 140 and 111, against 22 at 50%), and 0.01% of their samples are at the converter's limits."
+
+[[recording]]
+id = "aind-796263-np2014"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_796263_2025-09-19_13-39-47/ecephys/ecephys_compressed/experiment1_Record%20Node%20103%23Neuropix-PXI-100.ProbeA.zarr/traces_seg0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 15 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 22 (4.5%) of the values in each channel's range never occur. Neuropixels 2.0 records one wideband stream."
+
+[[recording]]
+id = "aind-836656-np2020"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_836656_2026-05-12_15-33-35/ecephys/ecephys_compressed/experiment1_Record%20Node%20109%23Neuropix-PXI-100.46101-1.zarr/traces_seg0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 Quad Base (NP2020)"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 15 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 22 (4.6%) of the values in each channel's range never occur. One shank (384 channels) of a four-shank Quad Base probe. Neuropixels 2.0 records one wideband stream."
+
+[[recording]]
+id = "allen-vbn-1044385384-ap"
+source = "s3"
+url = "https://allen-brain-observatory.s3.amazonaws.com/visual-behavior-neuropixels/raw-data/1044385384/1044506933/spike_band.dat"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "Allen Institute"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "Visual Behavior Neuropixels, session 1044385384, probe B (1044506933). Values are the 10-bit converter codes multiplied by about 12.02 and rounded (units of 0.195 µV), with an offset on each channel, so the values of a channel fall in at most three residues modulo 12 on 98% of the channels. Not re-referenced: unlike in the Visual Coding spike-band file, the medians of the groups of every 24th channel are not zero."
+
+[[recording]]
+id = "allen-dg-1187475832-ap"
+source = "s3"
+url = "https://allen-brain-observatory.s3.amazonaws.com/dynamic-gating/raw-data/1187475832/probeA/ap_band.dat"
+channels = 384
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "Allen Institute"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "Dynamic Gating, session 1187475832, probe A. Values are the 10-bit converter codes multiplied by about 12.02 and rounded (units of 0.195 µV), with an offset on each channel, so the values of a channel fall in at most three residues modulo 12 on 99.7% of the channels. Not re-referenced: unlike in the Visual Coding spike-band file, the medians of the groups of every 24th channel are not zero."
 
 # Other probes, wideband recordings
 

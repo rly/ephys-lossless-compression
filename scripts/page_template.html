@@ -200,7 +200,10 @@ a { color: var(--series-1); }
 <h2 id="data-citations">Data citations</h2>
 <p>The recordings were shared by the labs below. All dandisets used here are licensed CC BY 4.0 except DANDI 000114 (CC0 1.0). Each dandiset is cited at its most recent published version, or at its draft version if it has none.</p>
 <ul class="cites">
+<li>Allen Institute. Allen Brain Observatory, Dynamic Gating raw data, session 1187475832. AWS Open Data. <a href="https://allen-brain-observatory.s3.amazonaws.com/dynamic-gating/raw-data/1187475832/">https://allen-brain-observatory.s3.amazonaws.com/dynamic-gating/raw-data/1187475832/</a></li>
+<li>Allen Institute. Allen Brain Observatory, Visual Behavior Neuropixels raw data, session 1044385384. AWS Open Data. <a href="https://allen-brain-observatory.s3.amazonaws.com/visual-behavior-neuropixels/raw-data/1044385384/">https://allen-brain-observatory.s3.amazonaws.com/visual-behavior-neuropixels/raw-data/1044385384/</a></li>
 <li>Allen Institute. Allen Brain Observatory, Visual Coding Neuropixels raw data, session 715093703. AWS Open Data. <a href="https://allen-brain-observatory.s3.amazonaws.com/visual-coding-neuropixels/raw-data/715093703/">https://allen-brain-observatory.s3.amazonaws.com/visual-coding-neuropixels/raw-data/715093703/</a></li>
+<li>Allen Institute for Neural Dynamics. AIND open data, raw electrophysiology sessions ecephys_682745_2023-08-17_14-40-40 (OpenScope), ecephys_741753_2024-08-07_11-33-59 (NP Ultra), ecephys_790025_2025-06-25_10-16-16 (Cell Type Lookup Table), ecephys_796263_2025-09-19_13-39-47 (Ephys Platform), ecephys_836656_2026-05-12_15-33-35 (Discovery Brain Wide Circuit Dynamics) and ecephys_890751_2026-12-17_10-46-28 (Discovery Neuromodulation). AWS Open Data, CC BY 4.0. <a href="https://registry.opendata.aws/allen-nd-open-data/">https://registry.opendata.aws/allen-nd-open-data/</a></li>
 <li>Calvigioni, D., Fuzik, J., Le Merre, P., et al. (2026). Esr1+ hypothalamic-habenula neurons shape aversive states (Version 0.261121.1750) [Data set]. DANDI Archive. <a href="https://doi.org/10.48324/dandi.000473/0.261121.1750">https://doi.org/10.48324/dandi.000473/0.261121.1750</a></li>
 <li>Carcea, I., Caraballo, N. L., Marlin, B. J., et al. (2023). Oxytocin neurons enable social transmission of maternal behaviour (Version 0.230602.1643) [Data set]. DANDI Archive. <a href="https://doi.org/10.48324/dandi.000114/0.230602.1643">https://doi.org/10.48324/dandi.000114/0.230602.1643</a></li>
 <li>Christian, H. (2024). MVMNDA (Version draft) [Data set]. DANDI Archive. <a href="https://dandiarchive.org/dandiset/000876/draft">https://dandiarchive.org/dandiset/000876/draft</a></li>
@@ -229,12 +232,13 @@ a { color: var(--series-1); }
 <script id="explainer" type="application/json">/*EXPLAINER*/</script>
 <script>
 const DATA = JSON.parse(document.getElementById("data").textContent);
-const GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Not as acquired", "Single channels (benchcompress)"];
+const GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Neuropixels AP band, rescaled", "Not as acquired", "Single channels (benchcompress)"];
 const NOTES = {
   "Neuropixels AP band": "AP band (high-pass) of Neuropixels probes, 30 kHz, with 10-bit samples (Neuropixels 1.0 and Ultra) or 12-bit samples (the Neuropixels 2.0 four-shank probe, which records one wideband stream).",
   "Wideband, other probes": "Wideband recordings from silicon probes, 20 to 30 kHz, 16 to 128 channels. Four state Intan acquisition and one a Blackrock system, and the others do not state theirs.",
   "Neuropixels LF band": "LF band (low-pass) of Neuropixels 1.0 and Ultra probes, 2.5 kHz, 10-bit samples.",
   "LFP, other probes": "Local field potential series downsampled from wideband recordings of other probes.",
+  "Neuropixels AP band, rescaled": "Neuropixels recordings from the Allen Institute for Neural Dynamics (AIND) and the Allen Brain Observatory whose values were rescaled before storage without merging any two codes. AIND subtracted an offset from each channel and divided by an integer slightly smaller than the step between codes, so a few percent of the values never occur. The Allen files hold the 10-bit codes multiplied by about 12.02. The probes are Neuropixels 1.0, Ultra, Opto and 2.0 (single-shank, four-shank and one shank of a Quad Base), and the 2.0 probes record one wideband stream.",
   "Single channels (benchcompress)": "The three raw single-channel arrays of benchcompress (the first 500,000 samples of one Neuropixels channel), each compressed as one chunk, so that ratios can be compared with the benchcompress results directly.",
   "Not as acquired": "Series whose stored values are not the converter's output codes, so their ratios are not comparable with those of raw recordings. In the Allen Visual Coding AP band, the median of each group of every 24th channel was subtracted at every sample, and its LF band was rescaled (losslessly) to units of 0.195 µV. The Frank lab recordings were converted from 0.195 µV codes to whole microvolts by the rec_to_nwb converter, and the Jazayeri V-probe values were already in whole microvolts in the file from which the NWB file was written. Storing whole microvolts discards about 2.4 bits of noise per sample and raises every codec's ratio. The evidence for each series is in notebooks/not_as_acquired.ipynb. The Notes column of the Recordings table describes each series, and the group mean mixes these different kinds of processing."
 };
@@ -517,7 +521,8 @@ groups.forEach(g => {
 
 table(document.getElementById("sources-table"), ["Recording<", "Group<", "Probe<", "Channels", "Rate (Hz)", "Lab<", "Source<", "Notes<"],
   DATA.recordings.map(r => [r.id, r.group, r.probe, r.channels == null ? "" : String(r.channels), fmt(r.rate, 0), r.lab,
-    r.source === "dandi" ? {text: `DANDI ${r.dandiset}`, href: `https://dandiarchive.org/dandiset/${r.dandiset}`} : {text: "AWS open data", href: r.url},
+    r.source === "dandi" ? {text: `DANDI ${r.dandiset}`, href: `https://dandiarchive.org/dandiset/${r.dandiset}`}
+      : r.source === "zarr" ? {text: "AIND open data", href: `${r.url}/.zarray`} : {text: "AWS open data", href: r.url},
     r.notes || ""]));
 table(document.getElementById("codecs-table"), ["Codec<", "Family<", "Description<"],
   DATA.codecs.map(c => [c.name, c.family, c.description]));

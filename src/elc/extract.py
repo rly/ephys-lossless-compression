@@ -1,4 +1,4 @@
-"""Download the benchmark segments by streaming only the needed byte ranges from DANDI or S3.
+"""Download the benchmark segments by streaming only the needed byte ranges or chunks from DANDI or S3.
 
     python -m elc.extract [recording ids ...]
 
@@ -13,8 +13,10 @@ import time
 import urllib.request
 
 import h5py
+import numcodecs
 import numpy as np
 import remfile
+import wavpack_numcodecs  # noqa: F401  (registers the WavPack codec with numcodecs)
 
 from . import manifest
 
@@ -38,6 +40,11 @@ def http_range(url: str, start: int, stop: int) -> bytes:
     if len(data) != stop - start:
         raise IOError(f"short read from {url}: {len(data)} of {stop - start} bytes")
     return data
+
+
+def http_get(url: str) -> bytes:
+    with urllib.request.urlopen(url, timeout=600) as r:
+        return r.read()
 
 
 def starts(n_rows: int, rec: manifest.Recording) -> list[int]:
@@ -74,13 +81,36 @@ def extract_s3(rec: manifest.Recording):
         yield pos, s, (n_rows, c), x, {}
 
 
+def extract_zarr(rec: manifest.Recording):
+    """Segments of a 2D int16 zarr v2 array at `rec.url`, read one stored chunk of all channels at a time."""
+    za = json.loads(http_get(rec.url + "/.zarray"))
+    shape, chunks = za["shape"], za["chunks"]
+    if za["zarr_format"] != 2 or za["dtype"] != "<i2" or len(shape) != 2 or za["order"] != "C":
+        raise ValueError(f"{rec.id}: expected a 2D C-order <i2 zarr v2 array, found {za}")
+    if chunks[1] != shape[1] or za.get("filters"):
+        raise ValueError(f"{rec.id}: expected chunks that span all channels and no filters, found {za}")
+    codec = numcodecs.get_codec(za["compressor"])
+    sep = za.get("dimension_separator", ".")
+    rows = chunks[0]
+
+    def chunk(i: int) -> np.ndarray:
+        b = codec.decode(http_get(f"{rec.url}/{i}{sep}0"))
+        return np.frombuffer(b, dtype="<i2").reshape(chunks)
+
+    n = rec.segment_samples
+    for pos, s in zip(rec.positions, starts(shape[0], rec)):
+        first, last = s // rows, (s + n - 1) // rows
+        x = np.concatenate([chunk(i) for i in range(first, last + 1)])[s - first * rows:s - first * rows + n]
+        yield pos, s, tuple(shape), x, dict(source_chunks=chunks, compressor=za["compressor"])
+
+
 def extract(rec: manifest.Recording, force: bool = False):
     paths = rec.segment_paths()
     if not force and all(p.exists() for p in paths):
         print(f"{rec.id}: already extracted", flush=True)
         return
     paths[0].parent.mkdir(parents=True, exist_ok=True)
-    gen = extract_dandi(rec) if rec.source == "dandi" else extract_s3(rec)
+    gen = {"dandi": extract_dandi, "s3": extract_s3, "zarr": extract_zarr}[rec.source](rec)
     for pos, start, full_shape, x, info in gen:
         t0 = time.time()
         x = np.ascontiguousarray(x, dtype=np.int16)

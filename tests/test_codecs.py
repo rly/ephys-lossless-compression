@@ -1,8 +1,11 @@
+import json
+
+import numcodecs
 import numpy as np
 import pytest
 
 from elc import codecs, manifest
-from elc.extract import starts
+from elc.extract import extract_zarr, starts
 from elc.run import run_chunked, run_segment
 
 RNG = np.random.default_rng(0)
@@ -52,6 +55,8 @@ def test_manifest_entries_are_complete():
             assert rec.dandiset and rec.asset and rec.series, rec.id
         elif rec.source == "s3":
             assert rec.url and rec.channels, rec.id
+        elif rec.source == "zarr":
+            assert rec.url, rec.id
         else:
             raise AssertionError(f"{rec.id}: unknown source {rec.source}")
         assert rec.band in ("ap", "wideband", "lf"), rec.id
@@ -66,6 +71,25 @@ def test_segment_starts_stay_inside_the_recording():
     assert s[0] == 0 and s[1] == 1000 and s[2] == 2000 - 1000
     with pytest.raises(ValueError):
         starts(999, rec)
+
+
+def test_zarr_segments_match_the_stored_array(tmp_path):
+    """Segments that start inside a stored chunk and span several chunks must be the rows of the full array."""
+    x = signal(1000, 6)
+    za = dict(zarr_format=2, shape=list(x.shape), chunks=[128, 6], dtype="<i2", order="C", fill_value=0, filters=None,
+              compressor=numcodecs.Zstd(level=1).get_config())
+    (tmp_path / ".zarray").write_text(json.dumps(za))
+    for i in range(0, 1000, 128):
+        block = np.zeros((128, 6), np.int16)
+        block[:len(x[i:i + 128])] = x[i:i + 128]
+        (tmp_path / f"{i // 128}.0").write_bytes(numcodecs.Zstd(level=1).encode(block))
+    rec = manifest.Recording(id="t", source="zarr", band="ap", rate=100.0, probe="", lab="", seconds=3,
+                             positions=[0.0, 0.33, 0.99], url=tmp_path.as_uri())
+    got = list(extract_zarr(rec))
+    assert [g[1] for g in got] == [0, 330, 700]
+    for _, s, shape, seg, _ in got:
+        assert shape == (1000, 6)
+        np.testing.assert_array_equal(seg, x[s:s + 300])
 
 
 def test_fixed_start_is_used_and_checked():

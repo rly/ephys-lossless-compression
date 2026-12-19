@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Not as acquired", "Single channels (benchcompress)"]
+GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Neuropixels AP band, rescaled", "Not as acquired", "Single channels (benchcompress)"]
 
 
 def main():
@@ -27,7 +27,12 @@ def write_tables():
         for r in s["recordings"]:
             if r["group"] != g:
                 continue
-            src = f"DANDI {r['dandiset']}" if r["source"] == "dandi" else "Allen Brain Observatory (AWS)"
+            if r["source"] == "dandi":
+                src = f"DANDI {r['dandiset']}"
+            elif "aind-open-data" in r["url"]:
+                src = "AIND open data (AWS)"
+            else:
+                src = "Allen Brain Observatory (AWS)"
             print(f"| {r['id']} | {g} | {r['probe']} | {chans.get(r['id'], '')} | {r['rate']:.0f} | {src} |")
     print()
     for g in GROUPS:
