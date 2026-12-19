@@ -42,6 +42,7 @@ python scripts/make_page.py    # docs/index.html
 python scripts/tables.py       # paper/tables.md, the result tables of the draft
 python scripts/subset_reads.py # results/subset_reads.csv, reads of a few channels from HDF5 files
 python scripts/block_length.py # results/block_length.csv, deltazz's ratio and speed by block length
+python scripts/mode_choice.py  # results/mode_choice.csv, deltazz's mode chosen every 64 chunks or once per recording, estimated from results/raw
 python scripts/scan_dandi.py   # results/dandi_scan.csv and .jsonl, a census of raw recordings on DANDI (slow)
 python scripts/readme_figures.py  # figures of the page's explanation, for the READMEs of blosc2-deltazz and muxpred
 ```
