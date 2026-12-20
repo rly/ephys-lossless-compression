@@ -12,7 +12,11 @@
    "pcodec": "1.1.0",
    "wavpack-numcodecs": "0.3.3",
    "mtscomp": "1.0.2",
-   "muxpred": "0.1.0"
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "3ac31f0",
+    "libzstd": "1.5.7"
+   }
   }
  },
  "rows": [
@@ -878,6 +882,54 @@
    "encode_s": 1.2114142086356878,
    "decode_s": 0.6637333328835666,
    "timestamp": 1797644564.376768,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.2,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12403725,
+   "encode_s": 0.030843373853713274,
+   "decode_s": 0.018547166604548693,
+   "timestamp": 1797758804.134809,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12278086,
+   "encode_s": 0.03099629282951355,
+   "decode_s": 0.01870708540081978,
+   "timestamp": 1797758804.294303,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "buzsaki-yutamouse33-96",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    96
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12424480,
+   "encode_s": 0.030126916710287333,
+   "decode_s": 0.017063125036656857,
+   "timestamp": 1797758804.460002,
    "timestamp_source": "run"
   }
  ]

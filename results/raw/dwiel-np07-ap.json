@@ -12,7 +12,11 @@
    "pcodec": "1.1.0",
    "wavpack-numcodecs": "0.3.3",
    "mtscomp": "1.0.2",
-   "muxpred": "0.1.0"
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "3ac31f0",
+    "libzstd": "1.5.7"
+   }
   }
  },
  "rows": [
@@ -926,6 +930,54 @@
    "encode_s": 13.309608208481222,
    "decode_s": 2.9651967505924404,
    "timestamp": 1797639933.9349701,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 79283594,
+   "encode_s": 0.1986691257916391,
+   "decode_s": 0.12386058457195759,
+   "timestamp": 1797758724.616231,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 84195481,
+   "encode_s": 0.17040412407368422,
+   "decode_s": 0.11312058195471764,
+   "timestamp": 1797758725.310762,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "dwiel-np07-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 84357767,
+   "encode_s": 0.17174937389791012,
+   "decode_s": 0.11272066505625844,
+   "timestamp": 1797758726.0079172,
    "timestamp_source": "run"
   }
  ]

@@ -12,7 +12,11 @@
    "pcodec": "1.1.0",
    "wavpack-numcodecs": "0.3.3",
    "mtscomp": "1.0.2",
-   "muxpred": "0.1.0"
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "3ac31f0",
+    "libzstd": "1.5.7"
+   }
   }
  },
  "rows": [
@@ -926,6 +930,54 @@
    "encode_s": 2.1881709564477205,
    "decode_s": 0.49167404090985656,
    "timestamp": 1797638838.571611,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.2,
+   "codec": "deltazig-v0.1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 8417257,
+   "encode_s": 0.054559705313295126,
+   "decode_s": 0.015719830989837646,
+   "timestamp": 1797758719.700994,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 8398745,
+   "encode_s": 0.05340487463399768,
+   "decode_s": 0.015670417807996273,
+   "timestamp": 1797758719.905088,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 8154703,
+   "encode_s": 0.062151041347533464,
+   "decode_s": 0.016018290538340807,
+   "timestamp": 1797758720.126924,
    "timestamp_source": "run"
   }
  ]

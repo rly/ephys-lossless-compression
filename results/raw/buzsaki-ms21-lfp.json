@@ -12,7 +12,11 @@
    "pcodec": "1.1.0",
    "wavpack-numcodecs": "0.3.3",
    "mtscomp": "1.0.2",
-   "muxpred": "0.1.0"
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "3ac31f0",
+    "libzstd": "1.5.7"
+   }
   }
  },
  "rows": [
@@ -878,6 +882,54 @@
    "encode_s": 0.28184958221390843,
    "decode_s": 0.174836540594697,
    "timestamp": 1797644469.3617961,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "buzsaki-ms21-lfp",
+   "position": 0.2,
+   "codec": "deltazig-v0.1",
+   "chunks": 20,
+   "chunk_shape": [
+    1250,
+    128
+   ],
+   "raw_bytes": 6400000,
+   "compressed_bytes": 3327651,
+   "encode_s": 0.015383831225335598,
+   "decode_s": 0.005439164116978645,
+   "timestamp": 1797758803.7564852,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "buzsaki-ms21-lfp",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 20,
+   "chunk_shape": [
+    1250,
+    128
+   ],
+   "raw_bytes": 6400000,
+   "compressed_bytes": 3493327,
+   "encode_s": 0.017265043687075377,
+   "decode_s": 0.005703790113329887,
+   "timestamp": 1797758803.859145,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "buzsaki-ms21-lfp",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 20,
+   "chunk_shape": [
+    1250,
+    128
+   ],
+   "raw_bytes": 6400000,
+   "compressed_bytes": 3355317,
+   "encode_s": 0.01665895665064454,
+   "decode_s": 0.005851916968822479,
+   "timestamp": 1797758803.961919,
    "timestamp_source": "run"
   }
  ]

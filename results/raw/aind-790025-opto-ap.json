@@ -12,7 +12,11 @@
    "pcodec": "1.1.0",
    "wavpack-numcodecs": "0.3.3",
    "mtscomp": "1.0.2",
-   "muxpred": "0.1.0"
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "3ac31f0",
+    "libzstd": "1.5.7"
+   }
   }
  },
  "rows": [
@@ -926,6 +930,54 @@
    "encode_s": 13.298935667611659,
    "decode_s": 2.6212130417115986,
    "timestamp": 1797641535.528841,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "aind-790025-opto-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63484497,
+   "encode_s": 0.18209658097475767,
+   "decode_s": 0.07010587537661195,
+   "timestamp": 1797758734.064538,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "aind-790025-opto-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65401946,
+   "encode_s": 0.19493412459269166,
+   "decode_s": 0.08688045712187886,
+   "timestamp": 1797758734.759899,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "aind-790025-opto-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65161568,
+   "encode_s": 0.19223037362098694,
+   "decode_s": 0.08387170825153589,
+   "timestamp": 1797758735.444989,
    "timestamp_source": "run"
   }
  ]

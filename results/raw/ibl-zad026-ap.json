@@ -12,7 +12,11 @@
    "pcodec": "1.1.0",
    "wavpack-numcodecs": "0.3.3",
    "mtscomp": "1.0.2",
-   "muxpred": "0.1.0"
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "3ac31f0",
+    "libzstd": "1.5.7"
+   }
   }
  },
  "rows": [
@@ -926,6 +930,54 @@
    "encode_s": 13.52507187705487,
    "decode_s": 2.614263332914561,
    "timestamp": 1797711129.639477,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "ibl-zad026-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63690440,
+   "encode_s": 0.1768174576573074,
+   "decode_s": 0.07904383493587375,
+   "timestamp": 1797758704.643606,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "ibl-zad026-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63346090,
+   "encode_s": 0.17467095889151096,
+   "decode_s": 0.07639616634696722,
+   "timestamp": 1797758705.273704,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "ibl-zad026-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63326778,
+   "encode_s": 0.17680700263008475,
+   "decode_s": 0.07840520842000842,
+   "timestamp": 1797758705.915058,
    "timestamp_source": "run"
   }
  ]

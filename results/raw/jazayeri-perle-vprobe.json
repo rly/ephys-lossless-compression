@@ -12,7 +12,11 @@
    "pcodec": "1.1.0",
    "wavpack-numcodecs": "0.3.3",
    "mtscomp": "1.0.2",
-   "muxpred": "0.1.0"
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "3ac31f0",
+    "libzstd": "1.5.7"
+   }
   }
  },
  "rows": [
@@ -878,6 +882,54 @@
    "encode_s": 1.0870572496205568,
    "decode_s": 0.5783008756116033,
    "timestamp": 1797643557.671293,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.2,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12109366,
+   "encode_s": 0.031572917476296425,
+   "decode_s": 0.01746520958840847,
+   "timestamp": 1797758797.1688802,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12125818,
+   "encode_s": 0.031135915778577328,
+   "decode_s": 0.017720873933285475,
+   "timestamp": 1797758797.33122,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "jazayeri-perle-vprobe",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    64
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12182825,
+   "encode_s": 0.030194207560271025,
+   "decode_s": 0.01939183520153165,
+   "timestamp": 1797758797.4978402,
    "timestamp_source": "run"
   }
  ]

@@ -12,7 +12,11 @@
    "pcodec": "1.1.0",
    "wavpack-numcodecs": "0.3.3",
    "mtscomp": "1.0.2",
-   "muxpred": "0.1.0"
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "3ac31f0",
+    "libzstd": "1.5.7"
+   }
   }
  },
  "rows": [
@@ -302,6 +306,22 @@
    "encode_s": 0.12879212526604533,
    "decode_s": 0.021484999917447567,
    "timestamp": 1797645071.571885,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "ecephys-000409-ch101",
+   "position": 0.0,
+   "codec": "deltazig-v0.1",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 318016,
+   "encode_s": 0.0017943750135600567,
+   "decode_s": 0.0008818330243229866,
+   "timestamp": 1797758808.291782,
    "timestamp_source": "run"
   }
  ]
