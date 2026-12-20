@@ -1,7 +1,9 @@
 """Render static figures of the page's explanation of deltazig and muxpred, for the documentation of the deltazig
 format and the README of muxpred.
 
-    python scripts/readme_figures.py [--deltazig-dir ../deltazig/docs] [--muxpred-dir ../muxpred/docs]
+    python scripts/readme_figures.py [NAME ...] [--deltazig-dir ../deltazig/docs] [--muxpred-dir ../muxpred/docs]
+
+With names (such as deltazig-haar), only those figures are rendered.
 
 Each figure is taken from docs/index.html: the page is loaded in headless Chrome, the figure is set to the step it
 shows, its elements are moved into an otherwise empty page, and a screenshot is taken at twice the pixel density, once
@@ -28,6 +30,7 @@ FIGURES = {
     "deltazig-tiles": ("steps => [() => f.contentWindow.drawDzGrid('one'), () => { const a = clone('#dz-grid'); "
                       "f.contentWindow.drawDzGrid('all'); "
                       "return [heading('Tiles one channel wide'), a, heading('Tiles of all channels'), clone('#dz-grid')]; }]"),
+    "deltazig-haar": "steps => [() => click('hr-steps', 2), () => [clone('#hr-svg')]]",
     "muxpred-slots": "steps => [() => click('mx-steps', 0), () => [clone('#mx-svg')]]",
     "muxpred-stages": ("steps => [() => click('mx-steps', 2), () => { steps.a = clone('#mx-svg'); click('mx-steps', 3); }, "
                        "() => [tiles(), heading('After prediction from the channel\\'s own past'), steps.a, "
@@ -102,11 +105,15 @@ def render(name, out_dir, tmp):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("names", nargs="*", metavar="NAME", help=f"figures to render, of {', '.join(FIGURES)} (default: all)")
     ap.add_argument("--deltazig-dir", type=Path, default=ROOT.parent / "deltazig" / "docs")
     ap.add_argument("--muxpred-dir", type=Path, default=ROOT.parent / "muxpred" / "docs")
     args = ap.parse_args(argv)
+    unknown = [name for name in args.names if name not in FIGURES]
+    if unknown:
+        ap.error(f"unknown figures: {', '.join(unknown)}")
     with tempfile.TemporaryDirectory() as t:
-        for name in FIGURES:
+        for name in args.names or FIGURES:
             out = args.deltazig_dir if name.startswith("deltazig") else args.muxpred_dir
             out.mkdir(parents=True, exist_ok=True)
             render(name, out, Path(t))
