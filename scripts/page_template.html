@@ -137,7 +137,7 @@ a { color: var(--series-1); }
 <main>
 <h1>Lossless compression of extracellular electrophysiology recordings</h1>
 <p>Compression ratio and single-threaded speed of lossless codecs on raw multichannel recordings from public archives (DANDI and the Allen Institute's open data on AWS). Every multichannel recording is represented by three segments taken at 20%, 50% and 80% of its length. Each segment is compressed in chunks of one second of all channels, every chunk is decoded and checked to be identical to the original, and all compressed bytes are counted.</p>
-<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop. The two new codecs (deltazig and muxpred) have been tested on macOS on Apple silicon and on Linux, and files written with deltazig can be read only with its own build, because its filter ID is not registered. The deltazig measured here is a prototype Blosc2 filter, and a specification of deltazig as a chunk format of its own, with its own HDF5 filter and Zarr codec, is drafted in <a href="https://github.com/NeurodataWithoutBorders/deltazig">NeurodataWithoutBorders/deltazig</a>. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
+<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop, and every codec is called in memory on the same chunks, not through HDF5. deltazig is measured in two forms. deltazig-v0.1 is the C library of the deltazig format, a chunk format of its own whose specification (version 0.1, a draft) is in <a href="https://github.com/NeurodataWithoutBorders/deltazig">NeurodataWithoutBorders/deltazig</a>. The configurations named deltazig and deltazig-sampled are its prototype, a Blosc2 filter. Neither form has an HDF5 filter or a Zarr codec that other software can read yet. The C library has been tested on macOS on Apple silicon, and the prototype and muxpred, the other new codec, also on Linux. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
 <p class="muted" id="machine"></p>
 
 <div class="filters" role="group" aria-label="Recording group" id="filters"></div>
@@ -172,7 +172,7 @@ a { color: var(--series-1); }
 <p>The two codecs described here are new. The examples use one second of a Neuropixels 1.0 recording from this benchmark (<span id="ex-source"></span>), and every number is computed from it with the codecs themselves.</p>
 
 <h3 class="sub">deltazig</h3>
-<p class="muted">The deltazig prototype measured here is a Blosc2 filter, so it runs inside the HDF5-Blosc2 filter on each block of a chunk, before a byte shuffle and zstd.</p>
+<p class="muted">The figures below show the deltazig prototype, a Blosc2 filter that is called the way the HDF5-Blosc2 filter calls it, on each block of a chunk, before Blosc2's byte shuffle and zstd. The deltazig format (deltazig-v0.1) applies the same transforms to tiles of up to 2000 samples of all channels, and then splits the bytes into planes and compresses each plane with zstd itself, without Blosc2.</p>
 <div class="filters steps" role="group" aria-label="deltazig step" id="dz-steps"></div>
 <p class="caption" id="dz-caption" aria-live="polite"></p>
 <div class="chart"><svg id="dz-svg" role="img" aria-labelledby="dz-caption"></svg></div>
@@ -201,7 +201,7 @@ a { color: var(--series-1); }
 <div class="scroll"><table id="codecs-table"></table></div>
 
 <h2>Data and code</h2>
-<p>The harness, the dataset list and the raw results are in <a href="https://github.com/rly/ephys-lossless-compression">ephys-lossless-compression</a>. The prototype deltazig filter is in <a href="https://github.com/rly/blosc2-deltazig">blosc2-deltazig</a>, the specification of the deltazig format in <a href="https://github.com/NeurodataWithoutBorders/deltazig">deltazig</a>, and the muxpred codec in <a href="https://github.com/rly/muxpred">muxpred</a>. Results in the format of <a href="https://concept-collection.github.io/benchcompress/">benchcompress</a> are in <code>results/benchcompress.json</code>.</p>
+<p>The harness, the dataset list and the raw results are in <a href="https://github.com/rly/ephys-lossless-compression">ephys-lossless-compression</a>. The prototype deltazig filter is in <a href="https://github.com/rly/blosc2-deltazig">blosc2-deltazig</a>, the specification of the deltazig format and its C library in <a href="https://github.com/NeurodataWithoutBorders/deltazig">deltazig</a>, and the muxpred codec in <a href="https://github.com/rly/muxpred">muxpred</a>. Results in the format of <a href="https://concept-collection.github.io/benchcompress/">benchcompress</a> are in <code>results/benchcompress.json</code>.</p>
 <h2 id="data-citations">Data citations</h2>
 <p>The recordings were shared by the labs below. All dandisets used here are licensed CC BY 4.0 except DANDI 000114 (CC0 1.0). Each dandiset is cited at its most recent published version, or at its draft version if it has none.</p>
 <ul class="cites">
@@ -1008,12 +1008,14 @@ function setHrStep(i) {
     "The mode helps most where neighboring channels share more of their signal, as in the LF band, though on some recordings the compressed data are larger with it. " +
     "The mode is therefore chosen while the data are written: the first chunk, and every 64th chunk after it, is compressed in both modes, and the mode that gave the smaller chunk is used until the next trial. " +
     "In this benchmark, whose recordings are cut into segments of 10 or 20 seconds, the first chunk of each segment was tried. " +
-    "This configuration is deltazig-sampled. The table gives the harmonic mean of the ratios in each group of multichannel recordings without the Haar mode (deltazig) and with the mode chosen this way (deltazig-sampled).";
+    "This configuration is deltazig-sampled. The deltazig format chooses the mode in each chunk instead, so that each chunk can be written on its own: the first tile of each chunk is compressed in both modes, and the mode that gave the smaller tile is used for every tile of that chunk (deltazig-v0.1). " +
+    "The table gives the harmonic mean of the ratios in each group of multichannel recordings without the Haar mode (deltazig), with the mode chosen every 64th chunk (deltazig-sampled), and with the mode chosen in each chunk (deltazig-v0.1). Each change is relative to deltazig.";
   const by = (g, c) => DATA.groups.find(s => s.group === g && s.codec === c);
-  table(document.getElementById("dz-haar-table"), ["Group<", "deltazig", "deltazig-sampled", "Change"],
-    GROUPS.filter(g => !g.startsWith("Single channels") && by(g, "deltazig") && by(g, "deltazig-sampled")).map(g => {
-      const a = by(g, "deltazig").ratio_hmean, b = by(g, "deltazig-sampled").ratio_hmean, d = 100 * (b / a - 1);
-      return [g, fmt(a, 2), fmt(b, 2), `${d >= 0 ? "+" : "−"}${fmt(Math.abs(d), 1)}%`];
+  const change = (b, a) => { const d = 100 * (b / a - 1); return `${d >= 0 ? "+" : "−"}${fmt(Math.abs(d), 1)}%`; };
+  table(document.getElementById("dz-haar-table"), ["Group<", "deltazig", "deltazig-sampled", "Change", "deltazig-v0.1", "Change"],
+    GROUPS.filter(g => !g.startsWith("Single channels") && by(g, "deltazig") && by(g, "deltazig-sampled") && by(g, "deltazig-v0.1")).map(g => {
+      const a = by(g, "deltazig").ratio_hmean, b = by(g, "deltazig-sampled").ratio_hmean, c = by(g, "deltazig-v0.1").ratio_hmean;
+      return [g, fmt(a, 2), fmt(b, 2), change(b, a), fmt(c, 2), change(c, a)];
     }));
 }
 
