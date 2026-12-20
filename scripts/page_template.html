@@ -137,7 +137,7 @@ a { color: var(--series-1); }
 <main>
 <h1>Lossless compression of extracellular electrophysiology recordings</h1>
 <p>Compression ratio and single-threaded speed of lossless codecs on raw multichannel recordings from public archives (DANDI and the Allen Institute's open data on AWS). Every multichannel recording is represented by three segments taken at 20%, 50% and 80% of its length. Each segment is compressed in chunks of one second of all channels, every chunk is decoded and checked to be identical to the original, and all compressed bytes are counted.</p>
-<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop. The two new codecs (deltazig and muxpred) have been tested on macOS on Apple silicon and on Linux, and files written with deltazig can be read only with its own build, because its filter ID is not registered. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
+<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop. The two new codecs (deltazig and muxpred) have been tested on macOS on Apple silicon and on Linux, and files written with deltazig can be read only with its own build, because its filter ID is not registered. The deltazig measured here is a prototype Blosc2 filter, and a specification of deltazig as a chunk format of its own, with its own HDF5 filter and Zarr codec, is drafted in <a href="https://github.com/NeurodataWithoutBorders/deltazig">NeurodataWithoutBorders/deltazig</a>. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
 <p class="muted" id="machine"></p>
 
 <div class="filters" role="group" aria-label="Recording group" id="filters"></div>
@@ -172,7 +172,7 @@ a { color: var(--series-1); }
 <p>The two codecs described here are new. The examples use one second of a Neuropixels 1.0 recording from this benchmark (<span id="ex-source"></span>), and every number is computed from it with the codecs themselves.</p>
 
 <h3 class="sub">deltazig</h3>
-<p class="muted">deltazig is a Blosc2 filter, so it runs inside the HDF5-Blosc2 filter on each block of a chunk, before a byte shuffle and zstd.</p>
+<p class="muted">The deltazig prototype measured here is a Blosc2 filter, so it runs inside the HDF5-Blosc2 filter on each block of a chunk, before a byte shuffle and zstd.</p>
 <div class="filters steps" role="group" aria-label="deltazig step" id="dz-steps"></div>
 <p class="caption" id="dz-caption" aria-live="polite"></p>
 <div class="chart"><svg id="dz-svg" role="img" aria-labelledby="dz-caption"></svg></div>
@@ -201,7 +201,7 @@ a { color: var(--series-1); }
 <div class="scroll"><table id="codecs-table"></table></div>
 
 <h2>Data and code</h2>
-<p>The harness, the dataset list and the raw results are in <a href="https://github.com/rly/ephys-lossless-compression">ephys-lossless-compression</a>. The deltazig filter is in <a href="https://github.com/rly/blosc2-deltazig">blosc2-deltazig</a> and the muxpred codec in <a href="https://github.com/rly/muxpred">muxpred</a>. Results in the format of <a href="https://concept-collection.github.io/benchcompress/">benchcompress</a> are in <code>results/benchcompress.json</code>.</p>
+<p>The harness, the dataset list and the raw results are in <a href="https://github.com/rly/ephys-lossless-compression">ephys-lossless-compression</a>. The prototype deltazig filter is in <a href="https://github.com/rly/blosc2-deltazig">blosc2-deltazig</a>, the specification of the deltazig format in <a href="https://github.com/NeurodataWithoutBorders/deltazig">deltazig</a>, and the muxpred codec in <a href="https://github.com/rly/muxpred">muxpred</a>. Results in the format of <a href="https://concept-collection.github.io/benchcompress/">benchcompress</a> are in <code>results/benchcompress.json</code>.</p>
 <h2 id="data-citations">Data citations</h2>
 <p>The recordings were shared by the labs below. All dandisets used here are licensed CC BY 4.0 except DANDI 000114 (CC0 1.0). Each dandiset is cited at its most recent published version, or at its draft version if it has none.</p>
 <ul class="cites">

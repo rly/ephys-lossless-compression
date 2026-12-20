@@ -35,9 +35,8 @@
 
 Drafts only; nothing has been posted.
 
-- [ ] c-blosc2: propose a registered filter ID for deltazig (delta along the first block axis with zigzag), or a generalization of the existing DELTA filter that takes a stride from the B2ND block shape. Draft the issue with the benchmark numbers.
 - [ ] c-blosc2: propose the fast narrow-block copy in `b2nd_get_slice_cbuffer` (patch 0002 in blosc2-deltazig) as a performance improvement, with a benchmark.
-- [ ] HDF5-Blosc2 filter and hdf5plugin: let `cd_values` carry a block shape and a filter pipeline, so that ordinary h5py and PyNWB writes can use one-channel blocks, bytedelta or deltazig without direct chunk writes.
+- [ ] HDF5-Blosc2 filter and hdf5plugin: let `cd_values` carry a block shape and a filter pipeline, so that ordinary h5py and PyNWB writes can use one-channel blocks and bytedelta without direct chunk writes.
 - [ ] benchcompress: contribute the multichannel recordings and the codecs (deltazig, muxpred, pcodec channel-major) once results are stable; discuss with Jeremy Magland whether to merge this benchmark page into benchcompress.
 - [ ] Allen Institute (AIND) ephys compression benchmarks: share the results and offer deltazig and muxpred as candidates.
 - [ ] NWB: recommend compression settings for raw ecephys in the NWB best practices and in the planned configuration tool.
