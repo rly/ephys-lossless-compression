@@ -137,7 +137,7 @@ a { color: var(--series-1); }
 <main>
 <h1>Lossless compression of extracellular electrophysiology recordings</h1>
 <p>Compression ratio and single-threaded speed of lossless codecs on raw multichannel recordings from public archives (DANDI and the Allen Institute's open data on AWS). Every multichannel recording is represented by three segments taken at 20%, 50% and 80% of its length. Each segment is compressed in chunks of one second of all channels, every chunk is decoded and checked to be identical to the original, and all compressed bytes are counted.</p>
-<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop, and every codec is called in memory on the same chunks, not through HDF5. deltazig is measured in two forms. deltazig-v0.1 is the C library of the deltazig format, a chunk format of its own whose specification (version 0.1, a draft) is in <a href="https://github.com/NeurodataWithoutBorders/deltazig">NeurodataWithoutBorders/deltazig</a>. The configurations named deltazig and deltazig-sampled are its prototype, a Blosc2 filter. Neither form has an HDF5 filter or a Zarr codec that other software can read yet. The C library has been tested on macOS on Apple silicon, and the prototype and muxpred, the other new codec, also on Linux. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
+<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop, and every codec is called in memory on the same chunks, not through HDF5. deltazig is measured through the C library of the deltazig format, a chunk format of its own whose specification (version 0.1, a draft) is in <a href="https://github.com/NeurodataWithoutBorders/deltazig">NeurodataWithoutBorders/deltazig</a>. The format has no HDF5 filter or Zarr codec that other software can read yet. The C library has been tested on macOS on Apple silicon, and muxpred, the other new codec, also on Linux. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
 <p class="muted" id="machine"></p>
 
 <div class="filters" role="group" aria-label="Recording group" id="filters"></div>
@@ -172,7 +172,7 @@ a { color: var(--series-1); }
 <p>The two codecs described here are new. The examples use one second of a Neuropixels 1.0 recording from this benchmark (<span id="ex-source"></span>), and every number is computed from it with the codecs themselves.</p>
 
 <h3 class="sub">deltazig</h3>
-<p class="muted">The figures below show the deltazig prototype, a Blosc2 filter that is called the way the HDF5-Blosc2 filter calls it, on each block of a chunk, before Blosc2's byte shuffle and zstd. The deltazig format (deltazig-v0.1) applies the same transforms to tiles of up to 2000 samples of all channels, and then splits the bytes into planes and compresses each plane with zstd itself, without Blosc2.</p>
+<p class="muted">The deltazig format splits each chunk into tiles of up to 2000 samples of all channels, transforms each tile, splits the transformed values into byte planes, and compresses each plane with zstd. The figures below follow one channel through these steps.</p>
 <div class="filters steps" role="group" aria-label="deltazig step" id="dz-steps"></div>
 <p class="caption" id="dz-caption" aria-live="polite"></p>
 <div class="chart"><svg id="dz-svg" role="img" aria-labelledby="dz-caption"></svg></div>
@@ -182,7 +182,7 @@ a { color: var(--series-1); }
 <div class="chart"><svg id="dz-grid" role="img" aria-labelledby="dz-grid-caption"></svg></div>
 
 <h4 class="sub">The Haar mode</h4>
-<p class="muted">Neighboring channels of a probe often record a common signal, and deltazig has a second mode for this case. After taking the differences in time, it applies an integer Haar transform to each row of the block, that is, to the differences of all channels at one sample. The transform is exactly invertible, and the mode is stored in each chunk.</p>
+<p class="muted">Neighboring channels of a probe often record a common signal, and deltazig has a second mode for this case. After taking the differences in time, it applies an integer Haar transform to each row of the tile, that is, to the differences of all channels at one sample. The transform is exactly invertible, and the mode is stored for each tile.</p>
 <div class="filters steps" role="group" aria-label="Haar step" id="hr-steps"></div>
 <p class="caption" id="hr-caption" aria-live="polite"></p>
 <div class="chart"><svg id="hr-svg" role="img" aria-labelledby="hr-caption"></svg></div>
@@ -197,11 +197,11 @@ a { color: var(--series-1); }
 <div class="chart"><svg id="mx-svg" role="img" aria-labelledby="mx-caption"></svg></div>
 
 <h2>Codecs</h2>
-<p class="muted">The draft also reports deltazig-auto, deltazig-haar and deltazig-1ch. They are not shown here because none of them offers a better trade-off between ratio and speed than the deltazig configurations listed below, beyond the timing noise.</p>
+<p class="muted">The draft also reports deltazig-groups-64ch, deltazig-groups-16ch and deltazig-groups-1ch, which divide the channels of each chunk into groups so that a few channels can be read without decoding the others. They are not shown here because they come from a branch of the deltazig specification and are not part of its version 0.1.</p>
 <div class="scroll"><table id="codecs-table"></table></div>
 
 <h2>Data and code</h2>
-<p>The harness, the dataset list and the raw results are in <a href="https://github.com/rly/ephys-lossless-compression">ephys-lossless-compression</a>. The prototype deltazig filter is in <a href="https://github.com/rly/blosc2-deltazig">blosc2-deltazig</a>, the specification of the deltazig format and its C library in <a href="https://github.com/NeurodataWithoutBorders/deltazig">deltazig</a>, and the muxpred codec in <a href="https://github.com/rly/muxpred">muxpred</a>. Results in the format of <a href="https://concept-collection.github.io/benchcompress/">benchcompress</a> are in <code>results/benchcompress.json</code>.</p>
+<p>The harness, the dataset list and the raw results are in <a href="https://github.com/rly/ephys-lossless-compression">ephys-lossless-compression</a>. The specification of the deltazig format and its C library are in <a href="https://github.com/NeurodataWithoutBorders/deltazig">deltazig</a>, and the muxpred codec in <a href="https://github.com/rly/muxpred">muxpred</a>. Results in the format of <a href="https://concept-collection.github.io/benchcompress/">benchcompress</a> are in <code>results/benchcompress.json</code>.</p>
 <h2 id="data-citations">Data citations</h2>
 <p>The recordings were shared by the labs below. All dandisets used here are licensed CC BY 4.0 except DANDI 000114 (CC0 1.0). Each dandiset is cited at its most recent published version, or at its draft version if it has none.</p>
 <ul class="cites">
@@ -604,7 +604,7 @@ document.getElementById("ex-source").replaceChildren(
 
 // deltazig: samples, differences, zigzag values and bytes of one channel.
 const DZ = EX.deltazig, MS = 1000 / EX.rate;
-const DZ_LABELS = ["1. Samples", "2. Differences", "3. Zigzag", "4. Bytes", "5. Byte shuffle", "6. zstd"];
+const DZ_LABELS = ["1. Samples", "2. Differences", "3. Zigzag", "4. Bytes", "5. Byte planes", "6. zstd"];
 const dzSeries = [DZ.raw, DZ.diff, DZ.zigzag];
 const dzLo = Math.min(...dzSeries.flat()), dzHi = Math.max(...dzSeries.flat());
 const share = (v, lim) => Math.round(100 * v.filter(x => Math.abs(x) <= lim).length / v.length);
@@ -615,8 +615,8 @@ const DZ_CAPTIONS = [
   `deltazig replaces each sample with its difference from the channel's previous sample. Neighboring samples are close, so the differences are small: ${share(DZ.diff, 15)}% of them lie between −15 and 15, compared with ${share(DZ.raw, 15)}% of the samples.`,
   `Zigzag coding maps each signed difference to a value of zero or more (0, −1, 1, −2, 2 become 0, 1, 2, 3, 4), so that differences of either sign near zero become small numbers, here at most ${Math.max(...DZ.zigzag)}. Every value below 256 has a high byte of zero.`,
   `Each value is stored in two bytes: a high byte, which counts multiples of 256, and a low byte. Negative numbers are stored in two's complement, so a small negative sample such as −3 has a high byte of 255 and a low byte of 253, while 3 has a high byte of 0 and a low byte of 3. The strips show both bytes of ${DZ.strip_raw_high.length} consecutive values, whose samples are plotted above them. Without deltazig, the high byte switches between 0 and 255 whenever the signal crosses zero. With deltazig, the zigzag values are never negative and here all of them are below 256, so every high byte is 0. Move the pointer over a column to see its bytes.`,
-  `In memory, the two bytes of each value lie next to each other, the low byte first (on the little-endian processors in common use). Before a block is compressed, Blosc2 rearranges it so that the low bytes of all its values come first and the high bytes follow. This byte shuffle is shown here for ${DZ_SHUF_N} values. In a block of ${DZ.block_shape[0]} samples by ${DZ.block_shape[1]} channels, each of the two streams holds ${fmt(DZ.block_shape[0] * DZ.block_shape[1], 0)} bytes, and the two streams are compressed separately. The shuffle puts bytes that behave alike next to each other, so that with deltazig the high bytes form one long run of zeros.`,
-  `zstd replaces a sequence of bytes that occurred before by a short reference to it, and codes every other byte with a code whose length depends on how often its value occurs (a Huffman code). The size of a stream after zstd is therefore close to its entropy, the average number of bits per byte implied by the frequencies of its values. The histograms show how often each byte value occurs in one block. Without deltazig, 0 and 255 each make up about half of the high bytes and alternate whenever the noisy signal crosses zero, so each high byte costs about one bit (${fmt(dzS.shuffle.high_entropy, 2)} bits of entropy, ${kB(dzS.shuffle.high)} after zstd). With deltazig, every high byte is 0, so the stream is one repeated byte and takes ${kB(dzS.deltazig.high)}. Most of the space goes to the low bytes. Those of the zigzag values take fewer distinct values than those of the samples (${dzS.deltazig.low_hist.filter(c => c).length} against ${dzS.shuffle.low_hist.filter(c => c).length}) and cluster near zero, so they need ${fmt(dzS.deltazig.low_entropy, 2)} bits each instead of ${fmt(dzS.shuffle.low_entropy, 2)}, and zstd stores them in ${kB(dzS.deltazig.low)} instead of ${kB(dzS.shuffle.low)}.`,
+  `In memory, the two bytes of each value lie next to each other, the low byte first (on the little-endian processors in common use). The format splits each tile into two byte planes: the low bytes of all its values, and then the high bytes. This is shown here for ${DZ_SHUF_N} values. In a tile of ${DZ.block_shape[0]} samples by ${DZ.block_shape[1]} channels, each plane holds ${fmt(DZ.block_shape[0] * DZ.block_shape[1], 0)} bytes, and the two planes are compressed separately. The planes put bytes that behave alike next to each other, so that with deltazig the high bytes form one long run of zeros.`,
+  `zstd replaces a sequence of bytes that occurred before by a short reference to it, and codes every other byte with a code whose length depends on how often its value occurs (a Huffman code). The size of a stream after zstd is therefore close to its entropy, the average number of bits per byte implied by the frequencies of its values. The histograms show how often each byte value occurs in one tile. Without deltazig, 0 and 255 each make up about half of the high bytes and alternate whenever the noisy signal crosses zero, so each high byte costs about one bit (${fmt(dzS.shuffle.high_entropy, 2)} bits of entropy, ${kB(dzS.shuffle.high)} after zstd). With deltazig, every high byte is 0, so the stream is one repeated byte and takes ${kB(dzS.deltazig.high)}. Most of the space goes to the low bytes. Those of the zigzag values take fewer distinct values than those of the samples (${dzS.deltazig.low_hist.filter(c => c).length} against ${dzS.shuffle.low_hist.filter(c => c).length}) and cluster near zero, so they need ${fmt(dzS.deltazig.low_entropy, 2)} bits each instead of ${fmt(dzS.shuffle.low_entropy, 2)}, and zstd stores them in ${kB(dzS.deltazig.low)} instead of ${kB(dzS.shuffle.low)}.`,
 ];
 let dzStep = 0, dzShown = null;
 const dzSvg = document.getElementById("dz-svg"), dzTween = makeTween();
@@ -698,7 +698,7 @@ function byteCell(svg, b, x, y, w, h) {
   svg.append(el("text", {x: x + (w - 1) / 2, y: y + h / 2 + 4, "text-anchor": "middle", "font-size": 10,
                          style: `fill: ${byteInk(b)}`, "pointer-events": "none"}, String(b)));
 }
-// Step 5: the bytes of a few values in memory, and the same bytes after the byte shuffle.
+// Step 5: the bytes of a few values in memory, and the same bytes in the two byte planes.
 function drawDzShuffle() {
   dzShown = null;
   dzSvg.replaceChildren();
@@ -716,7 +716,7 @@ function drawDzShuffle() {
     const py = 4 + p * ph, y1 = py + 22, y2 = y1 + chh + 52;
     dzSvg.append(el("text", {x: 0, y: py + 14, "font-weight": 600}, title));
     dzSvg.append(el("text", {class: "small", x: x0 - 8, y: y1 + 15, "text-anchor": "end"}, "in memory"));
-    dzSvg.append(el("text", {class: "small", x: x0 - 8, y: y2 + 15, "text-anchor": "end"}, "after the shuffle"));
+    dzSvg.append(el("text", {class: "small", x: x0 - 8, y: y2 + 15, "text-anchor": "end"}, "in byte planes"));
     const links = [];
     for (let i = 0; i < n; ++i) {
       const pair = [];
@@ -751,7 +751,7 @@ function drawDzShuffle() {
   });
   dzSvg.setAttribute("viewBox", `0 0 ${DZW} ${4 + 2 * ph}`);
 }
-// Step 6: how often each byte value occurs in each stream of one block, and the streams' sizes after zstd.
+// Step 6: how often each byte value occurs in each plane of one tile, and the planes' sizes after zstd.
 function drawDzZstd() {
   dzShown = null;
   dzSvg.replaceChildren();
@@ -784,10 +784,10 @@ function drawDzZstd() {
       dzSvg.append(hit);
     });
   });
-  // Compressed size of each byte stream of one block.
+  // Compressed size of each byte plane of one tile.
   const by = 28 + 2 * rowH + 22, bh = 22, xs = v => x0 + (DZR - 210 - x0) * v / (dzS.shuffle.high + dzS.shuffle.low);
-  dzSvg.append(el("text", {class: "small", x: x0, y: by - 8}, `Compressed size of one block's byte streams (zstd level 1)`));
-  [["Shuffle only", dzS.shuffle, by], ["deltazig and shuffle", dzS.deltazig, by + bh + 10]].forEach(([lab, s, y]) => {
+  dzSvg.append(el("text", {class: "small", x: x0, y: by - 8}, `Compressed size of one tile's byte planes (zstd level 1)`));
+  [["Byte planes only", dzS.shuffle, by], ["deltazig", dzS.deltazig, by + bh + 10]].forEach(([lab, s, y]) => {
     dzSvg.append(el("text", {x: x0 - 8, y: y + 15, "text-anchor": "end"}, lab));
     const hiW = Math.max(xs(s.high) - x0, 0), loW = xs(s.low) - x0;
     const segs = [["seg-hi", x0, hiW, `high bytes: ${kB(s.high)}`], ["seg-lo", x0 + hiW + (hiW > 0.5 ? 2 : 0), loW, `low bytes: ${kB(s.low)}`]];
@@ -827,8 +827,8 @@ dzSvg.addEventListener("pointermove", e => {
 });
 dzSvg.addEventListener("pointerleave", () => { const g = dzSvg.querySelector("#dz-xhair"); if (g) g.replaceChildren(); hideTip(); });
 
-// Where the difference is taken: a block of 6 samples by 4 channels, stored row after row. The page shows one block
-// of all channels. scripts/readme_figures.py also draws the same values as blocks one channel wide, through
+// Where the difference is taken: a tile of 6 samples by 4 channels, stored row after row. The page shows one tile
+// of all channels. scripts/readme_figures.py also draws the same values as tiles one channel wide, through
 // window.drawDzGrid("one"), for the figure in the blosc2-deltazig README.
 const GR = 6, GC = 4;
 let gLayout = "all", gSel = [3, 2];
@@ -838,10 +838,10 @@ window.drawDzGrid = layout => { gLayout = layout; drawGrid(); };
 function drawGrid() {
   const [t, c] = gSel, first = t === 0, back = gLayout === "all" ? GC : 1;
   document.getElementById("dz-grid-caption").textContent = first
-    ? `Sample t0 is the first row of its block, so it is stored as it is. Select another cell to see which value it is subtracted from.`
+    ? `Sample t0 is the first row of its tile, so it is stored as it is. Select another cell to see which value it is subtracted from.`
     : gLayout === "one"
-    ? `Select a cell. In blocks one channel wide, the value of channel ${c} at sample t${t} (blue) is replaced by its difference from the previous value in the block's memory (orange), which is the same channel at sample t${t - 1}.`
-    : `Select a cell. The values of a block are stored row after row, one row per sample. The value of channel ${c} at sample t${t} (blue) is replaced by its difference from the value ${GC} positions earlier in the block's memory (orange), one row back, which is the same channel at sample t${t - 1}. Because every value is subtracted from the value one row back, the filter subtracts whole rows at a time.`;
+    ? `Select a cell. In tiles one channel wide, the value of channel ${c} at sample t${t} (blue) is replaced by its difference from the previous value in the tile's memory (orange), which is the same channel at sample t${t - 1}.`
+    : `Select a cell. The values of a tile are stored row after row, one row per sample. The value of channel ${c} at sample t${t} (blue) is replaced by its difference from the value ${GC} positions earlier in the tile's memory (orange), one row back, which is the same channel at sample t${t - 1}. Because every value is subtracted from the value one row back, the encoder subtracts whole rows at a time.`;
   gSvg.replaceChildren();
   gSvg.setAttribute("viewBox", "0 0 760 210");
   const x0 = 70, y0 = 30, cw = 46, chh = 24;
@@ -859,13 +859,13 @@ function drawGrid() {
       gSel = [i, j]; drawGrid();
       gSvg.querySelector(`[data-cell="${i},${j}"]`).focus();
     });
-    r.addEventListener("pointermove", e => showTip(e, [`channel ${j}, sample t${i}`, `position ${memIndex(i, j)} in the block's memory`]));
+    r.addEventListener("pointermove", e => showTip(e, [`channel ${j}, sample t${i}`, `position ${memIndex(i, j)} in the tile's memory`]));
     r.addEventListener("pointerleave", hideTip);
     gSvg.append(r);
   }
   if (gLayout === "all") gSvg.append(el("rect", {class: "blk", x: x0, y: y0, width: GC * cw, height: GR * chh}));
   else for (let j = 0; j < GC; ++j) gSvg.append(el("rect", {class: "blk", x: x0 + j * cw + 2, y: y0 + 1, width: cw - 4, height: GR * chh - 2}));
-  gSvg.append(el("text", {class: "small", x: x0 + GC * cw / 2, y: y0 + GR * chh + 18, "text-anchor": "middle"}, gLayout === "all" ? "one block" : `${GC} blocks`));
+  gSvg.append(el("text", {class: "small", x: x0 + GC * cw / 2, y: y0 + GR * chh + 18, "text-anchor": "middle"}, gLayout === "all" ? "one tile" : `${GC} tiles`));
   // The same values in memory order.
   const mx = 320, my = 120, mw = 17;
   gSvg.append(el("text", {class: "small", x: mx, y: my - 66}, "Memory order"));
@@ -874,7 +874,7 @@ function drawGrid() {
     const cls = i === t && j === c ? "gcell sel" : pred && i === pred[0] && j === pred[1] ? "gcell pred" : "gcell";
     const r = el("rect", {class: cls, x: mx + k * mw, y: my, width: mw, height: chh});
     r.addEventListener("click", () => { gSel = [i, j]; drawGrid(); });
-    r.addEventListener("pointermove", e => showTip(e, [`channel ${j}, sample t${i}`, `position ${k} in the block's memory`]));
+    r.addEventListener("pointermove", e => showTip(e, [`channel ${j}, sample t${i}`, `position ${k} in the tile's memory`]));
     r.addEventListener("pointerleave", hideTip);
     gSvg.append(r);
   }
@@ -884,19 +884,19 @@ function drawGrid() {
     gSvg.append(el("path", {class: "arc", d: `M${a},${my - 2} C${a},${my - h} ${b},${my - h} ${b},${my - 2}`}));
     gSvg.append(el("text", {class: "small", x: (a + b) / 2, y: my - h + 2, "text-anchor": "middle"}, `${back} back`));
   }
-  gSvg.append(el("text", {class: "small", x: mx, y: my + chh + 18}, gLayout === "all" ? "row after row: t0 of ch 0 to 3, then t1, ..." : "channel after channel, each in its own block"));
+  gSvg.append(el("text", {class: "small", x: mx, y: my + chh + 18}, gLayout === "all" ? "row after row: t0 of ch 0 to 3, then t1, ..." : "channel after channel, each in its own tile"));
 }
 
-// The Haar mode, step by step on one sample of 16 neighboring channels of the LF band, then over whole blocks.
+// The Haar mode, step by step on one sample of 16 neighboring channels of the LF band, then over whole tiles.
 const HAAR = EX.haar, HAAR_N = HAAR.levels[0].length, HAAR_L = HAAR.levels.length - 1;
 const hrCh = j => HAAR.channel0 + j;
 const hrPct = (a, b) => Math.round(100 * (1 - b / a));
-const HR_LABELS = ["1. Differences", "2. First level", "3. Every level", "4. Whole blocks"];
+const HR_LABELS = ["1. Differences", "2. First level", "3. Every level", "4. Whole tiles"];
 const HR_CAPTIONS = [
-  `One sample of the LF band of ${HAAR.recording} (DANDI ${HAAR.dandiset}) at ${fmt(HAAR.sample / HAAR.rate * 1000, 1)} ms: the differences in time of channels ${hrCh(0)} to ${hrCh(HAAR_N - 1)}, which are neighbors on the probe. All of them lie between ${num(Math.min(...HAAR.levels[0]))} and ${num(Math.max(...HAAR.levels[0]))}, so most of each value is a signal that the channels share. This sample was chosen because its shared part is large, and step 4 gives the results for every sample of a block.`,
+  `One sample of the LF band of ${HAAR.recording} (DANDI ${HAAR.dandiset}) at ${fmt(HAAR.sample / HAAR.rate * 1000, 1)} ms: the differences in time of channels ${hrCh(0)} to ${hrCh(HAAR_N - 1)}, which are neighbors on the probe. All of them lie between ${num(Math.min(...HAAR.levels[0]))} and ${num(Math.max(...HAAR.levels[0]))}, so most of each value is a signal that the channels share. This sample was chosen because its shared part is large, and step 4 gives the results for every sample of a tile.`,
   `The first level pairs neighboring channels. Each pair is replaced by the difference between its two values (blue), stored at the end of the row, and by their mean rounded down (orange), stored at the start. For channels ${hrCh(0)} and ${hrCh(1)}, ${num(HAAR.levels[0][0])} and ${num(HAAR.levels[0][1])} become the difference ${num(HAAR.levels[1][HAAR_N / 2])} and the mean ${num(HAAR.levels[1][0])}. The shared signal cancels in the differences and is carried on in the means. Move the pointer over a value to see where it comes from.`,
-  `The same step is repeated on the means until one value is left. That value (${num(HAAR.levels[HAAR_L][0])}) holds the shared signal, and the other ${HAAR_N - 1} values are differences between neighboring channels or groups of channels, here between ${num(Math.min(...HAAR.levels[HAAR_L].slice(1)))} and ${num(Math.max(...HAAR.levels[HAAR_L].slice(1)))}. The filter transforms all ${EX.haar.block_shape[1]} channels of each row this way and then zigzag-encodes the values, as in the time difference alone.`,
-  `Over all samples and channels of a block, the Haar mode lowered the median magnitude of the values from ${fmt(HAAR.median_abs.time, 0)} to ${fmt(HAAR.median_abs.haar, 0)} in an LF block of ${HAAR.block_shape[0]} samples by ${HAAR.block_shape[1]} channels, and its compressed size by ${hrPct(HAAR.frames.time, HAAR.frames.haar)}%. In the AP-band block used in the deltazig steps above (${DZ.block_shape[0]} samples by ${DZ.block_shape[1]} channels), where neighboring channels share less of their signal, the compressed size fell by ${hrPct(DZ.frames.deltazig, DZ.frames.haar)}%.`,
+  `The same step is repeated on the means until one value is left. That value (${num(HAAR.levels[HAAR_L][0])}) holds the shared signal, and the other ${HAAR_N - 1} values are differences between neighboring channels or groups of channels, here between ${num(Math.min(...HAAR.levels[HAAR_L].slice(1)))} and ${num(Math.max(...HAAR.levels[HAAR_L].slice(1)))}. The encoder transforms all ${EX.haar.block_shape[1]} channels of each row this way and then zigzag-encodes the values, as in the time difference alone.`,
+  `Over all samples and channels of a tile, the Haar mode lowered the median magnitude of the values from ${fmt(HAAR.median_abs.time, 0)} to ${fmt(HAAR.median_abs.haar, 0)} in an LF tile of ${HAAR.block_shape[0]} samples by ${HAAR.block_shape[1]} channels, and its compressed size by ${hrPct(HAAR.frames.time, HAAR.frames.haar)}%. In the AP-band tile used in the deltazig steps above (${DZ.block_shape[0]} samples by ${DZ.block_shape[1]} channels), where neighboring channels share less of their signal, the compressed size fell by ${hrPct(DZ.frames.deltazig, DZ.frames.haar)}%.`,
 ];
 // At level k, low values (means) fill positions [0, HAAR_N >> k) and the level's high values (differences) the positions
 // [HAAR_N >> k, HAAR_N >> (k - 1)). Positions after those hold the differences of earlier levels.
@@ -972,11 +972,11 @@ function drawHaarRows(nrows) {
 function drawHaarBlocks() {
   hrSvg.replaceChildren();
   const x0 = 200, x1 = 580, bh = 22, rows = [
-    ["LF block", HAAR.frames.time, HAAR.frames.haar],
-    ["AP block", DZ.frames.deltazig, DZ.frames.haar]];
+    ["LF tile", HAAR.frames.time, HAAR.frames.haar],
+    ["AP tile", DZ.frames.deltazig, DZ.frames.haar]];
   const vmax = Math.max(...rows.flatMap(r => [r[1], r[2]]));
   const xs = v => (x1 - x0) * v / vmax;
-  hrSvg.append(el("text", {class: "small", x: x0, y: 12}, "Compressed size of one block of all channels (zstd level 1)"));
+  hrSvg.append(el("text", {class: "small", x: x0, y: 12}, "Compressed size of one tile of all channels, as a chunk of the deltazig format (zstd level 1)"));
   let y = 28;
   rows.forEach(([lab, a, b]) => {
     hrSvg.append(el("text", {x: 0, y: y + 15 + (bh + 6) / 2, "font-weight": 600}, lab));
@@ -1002,19 +1002,17 @@ function setHrStep(i) {
   if (i === 3) drawHaarBlocks(); else drawHaarRows([1, 2, HAAR_L + 1][i]);
 }
 
-// The gain of the sampled mode choice in each group.
+// The effect of each mode, and of the trial, in each group.
 {
   document.getElementById("dz-haar-caption").textContent =
     "The mode helps most where neighboring channels share more of their signal, as in the LF band, though on some recordings the compressed data are larger with it. " +
-    "The mode is therefore chosen while the data are written: the first chunk, and every 64th chunk after it, is compressed in both modes, and the mode that gave the smaller chunk is used until the next trial. " +
-    "In this benchmark, whose recordings are cut into segments of 10 or 20 seconds, the first chunk of each segment was tried. " +
-    "This configuration is deltazig-sampled. The deltazig format chooses the mode in each chunk instead, so that each chunk can be written on its own: the first tile of each chunk is compressed in both modes, and the mode that gave the smaller tile is used for every tile of that chunk (deltazig-v0.1). " +
-    "The table gives the harmonic mean of the ratios in each group of multichannel recordings without the Haar mode (deltazig), with the mode chosen every 64th chunk (deltazig-sampled), and with the mode chosen in each chunk (deltazig-v0.1). Each change is relative to deltazig.";
+    "The mode is therefore chosen while the data are written: the first tile of each chunk is compressed in both modes, and the mode that gave the smaller tile is used for every tile of that chunk (deltazig-v0.1). " +
+    "The table gives the harmonic mean of the ratios in each group of multichannel recordings with the time difference alone in every tile (mode 0, deltazig-v0.1-mode0), with the Haar transform in every tile (mode 1, deltazig-v0.1-mode1), and with the trial. Each change is relative to mode 0.";
   const by = (g, c) => DATA.groups.find(s => s.group === g && s.codec === c);
   const change = (b, a) => { const d = 100 * (b / a - 1); return `${d >= 0 ? "+" : "−"}${fmt(Math.abs(d), 1)}%`; };
-  table(document.getElementById("dz-haar-table"), ["Group<", "deltazig", "deltazig-sampled", "Change", "deltazig-v0.1", "Change"],
-    GROUPS.filter(g => !g.startsWith("Single channels") && by(g, "deltazig") && by(g, "deltazig-sampled") && by(g, "deltazig-v0.1")).map(g => {
-      const a = by(g, "deltazig").ratio_hmean, b = by(g, "deltazig-sampled").ratio_hmean, c = by(g, "deltazig-v0.1").ratio_hmean;
+  table(document.getElementById("dz-haar-table"), ["Group<", "Mode 0", "Mode 1", "Change", "Trial", "Change"],
+    GROUPS.filter(g => !g.startsWith("Single channels") && by(g, "deltazig-v0.1-mode0") && by(g, "deltazig-v0.1-mode1") && by(g, "deltazig-v0.1")).map(g => {
+      const a = by(g, "deltazig-v0.1-mode0").ratio_hmean, b = by(g, "deltazig-v0.1-mode1").ratio_hmean, c = by(g, "deltazig-v0.1").ratio_hmean;
       return [g, fmt(a, 2), fmt(b, 2), change(b, a), fmt(c, 2), change(c, a)];
     }));
 }

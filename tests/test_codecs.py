@@ -4,7 +4,7 @@ import numcodecs
 import numpy as np
 import pytest
 
-from elc import codecs, manifest
+from elc import codecs, deltazig_c, manifest
 from elc.extract import extract_zarr, starts
 from elc.run import run_chunked, run_segment
 
@@ -34,6 +34,8 @@ def test_codec_roundtrip(codec, channels):
     x = signal(2 * rows, channels)
     if not codec.applies(rec, (rows, channels)):
         pytest.skip("codec does not apply to this layout")
+    if codec.name.startswith("deltazig-groups") and not deltazig_c.supports_column_groups():
+        pytest.skip("the deltazig library was not built from the column-groups branch")
     if codec.run_segment is not None:
         n, nbytes, _, _ = run_segment(codec, x, rows, rec.rate)
     else:

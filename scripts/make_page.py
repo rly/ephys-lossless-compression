@@ -7,10 +7,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 
-# Configurations reported in the draft but not shown on the page. Next to the deltazig configurations the page
-# shows, each is on no group's Pareto frontier, or on one only by a margin smaller than the timing noise, so it
-# would add a point to the chart without changing the trade-offs it shows.
-HIDDEN_CODECS = {"deltazig-auto", "deltazig-haar", "deltazig-1ch"}
+# Configurations reported in the draft but not shown on the page. The column groups come from the column-groups
+# branch of the deltazig specification, and the page shows only configurations of the format's version 0.1.
+HIDDEN_CODECS = {"deltazig-groups-64ch", "deltazig-groups-16ch", "deltazig-groups-1ch"}
 
 
 def main():

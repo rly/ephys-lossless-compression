@@ -4,23 +4,23 @@
 
 deltazig: one channel's samples around a spike, their differences and zigzag codes, the high and low bytes of 48 of
 them with and without the filter, the histograms, order-0 entropies and sizes after zstd level 1 of the byte streams
-of one block (2000 samples by all channels), and the compressed sizes of that block with a byte shuffle only, with deltazig, and with deltazig's Haar
-mode. muxpred: the residuals after its per-channel and multichannel stages, computed with the codec's own C
+of one tile (2000 samples by all channels), and the sizes of that tile with zstd level 1 on its byte planes alone, and
+as a chunk of the deltazig format in each mode, encoded by the C library. muxpred: the residuals after its per-channel and multichannel stages, computed with the codec's own C
 functions, for 8 neighboring channels, histograms over all channels, the correlation of residuals between neighboring rows, and
 order-0 entropies and coded sizes. deltazig's Haar mode, from one second of the LF band of another Neuropixels 1.0
 recording: the time differences of 16 neighboring channels at one sample and the row after each level of the integer
-Haar transform, and the median magnitude and compressed sizes of one block of all channels in both modes.
+Haar transform, and the median magnitude and compressed sizes of one tile of all channels in both modes. The
+transform shown is checked against the byte planes of the C library's chunk.
 """
 import json
 from pathlib import Path
 
-import blosc2_deltazig as bd
 import numpy as np
 from muxpred import common, np1, perchannel
 from muxpred._lib import lib
 from numcodecs import Zstd
 
-from elc import manifest
+from elc import deltazig_c, manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 RECORDING = "ibl-zad025-ap"
@@ -29,7 +29,7 @@ RECORDING = "ibl-zad025-ap"
 DZ_CHANNEL = 68
 WINDOW = 240           # samples shown for deltazig
 STRIP = 48             # values whose bytes are shown
-BLOCK = 2000           # deltazig block length, samples by all channels
+BLOCK = 2000           # deltazig tile length, samples by all channels
 HAAR_RECORDING = "ibl-cshl047-lf"
 HAAR_CHANNELS = range(96, 112)   # 16 neighboring channels, so that the transform has 4 levels without unpaired values
 MUX_CHANNELS = range(96, 104)
@@ -73,9 +73,9 @@ def deltazig_data(x):
                              high_hist=np.bincount(hi.ravel(), minlength=256).tolist(),
                              low_hist=np.bincount(lo.ravel(), minlength=256).tolist(),
                              high_entropy=entropy(hi), low_entropy=entropy(lo))
-    frames = {"shuffle": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters=(bd.Filter.SHUFFLE,))),
-              "deltazig": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters_meta=[bd.Deltazig.TIME, 0])),
-              "haar": len(bd.encode_chunk(block, (BLOCK, block.shape[1]), filters_meta=[bd.Deltazig.TIME_HAAR, 0]))}
+    frames = {"shuffle": streams["shuffle"]["high"] + streams["shuffle"]["low"],
+              "deltazig": len(deltazig_c.encode(block, mode=0, block_rows=BLOCK)),
+              "haar": len(deltazig_c.encode(block, mode=1, block_rows=BLOCK))}
     return dict(channel=int(ch), start=t0, raw=raw.tolist(), diff=diff.tolist(), zigzag=zz.tolist(),
                 strip_start=s0, strip_raw_high=(strip_raw >> 8).tolist(), strip_raw_low=(strip_raw & 0xFF).tolist(),
                 strip_zz_high=(strip_zz >> 8).tolist(), strip_zz_low=(strip_zz & 0xFF).tolist(),
@@ -101,23 +101,39 @@ def haar_levels(row):
     return out
 
 
+def chunk_planes(chunk, shape):
+    """The byte planes of a deltazig chunk of one tile and two-byte values, read from its directory (SPEC.md section 6)."""
+    header = 24 + 8 * len(shape)
+    zstd = Zstd()
+    offset = header + 11
+    planes = []
+    for k in range(2):
+        coding, length = chunk[header + 1 + 5 * k], int.from_bytes(chunk[header + 2 + 5 * k:header + 6 + 5 * k], "little")
+        data = chunk[offset:offset + length]
+        offset += length
+        size = shape[0] * shape[1]
+        plane = bytes(size) if coding == 1 else data if coding == 0 else zstd.decode(data)
+        planes.append(np.frombuffer(plane, np.uint8).reshape(shape))
+    return planes
+
+
 def haar_data(x, rec):
-    blocks = bd.time_blocks(x.shape)
-    block = np.ascontiguousarray(x[:blocks[0]])
+    rows = deltazig_c.recommended_block_rows(x.shape, x.dtype)
+    block = np.ascontiguousarray(x[:rows])
     d = np.diff(block.astype(np.int64), axis=0, prepend=0)       # first row is kept as it is
     # The sample of the block, after its first row, at which the 16 channels share the largest difference: the
     # largest magnitude of their mean less twice their standard deviation.
     w = d[1:, HAAR_CHANNELS.start:HAAR_CHANNELS.stop]
     t = int(np.argmax(np.abs(w.mean(1)) - 2 * w.std(1))) + 1
     h = np.array([haar_levels(r)[-1] for r in d])
-    # The filter's own output must match this transform: the transformed and zigzag-coded block, compressed with a
-    # byte shuffle alone, has the size of the block compressed with the Haar mode.
+    # The C library's output must match this transform: the byte planes of its chunk in the Haar mode are the low and
+    # high bytes of the zigzag-coded transform.
     zz = ((h << 1) ^ (h >> 63)).astype(np.uint16)
-    frames = {"time": len(bd.encode_chunk(block, blocks, filters_meta=[bd.Deltazig.TIME, 0])),
-              "haar": len(bd.encode_chunk(block, blocks, filters_meta=[bd.Deltazig.TIME_HAAR, 0]))}
-    mine = len(bd.encode_chunk(np.ascontiguousarray(zz.view(np.int16)), blocks, filters=(bd.Filter.SHUFFLE,)))
-    if mine != frames["haar"]:
-        raise AssertionError(f"Haar transform differs from the filter's: {mine} and {frames['haar']} bytes")
+    haar_chunk = deltazig_c.encode(block, mode=1, block_rows=rows)
+    frames = {"time": len(deltazig_c.encode(block, mode=0, block_rows=rows)), "haar": len(haar_chunk)}
+    low, high = chunk_planes(haar_chunk, block.shape)
+    if not (np.array_equal(low, zz & 0xFF) and np.array_equal(high, zz >> 8)):
+        raise AssertionError("the Haar transform differs from the C library's")
     return dict(recording=HAAR_RECORDING, dandiset=rec.dandiset, rate=rec.rate, channel0=HAAR_CHANNELS.start,
                 sample=t, levels=haar_levels(d[t, HAAR_CHANNELS.start:HAAR_CHANNELS.stop]),
                 block_shape=list(block.shape), frames=frames,

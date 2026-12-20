@@ -8,6 +8,8 @@ first takes longer than half a second). Results go to results/raw/<recording>.js
 rows for codecs that are not rerun are kept. Each row records the time at which it was measured (timestamp, in seconds
 since the epoch, with timestamp_source "run"). Rows measured before run.py recorded times carry the time of the git
 commit that first stored their values, with timestamp_source "git commit"; the measurement came before that commit.
+Rows of the deltazig C library also record the commit that the library was built from and the version of libzstd
+(library), because the environment of a file is that of its latest run, and the library can differ between runs.
 """
 import argparse
 import json
@@ -43,10 +45,7 @@ def run_chunked(codec, x, rows):
     nbytes = enc_s = dec_s = 0
     for i in range(n):
         c = np.ascontiguousarray(x[i * rows:(i + 1) * rows])
-        if codec.encode_indexed is not None:
-            b, te = timed(codec.encode_indexed, c, i)
-        else:
-            b, te = timed(codec.encode, c)
+        b, te = timed(codec.encode, c)
         y, td = timed(codec.decode, b, c.shape, c.dtype)
         if not np.array_equal(y, c):
             raise AssertionError(f"{codec.name}: chunk {i} differs after decoding")
@@ -107,9 +106,12 @@ def run_recording(rec, codecs, force):
                 n, nbytes, enc_s, dec_s = run_chunked(codec, x, rows)
             raw = n * rows * x.shape[1] * x.dtype.itemsize
             rows_out = [r for r in rows_out if not (r["position"] == pos and r["codec"] == codec.name)]
-            rows_out.append(dict(recording=rec.id, position=pos, codec=codec.name, chunks=n,
-                                 chunk_shape=[rows, x.shape[1]], raw_bytes=raw, compressed_bytes=nbytes,
-                                 encode_s=enc_s, decode_s=dec_s, timestamp=time.time(), timestamp_source="run"))
+            row = dict(recording=rec.id, position=pos, codec=codec.name, chunks=n, chunk_shape=[rows, x.shape[1]],
+                       raw_bytes=raw, compressed_bytes=nbytes, encode_s=enc_s, decode_s=dec_s, timestamp=time.time(),
+                       timestamp_source="run")
+            if codec.family == "deltazig":
+                row["library"] = deltazig_c.versions()
+            rows_out.append(row)
             print(f"{rec.id} p{int(pos * 100)} {codec.name:30s} ratio {raw / nbytes:6.3f}  "
                   f"enc {raw / enc_s / 1e6:7.1f} MB/s  dec {raw / dec_s / 1e6:7.1f} MB/s", flush=True)
             RAW.mkdir(parents=True, exist_ok=True)

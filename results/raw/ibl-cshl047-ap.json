@@ -14,8 +14,8 @@
    "mtscomp": "1.0.2",
    "muxpred": "0.1.0",
    "deltazig (C library)": {
-    "deltazig_commit": "3ac31f0",
-    "libzstd": "1.5.7"
+    "deltazig_commit": "0f98842",
+    "libzstd": "1.6.0"
    }
   }
  },
@@ -114,102 +114,6 @@
    "encode_s": 0.1556194988079369,
    "decode_s": 0.1679278346709907,
    "timestamp": 1797636733.0323899,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.2,
-   "codec": "deltazig",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65529437,
-   "encode_s": 0.15730216773226857,
-   "decode_s": 0.09106008568778634,
-   "timestamp": 1797636733.573659,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.2,
-   "codec": "deltazig-1ch",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65346817,
-   "encode_s": 0.4244765406474471,
-   "decode_s": 0.4221240011975169,
-   "timestamp": 1797636735.314513,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.2,
-   "codec": "deltazig-64ch",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65324395,
-   "encode_s": 0.22230383288115263,
-   "decode_s": 0.13783874921500683,
-   "timestamp": 1797636736.083122,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.2,
-   "codec": "deltazig-haar",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 64704387,
-   "encode_s": 0.1727867922745645,
-   "decode_s": 0.112893498968333,
-   "timestamp": 1797636736.696501,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.2,
-   "codec": "deltazig-auto",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 64704387,
-   "encode_s": 0.33569529419764876,
-   "decode_s": 0.11162616685032845,
-   "timestamp": 1797636737.643309,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.2,
-   "codec": "deltazig-sampled",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 64704387,
-   "encode_s": 0.19977329298853874,
-   "decode_s": 0.11753675108775496,
-   "timestamp": 1797636738.328938,
    "timestamp_source": "run"
   },
   {
@@ -423,102 +327,6 @@
   {
    "recording": "ibl-cshl047-ap",
    "position": 0.5,
-   "codec": "deltazig",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65910022,
-   "encode_s": 0.17041274718940258,
-   "decode_s": 0.0958864581771195,
-   "timestamp": 1797636852.508699,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.5,
-   "codec": "deltazig-1ch",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65727473,
-   "encode_s": 0.4509610407985747,
-   "decode_s": 0.4368119169957936,
-   "timestamp": 1797636854.353866,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.5,
-   "codec": "deltazig-64ch",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65733221,
-   "encode_s": 0.23404574999585748,
-   "decode_s": 0.1450384184718132,
-   "timestamp": 1797636855.177672,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.5,
-   "codec": "deltazig-haar",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65218697,
-   "encode_s": 0.1821214989759028,
-   "decode_s": 0.11753012426197529,
-   "timestamp": 1797636855.843467,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.5,
-   "codec": "deltazig-auto",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65218697,
-   "encode_s": 0.3469038736075163,
-   "decode_s": 0.11793050030246377,
-   "timestamp": 1797636856.836509,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.5,
-   "codec": "deltazig-sampled",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65218697,
-   "encode_s": 0.1962085012346506,
-   "decode_s": 0.11869383184239268,
-   "timestamp": 1797636857.5281851,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.5,
    "codec": "pcodec-8-tm",
    "chunks": 10,
    "chunk_shape": [
@@ -727,102 +535,6 @@
   {
    "recording": "ibl-cshl047-ap",
    "position": 0.8,
-   "codec": "deltazig",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65899780,
-   "encode_s": 0.16210962645709515,
-   "decode_s": 0.09369970671832561,
-   "timestamp": 1797636971.8904011,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.8,
-   "codec": "deltazig-1ch",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65713974,
-   "encode_s": 0.42720991745591164,
-   "decode_s": 0.4315065429545939,
-   "timestamp": 1797636973.6913311,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.8,
-   "codec": "deltazig-64ch",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65717371,
-   "encode_s": 0.2350167096592486,
-   "decode_s": 0.1447137095965445,
-   "timestamp": 1797636974.528647,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.8,
-   "codec": "deltazig-haar",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65414482,
-   "encode_s": 0.1823669159784913,
-   "decode_s": 0.1204581675119698,
-   "timestamp": 1797636975.2202728,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.8,
-   "codec": "deltazig-auto",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65396099,
-   "encode_s": 0.37179970974102616,
-   "decode_s": 0.12478262698277831,
-   "timestamp": 1797636976.308553,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.8,
-   "codec": "deltazig-sampled",
-   "chunks": 10,
-   "chunk_shape": [
-    30000,
-    384
-   ],
-   "raw_bytes": 230400000,
-   "compressed_bytes": 65414482,
-   "encode_s": 0.20444312505424023,
-   "decode_s": 0.1261420026421547,
-   "timestamp": 1797636977.082539,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "ibl-cshl047-ap",
-   "position": 0.8,
    "codec": "pcodec-8-tm",
    "chunks": 10,
    "chunk_shape": [
@@ -935,6 +647,306 @@
   {
    "recording": "ibl-cshl047-ap",
    "position": 0.2,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65526967,
+   "encode_s": 0.13931025052443147,
+   "decode_s": 0.07596108317375183,
+   "timestamp": 1797787087.1722791,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "0f98842",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64701917,
+   "encode_s": 0.16011283406987786,
+   "decode_s": 0.09313487587496638,
+   "timestamp": 1797787087.837991,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "0f98842",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65907552,
+   "encode_s": 0.14317366667091846,
+   "decode_s": 0.07827137364074588,
+   "timestamp": 1797787088.4428182,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "0f98842",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65216227,
+   "encode_s": 0.16496854042634368,
+   "decode_s": 0.09451283421367407,
+   "timestamp": 1797787089.071476,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "0f98842",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65897310,
+   "encode_s": 0.14275062503293157,
+   "decode_s": 0.07826308207586408,
+   "timestamp": 1797787089.6825678,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "0f98842",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65412012,
+   "encode_s": 0.1604342507198453,
+   "decode_s": 0.09359387494623661,
+   "timestamp": 1797787090.3202949,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "0f98842",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64761063,
+   "encode_s": 0.19600554136559367,
+   "decode_s": 0.1402787920087576,
+   "timestamp": 1797787308.542291,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65561761,
+   "encode_s": 0.21864041639491916,
+   "decode_s": 0.13142749993130565,
+   "timestamp": 1797787309.3981209,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65340657,
+   "encode_s": 0.45759166358038783,
+   "decode_s": 0.21061162697151303,
+   "timestamp": 1797787310.856282,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65303174,
+   "encode_s": 0.19265345856547356,
+   "decode_s": 0.14209558395668864,
+   "timestamp": 1797787311.678725,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65937153,
+   "encode_s": 0.22953058313578367,
+   "decode_s": 0.1366838775575161,
+   "timestamp": 1797787312.532435,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65721313,
+   "encode_s": 0.4528662930242717,
+   "decode_s": 0.21313229110091925,
+   "timestamp": 1797787313.984139,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65477858,
+   "encode_s": 0.19022679002955556,
+   "decode_s": 0.1434562923386693,
+   "timestamp": 1797787314.812694,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65558763,
+   "encode_s": 0.27557204151526093,
+   "decode_s": 0.1577884191647172,
+   "timestamp": 1797787315.803029,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65707814,
+   "encode_s": 0.45456395763903856,
+   "decode_s": 0.2148983348160982,
+   "timestamp": 1797787317.264577,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ibl-cshl047-ap",
+   "position": 0.2,
    "codec": "deltazig-v0.1",
    "chunks": 10,
    "chunk_shape": [
@@ -943,10 +955,14 @@
    ],
    "raw_bytes": 230400000,
    "compressed_bytes": 64701917,
-   "encode_s": 0.17441937373951077,
-   "decode_s": 0.09056945843622088,
-   "timestamp": 1797758700.0380101,
-   "timestamp_source": "run"
+   "encode_s": 0.16702412487939,
+   "decode_s": 0.09245625231415033,
+   "timestamp": 1797793223.744662,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "0f98842",
+    "libzstd": "1.6.0"
+   }
   },
   {
    "recording": "ibl-cshl047-ap",
@@ -959,10 +975,14 @@
    ],
    "raw_bytes": 230400000,
    "compressed_bytes": 65216227,
-   "encode_s": 0.17272591637447476,
-   "decode_s": 0.09211699757725,
-   "timestamp": 1797758700.72402,
-   "timestamp_source": "run"
+   "encode_s": 0.16996724950149655,
+   "decode_s": 0.09399304166436195,
+   "timestamp": 1797793224.4771662,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "0f98842",
+    "libzstd": "1.6.0"
+   }
   },
   {
    "recording": "ibl-cshl047-ap",
@@ -975,10 +995,14 @@
    ],
    "raw_bytes": 230400000,
    "compressed_bytes": 65467902,
-   "encode_s": 0.16516941599547863,
-   "decode_s": 0.08598824962973595,
-   "timestamp": 1797758701.357131,
-   "timestamp_source": "run"
+   "encode_s": 0.1610541259869933,
+   "decode_s": 0.08688904251903296,
+   "timestamp": 1797793225.160397,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "0f98842",
+    "libzstd": "1.6.0"
+   }
   }
  ]
 }

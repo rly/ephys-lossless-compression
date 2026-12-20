@@ -31,7 +31,6 @@ class Codec:
     family: str
     description: str
     encode: Callable | None = None          # (chunk) -> bytes
-    encode_indexed: Callable | None = None  # (chunk, index of the chunk in its segment) -> bytes, used if given
     decode: Callable | None = None          # (bytes, shape, dtype) -> array
     run_segment: Callable | None = None     # (segment, rate) -> (nbytes, encode_s, decode_s, decoded)
     applies: Callable = field(default=lambda rec, chunk_shape: True)
@@ -66,35 +65,39 @@ def blosc2_codec(name, description, filters, clevel, blocks, codec=bd.Codec.ZSTD
 
 
 F = bd.Filter
-DZ = bd.Deltazig
-
-
-def deltazig_sampled_codec(name, every, blocks):
-    """deltazig with the mode chosen by bd.ModeSampler, which tries both modes on chunks 0, every, 2 * every, ... of
-    each segment and uses the winner up to the next trial. Segments shorter than `every` chunks are tried on their first chunk only."""
-    sampler = bd.ModeSampler(every)
-
-    def enc(x, index):
-        return sampler.encode(index, x, blocks(x.shape), filters=(F.DELTAZIG, F.SHUFFLE), codec=bd.Codec.ZSTD,
-                              clevel=1)
-    return Codec(name=name, family="deltazig",
-                 description=f"Blosc2 deltazig, with or without a Haar transform across channels as chosen by trials "
-                             f"of both on every {every}th chunk of a segment (starting with the first), then shuffle, "
-                             f"zstd level 1, blocks of up to 2000 samples x all channels",
-                 encode_indexed=enc, decode=_b2_decode,
-                 params=dict(filters=[F.DELTAZIG, F.SHUFFLE], clevel=1, codec=bd.Codec.ZSTD, trial_every=every))
 
 
 # --- the deltazig format through its C library
 
-def deltazig_format_codec():
-    return Codec(name="deltazig-v0.1", family="deltazig",
-                 description="the deltazig format, version 0.1 (a draft), through its C library, with the settings that "
-                             "its specification recommends: tiles of up to 2000 samples x all channels, with or without a "
-                             "Haar transform across channels as chosen by a trial of both on the first tile of each "
-                             "chunk, and zstd level 1 on each byte plane",
-                 encode=deltazig_c.encode, decode=deltazig_c.decode,
-                 params=dict(mode="trial", zstd_level=1))
+MODES = {"trial": ("trial", deltazig_c.MODE_TRIAL,
+                   "with or without a Haar transform across channels as chosen by a trial of both on the first tile "
+                   "of each chunk"),
+         "mode0": ("time difference alone (mode 0)", 0, "with the time difference alone (mode 0) in every tile"),
+         "mode1": ("Haar transform (mode 1)", 1, "with the Haar transform across channels (mode 1) in every tile")}
+
+
+def deltazig_format_codec(mode="trial"):
+    """The format with one column group, as version 0.1 requires."""
+    label, code, text = MODES[mode]
+    name = "deltazig-v0.1" if mode == "trial" else f"deltazig-v0.1-{mode}"
+    return Codec(name=name, family="deltazig",
+                 description=f"the deltazig format, version 0.1 (a draft), through its C library, in tiles of up to "
+                             f"2000 samples x all channels as its specification recommends, {text}, and zstd level 1 "
+                             f"on each byte plane",
+                 encode=lambda x: deltazig_c.encode(x, mode=code), decode=deltazig_c.decode,
+                 params=dict(mode=mode, zstd_level=1, group_columns="all"))
+
+
+def deltazig_groups_codec(k):
+    """The format with column groups of k channels, a proposed extension of version 0.1, which needs a build of the
+    deltazig repository's column-groups branch."""
+    return Codec(name=f"deltazig-groups-{k}ch", family="deltazig",
+                 description=f"the deltazig format with column groups of {k} channel{'s' if k > 1 else ''}, a proposed "
+                             f"extension of version 0.1, through the C library of the specification's column-groups "
+                             f"branch, in tiles of the length that the branch recommends for {k} columns, with the "
+                             f"mode chosen by a trial on the first tile of each chunk, and zstd level 1",
+                 encode=lambda x: deltazig_c.encode(x, group_columns=min(k, x.shape[1])), decode=deltazig_c.decode,
+                 params=dict(mode="trial", zstd_level=1, group_columns=k))
 
 
 # --- numcodecs-style codecs
@@ -163,7 +166,6 @@ def muxpred_codec(layout):
 def all_codecs():
     upto = bd.time_blocks                                      # blocks of up to 2000 samples x all channels
     one = lambda s: (s[0], 1)                                  # noqa: E731  blocks of one channel, whole chunk
-    group = lambda k: (lambda s: (s[0], min(k, s[1])))         # noqa: E731  blocks of k channels, whole chunk
     return [
         gzip_codec(4),
         blosc2_codec("blosc2-zstd6-bitshuffle", "Blosc2 zstd level 6 with bitshuffle, default block shape",
@@ -178,25 +180,12 @@ def all_codecs():
         blosc2_codec("blosc2-zstd1-bytedelta",
                      "Blosc2 shuffle then bytedelta (stock filters), zstd level 1, blocks of up to 2000 samples x all "
                      "channels", (F.SHUFFLE, F.BYTEDELTA), 1, upto, filters_meta=(0, 2)),
-        # deltazig configurations use zstd level 1 and blocks of up to 2000 samples by all channels, chosen by
-        # blosc2_deltazig.time_blocks to divide the chunk length where possible, unless the name says otherwise. At zstd levels up to
-        # 5, Blosc2 compresses each byte stream of a shuffled block separately, so the high bytes, which deltazig makes
-        # nearly constant, are compressed on their own.
-        blosc2_codec("deltazig", "Blosc2 deltazig then shuffle, zstd level 1, blocks of up to 2000 samples x all "
-                     "channels", (F.DELTAZIG, F.SHUFFLE), 1, upto, family="deltazig"),
-        blosc2_codec("deltazig-1ch", "Blosc2 deltazig then shuffle, zstd level 1, one-channel blocks",
-                     (F.DELTAZIG, F.SHUFFLE), 1, one, family="deltazig"),
-        blosc2_codec("deltazig-64ch", "Blosc2 deltazig then shuffle, zstd level 1, blocks of 64 channels",
-                     (F.DELTAZIG, F.SHUFFLE), 1, group(64), family="deltazig"),
-        blosc2_codec("deltazig-haar", "Blosc2 deltazig with a Haar transform across channels, then shuffle, "
-                     "zstd level 1, blocks of up to 2000 samples x all channels", (F.DELTAZIG, F.SHUFFLE), 1, upto,
-                     filters_meta=(DZ.TIME_HAAR,), family="deltazig"),
-        blosc2_codec("deltazig-auto", "Blosc2 deltazig, with or without a Haar transform across channels, "
-                     "whichever compresses each chunk better, then shuffle, zstd level 1, blocks of up to 2000 "
-                     "samples x all channels", (F.DELTAZIG, F.SHUFFLE), 1, upto, filters_meta=(DZ.AUTO,),
-                     family="deltazig"),
-        deltazig_sampled_codec("deltazig-sampled", 64, upto),
-        deltazig_format_codec(),
+        deltazig_format_codec("trial"),
+        deltazig_format_codec("mode0"),
+        deltazig_format_codec("mode1"),
+        deltazig_groups_codec(64),
+        deltazig_groups_codec(16),
+        deltazig_groups_codec(1),
         pcodec_codec(8, False),
         pcodec_codec(8, True),
         pcodec_codec(12, True),

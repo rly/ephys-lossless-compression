@@ -1,7 +1,8 @@
 """The deltazig format (version 0.1, a draft) through its C library, called with ctypes.
 
 The library is built from https://github.com/NeurodataWithoutBorders/deltazig with `make -C c`, and is found at
-DELTAZIG_LIBRARY or, by default, at ../deltazig/c/build/ next to this repository.
+DELTAZIG_LIBRARY or, by default, at ../deltazig/c/build/ next to this repository. Column groups of fewer than all
+channels need a build of the repository's column-groups branch, which also provides dz_decode_region.
 """
 import ctypes
 import os
@@ -22,7 +23,7 @@ MODE_TRIAL = -1
 
 class _Options(ctypes.Structure):
     _fields_ = [("block_rows", ctypes.c_uint32), ("mode", ctypes.c_int), ("zstd_level", ctypes.c_int),
-                ("zstd_checksum", ctypes.c_int)]
+                ("zstd_checksum", ctypes.c_int), ("group_columns", ctypes.c_uint32)]
 
 
 _library = None
@@ -50,6 +51,15 @@ def _load():
                                   ctypes.c_size_t, ctypes.POINTER(ctypes.c_size_t)]
         lib.dz_decode.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_void_p,
                                   ctypes.c_size_t, ctypes.c_void_p]
+        if hasattr(lib, "dz_decode_region"):
+            lib.dz_encoded_size_bound_groups.restype = ctypes.c_size_t
+            lib.dz_encoded_size_bound_groups.argtypes = [ctypes.c_uint8, ctypes.c_uint8, ctypes.POINTER(ctypes.c_uint64),
+                                                         ctypes.c_uint32, ctypes.c_uint32]
+            lib.dz_decode_region.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_uint64,
+                                             ctypes.c_uint64, ctypes.c_uint64, ctypes.c_uint64, ctypes.c_void_p,
+                                             ctypes.c_size_t, ctypes.c_void_p]
+        lib.dz_recommended_block_rows.restype = ctypes.c_uint32
+        lib.dz_recommended_block_rows.argtypes = [ctypes.c_uint8, ctypes.c_uint8, ctypes.POINTER(ctypes.c_uint64)]
         lib.dz_status_string.restype = ctypes.c_char_p
         lib.ZSTD_versionString.restype = ctypes.c_char_p
         _context = lib.dz_context_create()
@@ -70,16 +80,36 @@ def versions():
     return dict(deltazig_commit=commit, libzstd=lib.ZSTD_versionString().decode())
 
 
-def encode(x, mode=MODE_TRIAL, block_rows=0, level=1):
+def recommended_block_rows(shape, dtype):
+    """B as section 8 of the specification recommends for a chunk of this shape and type, with one column group."""
+    lib = _load()
+    dims = (ctypes.c_uint64 * len(shape))(*shape)
+    return int(lib.dz_recommended_block_rows(DTYPE_CODES[np.dtype(dtype)], len(shape), dims))
+
+
+def supports_column_groups():
+    """Whether the library encodes column groups of fewer than all channels and decodes regions of a chunk."""
+    return hasattr(_load(), "dz_decode_region")
+
+
+def encode(x, mode=MODE_TRIAL, block_rows=0, level=1, group_columns=0):
+    """Encodes a chunk. group_columns 0 means one column group of all channels."""
     lib = _load()
     x = np.ascontiguousarray(x)
     shape = (ctypes.c_uint64 * x.ndim)(*x.shape)
     code = DTYPE_CODES[x.dtype]
-    bound = lib.dz_encoded_size_bound(code, x.ndim, shape, block_rows)
+    if group_columns:
+        if not supports_column_groups():
+            raise RuntimeError(f"the library at {library_path()} does not support column groups; build the "
+                               "column-groups branch and set DELTAZIG_LIBRARY")
+        bound = lib.dz_encoded_size_bound_groups(code, x.ndim, shape, block_rows, group_columns)
+    else:
+        bound = lib.dz_encoded_size_bound(code, x.ndim, shape, block_rows)
     out = ctypes.create_string_buffer(bound)
     size = ctypes.c_size_t()
-    status = lib.dz_encode(_context, x.ctypes.data, code, x.ndim, shape, ctypes.byref(_Options(block_rows, mode, level, 0)),
-                           out, bound, ctypes.byref(size))
+    options = _Options(block_rows, mode, level, 0, group_columns)
+    status = lib.dz_encode(_context, x.ctypes.data, code, x.ndim, shape, ctypes.byref(options), out, bound,
+                           ctypes.byref(size))
     if status != 0:
         raise ValueError(f"dz_encode: {lib.dz_status_string(status).decode()}")
     return out.raw[:size.value]
@@ -91,4 +121,15 @@ def decode(b, shape, dtype):
     status = lib.dz_decode(_context, b, len(b), out.ctypes.data, out.nbytes, None)
     if status != 0:
         raise ValueError(f"dz_decode: {lib.dz_status_string(status).decode()}")
+    return out
+
+
+def decode_region(b, rows, columns, dtype):
+    """Decodes rows[0]:rows[1] and columns[0]:columns[1] of a two-dimensional chunk, and only the tiles that hold them."""
+    lib = _load()
+    out = np.empty((rows[1] - rows[0], columns[1] - columns[0]), dtype=dtype)
+    status = lib.dz_decode_region(_context, b, len(b), rows[0], out.shape[0], columns[0], out.shape[1],
+                                  out.ctypes.data, out.nbytes, None)
+    if status != 0:
+        raise ValueError(f"dz_decode_region: {lib.dz_status_string(status).decode()}")
     return out
