@@ -1,6 +1,7 @@
-"""Render static figures of the page's explanation of deltazig and muxpred, for the codecs' READMEs.
+"""Render static figures of the page's explanation of deltazig and muxpred, for the documentation of the deltazig
+format and the README of muxpred.
 
-    python scripts/readme_figures.py [--deltazig-dir ../blosc2-deltazig/docs] [--muxpred-dir ../muxpred/docs]
+    python scripts/readme_figures.py [--deltazig-dir ../deltazig/docs] [--muxpred-dir ../muxpred/docs]
 
 Each figure is taken from docs/index.html: the page is loaded in headless Chrome, the figure is set to the step it
 shows, its elements are moved into an otherwise empty page, and a screenshot is taken at twice the pixel density, once
@@ -24,9 +25,9 @@ WIDTH = 800
 FIGURES = {
     "deltazig-bytes": ("steps => [() => click('dz-steps', 3), () => { steps.a = clone('#dz-svg'); click('dz-steps', 5); }, "
                       "() => [steps.a, clone('#dz-svg')]]"),
-    "deltazig-blocks": ("steps => [() => f.contentWindow.drawDzGrid('one'), () => { const a = clone('#dz-grid'); "
-                       "f.contentWindow.drawDzGrid('all'); "
-                       "return [heading('Blocks one channel wide'), a, heading('Blocks of all channels'), clone('#dz-grid')]; }]"),
+    "deltazig-tiles": ("steps => [() => f.contentWindow.drawDzGrid('one'), () => { const a = clone('#dz-grid'); "
+                      "f.contentWindow.drawDzGrid('all'); "
+                      "return [heading('Tiles one channel wide'), a, heading('Tiles of all channels'), clone('#dz-grid')]; }]"),
     "muxpred-slots": "steps => [() => click('mx-steps', 0), () => [clone('#mx-svg')]]",
     "muxpred-stages": ("steps => [() => click('mx-steps', 2), () => { steps.a = clone('#mx-svg'); click('mx-steps', 3); }, "
                        "() => [tiles(), heading('After prediction from the channel\\'s own past'), steps.a, "
@@ -101,7 +102,7 @@ def render(name, out_dir, tmp):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--deltazig-dir", type=Path, default=ROOT.parent / "blosc2-deltazig" / "docs")
+    ap.add_argument("--deltazig-dir", type=Path, default=ROOT.parent / "deltazig" / "docs")
     ap.add_argument("--muxpred-dir", type=Path, default=ROOT.parent / "muxpred" / "docs")
     args = ap.parse_args(argv)
     with tempfile.TemporaryDirectory() as t:

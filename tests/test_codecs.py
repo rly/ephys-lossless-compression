@@ -4,7 +4,7 @@ import numcodecs
 import numpy as np
 import pytest
 
-from elc import codecs, deltazig_c, manifest
+from elc import codecs, manifest
 from elc.extract import extract_zarr, starts
 from elc.run import run_chunked, run_segment
 
@@ -26,16 +26,15 @@ def signal(rows, channels):
 
 
 @pytest.mark.parametrize("channels", [384, 32, 1])
-@pytest.mark.parametrize("codec", codecs.all_codecs(), ids=lambda c: c.name)
+@pytest.mark.parametrize("codec", codecs.select(), ids=lambda c: c.name)
 def test_codec_roundtrip(codec, channels):
-    """Every codec must reproduce the chunk exactly through the runner, which compares every decoded chunk."""
+    """Every codec that a run with no --codecs selects must reproduce the chunk exactly through the runner, which
+    compares every decoded chunk."""
     rec = recording()
     rows = 3000
     x = signal(2 * rows, channels)
     if not codec.applies(rec, (rows, channels)):
         pytest.skip("codec does not apply to this layout")
-    if codec.name.startswith("deltazig-groups") and not deltazig_c.supports_column_groups():
-        pytest.skip("the deltazig library was not built from the column-groups branch")
     if codec.run_segment is not None:
         n, nbytes, _, _ = run_segment(codec, x, rows, rec.rate)
     else:

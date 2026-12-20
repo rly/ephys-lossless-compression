@@ -21,7 +21,7 @@ The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle
 
 ## Running it
 
-blosc2-deltazig (for the Blosc2 configurations), the deltazig C library and muxpred are C libraries built from their own repositories. blosc2-deltazig and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the deltazig C library on macOS on Apple silicon only. The configurations named deltazig-groups and `scripts/subset_reads.py` need a build of the deltazig repository's `column-groups` branch, named by `DELTAZIG_LIBRARY`, and the other deltazig configurations were run with a build of its main branch. All timings are from macOS on Apple silicon.
+blosc2-deltazig (for the Blosc2 configurations), the deltazig C library and muxpred are C libraries built from their own repositories. blosc2-deltazig and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the deltazig C library on macOS on Apple silicon and, in its repository's continuous integration, on Linux on x86-64 (in 64-bit and 32-bit builds). The deltazig configurations were measured with commit 0f98842 of the deltazig repository's main branch, and the configurations named deltazig-groups with commit 54380af of its `column-groups` branch, which also provides the region decoding of `scripts/subset_reads.py`. Each row of the results records the commit. Without `--codecs`, `elc.run` skips the deltazig-groups configurations unless `DELTAZIG_LIBRARY` names a build of that branch, and it refuses a library that is older than its source files, because the commit recorded for it would be wrong. All timings are from macOS on Apple silicon.
 
 ```bash
 conda env create -f environment.yml
@@ -32,7 +32,7 @@ git clone https://github.com/rly/muxpred ../muxpred
 (cd ../muxpred && ./build.sh && pip install -e .)
 git clone https://github.com/NeurodataWithoutBorders/deltazig ../deltazig
 make -C ../deltazig/c          # libzstd is found with pkg-config; DELTAZIG_LIBRARY names the library if it is elsewhere
-git -C ../deltazig worktree add ../deltazig-column-groups column-groups && make -C ../deltazig-column-groups/c
+git -C ../deltazig worktree add --detach ../deltazig-column-groups 54380af && make -C ../deltazig-column-groups/c  # the measured commit of the column-groups branch
 pip install -e .
 pytest tests
 
@@ -49,10 +49,10 @@ python scripts/block_length.py # results/block_length.csv, the deltazig format's
 scripts/sprintz/build.sh <dir>  # builds Sprintz's x86_64 size tool from the authors' code (Rosetta 2 on Apple silicon)
 python scripts/sprintz/run.py <dir>/spz_cli  # results/sprintz.csv, Sprintz's compressed sizes (no timings)
 python scripts/scan_dandi.py   # results/dandi_scan.csv and .jsonl, a census of raw recordings on DANDI (slow)
-python scripts/readme_figures.py  # figures of the page's explanation, for the READMEs of blosc2-deltazig and muxpred
+python scripts/readme_figures.py  # figures of the page's explanation, for the deltazig repository's docs and muxpred's README
 ```
 
-`scripts/readme_figures.py` takes screenshots of docs/index.html with headless Chrome (set `CHROME` to its path outside macOS) and writes light and dark PNGs to `../blosc2-deltazig/docs` and `../muxpred/docs`.
+`scripts/readme_figures.py` takes screenshots of docs/index.html with headless Chrome (set `CHROME` to its path outside macOS) and writes light and dark PNGs to `../deltazig/docs` and `../muxpred/docs`.
 
 `notebooks/not_as_acquired.ipynb` shows, for each of the six series in the "Not as acquired" group, which software wrote the stored values, the line of code that changed them, and the pattern that the change left in the values. It reads the extracted segments and the files' metadata from DANDI, and is run with `jupyter execute --inplace notebooks/not_as_acquired.ipynb`. `notebooks/rescaled_codes.ipynb` shows the same for the twenty AIND and Allen recordings in the "Neuropixels AP band, rescaled" group, whose values were rescaled without merging any two codes, and is run in the same way.
 
@@ -60,7 +60,7 @@ python scripts/readme_figures.py  # figures of the page's explanation, for the R
 
 ## Results format
 
-`results/raw/<recording>.json` has one row per segment and codec, with raw and compressed bytes, encode and decode seconds, and the time at which the row was measured, and the machine and package versions. Rows of the deltazig C library also record the commit that the library was built from and the version of libzstd (`library`), because a file's versions are those of its latest run. Rows measured before the harness recorded times carry the time of the git commit that first stored their values (`timestamp_source` is `"git commit"` for these and `"run"` for the others), and the measurement came before that commit. `results/summary.json` has the per-recording totals and the per-group summaries that the page shows. `results/benchcompress.json` holds the same results as records in the format of [benchcompress](https://github.com/concept-collection/benchcompress), one per recording and codec, with sizes and times per chunk, and the time at which the last segment of the record was measured. `results/subset_reads.csv` has the time to read 1, 16, 64 or all channels of one segment from HDF5 files written with gzip, through h5py, and with the deltazig format in column groups of all, 64, 16 or 1 channels, by decoding whole chunks and by decoding only the tiles that hold the channels. `results/block_length.csv` has the deltazig format's compressed size and encode and decode seconds for each recording with tiles of 250 to 8000 samples, whole chunks, 256 KiB to 4 MiB, and the length that the specification recommends, each spanning all channels, with the length of the last tile of each chunk.
+`results/raw/<recording>.json` has one row per segment and codec, with raw and compressed bytes, encode and decode seconds, and the time at which the row was measured, and the machine and package versions. Rows of the deltazig C library also record the commit that the library was built from (with `-dirty` if its source files differed from that commit) and the version of libzstd (`library`), because a file's versions are those of its latest run. Rows measured before the harness recorded times carry the time of the git commit that first stored their values (`timestamp_source` is `"git commit"` for these and `"run"` for the others), and the measurement came before that commit. `results/summary.json` has the per-recording totals and the per-group summaries that the page shows. `results/benchcompress.json` holds the same results as records in the format of [benchcompress](https://github.com/concept-collection/benchcompress), one per recording and codec, with sizes and times per chunk, and the time at which the last segment of the record was measured. `results/subset_reads.csv` has the time to read 1, 16, 64 or all channels of one segment from HDF5 files written with gzip, through h5py, and with the deltazig format in column groups of all, 64, 16 or 1 channels, by decoding whole chunks and by decoding only the tiles that hold the channels. `results/block_length.csv` has the deltazig format's compressed size and encode and decode seconds for each recording with tiles of 250 to 8000 samples, whole chunks, 256 KiB to 4 MiB, and the length that the specification recommends, each spanning all channels, with the length of the last tile of each chunk.
 
 ## License
 

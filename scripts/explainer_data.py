@@ -3,7 +3,7 @@
     python scripts/explainer_data.py      # results/explainer.json
 
 deltazig: one channel's samples around a spike, their differences and zigzag codes, the high and low bytes of 48 of
-them with and without the filter, the histograms, order-0 entropies and sizes after zstd level 1 of the byte streams
+them with and without the transform, the histograms, order-0 entropies and sizes after zstd level 1 of the byte streams
 of one tile (2000 samples by all channels), and the sizes of that tile with zstd level 1 on its byte planes alone, and
 as a chunk of the deltazig format in each mode, encoded by the C library. muxpred: the residuals after its per-channel and multichannel stages, computed with the codec's own C
 functions, for 8 neighboring channels, histograms over all channels, the correlation of residuals between neighboring rows, and
@@ -83,7 +83,7 @@ def deltazig_data(x):
 
 
 def haar_levels(row):
-    """The row after each level of deltazig's integer Haar transform, laid out as the filter stores it: at a level of
+    """The row after each level of deltazig's integer Haar transform, laid out as the format stores it: at a level of
     length n, the pairs (2j, 2j + 1) become a low value e + (h >> 1) at position j and a high value h = o - e at
     position n - n // 2 + j, and an unpaired last value moves to position n // 2. The next level transforms the low
     values. Returns the row before the first level and after every level."""

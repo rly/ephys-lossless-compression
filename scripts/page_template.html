@@ -137,7 +137,7 @@ a { color: var(--series-1); }
 <main>
 <h1>Lossless compression of extracellular electrophysiology recordings</h1>
 <p>Compression ratio and single-threaded speed of lossless codecs on raw multichannel recordings from public archives (DANDI and the Allen Institute's open data on AWS). Every multichannel recording is represented by three segments taken at 20%, 50% and 80% of its length. Each segment is compressed in chunks of one second of all channels, every chunk is decoded and checked to be identical to the original, and all compressed bytes are counted.</p>
-<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop, and every codec is called in memory on the same chunks, not through HDF5. deltazig is measured through the C library of the deltazig format, a chunk format of its own whose specification (version 0.1, a draft) is in <a href="https://github.com/NeurodataWithoutBorders/deltazig">NeurodataWithoutBorders/deltazig</a>. The format has no HDF5 filter or Zarr codec that other software can read yet. The C library has been tested on macOS on Apple silicon, and muxpred, the other new codec, also on Linux. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
+<p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop, and every codec is called in memory on the same chunks, not through HDF5. deltazig is measured through the C library of the deltazig format, a chunk format of its own whose specification (version 0.1, a draft) is in <a href="https://github.com/NeurodataWithoutBorders/deltazig">NeurodataWithoutBorders/deltazig</a>. The format has no HDF5 filter or Zarr codec that other software can read yet. The C library and muxpred, the other new codec, have been tested on macOS on Apple silicon and on Linux. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
 <p class="muted" id="machine"></p>
 
 <div class="filters" role="group" aria-label="Recording group" id="filters"></div>
@@ -829,7 +829,7 @@ dzSvg.addEventListener("pointerleave", () => { const g = dzSvg.querySelector("#d
 
 // Where the difference is taken: a tile of 6 samples by 4 channels, stored row after row. The page shows one tile
 // of all channels. scripts/readme_figures.py also draws the same values as tiles one channel wide, through
-// window.drawDzGrid("one"), for the figure in the blosc2-deltazig README.
+// window.drawDzGrid("one"), for a figure in the documentation of the deltazig repository.
 const GR = 6, GC = 4;
 let gLayout = "all", gSel = [3, 2];
 const gSvg = document.getElementById("dz-grid");

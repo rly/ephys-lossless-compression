@@ -69,14 +69,38 @@ def _load():
     return _library
 
 
+SOURCES = ["src", "include", "Makefile"]  # the files of the library's directory c/ that its build reads
+
+
+def _git(directory, *args):
+    return subprocess.run(["git", "-C", str(directory), *args], capture_output=True, text=True,
+                          check=True).stdout.strip()
+
+
 def versions():
-    """The commit of the deltazig repository that the library was built from, and the version of libzstd."""
+    """The commit of the deltazig repository that the library was built from, and the version of libzstd.
+
+    The library is taken to be built from the checked-out commit of the repository that holds it (in c/build/). A
+    library that is older than any of its source files was built from other sources, so it is refused with an error.
+    If the sources differ from the commit, the commit is recorded with the suffix "-dirty". The commit is None if
+    the library is not in a git repository."""
     lib = _load()
+    path = library_path().resolve()
+    c_dir = path.parent.parent
     try:
-        commit = subprocess.run(["git", "-C", str(library_path().parent), "rev-parse", "--short", "HEAD"],
-                                capture_output=True, text=True, check=True).stdout.strip()
+        commit = _git(c_dir, "rev-parse", "--short", "HEAD")
+        dirty = _git(c_dir, "status", "--porcelain", "--", *SOURCES)
     except (OSError, subprocess.CalledProcessError):
         commit = None
+    else:
+        built = path.stat().st_mtime
+        newer = [str(f.relative_to(c_dir)) for name in SOURCES for f in [c_dir / name, *(c_dir / name).rglob("*")]
+                 if f.is_file() and f.stat().st_mtime > built]
+        if newer:
+            raise RuntimeError(f"the deltazig library at {path} is older than {', '.join(newer)}; rebuild it with "
+                               f"`make -C {c_dir}`")
+        if dirty:
+            commit += "-dirty"
     return dict(deltazig_commit=commit, libzstd=lib.ZSTD_versionString().decode())
 
 

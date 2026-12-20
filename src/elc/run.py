@@ -10,6 +10,8 @@ since the epoch, with timestamp_source "run"). Rows measured before run.py recor
 commit that first stored their values, with timestamp_source "git commit"; the measurement came before that commit.
 Rows of the deltazig C library also record the commit that the library was built from and the version of libzstd
 (library), because the environment of a file is that of its latest run, and the library can differ between runs.
+With no --codecs, codecs that the installed libraries cannot run (the deltazig-groups configurations, without a build
+of the deltazig column-groups branch) are skipped.
 """
 import argparse
 import json
@@ -77,7 +79,7 @@ def environment():
         cpu = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip()
     try:
         versions["deltazig (C library)"] = deltazig_c.versions()
-    except FileNotFoundError:
+    except (FileNotFoundError, RuntimeError):  # no library, or one older than its sources, with no deltazig selected
         versions["deltazig (C library)"] = None
     return dict(python=platform.python_version(), platform=platform.platform(), cpu=cpu, packages=versions)
 
@@ -125,6 +127,11 @@ def main(argv=None):
     ap.add_argument("--force", action="store_true", help="rerun the selected codecs even if results exist")
     a = ap.parse_args(argv)
     codecs = codec_mod.select(a.codecs)
+    skipped = sorted({c.name for c in codec_mod.all_codecs()} - {c.name for c in codecs}) if not a.codecs else []
+    if skipped:
+        print(f"skipping codecs that the installed libraries cannot run: {', '.join(skipped)}", file=sys.stderr)
+    if any(c.family == "deltazig" for c in codecs):
+        deltazig_c.versions()  # refuses a library that is older than its sources, before anything is measured
     for rec in manifest.select(a.recordings):
         run_recording(rec, codecs, a.force)
 

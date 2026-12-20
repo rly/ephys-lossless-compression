@@ -34,6 +34,7 @@ class Codec:
     decode: Callable | None = None          # (bytes, shape, dtype) -> array
     run_segment: Callable | None = None     # (segment, rate) -> (nbytes, encode_s, decode_s, decoded)
     applies: Callable = field(default=lambda rec, chunk_shape: True)
+    available: Callable = field(default=lambda: True)  # () -> whether the installed libraries can run the codec
     params: dict = field(default_factory=dict)
 
 
@@ -97,7 +98,7 @@ def deltazig_groups_codec(k):
                              f"branch, in tiles of the length that the branch recommends for {k} columns, with the "
                              f"mode chosen by a trial on the first tile of each chunk, and zstd level 1",
                  encode=lambda x: deltazig_c.encode(x, group_columns=min(k, x.shape[1])), decode=deltazig_c.decode,
-                 params=dict(mode="trial", zstd_level=1, group_columns=k))
+                 available=deltazig_c.supports_column_groups, params=dict(mode="trial", zstd_level=1, group_columns=k))
 
 
 # --- numcodecs-style codecs
@@ -199,11 +200,16 @@ def all_codecs():
 
 
 def select(names=None):
+    """The codecs named, or with no names every codec that the installed libraries can run."""
     codecs = all_codecs()
     if not names:
-        return codecs
+        return [c for c in codecs if c.available()]
     by = {c.name: c for c in codecs}
     missing = [n for n in names if n not in by]
     if missing:
         raise KeyError(f"unknown codecs: {missing}")
+    unavailable = [n for n in names if not by[n].available()]
+    if unavailable:
+        raise RuntimeError(f"the installed libraries cannot run {unavailable}; the deltazig-groups configurations need "
+                           "a build of the deltazig repository's column-groups branch, named by DELTAZIG_LIBRARY")
     return [by[n] for n in names]
