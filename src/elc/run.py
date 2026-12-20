@@ -20,7 +20,7 @@ from importlib import metadata
 import numpy as np
 
 from . import codecs as codec_mod
-from . import manifest
+from . import deltazig_c, manifest
 
 RAW = manifest.REPO / "results" / "raw"
 PACKAGES = ["numpy", "h5py", "hdf5plugin", "blosc2-deltazig", "numcodecs", "pcodec", "wavpack-numcodecs", "mtscomp",
@@ -76,6 +76,10 @@ def environment():
     if sys.platform == "darwin":
 
         cpu = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip()
+    try:
+        versions["deltazig (C library)"] = deltazig_c.versions()
+    except FileNotFoundError:
+        versions["deltazig (C library)"] = None
     return dict(python=platform.python_version(), platform=platform.platform(), cpu=cpu, packages=versions)
 
 

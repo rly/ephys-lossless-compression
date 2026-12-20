@@ -22,6 +22,8 @@ from wavpack_numcodecs.wavpack import WavPack
 
 import blosc2_deltazig as bd
 
+from . import deltazig_c
+
 
 @dataclass
 class Codec:
@@ -81,6 +83,18 @@ def deltazig_sampled_codec(name, every, blocks):
                              f"zstd level 1, blocks of up to 2000 samples x all channels",
                  encode_indexed=enc, decode=_b2_decode,
                  params=dict(filters=[F.DELTAZIG, F.SHUFFLE], clevel=1, codec=bd.Codec.ZSTD, trial_every=every))
+
+
+# --- the deltazig format through its C library
+
+def deltazig_format_codec():
+    return Codec(name="deltazig-v0.1", family="deltazig",
+                 description="the deltazig format, version 0.1 (a draft), through its C library, with the settings that "
+                             "its specification recommends: tiles of up to 2000 samples x all channels, with or without a "
+                             "Haar transform across channels as chosen by a trial of both on the first tile of each "
+                             "chunk, and zstd level 1 on each byte plane",
+                 encode=deltazig_c.encode, decode=deltazig_c.decode,
+                 params=dict(mode="trial", zstd_level=1))
 
 
 # --- numcodecs-style codecs
@@ -182,6 +196,7 @@ def all_codecs():
                      "samples x all channels", (F.DELTAZIG, F.SHUFFLE), 1, upto, filters_meta=(DZ.AUTO,),
                      family="deltazig"),
         deltazig_sampled_codec("deltazig-sampled", 64, upto),
+        deltazig_format_codec(),
         pcodec_codec(8, False),
         pcodec_codec(8, True),
         pcodec_codec(12, True),

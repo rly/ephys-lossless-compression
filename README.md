@@ -17,11 +17,11 @@ The code, the analyses, the results page and the draft were written with Claude 
 - **Lossless check.** Every decoded chunk is compared with the original, and all bytes that a decoder needs are counted.
 - **Speed.** Encoding and decoding on one thread, in memory, in MB (10^6 bytes) of uncompressed data per second.
 
-The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle, one-channel blocks, bytedelta), the deltazig Blosc2 filter from [blosc2-deltazig](https://github.com/rly/blosc2-deltazig), pcodec in time-major and channel-major order, WavPack as used by the Allen Institute, mtscomp as used by the International Brain Laboratory, and [muxpred](https://github.com/rly/muxpred).
+The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle, one-channel blocks, bytedelta), the deltazig Blosc2 filter from [blosc2-deltazig](https://github.com/rly/blosc2-deltazig), the deltazig format (version 0.1, a draft) through its C library from [deltazig](https://github.com/NeurodataWithoutBorders/deltazig), pcodec in time-major and channel-major order, WavPack as used by the Allen Institute, mtscomp as used by the International Brain Laboratory, and [muxpred](https://github.com/rly/muxpred).
 
 ## Running it
 
-The deltazig filter and muxpred are C libraries built from their own repositories. They have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation). All timings are from macOS on Apple silicon.
+The deltazig filter, the deltazig C library and muxpred are C libraries built from their own repositories. The filter and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the C library on macOS on Apple silicon only. All timings are from macOS on Apple silicon.
 
 ```bash
 conda env create -f environment.yml
@@ -30,6 +30,8 @@ git clone https://github.com/rly/blosc2-deltazig ../blosc2-deltazig
 (cd ../blosc2-deltazig && ./build.sh && pip install -e .)
 git clone https://github.com/rly/muxpred ../muxpred
 (cd ../muxpred && ./build.sh && pip install -e .)
+git clone https://github.com/NeurodataWithoutBorders/deltazig ../deltazig
+make -C ../deltazig/c          # libzstd is found with pkg-config; DELTAZIG_LIBRARY names the library if it is elsewhere
 pip install -e .
 pytest tests
 

@@ -31,7 +31,7 @@
 - [ ] Measure how much the timings vary within one session. In the full rerun of December 18, 2026, deltazig and deltazig-sampled decoded the same chunks on three AP-band recordings (the time difference alone was chosen in every segment, and the compressed sizes were equal), and their decoding speeds still differed by 8% to 12%. Repeated runs in a shuffled order would show which differences in speed can be relied on.
 - [ ] Repeat each timing several times and report spread; time with the machine otherwise idle and on a fixed CPU frequency where possible.
 - [ ] Measure whether decoding speed matters in a full analysis. Time one SpikeInterface preprocessing pass (filter, common reference, whitening) that reads a recording through h5py, once per codec (gzip, pcodec through the HDF5 filter of HDFGroup/hdf5_plugins#326, and deltazig, with WavPack read through Zarr because it has no HDF5 filter), on Apple silicon and on x86-64. The deltazig decision log argues from decoding speed without such a measurement.
-- [ ] Measure the deltazig mode trial on the first tile of each chunk, as the deltazig specification recommends, against a choice for each recording. Also test whether requiring mode 1 to be shorter than mode 0 by a margin (for example 1%) keeps the ratio while avoiding mode 1's slower decoding on recordings where the two modes nearly tie.
+- [ ] Test whether requiring deltazig's mode 1 to be shorter than mode 0 by a margin (for example 1%) keeps the ratio while avoiding mode 1's slower decoding on recordings where the two modes nearly tie. The trial of both modes on the first tile of each chunk, which the deltazig specification recommends (deltazig-v0.1), compressed every recording within 0.2% of deltazig-sampled.
 
 ## Upstream and community
 
