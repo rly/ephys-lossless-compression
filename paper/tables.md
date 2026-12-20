@@ -63,6 +63,7 @@ Neuropixels AP band (12 recordings).
 |---|---|---|---|---|---|
 | muxpred-np1 | 12 | 3.77 | 3.34 to 4.19 | 17 | 87 |
 | deltazig-auto | 12 | 3.46 | 2.79 to 3.90 | 644 | 2,016 |
+| deltazig-v0.1 | 12 | 3.46 | 2.79 to 3.90 | 1,287 | 2,702 |
 | deltazig-sampled | 12 | 3.46 | 2.79 to 3.90 | 1,186 | 2,020 |
 | deltazig-haar | 12 | 3.43 | 2.79 to 3.83 | 1,254 | 1,968 |
 | muxpred-perchannel | 12 | 3.43 | 2.12 to 4.14 | 33 | 71 |
@@ -90,6 +91,7 @@ Wideband, other probes (8 recordings).
 | pcodec-12-cm | 8 | 2.17 | 1.93 to 3.14 | 50 | 790 |
 | pcodec-8-cm | 8 | 2.16 | 1.93 to 3.12 | 103 | 785 |
 | deltazig-auto | 8 | 2.12 | 1.81 to 3.10 | 335 | 1,194 |
+| deltazig-v0.1 | 8 | 2.12 | 1.81 to 3.10 | 870 | 1,329 |
 | deltazig-sampled | 8 | 2.12 | 1.81 to 3.10 | 591 | 1,145 |
 | deltazig-1ch | 8 | 2.12 | 1.80 to 3.12 | 409 | 443 |
 | deltazig-64ch | 8 | 2.11 | 1.81 to 3.07 | 666 | 835 |
@@ -109,6 +111,7 @@ Neuropixels LF band (4 recordings).
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-np1 | 4 | 4.94 | 4.43 to 5.63 | 17 | 77 |
+| deltazig-v0.1 | 4 | 4.72 | 4.15 to 5.15 | 573 | 2,166 |
 | deltazig-auto | 4 | 4.71 | 4.14 to 5.14 | 345 | 1,182 |
 | deltazig-sampled | 4 | 4.71 | 4.14 to 5.14 | 606 | 1,180 |
 | deltazig-haar | 4 | 4.69 | 4.14 to 5.11 | 664 | 1,155 |
@@ -134,6 +137,7 @@ LFP, other probes (1 recordings).
 |---|---|---|---|---|---|
 | wavpack-3 | 1 | 2.04 | 2.04 to 2.04 | 33 | 77 |
 | muxpred-perchannel | 1 | 2.01 | 2.01 to 2.01 | 23 | 36 |
+| deltazig-v0.1 | 1 | 1.89 | 1.89 to 1.89 | 389 | 1,130 |
 | deltazig-haar | 1 | 1.88 | 1.88 to 1.88 | 253 | 905 |
 | deltazig-auto | 1 | 1.88 | 1.88 to 1.88 | 130 | 826 |
 | deltazig-sampled | 1 | 1.88 | 1.88 to 1.88 | 257 | 909 |
@@ -159,6 +163,7 @@ Neuropixels AP band, rescaled (20 recordings).
 | pcodec-8-cm | 20 | 2.63 | 2.01 to 3.54 | 114 | 772 |
 | deltazig-auto | 20 | 2.38 | 1.76 to 3.56 | 346 | 1,000 |
 | deltazig-sampled | 20 | 2.38 | 1.76 to 3.56 | 608 | 1,010 |
+| deltazig-v0.1 | 20 | 2.38 | 1.76 to 3.56 | 655 | 1,248 |
 | deltazig-64ch | 20 | 2.36 | 1.76 to 3.53 | 541 | 836 |
 | deltazig-1ch | 20 | 2.36 | 1.74 to 3.53 | 345 | 403 |
 | deltazig | 20 | 2.36 | 1.76 to 3.53 | 666 | 1,006 |
@@ -181,6 +186,7 @@ Not as acquired (6 recordings).
 |---|---|---|---|---|---|
 | pcodec-12-cm | 6 | 2.89 | 2.60 to 3.22 | 108 | 785 |
 | pcodec-8-cm | 6 | 2.86 | 2.59 to 3.20 | 119 | 796 |
+| deltazig-v0.1 | 6 | 2.80 | 2.39 to 3.16 | 1,210 | 1,802 |
 | deltazig-auto | 6 | 2.80 | 2.39 to 3.16 | 598 | 1,457 |
 | deltazig-sampled | 6 | 2.80 | 2.39 to 3.16 | 1,070 | 1,489 |
 | deltazig-64ch | 6 | 2.71 | 2.38 to 3.16 | 978 | 1,256 |
@@ -209,6 +215,7 @@ Single channels (benchcompress) (3 recordings).
 | pcodec-8-cm | 3 | 3.49 | 3.17 to 3.81 | 136 | 1,071 |
 | deltazig-1ch | 3 | 3.46 | 3.14 to 3.77 | 421 | 628 |
 | deltazig-64ch | 3 | 3.46 | 3.14 to 3.77 | 866 | 667 |
+| deltazig-v0.1 | 3 | 3.45 | 3.14 to 3.76 | 551 | 1,137 |
 | wavpack-3 | 3 | 3.41 | 3.12 to 3.67 | 43 | 33 |
 | blosc2-zstd1-bytedelta-1ch | 3 | 3.37 | 3.13 to 3.77 | 744 | 803 |
 | deltazig | 3 | 3.26 | 2.96 to 3.52 | 461 | 793 |
