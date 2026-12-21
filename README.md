@@ -21,7 +21,7 @@ The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle
 
 ## Running it
 
-blosc2-deltazig (for the Blosc2 configurations), the deltazig C library and muxpred are C libraries built from their own repositories. blosc2-deltazig and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the deltazig C library on macOS on Apple silicon and, in its repository's continuous integration, on Linux on x86-64 (in 64-bit and 32-bit builds). The deltazig configurations were measured with commit 0f98842 of the deltazig repository's main branch, and the configurations named deltazig-groups with commit 54380af of its `column-groups` branch, which also provides the region decoding of `scripts/subset_reads.py`. Each row of the results records the commit. Without `--codecs`, `elc.run` skips the deltazig-groups configurations unless `DELTAZIG_LIBRARY` names a build of that branch, and it refuses a library that is older than its source files, because the commit recorded for it would be wrong. All timings are from macOS on Apple silicon.
+blosc2-deltazig (for the Blosc2 configurations), the deltazig C library and muxpred are C libraries built from their own repositories. blosc2-deltazig and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the deltazig C library on macOS on Apple silicon and, in its repository's continuous integration, on Linux on x86-64 (in 64-bit and 32-bit builds). The deltazig configurations were measured with commit 5e2a820 of the deltazig repository's main branch, and the configurations named deltazig-groups with commit 54380af of its `column-groups` branch, which also provides the region decoding of `scripts/subset_reads.py`. Each row of the results records the commit. Without `--codecs`, `elc.run` skips the deltazig-groups configurations unless `DELTAZIG_LIBRARY` names a build of that branch, and it refuses a library that is older than its source files, because the commit recorded for it would be wrong. All timings are from macOS on Apple silicon.
 
 ```bash
 conda env create -f environment.yml
@@ -35,6 +35,7 @@ make -C ../deltazig/c          # libzstd is found with pkg-config; DELTAZIG_LIBR
 git -C ../deltazig worktree add --detach ../deltazig-column-groups 54380af && make -C ../deltazig-column-groups/c  # the measured commit of the column-groups branch
 pip install -e .
 pytest tests
+DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib pytest tests  # the deltazig-groups configurations
 
 python -m elc.extract          # streams the segments into data/ (about 26 GB); ELC_DATA sets another directory
 python -m elc.run              # results/raw/<recording>.json

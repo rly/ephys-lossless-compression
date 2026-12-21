@@ -4,8 +4,8 @@ Every tile spans all channels of the chunk, and its length is set either as a nu
 in bytes, from which the number of samples is the target divided by the bytes in one sample of all channels, or as
 section 8 of the specification recommends (tiles of up to 2000 samples, of nearly equal length). Tiles are not padded,
 so a chunk whose length is not a multiple of the tile length ends with a shorter tile, of last_tile_rows samples. The
-chunks are encoded by the C library with the trial of both modes on the first tile and zstd level 1, as in the
-benchmark's deltazig-v0.1 configuration. Each recording's segments are cut into the benchmark's chunks, and every
+chunks are encoded by the C library with the trials of the mode and of the split on the first tile and zstd level 1,
+as in the benchmark's deltazig-v0.1 configuration. Each recording's segments are cut into the benchmark's chunks, and every
 chunk is encoded, decoded, compared with the original and timed as in python -m elc.run. All lengths are measured once
 in each of three rounds, and the fastest encoding and decoding totals of each length are kept, so that slow periods of
 the machine affect all lengths alike.

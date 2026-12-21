@@ -19,9 +19,18 @@ DEFAULT_LIBRARY = REPO.parent / "deltazig" / "c" / "build" / (
 DTYPE_CODES = {np.dtype("<u1"): 0x00, np.dtype("<u2"): 0x01, np.dtype("<u4"): 0x02, np.dtype("<u8"): 0x03,
                np.dtype("<i1"): 0x10, np.dtype("<i2"): 0x11, np.dtype("<i4"): 0x12, np.dtype("<i8"): 0x13}
 MODE_TRIAL = -1
+SPLIT_NONE = 0
+SPLIT_TRIAL = -1
 
 
 class _Options(ctypes.Structure):
+    """dz_encode_options of the main branch, which has the split of each tile."""
+    _fields_ = [("block_rows", ctypes.c_uint32), ("mode", ctypes.c_int), ("zstd_level", ctypes.c_int),
+                ("zstd_checksum", ctypes.c_int), ("split", ctypes.c_int)]
+
+
+class _GroupOptions(ctypes.Structure):
+    """dz_encode_options of the column-groups branch, which has column groups and no split."""
     _fields_ = [("block_rows", ctypes.c_uint32), ("mode", ctypes.c_int), ("zstd_level", ctypes.c_int),
                 ("zstd_checksum", ctypes.c_int), ("group_columns", ctypes.c_uint32)]
 
@@ -42,12 +51,13 @@ def _load():
             raise FileNotFoundError(f"the deltazig C library is not at {path}; build it with `make -C c` in a clone "
                                     "of https://github.com/NeurodataWithoutBorders/deltazig, or set DELTAZIG_LIBRARY")
         lib = ctypes.CDLL(str(path))
+        options = _GroupOptions if hasattr(lib, "dz_decode_region") else _Options
         lib.dz_context_create.restype = ctypes.c_void_p
         lib.dz_encoded_size_bound.restype = ctypes.c_size_t
         lib.dz_encoded_size_bound.argtypes = [ctypes.c_uint8, ctypes.c_uint8, ctypes.POINTER(ctypes.c_uint64),
                                               ctypes.c_uint32]
         lib.dz_encode.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_uint8, ctypes.c_uint8,
-                                  ctypes.POINTER(ctypes.c_uint64), ctypes.POINTER(_Options), ctypes.c_void_p,
+                                  ctypes.POINTER(ctypes.c_uint64), ctypes.POINTER(options), ctypes.c_void_p,
                                   ctypes.c_size_t, ctypes.POINTER(ctypes.c_size_t)]
         lib.dz_decode.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_size_t, ctypes.c_void_p,
                                   ctypes.c_size_t, ctypes.c_void_p]
@@ -116,8 +126,9 @@ def supports_column_groups():
     return hasattr(_load(), "dz_decode_region")
 
 
-def encode(x, mode=MODE_TRIAL, block_rows=0, level=1, group_columns=0):
-    """Encodes a chunk. group_columns 0 means one column group of all channels."""
+def encode(x, mode=MODE_TRIAL, block_rows=0, level=1, group_columns=0, split=SPLIT_TRIAL):
+    """Encodes a chunk. group_columns 0 means one column group of all channels. group_columns other than 0 needs a
+    library of the column-groups branch, and split is passed to a library of the main branch only."""
     lib = _load()
     x = np.ascontiguousarray(x)
     shape = (ctypes.c_uint64 * x.ndim)(*x.shape)
@@ -131,7 +142,10 @@ def encode(x, mode=MODE_TRIAL, block_rows=0, level=1, group_columns=0):
         bound = lib.dz_encoded_size_bound(code, x.ndim, shape, block_rows)
     out = ctypes.create_string_buffer(bound)
     size = ctypes.c_size_t()
-    options = _Options(block_rows, mode, level, 0, group_columns)
+    if supports_column_groups():
+        options = _GroupOptions(block_rows, mode, level, 0, group_columns)
+    else:
+        options = _Options(block_rows, mode, level, 0, split)
     status = lib.dz_encode(_context, x.ctypes.data, code, x.ndim, shape, ctypes.byref(options), out, bound,
                            ctypes.byref(size))
     if status != 0:

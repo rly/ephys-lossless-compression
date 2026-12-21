@@ -136,7 +136,7 @@ a { color: var(--series-1); }
 <div class="viz-root">
 <main>
 <h1>Lossless compression of extracellular electrophysiology recordings</h1>
-<p>Compression ratio and single-threaded speed of lossless codecs on raw multichannel recordings from public archives (DANDI and the Allen Institute's open data on AWS). Every multichannel recording is represented by three segments taken at 20%, 50% and 80% of its length. Each segment is compressed in chunks of one second of all channels, every chunk is decoded and checked to be identical to the original, and all compressed bytes are counted.</p>
+<p>Compression ratio and single-threaded speed of lossless codecs on raw multichannel recordings from public archives (DANDI and the Allen Institute's open data on AWS). Every multichannel recording is represented by three segments taken at 20%, 50% and 80% of its length. Each segment is compressed in chunks of one second of all channels, every chunk is decoded and checked to be identical to the original, and all compressed bytes are counted. Ratios and speeds depend on the chunk length. One second is a common choice, but it gives chunks of very different sizes in bytes: 23 MB for the AP band of a 384-channel Neuropixels probe, 1.9 MB for its LF band, and 0.3 MB or less for the downsampled LFP. The results for the LF band and the LFP, whose chunks are the smallest, may differ with longer chunks, which have not yet been measured.</p>
 <p class="status"><strong>Preliminary results, December 2026.</strong> This is work in progress by Ryan Ly that has not been reviewed by anyone else, and the numbers will change as recordings and codecs are added. All timings are from one laptop, and every codec is called in memory on the same chunks, not through HDF5. deltazig is measured through the C library of the deltazig format, a chunk format of its own whose specification (version 0.1, a draft) is in <a href="https://github.com/NeurodataWithoutBorders/deltazig">NeurodataWithoutBorders/deltazig</a>. The format has no HDF5 filter or Zarr codec that other software can read yet. The C library and muxpred, the other new codec, have been tested on macOS on Apple silicon and on Linux. A first draft of a paper is in <a href="https://github.com/rly/ephys-lossless-compression/blob/main/paper/draft.md">paper/draft.md</a>. The code, the analyses, this page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the author's direction.</p>
 <p class="muted" id="machine"></p>
 
@@ -172,7 +172,7 @@ a { color: var(--series-1); }
 <p>The two codecs described here are new. The examples use one second of a Neuropixels 1.0 recording from this benchmark (<span id="ex-source"></span>), and every number is computed from it with the codecs themselves.</p>
 
 <h3 class="sub">deltazig</h3>
-<p class="muted">The deltazig format splits each chunk into tiles of up to 2000 samples of all channels, transforms each tile, splits the transformed values into byte planes, and compresses each plane with zstd. The figures below follow one channel through these steps.</p>
+<p class="muted">The deltazig format splits each chunk into tiles of up to 2000 samples of all channels, transforms each tile, splits the transformed values into byte planes, and compresses each plane with zstd. In tiles whose values are large, as in wideband recordings, the lowest few bits of each value, which are close to random, can also be stored apart from the byte planes, uncompressed (the split, chosen for each tile). The figures below follow one channel through the other steps.</p>
 <div class="filters steps" role="group" aria-label="deltazig step" id="dz-steps"></div>
 <p class="caption" id="dz-caption" aria-live="polite"></p>
 <div class="chart"><svg id="dz-svg" role="img" aria-labelledby="dz-caption"></svg></div>
@@ -1008,7 +1008,7 @@ function setHrStep(i) {
   document.getElementById("dz-haar-caption").textContent =
     "The mode helps most where neighboring channels share more of their signal, as in the LF band, though on some recordings the compressed data are larger with it. " +
     "The mode is therefore chosen while the data are written: the first tile of each chunk is compressed in both modes, and the mode that gave the smaller tile is used for every tile of that chunk (deltazig-v0.1). " +
-    "The table gives the harmonic mean of the ratios in each group of multichannel recordings with the time difference alone in every tile (mode 0, deltazig-v0.1-mode0), with the Haar transform in every tile (mode 1, deltazig-v0.1-mode1), and with the trial. Each change is relative to mode 0.";
+    "The table gives the harmonic mean of the ratios in each group of multichannel recordings with the time difference alone in every tile (mode 0, deltazig-v0.1-mode0), with the Haar transform in every tile (mode 1, deltazig-v0.1-mode1), and with the trial. All three also decide by a trial whether to use the split in each chunk. Each change is relative to mode 0.";
   const by = (g, c) => DATA.groups.find(s => s.group === g && s.codec === c);
   const change = (b, a) => { const d = 100 * (b / a - 1); return `${d >= 0 ? "+" : "−"}${fmt(Math.abs(d), 1)}%`; };
   table(document.getElementById("dz-haar-table"), ["Group<", "Mode 0", "Mode 1", "Change", "Trial", "Change"],

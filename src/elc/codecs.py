@@ -77,16 +77,25 @@ MODES = {"trial": ("trial", deltazig_c.MODE_TRIAL,
          "mode1": ("Haar transform (mode 1)", 1, "with the Haar transform across channels (mode 1) in every tile")}
 
 
-def deltazig_format_codec(mode="trial"):
-    """The format with one column group, as version 0.1 requires."""
+SPLITS = {"trial": (deltazig_c.SPLIT_TRIAL,
+                    "the low bits of each value stored apart as the specification's rule chooses for each tile, if a "
+                    "trial on the first tile of each chunk shows that this does not lengthen it"),
+          "none": (deltazig_c.SPLIT_NONE, "no low bits stored apart")}
+
+
+def deltazig_format_codec(mode="trial", split="trial"):
+    """The format with one column group, as version 0.1 requires, through a library of the main branch."""
     label, code, text = MODES[mode]
+    split_code, split_text = SPLITS[split]
     name = "deltazig-v0.1" if mode == "trial" else f"deltazig-v0.1-{mode}"
+    name += "" if split == "trial" else "-nosplit"
     return Codec(name=name, family="deltazig",
                  description=f"the deltazig format, version 0.1 (a draft), through its C library, in tiles of up to "
-                             f"2000 samples x all channels as its specification recommends, {text}, and zstd level 1 "
-                             f"on each byte plane",
-                 encode=lambda x: deltazig_c.encode(x, mode=code), decode=deltazig_c.decode,
-                 params=dict(mode=mode, zstd_level=1, group_columns="all"))
+                             f"2000 samples x all channels as its specification recommends, {text}, {split_text}, "
+                             f"and zstd level 1 on each byte plane",
+                 encode=lambda x: deltazig_c.encode(x, mode=code, split=split_code), decode=deltazig_c.decode,
+                 available=lambda: not deltazig_c.supports_column_groups(),
+                 params=dict(mode=mode, split=split, zstd_level=1, group_columns="all"))
 
 
 def deltazig_groups_codec(k):
@@ -182,6 +191,7 @@ def all_codecs():
                      "Blosc2 shuffle then bytedelta (stock filters), zstd level 1, blocks of up to 2000 samples x all "
                      "channels", (F.SHUFFLE, F.BYTEDELTA), 1, upto, filters_meta=(0, 2)),
         deltazig_format_codec("trial"),
+        deltazig_format_codec("trial", split="none"),
         deltazig_format_codec("mode0"),
         deltazig_format_codec("mode1"),
         deltazig_groups_codec(64),
@@ -210,6 +220,7 @@ def select(names=None):
         raise KeyError(f"unknown codecs: {missing}")
     unavailable = [n for n in names if not by[n].available()]
     if unavailable:
-        raise RuntimeError(f"the installed libraries cannot run {unavailable}; the deltazig-groups configurations need "
-                           "a build of the deltazig repository's column-groups branch, named by DELTAZIG_LIBRARY")
+        raise RuntimeError(f"the installed libraries cannot run {unavailable}; the deltazig-v0.1 configurations need "
+                           "a build of the deltazig repository's main branch, and the deltazig-groups configurations "
+                           "a build of its column-groups branch, named by DELTAZIG_LIBRARY")
     return [by[n] for n in names]

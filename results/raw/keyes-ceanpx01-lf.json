@@ -14,7 +14,7 @@
    "mtscomp": "1.0.2",
    "muxpred": "0.1.0",
    "deltazig (C library)": {
-    "deltazig_commit": "0f98842",
+    "deltazig_commit": "5e2a820",
     "libzstd": "1.6.0"
    }
   }
@@ -31,9 +31,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 18915330,
-   "encode_s": 0.5587456654757261,
-   "decode_s": 0.1193493315950036,
-   "timestamp": 1797638749.0532029,
+   "encode_s": 0.5471601239405572,
+   "decode_s": 0.11625429429113865,
+   "timestamp": 1797863425.4723551,
    "timestamp_source": "run"
   },
   {
@@ -47,9 +47,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 15040241,
-   "encode_s": 0.17233083629980683,
-   "decode_s": 0.04286199947819114,
-   "timestamp": 1797638749.688373,
+   "encode_s": 0.1574411210604012,
+   "decode_s": 0.040037748869508505,
+   "timestamp": 1797863426.195812,
    "timestamp_source": "run"
   },
   {
@@ -63,9 +63,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 13927970,
-   "encode_s": 1.566024248022586,
-   "decode_s": 0.06073866365477443,
-   "timestamp": 1797638753.181292,
+   "encode_s": 1.440986125729978,
+   "decode_s": 0.05531633738428354,
+   "timestamp": 1797863429.50985,
    "timestamp_source": "run"
   },
   {
@@ -79,9 +79,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 13081028,
-   "encode_s": 0.41699037654325366,
-   "decode_s": 0.08172833174467087,
-   "timestamp": 1797638754.383567,
+   "encode_s": 0.4116281238384545,
+   "decode_s": 0.08028500061482191,
+   "timestamp": 1797863430.812311,
    "timestamp_source": "run"
   },
   {
@@ -95,9 +95,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 12114639,
-   "encode_s": 0.1420752494595945,
-   "decode_s": 0.10871195746585727,
-   "timestamp": 1797638755.0879638,
+   "encode_s": 0.14346524607390165,
+   "decode_s": 0.10758716613054276,
+   "timestamp": 1797863431.6381912,
    "timestamp_source": "run"
   },
   {
@@ -111,538 +111,30 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 17845019,
-   "encode_s": 0.07245187554508448,
-   "decode_s": 0.054268373642116785,
-   "timestamp": 1797638755.5424798,
+   "encode_s": 0.06936862599104643,
+   "decode_s": 0.050857456400990486,
+   "timestamp": 1797863432.192821,
    "timestamp_source": "run"
   },
   {
    "recording": "keyes-ceanpx01-lf",
    "position": 0.2,
-   "codec": "pcodec-8-tm",
+   "codec": "deltazig-v0.1",
    "chunks": 20,
    "chunk_shape": [
     2500,
     384
    ],
    "raw_bytes": 38400000,
-   "compressed_bytes": 15129888,
-   "encode_s": 0.28058829437941313,
-   "decode_s": 0.029554583597928286,
-   "timestamp": 1797638758.8520918,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.2,
-   "codec": "pcodec-8-cm",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9953620,
-   "encode_s": 0.27399821067228913,
-   "decode_s": 0.044837748631834984,
-   "timestamp": 1797638759.689014,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.2,
-   "codec": "pcodec-12-cm",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9909920,
-   "encode_s": 0.28001820761710405,
-   "decode_s": 0.04503262275829911,
-   "timestamp": 1797638760.529768,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.2,
-   "codec": "wavpack-3",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9741120,
-   "encode_s": 1.0375505406409502,
-   "decode_s": 0.5795941231772304,
-   "timestamp": 1797638763.998364,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.2,
-   "codec": "mtscomp",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 13301641,
-   "encode_s": 4.371970083098859,
-   "decode_s": 0.16105320816859603,
-   "timestamp": 1797638768.733691,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.2,
-   "codec": "muxpred-perchannel",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9919783,
-   "encode_s": 1.153279123827815,
-   "decode_s": 0.5130485007539392,
-   "timestamp": 1797638772.320211,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.2,
-   "codec": "muxpred-np1",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 7998331,
-   "encode_s": 2.192059247754514,
-   "decode_s": 0.4919061250984669,
-   "timestamp": 1797638777.944829,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "gzip-4",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 18973236,
-   "encode_s": 0.5487467907369137,
-   "decode_s": 0.11674424819648266,
-   "timestamp": 1797638779.484608,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "blosc2-zstd6-bitshuffle",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 15016960,
-   "encode_s": 0.14868116658180952,
-   "decode_s": 0.03453174652531743,
-   "timestamp": 1797638780.040861,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "blosc2-zstd9-bitshuffle",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 13893104,
-   "encode_s": 1.514192456845194,
-   "decode_s": 0.05635016644373536,
-   "timestamp": 1797638783.430104,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "blosc2-zstd6-bitshuffle-1ch",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 13062511,
-   "encode_s": 0.41560104209929705,
-   "decode_s": 0.08344545867294073,
-   "timestamp": 1797638784.642487,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "blosc2-zstd1-bytedelta-1ch",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 11966388,
-   "encode_s": 0.14812245778739452,
-   "decode_s": 0.10848399717360735,
-   "timestamp": 1797638785.359251,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "blosc2-zstd1-bytedelta",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 17787503,
-   "encode_s": 0.06616487167775631,
-   "decode_s": 0.053706790786236525,
-   "timestamp": 1797638785.8042638,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "pcodec-8-tm",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 15205089,
-   "encode_s": 0.2761655366048217,
-   "decode_s": 0.0296000842936337,
-   "timestamp": 1797638789.0971699,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "pcodec-8-cm",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9858888,
-   "encode_s": 0.27606183383613825,
-   "decode_s": 0.04470549803227186,
-   "timestamp": 1797638789.9363651,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "pcodec-12-cm",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9811824,
-   "encode_s": 0.2766411663033068,
-   "decode_s": 0.04511400172486901,
-   "timestamp": 1797638790.779297,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "wavpack-3",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9690430,
-   "encode_s": 1.0404637912288308,
-   "decode_s": 0.5770289557985961,
-   "timestamp": 1797638794.249438,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "mtscomp",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 13146705,
-   "encode_s": 4.421976833138615,
-   "decode_s": 0.1735405419021845,
-   "timestamp": 1797638799.03076,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "muxpred-perchannel",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9812578,
-   "encode_s": 1.1329196216538548,
-   "decode_s": 0.5038950419984758,
-   "timestamp": 1797638802.5601642,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.5,
-   "codec": "muxpred-np1",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 8000866,
-   "encode_s": 2.2095502857118845,
-   "decode_s": 0.48880595760419965,
-   "timestamp": 1797638808.216319,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "gzip-4",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 18856446,
-   "encode_s": 0.5456677083857358,
-   "decode_s": 0.11731566302478313,
-   "timestamp": 1797638809.744004,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "blosc2-zstd6-bitshuffle",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 14854005,
-   "encode_s": 0.16186582949012518,
-   "decode_s": 0.03902316698804498,
-   "timestamp": 1797638810.3432,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "blosc2-zstd9-bitshuffle",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 13629447,
-   "encode_s": 1.5156104140914977,
-   "decode_s": 0.06120070721954107,
-   "timestamp": 1797638813.737555,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "blosc2-zstd6-bitshuffle-1ch",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 12594480,
-   "encode_s": 0.41242966800928116,
-   "decode_s": 0.08768741833046079,
-   "timestamp": 1797638814.947376,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "blosc2-zstd1-bytedelta-1ch",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 11130523,
-   "encode_s": 0.15239729173481464,
-   "decode_s": 0.10794833116233349,
-   "timestamp": 1797638815.678059,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "blosc2-zstd1-bytedelta",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 17584563,
-   "encode_s": 0.06533574732020497,
-   "decode_s": 0.05056762369349599,
-   "timestamp": 1797638816.119085,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "pcodec-8-tm",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 15154617,
-   "encode_s": 0.281960790976882,
-   "decode_s": 0.02962700091302395,
-   "timestamp": 1797638819.508919,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "pcodec-8-cm",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9123184,
-   "encode_s": 0.26062691677361727,
-   "decode_s": 0.04470204235985875,
-   "timestamp": 1797638820.3176908,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "pcodec-12-cm",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9072178,
-   "encode_s": 0.26954537350684404,
-   "decode_s": 0.045399917755275965,
-   "timestamp": 1797638821.14517,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "wavpack-3",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9319040,
-   "encode_s": 1.0630929223261774,
-   "decode_s": 0.5887179588899016,
-   "timestamp": 1797638824.6732779,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "mtscomp",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 12224747,
-   "encode_s": 4.215464541688561,
-   "decode_s": 0.16016199998557568,
-   "timestamp": 1797638829.239895,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "muxpred-perchannel",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 9164500,
-   "encode_s": 1.1908118780702353,
-   "decode_s": 0.5177832474000752,
-   "timestamp": 1797638832.941869,
-   "timestamp_source": "run"
-  },
-  {
-   "recording": "keyes-ceanpx01-lf",
-   "position": 0.8,
-   "codec": "muxpred-np1",
-   "chunks": 20,
-   "chunk_shape": [
-    2500,
-    384
-   ],
-   "raw_bytes": 38400000,
-   "compressed_bytes": 7775104,
-   "encode_s": 2.1881709564477205,
-   "decode_s": 0.49167404090985656,
-   "timestamp": 1797638838.571611,
-   "timestamp_source": "run"
+   "compressed_bytes": 8417257,
+   "encode_s": 0.060312291607260704,
+   "decode_s": 0.015944291837513447,
+   "timestamp": 1797863432.655566,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
   },
   {
    "recording": "keyes-ceanpx01-lf",
@@ -655,12 +147,12 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 10037490,
-   "encode_s": 0.03704808326438069,
-   "decode_s": 0.015455919783562422,
-   "timestamp": 1797787127.1169212,
+   "encode_s": 0.038678251672536135,
+   "decode_s": 0.014106496702879667,
+   "timestamp": 1797863433.269221,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "0f98842",
+    "deltazig_commit": "5e2a820",
     "libzstd": "1.6.0"
    }
   },
@@ -675,12 +167,240 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8417257,
-   "encode_s": 0.04156012460589409,
-   "decode_s": 0.01643249997869134,
-   "timestamp": 1797787127.31135,
+   "encode_s": 0.04563912423327565,
+   "decode_s": 0.015831416007131338,
+   "timestamp": 1797863433.9071958,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "0f98842",
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15129888,
+   "encode_s": 0.27285504108294845,
+   "decode_s": 0.029179375153034925,
+   "timestamp": 1797863435.027068,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9953620,
+   "encode_s": 0.26854833122342825,
+   "decode_s": 0.04474945878610015,
+   "timestamp": 1797863435.970864,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9909920,
+   "encode_s": 0.27295329235494137,
+   "decode_s": 0.04500150354579091,
+   "timestamp": 1797863436.9203148,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9741120,
+   "encode_s": 1.0347583745606244,
+   "decode_s": 0.574368039611727,
+   "timestamp": 1797863440.4773262,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13301641,
+   "encode_s": 4.339804915711284,
+   "decode_s": 0.160501291975379,
+   "timestamp": 1797863445.277438,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9919783,
+   "encode_s": 1.1283927103504539,
+   "decode_s": 0.5039555011317134,
+   "timestamp": 1797863448.8873239,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.2,
+   "codec": "muxpred-np1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 7998331,
+   "encode_s": 2.1560758757404983,
+   "decode_s": 0.4719327073544264,
+   "timestamp": 1797863454.4773278,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 18973236,
+   "encode_s": 0.5477257901802659,
+   "decode_s": 0.11450100038200617,
+   "timestamp": 1797863456.137435,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15016960,
+   "encode_s": 0.14654808165505528,
+   "decode_s": 0.0337037923745811,
+   "timestamp": 1797863456.806975,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13893104,
+   "encode_s": 1.4506713743321598,
+   "decode_s": 0.05448028910905123,
+   "timestamp": 1797863460.155769,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13062511,
+   "encode_s": 0.41159358248114586,
+   "decode_s": 0.08072445588186383,
+   "timestamp": 1797863461.457524,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11966388,
+   "encode_s": 0.1428281655535102,
+   "decode_s": 0.10601820889860392,
+   "timestamp": 1797863462.282856,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17787503,
+   "encode_s": 0.06447583204135299,
+   "decode_s": 0.05034708511084318,
+   "timestamp": 1797863462.836115,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 8398745,
+   "encode_s": 0.056843207217752934,
+   "decode_s": 0.01605100091546774,
+   "timestamp": 1797863463.287852,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
     "libzstd": "1.6.0"
    }
   },
@@ -695,12 +415,12 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 9947357,
-   "encode_s": 0.034690956585109234,
-   "decode_s": 0.014908125158399343,
-   "timestamp": 1797787127.521408,
+   "encode_s": 0.03763445699587464,
+   "decode_s": 0.01393874827772379,
+   "timestamp": 1797863463.905855,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "0f98842",
+    "deltazig_commit": "5e2a820",
     "libzstd": "1.6.0"
    }
   },
@@ -715,12 +435,240 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8398745,
-   "encode_s": 0.041731917299330235,
-   "decode_s": 0.016545624006539583,
-   "timestamp": 1797787127.734347,
+   "encode_s": 0.044558705762028694,
+   "decode_s": 0.015834582038223743,
+   "timestamp": 1797863464.533986,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "0f98842",
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15205089,
+   "encode_s": 0.2713214559480548,
+   "decode_s": 0.029684208799153566,
+   "timestamp": 1797863465.657155,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9858888,
+   "encode_s": 0.2672535409219563,
+   "decode_s": 0.04499937640503049,
+   "timestamp": 1797863466.59496,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9811824,
+   "encode_s": 0.26966053945943713,
+   "decode_s": 0.04533504229038954,
+   "timestamp": 1797863467.547981,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9690430,
+   "encode_s": 1.0363838761113584,
+   "decode_s": 0.5755788767710328,
+   "timestamp": 1797863471.119831,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13146705,
+   "encode_s": 4.331231125164777,
+   "decode_s": 0.15351483318954706,
+   "timestamp": 1797863475.911644,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9812578,
+   "encode_s": 1.1312588760629296,
+   "decode_s": 0.4979046662338078,
+   "timestamp": 1797863479.514855,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.5,
+   "codec": "muxpred-np1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 8000866,
+   "encode_s": 2.17773345625028,
+   "decode_s": 0.47571653919294477,
+   "timestamp": 1797863485.171637,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 18856446,
+   "encode_s": 0.5438636662438512,
+   "decode_s": 0.11316487565636635,
+   "timestamp": 1797863486.8050802,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 14854005,
+   "encode_s": 0.16065775277093053,
+   "decode_s": 0.03895312687382102,
+   "timestamp": 1797863487.525826,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 13629447,
+   "encode_s": 1.4972504177130759,
+   "decode_s": 0.056278830859810114,
+   "timestamp": 1797863490.9602659,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12594480,
+   "encode_s": 0.40443208534270525,
+   "decode_s": 0.08797866618260741,
+   "timestamp": 1797863492.269313,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 11130523,
+   "encode_s": 0.14206337742507458,
+   "decode_s": 0.10406208364292979,
+   "timestamp": 1797863493.0798059,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 17584563,
+   "encode_s": 0.06510220747441053,
+   "decode_s": 0.04921928932890296,
+   "timestamp": 1797863493.61836,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 8154703,
+   "encode_s": 0.06572762504220009,
+   "decode_s": 0.0163245415315032,
+   "timestamp": 1797863494.090344,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
     "libzstd": "1.6.0"
    }
   },
@@ -735,12 +683,12 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 9223739,
-   "encode_s": 0.03887629322707653,
-   "decode_s": 0.01431695744395256,
-   "timestamp": 1797787127.943119,
+   "encode_s": 0.04364312579855323,
+   "decode_s": 0.01382308267056942,
+   "timestamp": 1797863494.7227242,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "0f98842",
+    "deltazig_commit": "5e2a820",
     "libzstd": "1.6.0"
    }
   },
@@ -755,14 +703,126 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8154703,
-   "encode_s": 0.04466754198074341,
-   "decode_s": 0.016111747827380896,
-   "timestamp": 1797787128.1553469,
+   "encode_s": 0.048902999609708786,
+   "decode_s": 0.016116664744913578,
+   "timestamp": 1797863495.365512,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "0f98842",
+    "deltazig_commit": "5e2a820",
     "libzstd": "1.6.0"
    }
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 15154617,
+   "encode_s": 0.283741167280823,
+   "decode_s": 0.030244124121963978,
+   "timestamp": 1797863496.523905,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9123184,
+   "encode_s": 0.2588530844077468,
+   "decode_s": 0.04435579152777791,
+   "timestamp": 1797863497.4641159,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9072178,
+   "encode_s": 0.2561603761278093,
+   "decode_s": 0.04462054185569286,
+   "timestamp": 1797863498.3748631,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9319040,
+   "encode_s": 1.059267833828926,
+   "decode_s": 0.5861675851047039,
+   "timestamp": 1797863502.00208,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 12224747,
+   "encode_s": 4.210702958051115,
+   "decode_s": 0.1478012497536838,
+   "timestamp": 1797863506.6661608,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 9164500,
+   "encode_s": 1.1239649141207337,
+   "decode_s": 0.5049653737805784,
+   "timestamp": 1797863510.280892,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "keyes-ceanpx01-lf",
+   "position": 0.8,
+   "codec": "muxpred-np1",
+   "chunks": 20,
+   "chunk_shape": [
+    2500,
+    384
+   ],
+   "raw_bytes": 38400000,
+   "compressed_bytes": 7775104,
+   "encode_s": 2.144100670237094,
+   "decode_s": 0.4753419575281441,
+   "timestamp": 1797863515.869376,
+   "timestamp_source": "run"
   },
   {
    "recording": "keyes-ceanpx01-lf",
@@ -775,9 +835,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8525418,
-   "encode_s": 0.05604104045778513,
-   "decode_s": 0.020488998852670193,
-   "timestamp": 1797787405.274302,
+   "encode_s": 0.05518245790153742,
+   "decode_s": 0.020797751378268003,
+   "timestamp": 1797875050.888926,
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "54380af",
@@ -795,9 +855,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8517511,
-   "encode_s": 0.05730483215302229,
-   "decode_s": 0.026349501684308052,
-   "timestamp": 1797787405.551473,
+   "encode_s": 0.05536612495779991,
+   "decode_s": 0.026212666649371386,
+   "timestamp": 1797875051.2311502,
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "54380af",
@@ -815,9 +875,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 10401778,
-   "encode_s": 0.09381074737757444,
-   "decode_s": 0.040802078787237406,
-   "timestamp": 1797787405.9159732,
+   "encode_s": 0.09483403991907835,
+   "decode_s": 0.04117158195003867,
+   "timestamp": 1797875051.670655,
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "54380af",
@@ -835,9 +895,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8497638,
-   "encode_s": 0.05572649696841836,
-   "decode_s": 0.020696128252893686,
-   "timestamp": 1797787406.1718578,
+   "encode_s": 0.056560083758085966,
+   "decode_s": 0.02080137562006712,
+   "timestamp": 1797875052.0090399,
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "54380af",
@@ -855,9 +915,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8496190,
-   "encode_s": 0.0581525843590498,
-   "decode_s": 0.026237372774630785,
-   "timestamp": 1797787406.448652,
+   "encode_s": 0.06004099966958165,
+   "decode_s": 0.02733454294502735,
+   "timestamp": 1797875052.363738,
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "54380af",
@@ -875,9 +935,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 10295388,
-   "encode_s": 0.09527070540934801,
-   "decode_s": 0.04099891474470496,
-   "timestamp": 1797787406.81125,
+   "encode_s": 0.09656133176758885,
+   "decode_s": 0.041844168677926064,
+   "timestamp": 1797875052.800011,
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "54380af",
@@ -895,9 +955,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8300697,
-   "encode_s": 0.06119170971214771,
-   "decode_s": 0.0217101676389575,
-   "timestamp": 1797787407.078002,
+   "encode_s": 0.06257933145388961,
+   "decode_s": 0.022453373298048973,
+   "timestamp": 1797875053.144665,
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "54380af",
@@ -915,9 +975,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8994609,
-   "encode_s": 0.04986633313819766,
-   "decode_s": 0.01972120814025402,
-   "timestamp": 1797787407.3150878,
+   "encode_s": 0.0529629155062139,
+   "decode_s": 0.020833417307585478,
+   "timestamp": 1797875053.463669,
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "54380af",
@@ -935,9 +995,9 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 9600993,
-   "encode_s": 0.09769599977880716,
-   "decode_s": 0.0398467886261642,
-   "timestamp": 1797787407.692277,
+   "encode_s": 0.10150916548445821,
+   "decode_s": 0.04128045914694667,
+   "timestamp": 1797875053.911983,
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "54380af",
@@ -947,7 +1007,7 @@
   {
    "recording": "keyes-ceanpx01-lf",
    "position": 0.2,
-   "codec": "deltazig-v0.1",
+   "codec": "deltazig-v0.1-nosplit",
    "chunks": 20,
    "chunk_shape": [
     2500,
@@ -955,19 +1015,19 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8417257,
-   "encode_s": 0.05463995784521103,
-   "decode_s": 0.016090419609099627,
-   "timestamp": 1797793245.542403,
+   "encode_s": 0.054704629350453615,
+   "decode_s": 0.016345039941370487,
+   "timestamp": 1797875607.075124,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "0f98842",
+    "deltazig_commit": "5e2a820",
     "libzstd": "1.6.0"
    }
   },
   {
    "recording": "keyes-ceanpx01-lf",
    "position": 0.5,
-   "codec": "deltazig-v0.1",
+   "codec": "deltazig-v0.1-nosplit",
    "chunks": 20,
    "chunk_shape": [
     2500,
@@ -975,19 +1035,19 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8398745,
-   "encode_s": 0.053245792631059885,
-   "decode_s": 0.01598424930125475,
-   "timestamp": 1797793245.7784839,
+   "encode_s": 0.05377574870362878,
+   "decode_s": 0.01607566699385643,
+   "timestamp": 1797875607.383919,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "0f98842",
+    "deltazig_commit": "5e2a820",
     "libzstd": "1.6.0"
    }
   },
   {
    "recording": "keyes-ceanpx01-lf",
    "position": 0.8,
-   "codec": "deltazig-v0.1",
+   "codec": "deltazig-v0.1-nosplit",
    "chunks": 20,
    "chunk_shape": [
     2500,
@@ -995,12 +1055,12 @@
    ],
    "raw_bytes": 38400000,
    "compressed_bytes": 8154703,
-   "encode_s": 0.05970945628359914,
-   "decode_s": 0.016107463743537664,
-   "timestamp": 1797793246.035622,
+   "encode_s": 0.06539491657167673,
+   "decode_s": 0.017119128722697496,
+   "timestamp": 1797875607.7163498,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "0f98842",
+    "deltazig_commit": "5e2a820",
     "libzstd": "1.6.0"
    }
   }
