@@ -47,7 +47,8 @@ python scripts/tables.py       # paper/tables.md, the result tables of the draft
 DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib python -m elc.run --codecs deltazig-groups-64ch deltazig-groups-16ch deltazig-groups-1ch
 DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib python scripts/subset_reads.py  # results/subset_reads.csv, reads of a few channels from HDF5 files
 python scripts/block_length.py # results/block_length.csv, the deltazig format's ratio and speed by tile length
-python scripts/split_rules.py  # results/split_rules.csv, the deltazig format's ratio with other rules for the split (slow)
+python scripts/split_rules.py  # results/split_rules.csv, the deltazig format's ratio with other rules for the split, in mode 0 (slow)
+python scripts/split_rules.py --mode trial  # results/split_rules_modetrial.csv, the same with the trial of the mode (slow)
 python scripts/chunk_length.py # results/chunk_length.csv, ratios and speeds of the LF band and LFP in chunks of 1, 4 and 10 s
 scripts/sprintz/build.sh <dir>  # builds Sprintz's x86_64 size tool from the authors' code (Rosetta 2 on Apple silicon)
 python scripts/sprintz/run.py <dir>/spz_cli  # results/sprintz.csv, Sprintz's compressed sizes (no timings)

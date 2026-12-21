@@ -1,12 +1,13 @@
 """Score rules that choose the split of each tile of the deltazig format (section 5, step 4, of its specification).
 
-The byte planes of mode 0 (time difference, then zigzag) are emulated in NumPy for every tile of every benchmark chunk,
-with tiles of the length that section 8 of the specification recommends. For each split s from 0 to 7, the length of
-a tile is ceil(n s / 8) bytes of low bits plus the length of each byte plane of z >>> s: 0 for a plane of zeros, and
-otherwise the shorter of the plane and its zstd frame at level 1. zstd is called through the deltazig C library, so its
-version is the one the library was built with. A rule's total is the sum of the lengths of the tiles at the splits it
-chooses. Mode 1 is not emulated, so the totals differ from those of the deltazig-v0.1 configuration on recordings whose
-chunks the trial of the mode encodes in mode 1.
+The byte planes of a mode are emulated in NumPy for every tile of every benchmark chunk, with tiles of the length that
+section 8 of the specification recommends. The mode is set by --mode: 0 (time difference, then zigzag), 1 (time
+difference, the integer Haar transform of section 5.1, then zigzag), or trial, which chooses the mode of each chunk by
+section 8's trial on its first tile with s = 0, as the deltazig-v0.1 configuration does. For each split s from 0 to 7,
+the length of a tile is ceil(n s / 8) bytes of low bits plus the length of each byte plane of z >>> s: 0 for a plane of
+zeros, and otherwise the shorter of the plane and its zstd frame at level 1. zstd is called through the deltazig C
+library, so its version is the one the library was built with. A rule's total is the sum of the lengths of the tiles
+at the splits it chooses.
 
 The rules are:
 
@@ -20,10 +21,12 @@ The rules are:
 - share-0.01+trial, spec+trial and entropy+trial: the rule in every tile of a chunk if it does not make the chunk's
   first tile longer than s = 0 does, and s = 0 in every tile otherwise. spec+trial is the recommendation of section 8.
 
-Usage: python scripts/split_rules.py [--recordings ID ...] [--out results/split_rules.csv]
+Usage: python scripts/split_rules.py [--recordings ID ...] [--mode {0,1,trial}] [--out FILE]
 
-Writes one row per recording with the raw size, the total of each rule, the commit that the library was built from
-and the version of libzstd, and prints the harmonic mean ratio of each rule for each group.
+Writes one row per recording with the raw size, the total of each rule, the share of tiles in mode 1 (except with
+--mode 0), the commit that the library was built from and the version of libzstd, and prints the harmonic mean ratio
+of each rule for each group. The output is results/split_rules.csv with --mode 0 and results/split_rules_mode1.csv or
+results/split_rules_modetrial.csv otherwise.
 """
 import argparse
 import csv
@@ -120,21 +123,61 @@ def recommended_rows(rows, columns):
     return -(-rows // tiles)
 
 
-def measure(rec):
+def haar(d):
+    """The integer Haar transform of section 5.1 of the specification on each row of an int16 tile, in 16-bit
+    arithmetic that wraps."""
+    a = d.copy()
+    n = a.shape[1]
+    while n >= 2:
+        m = n // 2
+        e = a[:, 0:2 * m:2]
+        o = a[:, 1:2 * m:2]
+        h = o - e
+        low = e + (h >> 1)
+        unpaired = a[:, n - 1].copy() if n % 2 else None
+        a[:, n - m:n] = h
+        a[:, :m] = low
+        if unpaired is not None:
+            a[:, m] = unpaired
+        n = m + n % 2
+    return a
+
+
+def zigzag(x, mode):
+    """The zigzagged values of a tile after the time difference and the transform of the mode."""
+    d = np.diff(x.astype(np.int32), axis=0, prepend=0).astype(np.int16)
+    y = (haar(d) if mode == 1 else d).astype(np.int32)
+    return ((y << 1) ^ (y >> 15)).astype(np.uint16).astype(np.int64)
+
+
+def chunk_mode(chunk, tile_rows, mode):
+    """The mode of every tile of a chunk: the configured mode, or with "trial", the mode of section 8's trial on the
+    first tile with s = 0 (mode 0 if both give the same length)."""
+    if mode != "trial":
+        return int(mode)
+    first = chunk[:tile_rows]
+    return 1 if tile_length(zigzag(first, 1), 0) < tile_length(zigzag(first, 0), 0) else 0
+
+
+def measure(rec, mode):
     totals = dict.fromkeys(RULES, 0)
     raw = 0
+    tiles_in_mode1 = 0
+    tiles = 0
     rows = rec.chunk_samples
     for path in rec.segment_paths():
         segment = np.load(path)
         for c in range(segment.shape[0] // rows):
             chunk = segment[c * rows:(c + 1) * rows].reshape(rows, -1)
             tile_rows = recommended_rows(rows, chunk.shape[1])
+            m = chunk_mode(chunk, tile_rows, mode)
             chunk_totals = dict.fromkeys(BASE_RULES, 0)
             first = None
             for t in range(0, rows, tile_rows):
                 x = chunk[t:t + tile_rows]
-                d = np.diff(x.astype(np.int32), axis=0, prepend=0).astype(np.int16).astype(np.int32)
-                z = ((d << 1) ^ (d >> 15)).astype(np.uint16).astype(np.int64)
+                z = zigzag(x, m)
+                tiles_in_mode1 += m
+                tiles += 1
                 lengths = tile_lengths(z)
                 if first is None:
                     first = lengths
@@ -146,14 +189,16 @@ def measure(rec):
             for rule in TRIALS:
                 won = first[rule] <= first["none"]
                 totals[f"{rule}+trial"] += chunk_totals[rule] if won else chunk_totals["none"]
-    return raw, totals
+    return raw, totals, tiles_in_mode1 / tiles
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--recordings", nargs="+")
-    parser.add_argument("--out", type=Path, default=ROOT / "results" / "split_rules.csv")
+    parser.add_argument("--mode", choices=["0", "1", "trial"], default="0")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
+    out = args.out or ROOT / "results" / ("split_rules.csv" if args.mode == "0" else f"split_rules_mode{args.mode}.csv")
     library = deltazig_c.versions()
     recs = [r for r in manifest.load() if args.recordings is None or r.id in args.recordings]
     rows = []
@@ -161,11 +206,12 @@ def main():
         if np.load(rec.segment_paths()[0], mmap_mode="r").dtype != np.int16:
             print(f"{rec.id:28s} skipped: not int16", flush=True)
             continue
-        raw, totals = measure(rec)
-        rows.append(dict(group=rec.group, recording=rec.id, raw_bytes=raw, **totals, **library))
+        raw, totals, mode1_share = measure(rec, args.mode)
+        extra = {} if args.mode == "0" else dict(mode1_share=round(mode1_share, 4))
+        rows.append(dict(group=rec.group, recording=rec.id, raw_bytes=raw, **totals, **extra, **library))
         print(f"{rec.id:28s} " + "  ".join(f"{rule} {raw / totals[rule]:.3f}" for rule in ("none", "best", "spec+trial")),
               flush=True)
-    with open(args.out, "w", newline="") as f:
+    with open(out, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
