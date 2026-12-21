@@ -4,7 +4,9 @@ back to the converter's codes.
 Open Ephys stores each Neuropixels value as round(code x s - o), in units of 0.195 µV, where the step s is set by the
 probe and gain and the offset o is set once for each channel (notebooks/rescaled_codes.ipynb, section 5). Where the
 probe's gain calibration was applied, s is multiplied by a correction of each channel, close to 1. Because s is larger
-than 1, the codes can be recovered from the stored values.
+than 1, the codes can be recovered from the stored values. The values of allen-vc-715093703-lf were truncated toward
+zero instead of rounded (notebooks/not_as_acquired.ipynb, section 4.1), so on its channels whose values cross zero,
+the values on one side of zero are corrected.
 
 For each channel of a recording, the step is fitted once, on the first chunk, as the step within 3% of the probe's
 nominal step that puts the most values on a grid. For each one-second chunk of the benchmark, and each channel, the

@@ -216,7 +216,7 @@ rate = 2500.0
 probe = "Neuropixels Phase 3a"
 lab = "Allen Institute"
 raw = false
-notes = "Values are the 10-bit converter codes multiplied by about 24 and rounded (all values of a channel fall within a few residues modulo 24), consistent with conversion to units of 0.195 µV. The rescaling is invertible, so no information is lost, but the stored values are not the converter's codes."
+notes = "Values are the 10-bit converter codes multiplied by about 24 and truncated toward zero (all values of a channel fall within a few residues modulo 24), consistent with conversion to units of 0.195 µV. On a channel whose values cross zero, the negative values therefore lie on a grid one unit away from the grid of the positive values (notebooks/not_as_acquired.ipynb, section 4.1). The rescaling is invertible, so no information is lost, but the stored values are not the converter's codes."
 
 # Allen Institute for Neural Dynamics (aind-open-data and the AIND ephys compression benchmark data) and Allen Brain
 # Observatory raw data. The values of all of these were rescaled before storage without merging codes (see the notes),
