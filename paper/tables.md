@@ -27,6 +27,10 @@ Table 1. Recordings.
 | npultra-zye0031-lf | Neuropixels LF band | Neuropixels Ultra | 384 | 2500 | DANDI 000957 |
 | keyes-ceanpx01-lf | Neuropixels LF band | Neuropixels 1.0 | 384 | 2500 | DANDI 001203 |
 | buzsaki-ms21-lfp | LFP, other probes | silicon probes (Intan) | 128 | 1250 | DANDI 000059 |
+| buzsaki-yutamouse33-lfp | LFP, other probes | silicon probes | 96 | 1250 | DANDI 000003 |
+| buzsaki-cgm32-lfp | LFP, other probes | silicon probes (Intan) | 128 | 1250 | DANDI 000233 |
+| buzsaki-ymv07-lfp | LFP, other probes | silicon probe | 64 | 1250 | DANDI 000166 |
+| xiao-ephys77-lfp | LFP, other probes | not stated (Blackrock CerePlex Direct acquisition) | 32 | 1000 | DANDI 001687 |
 | aind-682745-np1-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND open data (AWS) |
 | aind-741753-ultra-ap | Neuropixels AP band, rescaled | Neuropixels Ultra (NP1110) | 384 | 30000 | AIND open data (AWS) |
 | aind-790025-opto-ap | Neuropixels AP band, rescaled | Neuropixels Opto (NP1300) | 384 | 30000 | AIND open data (AWS) |
@@ -47,8 +51,12 @@ Table 1. Recordings.
 | aind-621362-np2 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
 | allen-vbn-1044385384-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | Allen Brain Observatory (AWS) |
 | allen-dg-1187475832-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | Allen Brain Observatory (AWS) |
+| allen-vc-715093703-lf | Neuropixels LF band, rescaled | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
+| allen-vc-719161530-lf | Neuropixels LF band, rescaled | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
+| allen-vc-737581020-lf | Neuropixels LF band, rescaled | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
+| allen-vbn-1044385384-lf | Neuropixels LF band, rescaled | Neuropixels 1.0 | 384 | 2500 | Allen Brain Observatory (AWS) |
+| allen-vbn-1053709239-lf | Neuropixels LF band, rescaled | Neuropixels 1.0 | 384 | 2500 | Allen Brain Observatory (AWS) |
 | allen-vc-715093703-ap | Not as acquired | Neuropixels Phase 3a | 384 | 30000 | Allen Brain Observatory (AWS) |
-| allen-vc-715093703-lf | Not as acquired | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
 | jazayeri-perle-vprobe | Not as acquired | Plexon V-Probe | 64 | 30000 | DANDI 000620 |
 | frank-despereaux-128 | Not as acquired | polymer probes (SpikeGadgets) | 128 | 30175 | DANDI 000115 |
 | frank-pippin-256 | Not as acquired | polymer probes (SpikeGadgets) | 256 | 30175 | DANDI 001280 |
@@ -128,28 +136,28 @@ Neuropixels LF band (4 recordings).
 | blosc2-zstd1-bytedelta | 4 | 2.25 | 2.16 to 2.33 | 664 | 806 |
 | gzip-4 | 4 | 2.01 | 1.83 to 2.36 | 68 | 310 |
 
-LFP, other probes (1 recordings).
+LFP, other probes (5 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| wavpack-3 | 1 | 2.04 | 2.04 to 2.04 | 33 | 77 |
-| muxpred-perchannel | 1 | 2.01 | 2.01 to 2.01 | 23 | 36 |
-| deltazig-groups-64ch | 1 | 1.89 | 1.89 to 1.89 | 512 | 1,101 |
-| deltazig-v0.1 | 1 | 1.89 | 1.89 to 1.89 | 395 | 1,132 |
-| deltazig-v0.1-mode1 | 1 | 1.89 | 1.89 to 1.89 | 751 | 1,153 |
-| deltazig-groups-16ch | 1 | 1.87 | 1.87 to 1.87 | 476 | 879 |
-| pcodec-12-cm | 1 | 1.81 | 1.81 to 1.81 | 32 | 834 |
-| pcodec-8-cm | 1 | 1.81 | 1.81 to 1.81 | 90 | 847 |
-| deltazig-v0.1-mode0 | 1 | 1.72 | 1.72 to 1.72 | 805 | 1,678 |
-| deltazig-groups-1ch | 1 | 1.63 | 1.63 to 1.63 | 204 | 643 |
-| blosc2-zstd1-bytedelta-1ch | 1 | 1.55 | 1.55 to 1.55 | 155 | 337 |
-| blosc2-zstd1-bytedelta | 1 | 1.50 | 1.50 to 1.50 | 235 | 888 |
-| pcodec-8-tm | 1 | 1.50 | 1.50 to 1.50 | 90 | 1,087 |
-| blosc2-zstd9-bitshuffle | 1 | 1.50 | 1.50 to 1.50 | 18 | 469 |
-| blosc2-zstd6-bitshuffle | 1 | 1.46 | 1.46 to 1.46 | 150 | 439 |
-| blosc2-zstd6-bitshuffle-1ch | 1 | 1.41 | 1.41 to 1.41 | 56 | 544 |
-| mtscomp | 1 | 1.41 | 1.41 to 1.41 | 25 | 178 |
-| gzip-4 | 1 | 1.22 | 1.22 to 1.22 | 35 | 225 |
+| wavpack-3 | 5 | 2.08 | 1.75 to 2.36 | 33 | 76 |
+| deltazig-groups-64ch | 5 | 2.06 | 1.69 to 2.49 | 616 | 1,274 |
+| deltazig-v0.1 | 5 | 2.06 | 1.69 to 2.49 | 534 | 1,317 |
+| deltazig-v0.1-mode1 | 5 | 2.06 | 1.69 to 2.49 | 904 | 1,153 |
+| deltazig-groups-16ch | 5 | 2.05 | 1.71 to 2.46 | 600 | 1,042 |
+| muxpred-perchannel | 5 | 2.00 | 1.68 to 2.18 | 27 | 44 |
+| pcodec-12-cm | 5 | 1.93 | 1.71 to 2.21 | 44 | 834 |
+| pcodec-8-cm | 5 | 1.92 | 1.70 to 2.20 | 97 | 847 |
+| deltazig-v0.1-mode0 | 5 | 1.86 | 1.63 to 2.13 | 1,027 | 1,635 |
+| deltazig-groups-1ch | 5 | 1.73 | 1.55 to 1.95 | 204 | 709 |
+| pcodec-8-tm | 5 | 1.67 | 1.50 to 1.84 | 101 | 1,066 |
+| blosc2-zstd1-bytedelta | 5 | 1.62 | 1.50 to 1.68 | 355 | 1,009 |
+| blosc2-zstd9-bitshuffle | 5 | 1.60 | 1.50 to 1.70 | 17 | 848 |
+| blosc2-zstd1-bytedelta-1ch | 5 | 1.59 | 1.51 to 1.72 | 155 | 332 |
+| blosc2-zstd6-bitshuffle | 5 | 1.56 | 1.46 to 1.67 | 111 | 971 |
+| blosc2-zstd6-bitshuffle-1ch | 5 | 1.50 | 1.41 to 1.63 | 58 | 535 |
+| mtscomp | 5 | 1.49 | 1.36 to 1.63 | 23 | 178 |
+| gzip-4 | 5 | 1.26 | 1.21 to 1.31 | 36 | 225 |
 
 Neuropixels AP band, rescaled (20 recordings).
 
@@ -175,29 +183,53 @@ Neuropixels AP band, rescaled (20 recordings).
 | blosc2-zstd1-bytedelta | 20 | 1.75 | 1.45 to 2.57 | 628 | 1,219 |
 | gzip-4 | 20 | 1.52 | 1.21 to 2.49 | 45 | 228 |
 
-Not as acquired (6 recordings).
+Neuropixels LF band, rescaled (5 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| pcodec-12-cm | 6 | 2.89 | 2.60 to 3.22 | 108 | 785 |
-| pcodec-8-cm | 6 | 2.86 | 2.59 to 3.20 | 119 | 796 |
-| deltazig-groups-64ch | 6 | 2.80 | 2.38 to 3.16 | 1,146 | 1,608 |
-| deltazig-v0.1 | 6 | 2.80 | 2.39 to 3.16 | 1,188 | 1,773 |
-| deltazig-groups-16ch | 6 | 2.80 | 2.36 to 3.17 | 849 | 1,350 |
-| deltazig-v0.1-mode0 | 6 | 2.70 | 2.39 to 3.16 | 1,376 | 1,924 |
-| deltazig-groups-1ch | 6 | 2.70 | 2.20 to 3.18 | 382 | 821 |
-| deltazig-v0.1-mode1 | 6 | 2.62 | 2.08 to 3.10 | 1,182 | 1,732 |
-| muxpred-perchannel | 6 | 2.57 | 1.78 to 3.36 | 30 | 61 |
-| wavpack-3 | 6 | 2.55 | 1.83 to 3.26 | 50 | 77 |
-| blosc2-zstd1-bytedelta-1ch | 6 | 2.46 | 2.12 to 2.78 | 333 | 475 |
-| mtscomp | 6 | 2.18 | 1.99 to 2.42 | 10 | 214 |
-| pcodec-8-tm | 6 | 2.16 | 1.88 to 2.74 | 117 | 1,035 |
-| blosc2-zstd6-bitshuffle-1ch | 6 | 2.14 | 1.70 to 2.66 | 125 | 453 |
-| muxpred-np1 | 2 | 2.08 | 2.00 to 2.16 | 15 | 42 |
-| blosc2-zstd9-bitshuffle | 6 | 2.02 | 1.65 to 2.64 | 22 | 887 |
-| blosc2-zstd1-bytedelta | 6 | 1.94 | 1.66 to 2.31 | 643 | 1,014 |
-| blosc2-zstd6-bitshuffle | 6 | 1.89 | 1.54 to 2.56 | 284 | 981 |
-| gzip-4 | 6 | 1.68 | 1.49 to 2.21 | 54 | 239 |
+| pcodec-12-cm | 5 | 2.96 | 2.72 to 3.31 | 111 | 830 |
+| pcodec-8-cm | 5 | 2.88 | 2.62 to 3.24 | 121 | 845 |
+| deltazig-v0.1 | 5 | 2.27 | 2.09 to 2.56 | 385 | 1,040 |
+| deltazig-v0.1-mode0 | 5 | 2.27 | 2.09 to 2.56 | 549 | 1,037 |
+| deltazig-groups-64ch | 5 | 2.26 | 2.07 to 2.56 | 488 | 918 |
+| deltazig-groups-16ch | 5 | 2.25 | 2.06 to 2.54 | 444 | 822 |
+| mtscomp | 5 | 2.21 | 2.00 to 2.51 | 9 | 201 |
+| deltazig-groups-1ch | 5 | 2.10 | 1.91 to 2.39 | 215 | 440 |
+| pcodec-8-tm | 5 | 2.06 | 1.98 to 2.18 | 118 | 1,282 |
+| deltazig-v0.1-mode1 | 5 | 2.05 | 1.94 to 2.17 | 558 | 882 |
+| blosc2-zstd1-bytedelta-1ch | 5 | 2.01 | 1.84 to 2.27 | 180 | 289 |
+| muxpred-np1 | 5 | 1.93 | 1.88 to 2.00 | 14 | 39 |
+| wavpack-3 | 5 | 1.77 | 1.70 to 1.84 | 46 | 78 |
+| gzip-4 | 5 | 1.74 | 1.63 to 1.88 | 51 | 279 |
+| muxpred-perchannel | 5 | 1.72 | 1.62 to 1.84 | 26 | 36 |
+| blosc2-zstd6-bitshuffle-1ch | 5 | 1.66 | 1.52 to 1.74 | 55 | 370 |
+| blosc2-zstd1-bytedelta | 5 | 1.65 | 1.57 to 1.69 | 402 | 704 |
+| blosc2-zstd9-bitshuffle | 5 | 1.64 | 1.54 to 1.69 | 11 | 590 |
+| blosc2-zstd6-bitshuffle | 5 | 1.53 | 1.43 to 1.57 | 140 | 892 |
+
+Not as acquired (5 recordings).
+
+| Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
+|---|---|---|---|---|---|
+| deltazig-groups-16ch | 5 | 2.91 | 2.56 to 3.17 | 852 | 1,385 |
+| deltazig-groups-64ch | 5 | 2.90 | 2.55 to 3.16 | 1,157 | 1,630 |
+| deltazig-v0.1 | 5 | 2.90 | 2.54 to 3.16 | 1,247 | 1,783 |
+| pcodec-12-cm | 5 | 2.85 | 2.60 to 3.22 | 107 | 777 |
+| deltazig-groups-1ch | 5 | 2.83 | 2.59 to 3.18 | 445 | 925 |
+| pcodec-8-cm | 5 | 2.82 | 2.59 to 3.20 | 119 | 787 |
+| muxpred-perchannel | 5 | 2.81 | 2.14 to 3.36 | 31 | 61 |
+| deltazig-v0.1-mode0 | 5 | 2.77 | 2.54 to 3.16 | 1,428 | 2,086 |
+| wavpack-3 | 5 | 2.77 | 2.10 to 3.26 | 51 | 77 |
+| deltazig-v0.1-mode1 | 5 | 2.75 | 2.08 to 3.10 | 1,274 | 1,808 |
+| blosc2-zstd1-bytedelta-1ch | 5 | 2.54 | 2.29 to 2.78 | 357 | 476 |
+| blosc2-zstd6-bitshuffle-1ch | 5 | 2.26 | 1.97 to 2.66 | 138 | 473 |
+| muxpred-np1 | 1 | 2.16 | 2.16 to 2.16 | 15 | 47 |
+| pcodec-8-tm | 5 | 2.16 | 1.88 to 2.74 | 117 | 1,024 |
+| mtscomp | 5 | 2.15 | 1.99 to 2.42 | 10 | 214 |
+| blosc2-zstd9-bitshuffle | 5 | 2.11 | 1.72 to 2.64 | 24 | 903 |
+| blosc2-zstd1-bytedelta | 5 | 2.00 | 1.66 to 2.31 | 713 | 1,042 |
+| blosc2-zstd6-bitshuffle | 5 | 1.98 | 1.55 to 2.56 | 327 | 1,002 |
+| gzip-4 | 5 | 1.65 | 1.49 to 2.21 | 52 | 234 |
 
 Single channels (benchcompress) (3 recordings).
 
@@ -244,6 +276,10 @@ Order-0 entropy bounds (compression ratio of an ideal memoryless coder).
 | dwiel-np07-ap | 2.08 | 2.04 | 2.14 |
 | allen-vc-715093703-ap | 2.73 | 2.74 | 2.15 |
 | allen-vc-715093703-lf | 2.67 | 3.10 | 1.83 |
+| allen-vc-719161530-lf | 2.63 | 3.00 | 1.79 |
+| allen-vc-737581020-lf | 2.83 | 3.36 | 1.92 |
+| allen-vbn-1044385384-lf | 2.30 | 3.09 | 1.79 |
+| allen-vbn-1053709239-lf | 2.34 | 2.72 | 1.69 |
 | aind-682745-np1-ap | 2.95 | 3.22 | 3.30 |
 | aind-741753-ultra-ap | 3.20 | 3.57 | 3.64 |
 | aind-790025-opto-ap | 2.60 | 3.32 | 3.41 |
@@ -270,6 +306,10 @@ Order-0 entropy bounds (compression ratio of an ideal memoryless coder).
 | frank-wilbur-512 | 1.72 | 3.06 | 3.10 |
 | buzsaki-ms21-128 | 1.33 | 1.99 | 1.99 |
 | buzsaki-ms21-lfp | 1.60 | 1.86 | 2.13 |
+| buzsaki-yutamouse33-lfp | 1.74 | 2.29 | 2.35 |
+| buzsaki-cgm32-lfp | 1.66 | 1.96 | 2.29 |
+| buzsaki-ymv07-lfp | 1.63 | 1.86 | 1.86 |
+| xiao-ephys77-lfp | 1.73 | 2.12 | 2.26 |
 | buzsaki-yutamouse33-96 | 1.95 | 3.21 | 2.35 |
 | buzsaki-cgm32-128 | 1.47 | 1.95 | 1.96 |
 | buzsaki-ymv07-64 | 1.42 | 2.05 | 2.03 |

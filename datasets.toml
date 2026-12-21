@@ -216,7 +216,60 @@ rate = 2500.0
 probe = "Neuropixels Phase 3a"
 lab = "Allen Institute"
 raw = false
-notes = "Values are the 10-bit converter codes multiplied by about 24 and truncated toward zero (all values of a channel fall within a few residues modulo 24), consistent with conversion to units of 0.195 µV. On a channel whose values cross zero, the negative values therefore lie on a grid one unit away from the grid of the positive values (notebooks/not_as_acquired.ipynb, section 4.1). The rescaling is invertible, so no information is lost, but the stored values are not the converter's codes."
+group = "Neuropixels LF band, rescaled"
+notes = "Visual Coding Neuropixels, session 715093703, probe 810755797. Values are the 10-bit converter codes multiplied by about 24 and truncated toward zero (all values of a channel fall within a few residues modulo 24), consistent with conversion to units of 0.195 µV. On a channel whose values cross zero, the negative values therefore lie on a grid one unit away from the grid of the positive values (notebooks/rescaled_codes.ipynb, section 6). The rescaling is invertible, so no information is lost, but the stored values are not the converter's codes."
+
+[[recording]]
+id = "allen-vc-719161530-lf"
+source = "s3"
+url = "https://allen-brain-observatory.s3.amazonaws.com/visual-coding-neuropixels/raw-data/719161530/729445648/lfp_band.dat"
+channels = 384
+band = "lf"
+rate = 2500.0
+probe = "Neuropixels Phase 3a"
+lab = "Allen Institute"
+raw = false
+group = "Neuropixels LF band, rescaled"
+notes = "Visual Coding Neuropixels, session 719161530, probe 729445648. Values are the 10-bit converter codes multiplied by about 24 and truncated toward zero, as in allen-vc-715093703-lf (notebooks/rescaled_codes.ipynb, section 6). Channel 166 is at the converter's limit (±12307) in most samples of every segment."
+
+[[recording]]
+id = "allen-vc-737581020-lf"
+source = "s3"
+url = "https://allen-brain-observatory.s3.amazonaws.com/visual-coding-neuropixels/raw-data/737581020/757988387/lfp_band.dat"
+channels = 384
+band = "lf"
+rate = 2500.0
+probe = "Neuropixels Phase 3a"
+lab = "Allen Institute"
+raw = false
+group = "Neuropixels LF band, rescaled"
+notes = "Visual Coding Neuropixels, session 737581020, probe 757988387. Values are the 10-bit converter codes multiplied by about 24 and truncated toward zero, as in allen-vc-715093703-lf (notebooks/rescaled_codes.ipynb, section 6). Channel 166 is at the converter's limit (±12307) in most samples of every segment."
+
+[[recording]]
+id = "allen-vbn-1044385384-lf"
+source = "s3"
+url = "https://allen-brain-observatory.s3.amazonaws.com/visual-behavior-neuropixels/raw-data/1044385384/1044506933/lfp_band.dat"
+channels = 384
+band = "lf"
+rate = 2500.0
+probe = "Neuropixels 1.0"
+lab = "Allen Institute"
+raw = false
+group = "Neuropixels LF band, rescaled"
+notes = "Visual Behavior Neuropixels, session 1044385384, probe B (1044506933), the LF band of allen-vbn-1044385384-ap. Values are the 10-bit converter codes multiplied by about 24 and truncated toward zero, as in allen-vc-715093703-lf, and most channels cross zero, so their values lie on two grids one unit apart (notebooks/rescaled_codes.ipynb, section 6)."
+
+[[recording]]
+id = "allen-vbn-1053709239-lf"
+source = "s3"
+url = "https://allen-brain-observatory.s3.amazonaws.com/visual-behavior-neuropixels/raw-data/1053709239/1053852963/lfp_band.dat"
+channels = 384
+band = "lf"
+rate = 2500.0
+probe = "Neuropixels 1.0"
+lab = "Allen Institute"
+raw = false
+group = "Neuropixels LF band, rescaled"
+notes = "Visual Behavior Neuropixels, session 1053709239, probe 1053852963. Values are the 10-bit converter codes multiplied by about 24 and truncated toward zero, as in allen-vc-715093703-lf, and most channels cross zero, so their values lie on two grids one unit apart (notebooks/rescaled_codes.ipynb, section 6)."
 
 # Allen Institute for Neural Dynamics (aind-open-data and the AIND ephys compression benchmark data) and Allen Brain
 # Observatory raw data. The values of all of these were rescaled before storage without merging codes (see the notes),
@@ -551,6 +604,51 @@ band = "lf"
 rate = 1250.0
 probe = "silicon probes (Intan)"
 lab = "Buzsaki"
+
+[[recording]]
+id = "buzsaki-yutamouse33-lfp"
+source = "dandi"
+dandiset = "000003"
+asset = "c868d4b8-02cf-4b6a-8345-55021c8f37f9"
+series = "processing/ecephys/LFP/lfp"
+band = "lf"
+rate = 1250.0
+probe = "silicon probes"
+lab = "Buzsaki"
+
+[[recording]]
+id = "buzsaki-cgm32-lfp"
+source = "dandi"
+dandiset = "000233"
+asset = "9dbcd9d6-7f68-4471-b797-730ef9b667e8"
+series = "processing/ecephys/LFP/ElectricalSeriesLFP"
+band = "lf"
+rate = 1250.0
+probe = "silicon probes (Intan)"
+lab = "Buzsaki"
+
+[[recording]]
+id = "buzsaki-ymv07-lfp"
+source = "dandi"
+dandiset = "000166"
+asset = "3f7ccb1d-e1da-4beb-afb9-70a823a245cd"
+series = "processing/ecephys/LFP/LFP"
+band = "lf"
+rate = 1250.0
+probe = "silicon probe"
+lab = "Buzsaki"
+notes = "The LFP series of the file of buzsaki-ymv07-64. In the segments at 50% and 80%, five channels reach the int16 limits, in 0.05% and 0.09% of the values."
+
+[[recording]]
+id = "xiao-ephys77-lfp"
+source = "dandi"
+dandiset = "001687"
+asset = "9ce2b5f4-ec65-4bf8-9a53-52fc118a91a9"
+series = "processing/ecephys/LFP/ElectricalSeriesLFP"
+band = "lf"
+rate = 1000.0
+probe = "not stated (Blackrock CerePlex Direct acquisition)"
+lab = "Xiao, Severson"
 
 [[recording]]
 id = "buzsaki-yutamouse33-96"
