@@ -105,9 +105,10 @@ def deltazig_groups_codec(k):
                  description=f"the deltazig format with column groups of {k} channel{'s' if k > 1 else ''}, a proposed "
                              f"extension of version 0.1, through the C library of the specification's column-groups "
                              f"branch, in tiles of the length that the branch recommends for {k} columns, with the "
-                             f"mode chosen by a trial on the first tile of each chunk, and zstd level 1",
+                             f"mode and the split chosen by trials on the first tile of each chunk, and zstd level 1",
                  encode=lambda x: deltazig_c.encode(x, group_columns=min(k, x.shape[1])), decode=deltazig_c.decode,
-                 available=deltazig_c.supports_column_groups, params=dict(mode="trial", zstd_level=1, group_columns=k))
+                 available=deltazig_c.supports_column_groups,
+                 params=dict(mode="trial", split="trial", zstd_level=1, group_columns=k))
 
 
 # --- numcodecs-style codecs

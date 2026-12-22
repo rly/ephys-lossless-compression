@@ -30,9 +30,9 @@ class _Options(ctypes.Structure):
 
 
 class _GroupOptions(ctypes.Structure):
-    """dz_encode_options of the column-groups branch, which has column groups and no split."""
+    """dz_encode_options of the column-groups branch, which has the split of each tile and column groups."""
     _fields_ = [("block_rows", ctypes.c_uint32), ("mode", ctypes.c_int), ("zstd_level", ctypes.c_int),
-                ("zstd_checksum", ctypes.c_int), ("group_columns", ctypes.c_uint32)]
+                ("zstd_checksum", ctypes.c_int), ("split", ctypes.c_int), ("group_columns", ctypes.c_uint32)]
 
 
 _library = None
@@ -128,7 +128,7 @@ def supports_column_groups():
 
 def encode(x, mode=MODE_TRIAL, block_rows=0, level=1, group_columns=0, split=SPLIT_TRIAL):
     """Encodes a chunk. group_columns 0 means one column group of all channels. group_columns other than 0 needs a
-    library of the column-groups branch, and split is passed to a library of the main branch only."""
+    library of the column-groups branch."""
     lib = _load()
     x = np.ascontiguousarray(x)
     shape = (ctypes.c_uint64 * x.ndim)(*x.shape)
@@ -143,7 +143,7 @@ def encode(x, mode=MODE_TRIAL, block_rows=0, level=1, group_columns=0, split=SPL
     out = ctypes.create_string_buffer(bound)
     size = ctypes.c_size_t()
     if supports_column_groups():
-        options = _GroupOptions(block_rows, mode, level, 0, group_columns)
+        options = _GroupOptions(block_rows, mode, level, 0, split, group_columns)
     else:
         options = _Options(block_rows, mode, level, 0, split)
     status = lib.dz_encode(_context, x.ctypes.data, code, x.ndim, shape, ctypes.byref(options), out, bound,
