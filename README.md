@@ -50,6 +50,7 @@ python scripts/block_length.py # results/block_length.csv, the deltazig format's
 python scripts/split_rules.py  # results/split_rules.csv, the deltazig format's ratio with other rules for the split, in mode 0 (slow)
 python scripts/split_rules.py --mode trial  # results/split_rules_modetrial.csv, the same with the trial of the mode (slow)
 python scripts/chunk_length.py # results/chunk_length.csv, ratios and speeds of the LF band and LFP in chunks of 1, 4 and 10 s
+python scripts/long_tiles.py   # results/long_tiles.csv, deltazig on the same chunks with tiles longer than recommended
 python scripts/split_timing.py # results/split_timing.csv, speeds of deltazig with and without the split, timed alternately
 DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib python scripts/group_timing.py  # results/group_timing.csv, column groups of 64, 16 and 1 channel and all channels, timed in turn
 scripts/sprintz/build.sh <dir>  # builds Sprintz's x86_64 size tool from the authors' code (Rosetta 2 on Apple silicon)
