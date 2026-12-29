@@ -53,6 +53,7 @@ python scripts/chunk_length.py # results/chunk_length.csv, ratios and speeds of 
 python scripts/long_tiles.py   # results/long_tiles.csv, deltazig on the same chunks with tiles longer than recommended
 python scripts/split_timing.py # results/split_timing.csv, speeds of deltazig with and without the split, timed alternately
 DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib python scripts/group_timing.py  # results/group_timing.csv, column groups of 64, 16 and 1 channel and all channels, timed in turn
+python scripts/library_timing.py <base>/libdeltazig.dylib <new>/libdeltazig.dylib --out results/library_timing_<name>.csv  # two builds of the deltazig library on the same chunks, timed alternately
 scripts/sprintz/build.sh <dir>  # builds Sprintz's x86_64 size tool from the authors' code (Rosetta 2 on Apple silicon)
 python scripts/sprintz/run.py <dir>/spz_cli  # results/sprintz.csv, Sprintz's compressed sizes (no timings)
 python scripts/scan_dandi.py   # results/dandi_scan.csv and .jsonl, a census of raw recordings on DANDI (slow)
