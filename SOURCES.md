@@ -46,18 +46,19 @@ Grouped by what they would add. "Raw" was checked from file headers or documenta
 - Studeničová et al. 2026, GIN 10.12751/g-node.xg19b5: macaque and human V1, 2,477 NIX files (raw broadband inferred from file names, unverified).
 - Paulk et al. 2022 human Neuropixels, Zenodo 5899237 (also Dryad and DANDI 000397): SpikeGLX AP at 30 kHz, CC0. The `*_aligned_0.bin` files are motion interpolated and not raw.
 - Chung et al. 2022 human Neuropixels (UCSF), Dryad 10.7272/Q6ST7N3B: 8 participants, 283 GB, Dryad login.
-- Human lateral occipital cortex, Utah arrays, figshare 28319411 (225 GB, deflate zips) and figshare 30311629 (19.5 GB, separate `.ns6` files, license not stated).
+- Human lateral occipital cortex, Utah arrays, figshare 28319411 (225 GB, deflate zips) and figshare 30311629 (19.5 GB, separate `.ns6` files, CC BY 4.0).
 - O'Doherty and Sabes broadband (monkey Indy), Zenodo (for example 1302833): macaque M1, 96-channel Utah array, TDT at 24.4 kHz in NWB 1.0.6. The stored values lie on a grid of 0.305 µV steps, which suggests that the TDT floating-point samples were requantized when the files were written, so these values are probably not as acquired (the conversion code has not been traced).
 - Schieber lab floating microelectrode arrays, Dryad 10.5061/dryad.cvdncjtfq: macaque, 512 channels across 8 areas, Ripple `.ns5`, Dryad login.
 
 **Other Neuropixels probes and species**
 
-- Steinmetz et al. 2021 imposed motion, figshare 10.6084/m9.figshare.14024495: mouse, Neuropixels 1.0 and 2.0 recorded at the same time, SpikeGLX, 195 GB, no license set.
-- UCL chronic Neuropixels 2.0, figshare 24411841: 86 tar files, 1.5 TB, CC BY-NC-SA 4.0.
+- Steinmetz et al. 2021 imposed motion, figshare 10.6084/m9.figshare.14024495: mouse, Neuropixels 1.0 and 2.0 recorded at the same time, SpikeGLX, 195 GB, CC BY 4.0. The three Neuropixels 2.0 files are in `datasets.toml`; the three Neuropixels 1.0 files recorded beside them are not.
+- UCL chronic Neuropixels 2.0, figshare 24411841: 86 tar files, 1.5 TB, CC BY-NC-SA 4.0. Six sessions, two from each of the three mice, are in `datasets.toml`. The probes are test-phase versions with a 14-bit converter. figshare answers HTTP 429 to several requests at once.
+- Figshare 33416962 (head direction cells in head-fixed mice, chronic four-shank Neuropixels 2.0 according to the preprint): not usable here, because its five pickle files hold 17 GB in total for many sessions, too little for raw recordings, and the arrays at the start of the larger files belong to pandas tables and not to a raw signal.
 - Stringer et al. 2019 eight probes, UCL RDR 10.5522/04/21828975: Neuropixels 1.0 `.cbin`, 1.6 TB in tar files, CC0.
-- SpikeInterface training dataset, Zenodo 20726062: mouse MEC, Neuropixels 2.0 (NP2013) through Open Ephys, plus tetrodes, CC BY 4.0.
+- SpikeInterface training dataset, Zenodo 20726062: mouse MEC, Neuropixels 2.0 (NP2013) through Open Ephys, plus tetrodes, CC BY 4.0. The Neuropixels recording is in `datasets.toml`.
 - Kremkow lab, Zenodo 6850116: mouse superior colliculus, Neuropixels 1.0 through Open Ephys, CC BY 4.0, 3.5 GB.
-- Open Ephys Neuropixels on Zenodo: 15310703 (cerebellum with licking artifacts) and 14449576 (Neuropixels 2.0).
+- Open Ephys Neuropixels on Zenodo: 15310703 (cerebellum with licking artifacts) and 14449576 (Neuropixels 2.0, band-pass filtered before storage, in `datasets.toml`).
 - FINCHPIX, gin.g-node.org/Colorenz/FINCHPIX: zebra finch LMAN and Area X during song, Neuropixels 1.0, 7 birds, CC BY-NC-SA 4.0. One file may be truncated.
 - Zebra finch sleep, gin.g-node.org/E4-Leblois/npx_sleep_2024: Neuropixels 1.0, CC BY 4.0.
 - Neuroseeker 1440-channel CMOS probe, EBRAINS (search.kg.ebrains.eu/instances/73bb52d7-d217-4da1-98f8-d81e10063499): rat, about 134 GB per session.

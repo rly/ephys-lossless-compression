@@ -34,6 +34,9 @@ class Recording:
     samples: int | None = None
     channel_range: list[int] | None = None
     whole_segment: bool = False
+    member: str | None = None
+    cbin_offset: int | None = None
+    ch_range: list[int] | None = None
     group_name: str | None = None
     extra: dict = field(default_factory=dict)
 
