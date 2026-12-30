@@ -99,9 +99,10 @@ These are single windows of one recording of each kind, and the emulation withou
 
 ## Data sources
 
-The census of DANDI and of other repositories is in [SOURCES.md](../SOURCES.md) and `results/dandi_scan.csv`, and the evidence that some series were not stored as acquired is in the two notebooks. Other findings:
+The census of DANDI and of other repositories is in [SOURCES.md](../SOURCES.md) and `results/dandi_scan.csv`, and the evidence that some series were not stored as acquired is in `notebooks/not_as_acquired.ipynb` and `notebooks/rescaled_codes.ipynb`. Other findings:
 
 - The AIND recordings were first taken to be the converter's codes, which was wrong. An integer offset had been subtracted from each channel and the values divided by 12, 15 or 3 before storage (TODO.md and `notebooks/rescaled_codes.ipynb`). In the same first check, WavPack's ratios were computed against the size of int64 arrays and came out 4 times too high.
+- The converters of Neuropixels 2.0 probes can be told apart by their codes. Between −140 and 140, the 16 raw recordings from 12-bit probes had 7 to 12 codes that occur less than half as often as their neighbors, mostly at the same places (near ±30, ±60 and ±120), and the nine from 14-bit probes had 77 to 88. This and the noise in codes showed that the values of one recording had been stored with the step of the wrong converter (`notebooks/open_ephys_np2_scale.ipynb`). Scripts: `np2_converters.py`, which reads the benchmark's segments, and `open_ephys_scale.py`, which streams a file from Zenodo. Results: `results/np2_converters.csv` and `results/open_ephys_scale.json`.
 - Datasets that were looked at and set aside, besides those in SOURCES.md: Zenodo 11586428 (a Plexon file at 1 kHz), Zenodo 14744139 (not found), OpenNeuro ds004752 (2 kHz), Zenodo 8251984 (upsampled), Zenodo 22180105 (10 kHz), and CARMEN recordings at 7.5 kHz.
 - GIN's raw file endpoint ignores HTTP Range requests and sends the whole file, so segments cannot be read from it without downloading the file. Dryad requires a login for downloads. The DANDI API sorts dandisets by size (`ordering=-size`) but ignores the ordering of assets.
 

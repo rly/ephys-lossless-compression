@@ -1040,21 +1040,6 @@ lab = "Mohapatra"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
 
 [[recording]]
-id = "nolan-m25-np2"
-source = "zip"
-url = "https://zenodo.org/api/records/20726062/files/M25_D23_2024-11-11_13-11-10_OF1.zip/content"
-member = "M25_D23_2024-11-11_13-11-10_OF1/Record Node 109/experiment1/recording1/continuous/Neuropix-PXI-103.ProbeA/continuous.dat"
-channels = 385
-channel_range = [0, 384]
-band = "ap"
-rate = 30000.0
-probe = "Neuropixels 2.0 four-shank (NP2013)"
-lab = "Nolan"
-raw = false
-group = "Neuropixels 2.0, rescaled"
-notes = "Zenodo 20726062 (SpikeInterface Training Dataset), CC BY 4.0. Written by Open Ephys, in units of 0.195 µV, so the values are the converter's codes multiplied and rounded. The record page calls the probe single-shank, but settings.xml gives part number NP2013, which is a four-shank probe. The member is deflated, so extraction streams about 80% of it."
-
-[[recording]]
 id = "zenodo-14449576-np2"
 source = "s3"
 url = "https://zenodo.org/api/records/14449576/files/continuous_npx2.bin/content"

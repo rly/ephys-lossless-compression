@@ -75,7 +75,6 @@ Table 1. Recordings.
 | aind-618318-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
 | aind-618384-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
 | aind-621362-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| nolan-m25-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 four-shank (NP2013) | 384 | 30000 | Zenodo 20726062 |
 | allen-vc-715093703-lf | Neuropixels LF band, rescaled | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
 | allen-vc-719161530-lf | Neuropixels LF band, rescaled | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
 | allen-vc-737581020-lf | Neuropixels LF band, rescaled | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
@@ -239,30 +238,30 @@ Neuropixels 1.0 AP band, rescaled (9 recordings).
 | blosc2-zstd1-bytedelta | 9 | 1.88 | 1.66 to 2.56 | 686 | 1,211 |
 | gzip-4 | 9 | 1.73 | 1.44 to 2.49 | 49 | 234 |
 
-Neuropixels 2.0, rescaled (12 recordings).
+Neuropixels 2.0, rescaled (11 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| pcodec-12-cm | 12 | 2.41 | 2.07 to 3.49 | 83 | 770 |
-| pcodec-8-cm | 12 | 2.36 | 2.01 to 3.48 | 104 | 781 |
-| muxpred-np1 | 12 | 2.25 | 1.88 to 4.02 | 16 | 44 |
-| deltazig-v0.1 | 12 | 2.21 | 1.82 to 3.54 | 733 | 1,203 |
-| deltazig-v0.1-mode0 | 12 | 2.19 | 1.82 to 3.44 | 789 | 1,203 |
-| deltazig-v0.1-nosplit | 12 | 2.16 | 1.76 to 3.54 | 584 | 962 |
-| deltazig-groups-64ch | 12 | 2.16 | 1.75 to 3.55 | 578 | 869 |
-| deltazig-groups-16ch | 12 | 2.15 | 1.74 to 3.56 | 486 | 814 |
-| muxpred-perchannel | 12 | 2.15 | 1.80 to 3.70 | 27 | 40 |
-| deltazig-groups-1ch | 12 | 2.15 | 1.74 to 3.53 | 319 | 610 |
-| deltazig-v0.1-mode1 | 12 | 2.14 | 1.81 to 3.54 | 746 | 1,090 |
-| wavpack-3 | 12 | 2.13 | 1.79 to 3.55 | 55 | 81 |
-| blosc2-zstd1-bytedelta-1ch | 12 | 2.02 | 1.68 to 3.17 | 313 | 420 |
-| mtscomp | 12 | 1.84 | 1.57 to 2.69 | 15 | 182 |
-| blosc2-zstd6-bitshuffle-1ch | 12 | 1.83 | 1.54 to 2.97 | 151 | 578 |
-| blosc2-zstd9-bitshuffle | 12 | 1.69 | 1.45 to 2.76 | 24 | 847 |
-| blosc2-zstd1-bytedelta | 12 | 1.67 | 1.45 to 2.57 | 588 | 1,276 |
-| blosc2-zstd6-bitshuffle | 12 | 1.59 | 1.38 to 2.63 | 264 | 1,205 |
-| pcodec-8-tm | 12 | 1.59 | 1.30 to 2.95 | 104 | 1,235 |
-| gzip-4 | 12 | 1.39 | 1.21 to 2.27 | 35 | 206 |
+| pcodec-12-cm | 11 | 2.37 | 2.07 to 3.49 | 83 | 771 |
+| pcodec-8-cm | 11 | 2.32 | 2.01 to 3.48 | 103 | 781 |
+| muxpred-np1 | 11 | 2.23 | 1.88 to 4.02 | 16 | 44 |
+| deltazig-v0.1 | 11 | 2.16 | 1.82 to 3.54 | 732 | 1,197 |
+| deltazig-v0.1-mode0 | 11 | 2.14 | 1.82 to 3.44 | 787 | 1,197 |
+| muxpred-perchannel | 11 | 2.13 | 1.80 to 3.70 | 27 | 40 |
+| deltazig-v0.1-mode1 | 11 | 2.12 | 1.81 to 3.54 | 746 | 1,089 |
+| deltazig-v0.1-nosplit | 11 | 2.11 | 1.76 to 3.54 | 582 | 961 |
+| wavpack-3 | 11 | 2.11 | 1.79 to 3.55 | 55 | 82 |
+| deltazig-groups-64ch | 11 | 2.10 | 1.75 to 3.55 | 571 | 866 |
+| deltazig-groups-16ch | 11 | 2.10 | 1.74 to 3.56 | 480 | 813 |
+| deltazig-groups-1ch | 11 | 2.09 | 1.74 to 3.53 | 318 | 605 |
+| blosc2-zstd1-bytedelta-1ch | 11 | 1.98 | 1.68 to 3.17 | 313 | 420 |
+| blosc2-zstd6-bitshuffle-1ch | 11 | 1.82 | 1.54 to 2.97 | 152 | 581 |
+| mtscomp | 11 | 1.81 | 1.57 to 2.69 | 15 | 182 |
+| blosc2-zstd9-bitshuffle | 11 | 1.68 | 1.45 to 2.76 | 25 | 848 |
+| blosc2-zstd1-bytedelta | 11 | 1.66 | 1.45 to 2.57 | 585 | 1,272 |
+| blosc2-zstd6-bitshuffle | 11 | 1.59 | 1.38 to 2.63 | 263 | 1,210 |
+| pcodec-8-tm | 11 | 1.57 | 1.30 to 2.95 | 104 | 1,237 |
+| gzip-4 | 11 | 1.38 | 1.21 to 2.27 | 35 | 205 |
 
 Neuropixels LF band, rescaled (5 recordings).
 
@@ -425,7 +424,6 @@ Order-0 entropy bounds (compression ratio of an ideal memoryless coder).
 | mohapatra-m542-ap | 2.46 | 3.71 | 3.85 |
 | mohapatra-m588-ap | 2.30 | 3.32 | 3.37 |
 | mohapatra-m601-ap | 2.10 | 3.50 | 3.61 |
-| nolan-m25-np2 | 2.26 | 2.97 | 2.42 |
 | zenodo-14449576-np2 | 3.75 | 6.12 | 7.33 |
 | ecephys-000409-ch101 | 2.66 | 3.18 | 3.19 |
 | ecephys-000876-ch45 | 2.09 | 3.55 | 3.61 |
