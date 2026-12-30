@@ -1,16 +1,16 @@
 # ephys-lossless-compression
 
-A benchmark of lossless compression codecs for raw multichannel extracellular electrophysiology recordings, using public data from DANDI and the Allen Institute's open data on AWS, so that anyone can reproduce it.
+A benchmark of lossless compression codecs for raw multichannel extracellular electrophysiology recordings, using public data from DANDI, the Allen Institute's open data on AWS, figshare and Zenodo, so that anyone can reproduce it.
 
 Results are shown on a single page, https://rly.github.io/ephys-lossless-compression/ (built from [docs/index.html](docs/index.html)), and are in `results/`. A first draft of a paper is in [paper/draft.md](paper/draft.md), open work is in [TODO.md](TODO.md), and ideas that were tried, with the scripts that tried them, are in [explored/README.md](explored/README.md).
 
 This is preliminary work from December 2026 that has not been reviewed by anyone other than the author, and the results will change as recordings and codecs are added. All timings are from one laptop.
 
-The code, the analyses, the results page and the draft were written with Claude Opus 5.5 (Anthropic), an AI model, under the direction of Ryan Ly.
+The code, the analyses, the results page and the draft were written with Claude Opus 5.5 and Claude Opus 5.6 (Anthropic), AI models, under the direction of Ryan Ly.
 
 ## What is measured
 
-- **Recordings.** 55 series from 18 dandisets, the Allen Brain Observatory's Neuropixels raw data (Visual Coding, Visual Behavior and Dynamic Gating), the open data of the Allen Institute for Neural Dynamics (AIND), and the AIND ephys compression benchmark data (the recordings of Buccino et al., 2023, from AIND and the International Brain Laboratory): Neuropixels 1.0, Ultra, Opto and 2.0 probes (AP and LF bands), and silicon and polymer probes recorded with Intan and SpikeGadgets systems (16 to 512 channels, 20 to 30 kHz), plus downsampled LFP. In addition, the three raw single-channel arrays of [benchcompress](https://concept-collection.github.io/benchcompress/) (DANDI 000409, 000876 and 001290) are summarized as a group of their own. A further 26 series from Neuropixels 2.0 probes (DANDI 000892 and 001470, two figshare datasets and two Zenodo records) are listed but are not in the results yet. All are listed, with asset IDs and series paths, in [datasets.toml](datasets.toml).
+- **Recordings.** 85 series from 19 dandisets, the Allen Brain Observatory's Neuropixels raw data (Visual Coding, Visual Behavior and Dynamic Gating), the open data of the Allen Institute for Neural Dynamics (AIND), the AIND ephys compression benchmark data (the recordings of Buccino et al., 2023, from AIND and the International Brain Laboratory), two datasets on figshare and two Zenodo records: Neuropixels 1.0, Ultra, Opto and 2.0 probes (AP and LF bands), and silicon and polymer probes recorded with Intan and SpikeGadgets systems (16 to 512 channels, 20 to 30 kHz), plus downsampled LFP. In addition, the three raw single-channel arrays of [benchcompress](https://concept-collection.github.io/benchcompress/) (DANDI 000409, 000876 and 001290) are summarized as a group of their own. All are listed, with asset IDs and series paths, in [datasets.toml](datasets.toml).
 - **Segments.** Three segments of each recording, at 20%, 50% and 80% of its length, 10 seconds long (20 seconds for LF and LFP series). Only these byte ranges are downloaded.
 - **Chunks.** Each segment is split into chunks of one second of all channels, the unit that each codec compresses, as in an HDF5 or Zarr dataset chunked by time.
 - **benchcompress arrays.** Each is the first 500,000 samples of one channel, compressed as a single chunk as in benchcompress, so its ratios can be compared with benchcompress results of the same name.
@@ -21,7 +21,7 @@ The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle
 
 ## Running it
 
-blosc2-deltazig (for the Blosc2 configurations), the deltazig C library and muxpred are C libraries built from their own repositories. blosc2-deltazig and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the deltazig C library on macOS on Apple silicon and, in its repository's continuous integration, on Linux on x86-64 (in 64-bit and 32-bit builds). The deltazig configurations were measured with commit 5e2a820 of the deltazig repository's main branch, and the configurations named deltazig-groups with commit 54380af of its `column-groups` branch, which also provides the region decoding of `scripts/subset_reads.py`. Each row of the results records the commit. Without `--codecs`, `elc.run` skips the deltazig-groups configurations unless `DELTAZIG_LIBRARY` names a build of that branch, and it refuses a library that is older than its source files, because the commit recorded for it would be wrong. All timings are from macOS on Apple silicon.
+blosc2-deltazig (for the Blosc2 configurations), the deltazig C library and muxpred are C libraries built from their own repositories. blosc2-deltazig and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the deltazig C library on macOS on Apple silicon and, in its repository's continuous integration, on Linux on x86-64 (in 64-bit and 32-bit builds). The deltazig configurations were measured with commit 5e2a820 of the deltazig repository's main branch, and the configurations named deltazig-groups with commit 54380af of its `column-groups` branch, which also provides the region decoding of `scripts/subset_reads.py`. Later commits of both branches changed the C interface, so build the measured commits. Commit 54380af has column groups but no split, and the wrapper in `src/elc` has passed the split to that branch since 54e7ebc, so commands that use the 54380af library need the wrapper from 81f56a0, as shown below. Each row of the results records the commit. Without `--codecs`, `elc.run` skips the deltazig-groups configurations unless `DELTAZIG_LIBRARY` names a build of that branch, and it refuses a library that is older than its source files, because the commit recorded for it would be wrong. All timings are from macOS on Apple silicon.
 
 ```bash
 conda env create -f environment.yml
@@ -31,28 +31,34 @@ git clone https://github.com/rly/blosc2-deltazig ../blosc2-deltazig
 git clone https://github.com/rly/muxpred ../muxpred
 (cd ../muxpred && ./build.sh && pip install -e .)
 git clone https://github.com/NeurodataWithoutBorders/deltazig ../deltazig
+git -C ../deltazig checkout 5e2a820  # the measured commit, whose C interface the wrapper in src/elc expects
 make -C ../deltazig/c          # libzstd is found with pkg-config; DELTAZIG_LIBRARY names the library if it is elsewhere
 git -C ../deltazig worktree add --detach ../deltazig-column-groups 54380af && make -C ../deltazig-column-groups/c  # the measured commit of the column-groups branch
 pip install -e .
 pytest tests
-DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib pytest tests  # the deltazig-groups configurations
 
-python -m elc.extract          # streams the segments into data/ (about 26 GB); ELC_DATA sets another directory
+python -m elc.extract          # streams the segments into data/ (about 44 GB); ELC_DATA sets another directory
 python -m elc.run              # results/raw/<recording>.json
+
+# commands that use the library of the column-groups branch at 54380af, with the wrapper that fits it
+git checkout 81f56a0 -- src/elc/codecs.py src/elc/deltazig_c.py
+DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib pytest tests  # the deltazig-groups configurations
+DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib python -m elc.run --codecs deltazig-groups-64ch deltazig-groups-16ch deltazig-groups-1ch
+DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib python scripts/subset_reads.py  # results/subset_reads.csv, reads of a few channels from HDF5 files
+DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib python scripts/group_timing.py  # results/group_timing.csv, column groups of 64, 16 and 1 channel and all channels, timed in turn
+git checkout HEAD -- src/elc/codecs.py src/elc/deltazig_c.py
+
 python -m elc.summarize        # results/summary.csv, summary.json, benchcompress.json
 python -m elc.bounds           # results/bounds.json, order-0 entropy after simple predictors
 python scripts/explainer_data.py  # results/explainer.json, the data for the page's explanation of deltazig and muxpred
 python scripts/make_page.py    # docs/index.html
 python scripts/tables.py       # paper/tables.md, the result tables of the draft
-DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib python -m elc.run --codecs deltazig-groups-64ch deltazig-groups-16ch deltazig-groups-1ch
-DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib python scripts/subset_reads.py  # results/subset_reads.csv, reads of a few channels from HDF5 files
 python scripts/block_length.py # results/block_length.csv, the deltazig format's ratio and speed by tile length
 python scripts/split_rules.py  # results/split_rules.csv, the deltazig format's ratio with other rules for the split, in mode 0 (slow)
 python scripts/split_rules.py --mode trial  # results/split_rules_modetrial.csv, the same with the trial of the mode (slow)
 python scripts/chunk_length.py # results/chunk_length.csv, ratios and speeds of the LF band and LFP in chunks of 1, 4 and 10 s
 python scripts/long_tiles.py   # results/long_tiles.csv, deltazig on the same chunks with tiles longer than recommended
 python scripts/split_timing.py # results/split_timing.csv, speeds of deltazig with and without the split, timed alternately
-DELTAZIG_LIBRARY=../deltazig-column-groups/c/build/libdeltazig.dylib python scripts/group_timing.py  # results/group_timing.csv, column groups of 64, 16 and 1 channel and all channels, timed in turn
 python scripts/library_timing.py <base>/libdeltazig.dylib <new>/libdeltazig.dylib --out results/library_timing_<name>.csv  # two builds of the deltazig library on the same chunks, timed alternately
 scripts/sprintz/build.sh <dir>  # builds Sprintz's x86_64 size tool from the authors' code (Rosetta 2 on Apple silicon)
 python scripts/sprintz/run.py <dir>/spz_cli  # results/sprintz.csv, Sprintz's compressed sizes (no timings)
@@ -62,7 +68,7 @@ python scripts/readme_figures.py  # figures of the page's explanation, for the d
 
 `scripts/readme_figures.py` takes screenshots of docs/index.html with headless Chrome (set `CHROME` to its path outside macOS) and writes light and dark PNGs to `../deltazig/docs` and `../muxpred/docs`.
 
-`notebooks/not_as_acquired.ipynb` shows, for each of the five series in the "Not as acquired" group, which software wrote the stored values, the line of code that changed them, and the pattern that the change left in the values. It reads the extracted segments and the files' metadata from DANDI, and is run with `jupyter execute --inplace notebooks/not_as_acquired.ipynb`. `notebooks/rescaled_codes.ipynb` shows the same for the twenty AIND and Allen recordings in the "Neuropixels AP band, rescaled" group and the five Allen recordings in the "Neuropixels LF band, rescaled" group, whose values were rescaled without merging any two codes, and is run in the same way.
+`notebooks/not_as_acquired.ipynb` shows, for five of the six series in the "Not as acquired" group, which software wrote the stored values, the line of code that changed them, and the pattern that the change left in the values. It reads the extracted segments and the files' metadata from DANDI, and is run with `jupyter execute --inplace notebooks/not_as_acquired.ipynb`. `notebooks/rescaled_codes.ipynb` shows the same for the twenty AIND and Allen recordings in the "Neuropixels 1.0 AP band, rescaled" and "Neuropixels 2.0, rescaled" groups and the five Allen recordings in the "Neuropixels LF band, rescaled" group, whose values were rescaled without merging any two codes, and is run in the same way.
 
 `elc.extract` takes recording IDs as arguments, and `elc.run` takes `--recordings` and `--codecs`, to run a subset.
 

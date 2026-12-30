@@ -1,6 +1,6 @@
 """Measure the speed of deltazig with column groups against tiles of all channels, with the configurations timed in turn.
 
-Table 10 of the draft compares deltazig with column groups of 64, 16 and 1 channel, through a build of the deltazig
+Table 12 of the draft compares deltazig with column groups of 64, 16 and 1 channel, through a build of the deltazig
 column-groups branch, with tiles of all channels from deltazig-v0.1-nosplit, through a build of the main branch, in a
 separate run. Speeds measured in separate runs can differ by about 10% on the same data (scripts/split_timing.py).
 Here all four configurations are run through the column-groups library, in which a group of all channels (G = C) is
@@ -27,7 +27,8 @@ import numpy as np
 from elc import codecs, deltazig_c, manifest, run
 
 ROOT = Path(__file__).resolve().parents[1]
-GROUPS = ["Neuropixels AP band", "Neuropixels LF band", "Wideband, other probes", "Neuropixels AP band, rescaled"]
+GROUPS = ["Neuropixels 1.0 AP band", "Neuropixels 2.0", "Neuropixels LF band", "Wideband, other probes",
+          "Neuropixels 1.0 AP band, rescaled", "Neuropixels 2.0, rescaled"]
 WIDTHS = [0, 64, 16, 1]  # 0: one group of all channels
 FIELDS = ["group", "recording", "group_columns", "chunks", "raw_bytes", "compressed_bytes", "encode_s", "decode_s",
           "deltazig_commit", "libzstd"]

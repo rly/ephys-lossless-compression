@@ -7,8 +7,10 @@ import json
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-GROUPS = ["Neuropixels AP band", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Neuropixels AP band, rescaled", "Neuropixels LF band, rescaled", "Not as acquired", "Single channels (benchcompress)"]
+GROUPS = ["Neuropixels 1.0 AP band", "Neuropixels 2.0", "Wideband, other probes", "Neuropixels LF band", "LFP, other probes", "Neuropixels 1.0 AP band, rescaled", "Neuropixels 2.0, rescaled", "Neuropixels LF band, rescaled", "Not as acquired", "Single channels (benchcompress)"]
 
+# The download links of figshare files do not contain the article's number.
+FIGSHARE = {"UCL Cortexlab": "UCL Research Data Repository 24411841", "Steinmetz": "Figshare 14024495"}
 
 def main():
     out = REPO / "paper" / "tables.md"
@@ -33,8 +35,14 @@ def write_tables():
                 src = "AIND open data (AWS)"
             elif "aind-benchmark-data" in r["url"]:
                 src = "AIND ephys compression benchmark (AWS)"
-            else:
+            elif "allen-brain-observatory" in r["url"]:
                 src = "Allen Brain Observatory (AWS)"
+            elif "figshare.com" in r["url"]:
+                src = FIGSHARE[r["lab"]]
+            elif "zenodo.org/api/records/" in r["url"]:
+                src = f"Zenodo {r['url'].split('/records/')[1].split('/')[0]}"
+            else:
+                raise ValueError(f"{r['id']}: no source label for {r['url']}")
             print(f"| {r['id']} | {g} | {r['probe']} | {chans.get(r['id'], '')} | {r['rate']:.0f} | {src} |")
     print()
     for g in GROUPS:

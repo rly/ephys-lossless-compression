@@ -59,8 +59,10 @@ class Recording:
             return "Not as acquired"
         if self.band == "lf":
             return "Neuropixels LF band" if "Neuropixels" in self.probe else "LFP, other probes"
+        if "Neuropixels 2.0" in self.probe:
+            return "Neuropixels 2.0"
         if "Neuropixels" in self.probe:
-            return "Neuropixels AP band"
+            return "Neuropixels 1.0 AP band"
         return "Wideband, other probes"
 
     def segment_path(self, position: float) -> Path:
