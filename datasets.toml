@@ -4,6 +4,11 @@
 # source = "dandi": `asset` is a DANDI asset id and `series` the path of the ElectricalSeries in the NWB file.
 # source = "s3": `url` points at a flat int16 binary file with `channels` interleaved channels.
 # source = "zarr": `url` points at a 2D int16 zarr v2 array (samples by channels) whose chunks span all channels.
+# source = "cbin": `url` points at a tar file that holds a SpikeGLX file compressed with mtscomp. `cbin_offset` is the
+#   byte offset of the .cbin member's data in the tar file and `ch_range` the byte range of the .ch member's data.
+# source = "zip": `url` points at a zip archive, and `member` names a flat int16 binary file in it.
+#
+# `channel_range` keeps only those channels (first, last + 1), for example to leave out SpikeGLX's sync channel.
 #
 # `raw = false` marks series whose stored values were processed (for example re-referenced) after acquisition.
 # `group` overrides the group that is derived from `raw`, `band` and `probe`.
@@ -726,6 +731,364 @@ band = "wideband"
 rate = 30000.0
 probe = "not stated"
 lab = "Froemke"
+
+# Neuropixels 2.0 probes (384 channels, one wideband stream, 12-bit or 14-bit converter). They are a group of their
+# own, so that the averages of the other groups stay comparable with earlier results.
+
+[[recording]]
+id = "ucl-al031-20191202-ap"
+source = "cbin"
+url = "https://ndownloader.figshare.com/files/43377756"
+cbin_offset = 1024
+ch_range = [30125166592, 30125241578]
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank (PRB2_1_2_0640_0)"
+lab = "UCL Cortexlab"
+notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL031_2019-12-02.tar. Mouse AL031, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "ucl-al031-20200804-ap"
+source = "cbin"
+url = "https://ndownloader.figshare.com/files/43377387"
+cbin_offset = 1024
+ch_range = [28346628096, 28346698560]
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 single-shank (PRB2_1_2_0640_0)"
+lab = "UCL Cortexlab"
+notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL031_2020-08-04.tar. Mouse AL031, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "ucl-al032-20191121-ap"
+source = "cbin"
+url = "https://ndownloader.figshare.com/files/43409814"
+cbin_offset = 1024
+ch_range = [28504504832, 28504568976]
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (PRB2_4_2_0640_0)"
+lab = "UCL Cortexlab"
+notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL032_2019-11-21.tar. Mouse AL032, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "ucl-al032-20200603-ap"
+source = "cbin"
+url = "https://ndownloader.figshare.com/files/43409457"
+cbin_offset = 1024
+ch_range = [28285692928, 28285764924]
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (PRB2_4_2_0640_0)"
+lab = "UCL Cortexlab"
+notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL032_2020-06-03.tar. Mouse AL032, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "ucl-al036-20200214-ap"
+source = "cbin"
+url = "https://ndownloader.figshare.com/files/43537665"
+cbin_offset = 1024
+ch_range = [23644359680, 23644419503]
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (PRB2_4_2_0640_0)"
+lab = "UCL Cortexlab"
+notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL036_2020-02-14.tar. Mouse AL036, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "ucl-al036-20200805-ap"
+source = "cbin"
+url = "https://ndownloader.figshare.com/files/43537674"
+cbin_offset = 1024
+ch_range = [27377191936, 27377261461]
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (PRB2_4_2_0640_0)"
+lab = "UCL Cortexlab"
+notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL036_2020-08-05.tar. Mouse AL036, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "steinmetz-motion1-np2-ap"
+source = "zip"
+url = "https://ndownloader.figshare.com/files/26476589"
+member = "dataset1/p2_g0_t0.imec0.ap.bin"
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 (PRB2_1_2_0640_0)"
+lab = "Steinmetz"
+notes = "Figshare 14024495, CC BY 4.0, dataset1.zip. The Neuropixels 2.0 probe (14-bit converter) of an imposed motion recording of Steinmetz et al. (2021), written by SpikeGLX. The member is deflated, so extraction streams about 80% of it."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "steinmetz-motion2-np2-ap"
+source = "zip"
+url = "https://ndownloader.figshare.com/files/26477201"
+member = "p2_g1_t0.imec0.ap.bin"
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 (PRB2_1_2_0640_0)"
+lab = "Steinmetz"
+notes = "Figshare 14024495, CC BY 4.0, dataset2.zip. The Neuropixels 2.0 probe (14-bit converter) of an imposed motion recording of Steinmetz et al. (2021), written by SpikeGLX. The member is deflated, so extraction streams about 80% of it."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "steinmetz-motion3-np2-ap"
+source = "zip"
+url = "https://ndownloader.figshare.com/files/26496131"
+member = "p2_g0_t0.imec0.ap.bin"
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 (PRB2_1_2_0640_0)"
+lab = "Steinmetz"
+notes = "Figshare 14024495, CC BY 4.0, dataset3.zip. The Neuropixels 2.0 probe (14-bit converter) of an imposed motion recording of Steinmetz et al. (2021), written by SpikeGLX. The member is deflated, so extraction streams about 80% of it."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "xiao-260330-ap"
+source = "dandi"
+dandiset = "000892"
+asset = "fa0b803f-23ae-4401-830e-3e76d3858456"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Luo"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "xiao-260330second-ap"
+source = "dandi"
+dandiset = "000892"
+asset = "576d4d05-f426-40c0-8257-1c40d338f556"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Luo"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "xiao-260402-ap"
+source = "dandi"
+dandiset = "000892"
+asset = "3b5f0bf3-65ad-419c-9886-4b67f5309233"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Luo"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "xiao-260402-mpoa2-ap"
+source = "dandi"
+dandiset = "000892"
+asset = "3f63c25b-6c22-4fda-9032-a1bd6f29805d"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Luo"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "xiao-260408-ap"
+source = "dandi"
+dandiset = "000892"
+asset = "00b79487-8c5f-47f6-afef-60e3598fbaa9"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Luo"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "xiao-260416-ap"
+source = "dandi"
+dandiset = "000892"
+asset = "009bad5a-87de-41af-bbb5-f80c26b58411"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Luo"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "mohapatra-m489-ap"
+source = "dandi"
+dandiset = "001470"
+asset = "9eb42097-5aa7-4350-a1a8-9a2dadcb4312"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Mohapatra"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "mohapatra-m511-ap"
+source = "dandi"
+dandiset = "001470"
+asset = "9e0676d9-5047-470e-9666-744a714f3834"
+series = "acquisition/ElectricalSeriesAPImec0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Mohapatra"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "mohapatra-m536-ap"
+source = "dandi"
+dandiset = "001470"
+asset = "c754d783-a74f-4bdf-9197-d09ffc5f63f5"
+series = "acquisition/ElectricalSeriesAPImec0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Mohapatra"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "mohapatra-m537-ap"
+source = "dandi"
+dandiset = "001470"
+asset = "3d623b6e-a283-4242-991b-b53a1234fd42"
+series = "acquisition/ElectricalSeriesAPImec0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Mohapatra"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "mohapatra-m540-ap"
+source = "dandi"
+dandiset = "001470"
+asset = "a45d87d7-567f-452a-ad28-21af962288dd"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Mohapatra"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "mohapatra-m541-ap"
+source = "dandi"
+dandiset = "001470"
+asset = "8bb57582-e49f-4357-9399-26832e6dd0d7"
+series = "acquisition/ElectricalSeriesAPImec0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2013)"
+lab = "Mohapatra"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "mohapatra-m542-ap"
+source = "dandi"
+dandiset = "001470"
+asset = "45b5e2cb-4d95-4471-b9c0-c940e58dbe22"
+series = "acquisition/ElectricalSeriesAPImec0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Mohapatra"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "mohapatra-m588-ap"
+source = "dandi"
+dandiset = "001470"
+asset = "8a21d328-4ead-4b0a-9664-ff6fa01b1ff8"
+series = "acquisition/ElectricalSeriesAPImec0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Mohapatra"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "mohapatra-m601-ap"
+source = "dandi"
+dandiset = "001470"
+asset = "b6ac1829-5caf-4d69-a74d-0fb657476ebf"
+series = "acquisition/ElectricalSeriesAPImec0"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Mohapatra"
+notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
+group = "Neuropixels 2.0, as acquired"
+
+[[recording]]
+id = "nolan-m25-np2"
+source = "zip"
+url = "https://zenodo.org/api/records/20726062/files/M25_D23_2024-11-11_13-11-10_OF1.zip/content"
+member = "M25_D23_2024-11-11_13-11-10_OF1/Record Node 109/experiment1/recording1/continuous/Neuropix-PXI-103.ProbeA/continuous.dat"
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2013)"
+lab = "Nolan"
+raw = false
+group = "Neuropixels AP band, rescaled"
+notes = "Zenodo 20726062 (SpikeInterface Training Dataset), CC BY 4.0. Written by Open Ephys, in units of 0.195 µV, so the values are the converter's codes multiplied and rounded. The record page calls the probe single-shank, but settings.xml gives part number NP2013, which is a four-shank probe. The member is deflated, so extraction streams about 80% of it."
+
+[[recording]]
+id = "zenodo-14449576-np2"
+source = "s3"
+url = "https://zenodo.org/api/records/14449576/files/continuous_npx2.bin/content"
+channels = 385
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Zenodo 14449576"
+raw = false
+notes = "Zenodo 14449576, CC BY 4.0, cerebellum of a head-fixed mouse, probe B of settings.xml. Not as acquired: its page says that the signal was band-pass filtered from 1 to 6000 Hz in the Open Ephys GUI and then stored in steps of 2.44 µV, the resolution of the probe."
+channel_range = [0, 384]
 
 # Single channels used by benchcompress (https://concept-collection.github.io/benchcompress/): the first 500,000
 # samples of one channel, compressed as a single chunk, so that ratios can be compared with benchcompress directly.
