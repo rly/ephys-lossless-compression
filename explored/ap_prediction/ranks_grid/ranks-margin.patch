@@ -1,0 +1,60 @@
+--- ../dz-ranks/c/src/deltazig.c	2026-12-29 10:40:03.000186483 +0000
++++ ../dz-m3/c/src/deltazig.c	2026-12-29 11:22:11.390962246 +0000
+@@ -938,6 +938,9 @@
+  * value to that of its greatest, so that the bitmaps of a recording whose
+  * values span a few thousand stay in the processor's cache.
+  */
++#ifndef DZ_RANKS_MARGIN
++#define DZ_RANKS_MARGIN 3
++#endif
+ #define RANK_WORDS 1024u
+ #define TABLE_STAGING_SIZE 65536u
+ 
+@@ -1245,7 +1248,7 @@
+      * for each column), the layout and the count of each column, and the
+      * staging buffer of write_tables.
+      */
+-    unsigned arena_count = trial || split_trial || ranks_trial ? 2u : 1u;
++    unsigned arena_count = ranks_trial ? 3u : trial || split_trial ? 2u : 1u;
+     size_t tile_elements = (size_t)(max_rows * columns);
+     uint64_t plane_buffer = align_up(tile_elements);
+     uint64_t row_buffer = align_up((3 * columns + 4) * planes);
+@@ -1272,7 +1275,7 @@
+         plane_buffers[k] = work + (size_t)(k * plane_buffer);
+     }
+     void *row = work + (size_t)(planes * plane_buffer);
+-    uint8_t *arenas[2] = {NULL, NULL};
++    uint8_t *arenas[3] = {NULL, NULL, NULL};
+     for (unsigned k = 0; k < arena_count; k++) {
+         arenas[k] = (uint8_t *)row + (size_t)(row_buffer + k * arena_size);
+     }
+@@ -1351,13 +1354,26 @@
+     status = encode_first_tile(context, first_x, first_rows, (size_t)columns, planes, trial, split_trial, &mode,
+                                &use_rule, plane_buffers, row, arenas, slot_size, &first, &kept);
+     if (status == DZ_OK && ranks && ranks_trial) {
++        /*
++         * Prototype: the tile of values gets its own trials of the mode and
++         * the split, because the choices made for the codes can be poor for
++         * the values. The ranks have to win by DZ_RANKS_MARGIN percent.
++         */
+         coded_tile plain;
+-        status = encode_tile(context, values, first_rows, (size_t)columns, planes, mode, use_rule, plane_buffers,
+-                             row, arenas[1 - kept], slot_size, &plain);
++        uint8_t *plain_arenas[2] = {arenas[1 - kept], arenas[2]};
++        int plain_mode = options->mode == DZ_MODE_TRIAL ? 0 : options->mode;
++        int plain_rule = options->split == DZ_SPLIT_RULE;
++        int plain_kept = 0;
++        status = encode_first_tile(context, values, first_rows, (size_t)columns, planes, trial, split_trial,
++                                   &plain_mode, &plain_rule, plane_buffers, row, plain_arenas, slot_size, &plain,
++                                   &plain_kept);
+         double with_ranks = (double)first.total * (double)tiles + 16.0 + (double)tables_length;
+-        if (status == DZ_OK && !(with_ranks < (double)plain.total * (double)tiles)) {
++        if (status == DZ_OK &&
++            !(with_ranks * (1.0 + DZ_RANKS_MARGIN / 100.0) < (double)plain.total * (double)tiles)) {
+             ranks = 0;
+             first = plain;
++            mode = plain_mode;
++            use_rule = plain_rule;
+         }
+     }
+     if (status != DZ_OK) {

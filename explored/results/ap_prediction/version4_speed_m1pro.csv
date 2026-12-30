@@ -1,0 +1,31 @@
+set,recordings,version,ratio,decode_mb_s,slowest_decode_vs_pcodec12,encode_mb_s,slowest_encode_vs_pcodec12
+raw12,12,ranks+6 taps,3.763,1437,1.30,194,0.95
+raw12,12,ranks+8 taps,3.779,1352,1.42,184,0.89
+raw12,12,ranks+12 taps,3.794,1061,1.18,164,0.79
+raw12,12,pcodec 12,3.374,862,1.00,159,1.00
+raw12,12,deltazig,3.480,2779,2.04,1462,8.28
+raw14,5,ranks+6 taps,2.426,1076,1.22,231,2.01
+raw14,5,ranks+8 taps,2.431,1001,1.14,220,1.91
+raw14,5,ranks+12 taps,2.435,820,0.94,200,1.74
+raw14,5,pcodec 12,2.354,859,1.00,113,1.00
+raw14,5,deltazig,2.330,1891,1.89,1706,13.65
+open ephys np2 (8),8,ranks+6 taps,2.472,994,1.12,208,2.14
+open ephys np2 (8),8,ranks+8 taps,2.481,930,1.05,200,2.09
+open ephys np2 (8),8,ranks+12 taps,2.488,774,0.88,183,1.89
+open ephys np2 (8),8,pcodec 12,2.140,858,1.00,90,1.00
+open ephys np2 (8),8,deltazig,1.888,1279,1.44,812,8.03
+aind np2 /15 (3),3,ranks+6 taps,3.688,1181,1.35,146,0.92
+aind np2 /15 (3),3,ranks+8 taps,3.703,1102,1.26,136,0.86
+aind np2 /15 (3),3,ranks+12 taps,3.727,880,1.02,118,0.75
+aind np2 /15 (3),3,pcodec 12,3.327,863,1.00,155,1.00
+aind np2 /15 (3),3,deltazig,3.459,2635,3.02,1311,8.22
+open ephys np1 (4),4,ranks+6 taps,3.794,1431,1.59,230,1.63
+open ephys np1 (4),4,ranks+8 taps,3.806,1350,1.50,224,1.57
+open ephys np1 (4),4,ranks+12 taps,3.819,1098,1.23,208,1.45
+open ephys np1 (4),4,pcodec 12,3.249,862,1.00,139,1.00
+open ephys np1 (4),4,deltazig,2.791,1553,1.68,750,5.23
+aind np1 /12 (3),3,ranks+6 taps,3.725,1779,1.30,156,0.96
+aind np1 /12 (3),3,ranks+8 taps,3.739,1646,1.43,146,0.90
+aind np1 /12 (3),3,ranks+12 taps,3.751,1281,1.18,130,0.80
+aind np1 /12 (3),3,pcodec 12,3.437,861,1.00,160,1.00
+aind np1 /12 (3),3,deltazig,3.536,2673,3.06,1303,8.14
