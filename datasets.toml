@@ -20,7 +20,8 @@
 positions = [0.2, 0.5, 0.8]
 seconds = { ap = 10, wideband = 10, lf = 20 }
 
-# Neuropixels 1.0 and related probes (384 channels, 10-bit ADC)
+# Neuropixels 1.0 and related probes (384 channels, 10-bit ADC), and one Neuropixels 2.0 recording (mohapatra-m509-ap,
+# 12-bit ADC)
 
 [[recording]]
 id = "ibl-cshl047-ap"
@@ -278,7 +279,7 @@ notes = "Visual Behavior Neuropixels, session 1053709239, probe 1053852963. Valu
 
 # Allen Institute for Neural Dynamics (aind-open-data and the AIND ephys compression benchmark data) and Allen Brain
 # Observatory raw data. The values of all of these were rescaled before storage without merging codes (see the notes),
-# and they form a group of their own.
+# and they are reported in groups of their own, whose names end in "rescaled".
 
 [[recording]]
 id = "aind-682745-np1-ap"
@@ -289,7 +290,7 @@ rate = 30000.0
 probe = "Neuropixels 1.0"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 1.0 AP band, rescaled"
 notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 17 (5.9%) of the values in each channel's range never occur. Recorded for OpenScope."
 
 [[recording]]
@@ -301,7 +302,7 @@ rate = 30000.0
 probe = "Neuropixels Ultra (NP1110)"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 1.0 AP band, rescaled"
 notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 30 (3.4%) of the values in each channel's range never occur."
 
 [[recording]]
@@ -313,7 +314,7 @@ rate = 30000.0
 probe = "Neuropixels Opto (NP1300)"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 1.0 AP band, rescaled"
 notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so only 0.05% of the values in each channel's range never occur."
 
 [[recording]]
@@ -325,7 +326,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank (NP2004)"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 15 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 22 (4.5%) of the values in each channel's range never occur. Neuropixels 2.0 records one wideband stream. The segments at 20% and 80% contain large low-frequency events (median channel SD 140 and 111, against 22 at 50%), and 0.01% of their samples are at the converter's limits."
 
 [[recording]]
@@ -337,7 +338,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 15 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 22 (4.5%) of the values in each channel's range never occur. Neuropixels 2.0 records one wideband stream."
 
 [[recording]]
@@ -349,7 +350,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 Quad Base (NP2020)"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 15 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 22 (4.6%) of the values in each channel's range never occur. One shank (384 channels) of a four-shank Quad Base probe. Neuropixels 2.0 records one wideband stream."
 
 [[recording]]
@@ -362,7 +363,7 @@ rate = 30000.0
 probe = "Neuropixels 1.0"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 1.0 AP band, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 625749_2022-08-03_15-15-06, probe A, a 30-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
 
 [[recording]]
@@ -375,7 +376,7 @@ rate = 30000.0
 probe = "Neuropixels 1.0"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 1.0 AP band, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634568_2022-08-05_15-59-46, probe A, a 29-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
 
 [[recording]]
@@ -388,7 +389,7 @@ rate = 30000.0
 probe = "Neuropixels 1.0"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 1.0 AP band, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634569_2022-08-09_16-14-38, probe A, a 29-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
 
 [[recording]]
@@ -401,7 +402,7 @@ rate = 30000.0
 probe = "Neuropixels 1.0"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 1.0 AP band, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634571_2022-08-04_14-27-05, probe A, a 30-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
 
 [[recording]]
@@ -414,7 +415,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 595262_2022-02-21_15-18-07, probe A, a 12-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The Open Ephys settings.xml of this session in aind-open-data names the probe an NP2000 (Neuropixels 2.0 single-shank). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value."
 
 [[recording]]
@@ -427,7 +428,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 602454_2022-03-22_16-30-03, probe B, a 15-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value."
 
 [[recording]]
@@ -440,7 +441,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 612962_2022-04-13_19-18-04, probe B, a 17-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. The segments at 50% and 80% reach the limits ±30619 on 0.03% and 0.26% of their samples, during large low-frequency events (median channel SD 1766 and 4183, against 837 at 20%)."
 
 [[recording]]
@@ -453,7 +454,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 612962_2022-04-14_17-17-10, probe C, a 18-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. The segments at 50% and 80% reach the limits ±30690 on a few samples."
 
 [[recording]]
@@ -466,7 +467,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 618197_2022-06-21_14-08-06, probe C, a 12-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. The segments at 50% and 80% reach the limits ±30690 on 0.09% and 0.12% of their samples, during large low-frequency events."
 
 [[recording]]
@@ -479,7 +480,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 618318_2022-04-13_14-59-07, probe B, a 16-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. All three segments hold large low-frequency signals (median channel SD 6600 to 7600, against 280 to 1030 in the segments at 20% of the other seven recordings of this probe type), and 0.3%, 1.2% and 1.9% of their samples are at the limits ±30619."
 
 [[recording]]
@@ -492,7 +493,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 618384_2022-04-14_15-11-00, probe B, a 21-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. The segments at 50% and 80% reach the limits ±30619 on 0.04% of their samples."
 
 [[recording]]
@@ -505,7 +506,7 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 2.0, rescaled"
 notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 621362_2022-07-14_11-19-36, probe A, a 40-minute excerpt of the single wideband stream, which SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). The contact positions in probe.json are those of a single-shank Neuropixels 2.0 probe (two columns 32 µm apart, rows 15 µm apart). The session is not in aind-open-data, so the probe's part number was not checked. The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 4 or 3 (a mean step of 3.91, or 0.763 µV, measured on the segments), so no two codes share a value. All three segments reach the limits ±30690, on 0.46%, 0.13% and 0.11% of their samples."
 
 [[recording]]
@@ -518,7 +519,7 @@ rate = 30000.0
 probe = "Neuropixels 1.0"
 lab = "Allen Institute"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 1.0 AP band, rescaled"
 notes = "Visual Behavior Neuropixels, session 1044385384, probe B (1044506933). Values are the 10-bit converter codes multiplied by about 12.02 and rounded (units of 0.195 µV), with an offset on each channel, so the values of a channel fall in at most three residues modulo 12 on 98% of the channels. Not re-referenced: unlike in the Visual Coding spike-band file, the medians of the groups of every 24th channel are not zero."
 
 [[recording]]
@@ -531,7 +532,7 @@ rate = 30000.0
 probe = "Neuropixels 1.0"
 lab = "Allen Institute"
 raw = false
-group = "Neuropixels AP band, rescaled"
+group = "Neuropixels 1.0 AP band, rescaled"
 notes = "Dynamic Gating, session 1187475832, probe A. Values are the 10-bit converter codes multiplied by about 12.02 and rounded (units of 0.195 µV), with an offset on each channel, so the values of a channel fall in at most three residues modulo 12 on 99.7% of the channels. Not re-referenced: unlike in the Visual Coding spike-band file, the medians of the groups of every 24th channel are not zero."
 
 # Other probes, wideband recordings
@@ -732,8 +733,8 @@ rate = 30000.0
 probe = "not stated"
 lab = "Froemke"
 
-# Neuropixels 2.0 probes (384 channels, one wideband stream, 12-bit or 14-bit converter). They are a group of their
-# own, so that the averages of the other groups stay comparable with earlier results.
+# Neuropixels 2.0 probes (384 channels, one wideband stream, 12-bit or 14-bit converter). They are
+# reported apart from Neuropixels 1.0, because the converters and the recorded bands differ.
 
 [[recording]]
 id = "ucl-al031-20191202-ap"
@@ -748,7 +749,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank (PRB2_1_2_0640_0)"
 lab = "UCL Cortexlab"
 notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL031_2019-12-02.tar. Mouse AL031, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "ucl-al031-20200804-ap"
@@ -763,7 +763,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 single-shank (PRB2_1_2_0640_0)"
 lab = "UCL Cortexlab"
 notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL031_2020-08-04.tar. Mouse AL031, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "ucl-al032-20191121-ap"
@@ -778,7 +777,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (PRB2_4_2_0640_0)"
 lab = "UCL Cortexlab"
 notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL032_2019-11-21.tar. Mouse AL032, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "ucl-al032-20200603-ap"
@@ -793,7 +791,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (PRB2_4_2_0640_0)"
 lab = "UCL Cortexlab"
 notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL032_2020-06-03.tar. Mouse AL032, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "ucl-al036-20200214-ap"
@@ -808,7 +805,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (PRB2_4_2_0640_0)"
 lab = "UCL Cortexlab"
 notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL036_2020-02-14.tar. Mouse AL036, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "ucl-al036-20200805-ap"
@@ -823,7 +819,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (PRB2_4_2_0640_0)"
 lab = "UCL Cortexlab"
 notes = "Figshare 24411841 (UCL), CC BY-NC-SA 4.0, AL036_2020-08-05.tar. Mouse AL036, visual cortex, chronic recording of Steinmetz et al. (2021). SpikeGLX file compressed with mtscomp; the .meta file gives the probe type and a 14-bit converter."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "steinmetz-motion1-np2-ap"
@@ -837,7 +832,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 (PRB2_1_2_0640_0)"
 lab = "Steinmetz"
 notes = "Figshare 14024495, CC BY 4.0, dataset1.zip. The Neuropixels 2.0 probe (14-bit converter) of an imposed motion recording of Steinmetz et al. (2021), written by SpikeGLX. The member is deflated, so extraction streams about 80% of it."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "steinmetz-motion2-np2-ap"
@@ -851,7 +845,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 (PRB2_1_2_0640_0)"
 lab = "Steinmetz"
 notes = "Figshare 14024495, CC BY 4.0, dataset2.zip. The Neuropixels 2.0 probe (14-bit converter) of an imposed motion recording of Steinmetz et al. (2021), written by SpikeGLX. The member is deflated, so extraction streams about 80% of it."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "steinmetz-motion3-np2-ap"
@@ -865,7 +858,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 (PRB2_1_2_0640_0)"
 lab = "Steinmetz"
 notes = "Figshare 14024495, CC BY 4.0, dataset3.zip. The Neuropixels 2.0 probe (14-bit converter) of an imposed motion recording of Steinmetz et al. (2021), written by SpikeGLX. The member is deflated, so extraction streams about 80% of it."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "xiao-260330-ap"
@@ -878,7 +870,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Luo"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "xiao-260330second-ap"
@@ -891,7 +882,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Luo"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "xiao-260402-ap"
@@ -904,7 +894,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Luo"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "xiao-260402-mpoa2-ap"
@@ -917,7 +906,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Luo"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "xiao-260408-ap"
@@ -930,7 +918,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Luo"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "xiao-260416-ap"
@@ -943,7 +930,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Luo"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "mohapatra-m489-ap"
@@ -956,7 +942,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Mohapatra"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "mohapatra-m511-ap"
@@ -969,7 +954,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Mohapatra"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "mohapatra-m536-ap"
@@ -982,7 +966,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Mohapatra"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "mohapatra-m537-ap"
@@ -995,7 +978,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Mohapatra"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "mohapatra-m540-ap"
@@ -1008,7 +990,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Mohapatra"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "mohapatra-m541-ap"
@@ -1021,7 +1002,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2013)"
 lab = "Mohapatra"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "mohapatra-m542-ap"
@@ -1034,7 +1014,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Mohapatra"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "mohapatra-m588-ap"
@@ -1047,7 +1026,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Mohapatra"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
 
 [[recording]]
 id = "mohapatra-m601-ap"
@@ -1060,22 +1038,6 @@ rate = 30000.0
 probe = "Neuropixels 2.0 four-shank (NP2014)"
 lab = "Mohapatra"
 notes = "Neuropixels 2.0 records one wideband stream, stored here as the AP series; the device is named in /general/devices."
-group = "Neuropixels 2.0, as acquired"
-
-[[recording]]
-id = "nolan-m25-np2"
-source = "zip"
-url = "https://zenodo.org/api/records/20726062/files/M25_D23_2024-11-11_13-11-10_OF1.zip/content"
-member = "M25_D23_2024-11-11_13-11-10_OF1/Record Node 109/experiment1/recording1/continuous/Neuropix-PXI-103.ProbeA/continuous.dat"
-channels = 385
-channel_range = [0, 384]
-band = "ap"
-rate = 30000.0
-probe = "Neuropixels 2.0 four-shank (NP2013)"
-lab = "Nolan"
-raw = false
-group = "Neuropixels AP band, rescaled"
-notes = "Zenodo 20726062 (SpikeInterface Training Dataset), CC BY 4.0. Written by Open Ephys, in units of 0.195 µV, so the values are the converter's codes multiplied and rounded. The record page calls the probe single-shank, but settings.xml gives part number NP2013, which is a four-shank probe. The member is deflated, so extraction streams about 80% of it."
 
 [[recording]]
 id = "zenodo-14449576-np2"

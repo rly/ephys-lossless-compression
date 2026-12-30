@@ -3,8 +3,8 @@
 The two configurations differ only in the split of section 8 of the deltazig specification: deltazig-v0.1 uses the
 rule for the split with the trial on the first tile of each chunk, and deltazig-v0.1-nosplit uses s = 0 in every tile.
 In the benchmark at commit 81f56a0, the two were measured in separate runs of python -m elc.run, and on the
-Neuropixels AP-band recordings, where they wrote the same bytes, deltazig-v0.1 was decoded 8% to 13% more slowly in
-every recording. Speeds measured in separate runs can differ because the state of the computer (its temperature, its
+AP-band recordings of Neuropixels 1.0 probes, where they wrote the same bytes, deltazig-v0.1-nosplit was decoded 8% to
+14% faster in every recording. Speeds measured in separate runs can differ because the state of the computer (its temperature, its
 power settings, and the other work in the run) differs between them. Here every chunk
 of every segment is encoded and decoded with both configurations in turn, as in python -m elc.run (the faster of two
 runs of each, compared with the original), and the configuration that goes first alternates from one chunk to the

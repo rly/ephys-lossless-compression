@@ -2,18 +2,42 @@ Table 1. Recordings.
 
 | Recording | Group | Probe | Channels | Rate (Hz) | Source |
 |---|---|---|---|---|---|
-| ibl-cshl047-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000409 |
-| ibl-zad025-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000409 |
-| ibl-zad026-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| ibl-zad029-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| ibl-swc054-p0-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| ibl-swc054-p1-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| jazayeri-perle-ap | Neuropixels AP band | Neuropixels 1.0 NHP | 384 | 30000 | DANDI 000620 |
-| npultra-zye0031-ap | Neuropixels AP band | Neuropixels Ultra | 384 | 30000 | DANDI 000957 |
-| keyes-ceanpx01-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001203 |
-| lemerre-147463-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000473 |
-| mohapatra-m509-ap | Neuropixels AP band | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
-| dwiel-np07-ap | Neuropixels AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001765 |
+| ibl-cshl047-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000409 |
+| ibl-zad025-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000409 |
+| ibl-zad026-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| ibl-zad029-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| ibl-swc054-p0-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| ibl-swc054-p1-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| jazayeri-perle-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 NHP | 384 | 30000 | DANDI 000620 |
+| npultra-zye0031-ap | Neuropixels 1.0 AP band | Neuropixels Ultra | 384 | 30000 | DANDI 000957 |
+| keyes-ceanpx01-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001203 |
+| lemerre-147463-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000473 |
+| dwiel-np07-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001765 |
+| mohapatra-m509-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
+| ucl-al031-20191202-ap | Neuropixels 2.0 | Neuropixels 2.0 single-shank (PRB2_1_2_0640_0) | 384 | 30000 | UCL Research Data Repository 24411841 |
+| ucl-al031-20200804-ap | Neuropixels 2.0 | Neuropixels 2.0 single-shank (PRB2_1_2_0640_0) | 384 | 30000 | UCL Research Data Repository 24411841 |
+| ucl-al032-20191121-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (PRB2_4_2_0640_0) | 384 | 30000 | UCL Research Data Repository 24411841 |
+| ucl-al032-20200603-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (PRB2_4_2_0640_0) | 384 | 30000 | UCL Research Data Repository 24411841 |
+| ucl-al036-20200214-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (PRB2_4_2_0640_0) | 384 | 30000 | UCL Research Data Repository 24411841 |
+| ucl-al036-20200805-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (PRB2_4_2_0640_0) | 384 | 30000 | UCL Research Data Repository 24411841 |
+| steinmetz-motion1-np2-ap | Neuropixels 2.0 | Neuropixels 2.0 (PRB2_1_2_0640_0) | 384 | 30000 | Figshare 14024495 |
+| steinmetz-motion2-np2-ap | Neuropixels 2.0 | Neuropixels 2.0 (PRB2_1_2_0640_0) | 384 | 30000 | Figshare 14024495 |
+| steinmetz-motion3-np2-ap | Neuropixels 2.0 | Neuropixels 2.0 (PRB2_1_2_0640_0) | 384 | 30000 | Figshare 14024495 |
+| xiao-260330-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 000892 |
+| xiao-260330second-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 000892 |
+| xiao-260402-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 000892 |
+| xiao-260402-mpoa2-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 000892 |
+| xiao-260408-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 000892 |
+| xiao-260416-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 000892 |
+| mohapatra-m489-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
+| mohapatra-m511-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
+| mohapatra-m536-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
+| mohapatra-m537-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
+| mohapatra-m540-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
+| mohapatra-m541-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2013) | 384 | 30000 | DANDI 001470 |
+| mohapatra-m542-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
+| mohapatra-m588-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
+| mohapatra-m601-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
 | buzsaki-ms21-128 | Wideband, other probes | silicon probes (Intan) | 128 | 20000 | DANDI 000059 |
 | buzsaki-yutamouse33-96 | Wideband, other probes | silicon probes | 96 | 20000 | DANDI 000003 |
 | buzsaki-cgm32-128 | Wideband, other probes | silicon probes (Intan) | 128 | 20000 | DANDI 000233 |
@@ -31,26 +55,26 @@ Table 1. Recordings.
 | buzsaki-cgm32-lfp | LFP, other probes | silicon probes (Intan) | 128 | 1250 | DANDI 000233 |
 | buzsaki-ymv07-lfp | LFP, other probes | silicon probe | 64 | 1250 | DANDI 000166 |
 | xiao-ephys77-lfp | LFP, other probes | not stated (Blackrock CerePlex Direct acquisition) | 32 | 1000 | DANDI 001687 |
-| aind-682745-np1-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND open data (AWS) |
-| aind-741753-ultra-ap | Neuropixels AP band, rescaled | Neuropixels Ultra (NP1110) | 384 | 30000 | AIND open data (AWS) |
-| aind-790025-opto-ap | Neuropixels AP band, rescaled | Neuropixels Opto (NP1300) | 384 | 30000 | AIND open data (AWS) |
-| aind-890751-np2004 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank (NP2004) | 384 | 30000 | AIND open data (AWS) |
-| aind-796263-np2014 | Neuropixels AP band, rescaled | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | AIND open data (AWS) |
-| aind-836656-np2020 | Neuropixels AP band, rescaled | Neuropixels 2.0 Quad Base (NP2020) | 384 | 30000 | AIND open data (AWS) |
-| aind-625749-np1-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-634568-np1-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-634569-np1-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-634571-np1-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-595262-np2 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-602454-np2 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-612962b-np2 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-612962c-np2 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-618197-np2 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-618318-np2 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-618384-np2 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| aind-621362-np2 | Neuropixels AP band, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
-| allen-vbn-1044385384-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | Allen Brain Observatory (AWS) |
-| allen-dg-1187475832-ap | Neuropixels AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | Allen Brain Observatory (AWS) |
+| aind-682745-np1-ap | Neuropixels 1.0 AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND open data (AWS) |
+| aind-741753-ultra-ap | Neuropixels 1.0 AP band, rescaled | Neuropixels Ultra (NP1110) | 384 | 30000 | AIND open data (AWS) |
+| aind-790025-opto-ap | Neuropixels 1.0 AP band, rescaled | Neuropixels Opto (NP1300) | 384 | 30000 | AIND open data (AWS) |
+| aind-625749-np1-ap | Neuropixels 1.0 AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| aind-634568-np1-ap | Neuropixels 1.0 AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| aind-634569-np1-ap | Neuropixels 1.0 AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| aind-634571-np1-ap | Neuropixels 1.0 AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| allen-vbn-1044385384-ap | Neuropixels 1.0 AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | Allen Brain Observatory (AWS) |
+| allen-dg-1187475832-ap | Neuropixels 1.0 AP band, rescaled | Neuropixels 1.0 | 384 | 30000 | Allen Brain Observatory (AWS) |
+| aind-890751-np2004 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank (NP2004) | 384 | 30000 | AIND open data (AWS) |
+| aind-796263-np2014 | Neuropixels 2.0, rescaled | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | AIND open data (AWS) |
+| aind-836656-np2020 | Neuropixels 2.0, rescaled | Neuropixels 2.0 Quad Base (NP2020) | 384 | 30000 | AIND open data (AWS) |
+| aind-595262-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| aind-602454-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| aind-612962b-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| aind-612962c-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| aind-618197-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| aind-618318-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| aind-618384-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
+| aind-621362-np2 | Neuropixels 2.0, rescaled | Neuropixels 2.0 single-shank | 384 | 30000 | AIND ephys compression benchmark (AWS) |
 | allen-vc-715093703-lf | Neuropixels LF band, rescaled | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
 | allen-vc-719161530-lf | Neuropixels LF band, rescaled | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
 | allen-vc-737581020-lf | Neuropixels LF band, rescaled | Neuropixels Phase 3a | 384 | 2500 | Allen Brain Observatory (AWS) |
@@ -61,34 +85,60 @@ Table 1. Recordings.
 | frank-despereaux-128 | Not as acquired | polymer probes (SpikeGadgets) | 128 | 30175 | DANDI 000115 |
 | frank-pippin-256 | Not as acquired | polymer probes (SpikeGadgets) | 256 | 30175 | DANDI 001280 |
 | frank-wilbur-512 | Not as acquired | polymer probes (SpikeGadgets) | 512 | 29959 | DANDI 001942 |
+| zenodo-14449576-np2 | Not as acquired | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | Zenodo 14449576 |
 | ecephys-000409-ch101 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 000409 |
 | ecephys-000876-ch45 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 000876 |
 | ecephys-001290-ch0 | Single channels (benchcompress) | Neuropixels (subtype not stated) | 1 | 30000 | DANDI 001290 |
 
-Neuropixels AP band (12 recordings).
+Neuropixels 1.0 AP band (11 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| muxpred-np1 | 12 | 3.77 | 3.34 to 4.19 | 18 | 88 |
-| deltazig-v0.1 | 12 | 3.46 | 2.79 to 3.90 | 1,186 | 2,379 |
-| deltazig-v0.1-nosplit | 12 | 3.46 | 2.79 to 3.90 | 1,303 | 2,656 |
-| deltazig-groups-64ch | 12 | 3.45 | 2.76 to 3.90 | 1,168 | 1,948 |
-| deltazig-groups-16ch | 12 | 3.44 | 2.69 to 3.90 | 787 | 1,595 |
-| deltazig-v0.1-mode1 | 12 | 3.43 | 2.79 to 3.83 | 1,199 | 2,216 |
-| muxpred-perchannel | 12 | 3.43 | 2.12 to 4.14 | 34 | 72 |
-| wavpack-3 | 12 | 3.41 | 2.56 to 3.85 | 51 | 75 |
-| pcodec-12-cm | 12 | 3.35 | 2.08 to 3.97 | 138 | 772 |
-| pcodec-8-cm | 12 | 3.34 | 2.07 to 3.95 | 143 | 780 |
-| deltazig-groups-1ch | 12 | 3.32 | 2.02 to 3.98 | 488 | 1,192 |
-| deltazig-v0.1-mode0 | 12 | 3.29 | 2.06 to 3.90 | 1,273 | 2,618 |
-| blosc2-zstd1-bytedelta-1ch | 12 | 2.93 | 1.75 to 3.51 | 395 | 521 |
-| blosc2-zstd6-bitshuffle-1ch | 12 | 2.76 | 1.91 to 3.36 | 179 | 528 |
-| mtscomp | 12 | 2.52 | 1.58 to 3.04 | 9 | 235 |
-| blosc2-zstd9-bitshuffle | 12 | 2.46 | 2.28 to 2.75 | 32 | 962 |
-| pcodec-8-tm | 12 | 2.45 | 1.96 to 2.75 | 136 | 1,271 |
-| blosc2-zstd6-bitshuffle | 12 | 2.33 | 2.15 to 2.54 | 349 | 1,182 |
-| blosc2-zstd1-bytedelta | 12 | 2.03 | 1.91 to 2.30 | 662 | 844 |
-| gzip-4 | 12 | 1.90 | 1.52 to 2.17 | 68 | 334 |
+| muxpred-np1 | 11 | 3.78 | 3.34 to 4.19 | 18 | 89 |
+| deltazig-v0.1 | 11 | 3.47 | 2.79 to 3.90 | 1,180 | 2,461 |
+| deltazig-v0.1-nosplit | 11 | 3.47 | 2.79 to 3.90 | 1,300 | 2,763 |
+| deltazig-groups-64ch | 11 | 3.46 | 2.76 to 3.90 | 1,134 | 1,964 |
+| deltazig-groups-16ch | 11 | 3.45 | 2.69 to 3.90 | 724 | 1,607 |
+| deltazig-v0.1-mode1 | 11 | 3.44 | 2.79 to 3.83 | 1,183 | 2,236 |
+| muxpred-perchannel | 11 | 3.43 | 2.12 to 4.14 | 34 | 72 |
+| wavpack-3 | 11 | 3.42 | 2.56 to 3.85 | 50 | 74 |
+| pcodec-12-cm | 11 | 3.35 | 2.08 to 3.97 | 138 | 773 |
+| pcodec-8-cm | 11 | 3.34 | 2.07 to 3.95 | 144 | 781 |
+| deltazig-groups-1ch | 11 | 3.32 | 2.02 to 3.98 | 486 | 1,201 |
+| deltazig-v0.1-mode0 | 11 | 3.29 | 2.06 to 3.90 | 1,264 | 2,622 |
+| blosc2-zstd1-bytedelta-1ch | 11 | 2.90 | 1.75 to 3.51 | 390 | 518 |
+| blosc2-zstd6-bitshuffle-1ch | 11 | 2.76 | 1.91 to 3.36 | 181 | 527 |
+| mtscomp | 11 | 2.51 | 1.58 to 3.04 | 9 | 236 |
+| pcodec-8-tm | 11 | 2.51 | 2.32 to 2.75 | 136 | 1,273 |
+| blosc2-zstd9-bitshuffle | 11 | 2.47 | 2.28 to 2.75 | 32 | 967 |
+| blosc2-zstd6-bitshuffle | 11 | 2.35 | 2.21 to 2.54 | 352 | 1,186 |
+| blosc2-zstd1-bytedelta | 11 | 2.04 | 1.93 to 2.30 | 661 | 841 |
+| gzip-4 | 11 | 1.95 | 1.68 to 2.17 | 68 | 336 |
+
+Neuropixels 2.0 (25 recordings).
+
+| Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
+|---|---|---|---|---|---|
+| muxpred-np1 | 25 | 3.24 | 2.38 to 4.25 | 17 | 89 |
+| muxpred-perchannel | 25 | 3.08 | 2.16 to 4.12 | 33 | 72 |
+| deltazig-v0.1 | 25 | 2.99 | 2.28 to 3.82 | 1,326 | 2,255 |
+| deltazig-v0.1-nosplit | 25 | 2.99 | 2.28 to 3.82 | 1,361 | 2,253 |
+| deltazig-groups-16ch | 25 | 2.99 | 2.27 to 3.81 | 1,031 | 1,507 |
+| deltazig-groups-64ch | 25 | 2.98 | 2.28 to 3.81 | 1,427 | 1,624 |
+| pcodec-12-cm | 25 | 2.98 | 2.12 to 3.88 | 140 | 778 |
+| deltazig-v0.1-mode1 | 25 | 2.97 | 2.24 to 3.79 | 1,290 | 2,211 |
+| wavpack-3 | 25 | 2.97 | 2.19 to 3.83 | 52 | 76 |
+| pcodec-8-cm | 25 | 2.96 | 2.12 to 3.85 | 148 | 785 |
+| deltazig-groups-1ch | 25 | 2.95 | 2.10 to 3.85 | 496 | 1,138 |
+| deltazig-v0.1-mode0 | 25 | 2.94 | 2.11 to 3.82 | 1,436 | 2,605 |
+| blosc2-zstd1-bytedelta-1ch | 25 | 2.76 | 1.83 to 3.69 | 474 | 582 |
+| blosc2-zstd6-bitshuffle-1ch | 25 | 2.46 | 1.78 to 3.21 | 157 | 538 |
+| mtscomp | 25 | 2.26 | 1.59 to 2.96 | 9 | 234 |
+| blosc2-zstd9-bitshuffle | 25 | 2.12 | 1.70 to 2.60 | 19 | 811 |
+| blosc2-zstd6-bitshuffle | 25 | 1.93 | 1.52 to 2.38 | 205 | 1,099 |
+| blosc2-zstd1-bytedelta | 25 | 1.86 | 1.71 to 1.94 | 1,045 | 1,819 |
+| pcodec-8-tm | 25 | 1.83 | 1.54 to 2.13 | 123 | 1,264 |
+| gzip-4 | 25 | 1.46 | 1.30 to 1.67 | 51 | 230 |
 
 Wideband, other probes (8 recordings).
 
@@ -163,30 +213,55 @@ LFP, other probes (5 recordings).
 | mtscomp | 5 | 1.49 | 1.36 to 1.63 | 23 | 173 |
 | gzip-4 | 5 | 1.26 | 1.21 to 1.31 | 37 | 224 |
 
-Neuropixels AP band, rescaled (20 recordings).
+Neuropixels 1.0 AP band, rescaled (9 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| pcodec-12-cm | 20 | 2.68 | 2.07 to 3.55 | 115 | 772 |
-| pcodec-8-cm | 20 | 2.63 | 2.01 to 3.54 | 121 | 781 |
-| deltazig-v0.1 | 20 | 2.42 | 1.82 to 3.56 | 717 | 1,320 |
-| deltazig-v0.1-mode0 | 20 | 2.39 | 1.82 to 3.53 | 772 | 1,317 |
-| deltazig-v0.1-nosplit | 20 | 2.38 | 1.76 to 3.56 | 659 | 1,194 |
-| deltazig-groups-64ch | 20 | 2.37 | 1.75 to 3.55 | 647 | 1,064 |
-| deltazig-groups-16ch | 20 | 2.37 | 1.74 to 3.56 | 541 | 978 |
-| deltazig-groups-1ch | 20 | 2.36 | 1.74 to 3.53 | 336 | 668 |
-| muxpred-np1 | 20 | 2.32 | 1.83 to 4.02 | 16 | 44 |
-| deltazig-v0.1-mode1 | 20 | 2.26 | 1.81 to 3.55 | 742 | 1,185 |
-| muxpred-perchannel | 20 | 2.20 | 1.73 to 3.70 | 27 | 40 |
-| wavpack-3 | 20 | 2.18 | 1.73 to 3.57 | 55 | 81 |
-| blosc2-zstd1-bytedelta-1ch | 20 | 2.14 | 1.68 to 3.17 | 320 | 429 |
-| mtscomp | 20 | 2.03 | 1.57 to 2.69 | 9 | 215 |
-| blosc2-zstd6-bitshuffle-1ch | 20 | 1.98 | 1.54 to 2.97 | 155 | 571 |
-| blosc2-zstd9-bitshuffle | 20 | 1.90 | 1.45 to 3.08 | 23 | 858 |
-| pcodec-8-tm | 20 | 1.80 | 1.30 to 3.24 | 109 | 1,122 |
-| blosc2-zstd6-bitshuffle | 20 | 1.77 | 1.38 to 2.83 | 261 | 1,200 |
-| blosc2-zstd1-bytedelta | 20 | 1.75 | 1.45 to 2.57 | 640 | 1,227 |
-| gzip-4 | 20 | 1.52 | 1.21 to 2.49 | 47 | 231 |
+| pcodec-12-cm | 9 | 3.18 | 2.63 to 3.55 | 120 | 775 |
+| pcodec-8-cm | 9 | 3.14 | 2.54 to 3.54 | 126 | 783 |
+| deltazig-v0.1 | 9 | 2.83 | 2.01 to 3.56 | 680 | 1,394 |
+| deltazig-v0.1-nosplit | 9 | 2.82 | 2.00 to 3.56 | 741 | 1,481 |
+| deltazig-groups-64ch | 9 | 2.82 | 1.99 to 3.55 | 745 | 1,322 |
+| deltazig-groups-16ch | 9 | 2.81 | 1.99 to 3.52 | 622 | 1,211 |
+| deltazig-v0.1-mode0 | 9 | 2.80 | 2.01 to 3.53 | 721 | 1,391 |
+| deltazig-groups-1ch | 9 | 2.79 | 1.99 to 3.53 | 375 | 808 |
+| deltazig-v0.1-mode1 | 9 | 2.46 | 1.84 to 3.55 | 740 | 1,221 |
+| muxpred-np1 | 9 | 2.44 | 1.83 to 3.86 | 16 | 44 |
+| blosc2-zstd1-bytedelta-1ch | 9 | 2.39 | 1.94 to 2.66 | 323 | 434 |
+| mtscomp | 9 | 2.37 | 1.93 to 2.65 | 9 | 222 |
+| muxpred-perchannel | 9 | 2.29 | 1.73 to 3.63 | 27 | 41 |
+| wavpack-3 | 9 | 2.28 | 1.73 to 3.57 | 55 | 81 |
+| blosc2-zstd9-bitshuffle | 9 | 2.26 | 1.76 to 3.08 | 16 | 861 |
+| blosc2-zstd6-bitshuffle-1ch | 9 | 2.23 | 1.82 to 2.97 | 155 | 528 |
+| pcodec-8-tm | 9 | 2.22 | 1.84 to 3.24 | 110 | 1,030 |
+| blosc2-zstd6-bitshuffle | 9 | 2.07 | 1.68 to 2.83 | 248 | 1,078 |
+| blosc2-zstd1-bytedelta | 9 | 1.88 | 1.66 to 2.56 | 686 | 1,211 |
+| gzip-4 | 9 | 1.73 | 1.44 to 2.49 | 49 | 234 |
+
+Neuropixels 2.0, rescaled (11 recordings).
+
+| Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
+|---|---|---|---|---|---|
+| pcodec-12-cm | 11 | 2.37 | 2.07 to 3.49 | 83 | 771 |
+| pcodec-8-cm | 11 | 2.32 | 2.01 to 3.48 | 103 | 781 |
+| muxpred-np1 | 11 | 2.23 | 1.88 to 4.02 | 16 | 44 |
+| deltazig-v0.1 | 11 | 2.16 | 1.82 to 3.54 | 732 | 1,197 |
+| deltazig-v0.1-mode0 | 11 | 2.14 | 1.82 to 3.44 | 787 | 1,197 |
+| muxpred-perchannel | 11 | 2.13 | 1.80 to 3.70 | 27 | 40 |
+| deltazig-v0.1-mode1 | 11 | 2.12 | 1.81 to 3.54 | 746 | 1,089 |
+| deltazig-v0.1-nosplit | 11 | 2.11 | 1.76 to 3.54 | 582 | 961 |
+| wavpack-3 | 11 | 2.11 | 1.79 to 3.55 | 55 | 82 |
+| deltazig-groups-64ch | 11 | 2.10 | 1.75 to 3.55 | 571 | 866 |
+| deltazig-groups-16ch | 11 | 2.10 | 1.74 to 3.56 | 480 | 813 |
+| deltazig-groups-1ch | 11 | 2.09 | 1.74 to 3.53 | 318 | 605 |
+| blosc2-zstd1-bytedelta-1ch | 11 | 1.98 | 1.68 to 3.17 | 313 | 420 |
+| blosc2-zstd6-bitshuffle-1ch | 11 | 1.82 | 1.54 to 2.97 | 152 | 581 |
+| mtscomp | 11 | 1.81 | 1.57 to 2.69 | 15 | 182 |
+| blosc2-zstd9-bitshuffle | 11 | 1.68 | 1.45 to 2.76 | 25 | 848 |
+| blosc2-zstd1-bytedelta | 11 | 1.66 | 1.45 to 2.57 | 585 | 1,272 |
+| blosc2-zstd6-bitshuffle | 11 | 1.59 | 1.38 to 2.63 | 263 | 1,210 |
+| pcodec-8-tm | 11 | 1.57 | 1.30 to 2.95 | 104 | 1,237 |
+| gzip-4 | 11 | 1.38 | 1.21 to 2.27 | 35 | 205 |
 
 Neuropixels LF band, rescaled (5 recordings).
 
@@ -213,30 +288,30 @@ Neuropixels LF band, rescaled (5 recordings).
 | blosc2-zstd9-bitshuffle | 5 | 1.64 | 1.54 to 1.69 | 11 | 573 |
 | blosc2-zstd6-bitshuffle | 5 | 1.53 | 1.43 to 1.57 | 141 | 890 |
 
-Not as acquired (5 recordings).
+Not as acquired (6 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| deltazig-groups-16ch | 5 | 2.91 | 2.56 to 3.17 | 859 | 1,388 |
-| deltazig-groups-64ch | 5 | 2.90 | 2.55 to 3.16 | 1,177 | 1,638 |
-| deltazig-v0.1 | 5 | 2.90 | 2.54 to 3.16 | 1,123 | 1,716 |
-| deltazig-v0.1-nosplit | 5 | 2.90 | 2.54 to 3.16 | 1,161 | 1,774 |
-| pcodec-12-cm | 5 | 2.85 | 2.60 to 3.22 | 108 | 780 |
-| deltazig-groups-1ch | 5 | 2.83 | 2.59 to 3.18 | 449 | 933 |
-| pcodec-8-cm | 5 | 2.82 | 2.59 to 3.20 | 121 | 787 |
-| muxpred-perchannel | 5 | 2.81 | 2.14 to 3.36 | 31 | 60 |
-| deltazig-v0.1-mode0 | 5 | 2.77 | 2.54 to 3.16 | 1,281 | 2,086 |
-| wavpack-3 | 5 | 2.77 | 2.10 to 3.26 | 52 | 77 |
-| deltazig-v0.1-mode1 | 5 | 2.75 | 2.10 to 3.10 | 1,115 | 1,725 |
-| blosc2-zstd1-bytedelta-1ch | 5 | 2.54 | 2.29 to 2.78 | 355 | 477 |
-| blosc2-zstd6-bitshuffle-1ch | 5 | 2.26 | 1.97 to 2.66 | 138 | 472 |
-| muxpred-np1 | 1 | 2.16 | 2.16 to 2.16 | 16 | 48 |
-| pcodec-8-tm | 5 | 2.16 | 1.88 to 2.74 | 119 | 1,025 |
-| mtscomp | 5 | 2.15 | 1.99 to 2.42 | 10 | 215 |
-| blosc2-zstd9-bitshuffle | 5 | 2.11 | 1.72 to 2.64 | 23 | 902 |
-| blosc2-zstd1-bytedelta | 5 | 2.00 | 1.66 to 2.31 | 663 | 1,023 |
-| blosc2-zstd6-bitshuffle | 5 | 1.98 | 1.55 to 2.56 | 311 | 976 |
-| gzip-4 | 5 | 1.65 | 1.49 to 2.21 | 52 | 233 |
+| muxpred-np1 | 2 | 3.45 | 2.16 to 8.54 | 18 | 66 |
+| deltazig-groups-16ch | 6 | 3.17 | 2.56 to 5.71 | 858 | 1,393 |
+| deltazig-groups-64ch | 6 | 3.16 | 2.55 to 5.67 | 1,150 | 1,623 |
+| deltazig-v0.1 | 6 | 3.16 | 2.54 to 5.74 | 1,120 | 1,681 |
+| deltazig-v0.1-nosplit | 6 | 3.16 | 2.54 to 5.74 | 1,154 | 1,774 |
+| pcodec-12-cm | 6 | 3.14 | 2.60 to 6.41 | 109 | 778 |
+| muxpred-perchannel | 6 | 3.14 | 2.14 to 7.37 | 31 | 61 |
+| pcodec-8-cm | 6 | 3.11 | 2.59 to 6.38 | 125 | 787 |
+| deltazig-groups-1ch | 6 | 3.08 | 2.59 to 5.66 | 384 | 927 |
+| wavpack-3 | 6 | 3.05 | 2.10 to 6.08 | 51 | 77 |
+| deltazig-v0.1-mode0 | 6 | 3.03 | 2.54 to 5.63 | 1,270 | 1,948 |
+| deltazig-v0.1-mode1 | 6 | 3.02 | 2.10 to 5.74 | 1,069 | 1,686 |
+| blosc2-zstd1-bytedelta-1ch | 6 | 2.72 | 2.29 to 4.19 | 332 | 472 |
+| blosc2-zstd6-bitshuffle-1ch | 6 | 2.46 | 1.97 to 4.37 | 140 | 499 |
+| mtscomp | 6 | 2.38 | 1.99 to 4.93 | 10 | 215 |
+| pcodec-8-tm | 6 | 2.37 | 1.88 to 4.64 | 119 | 1,026 |
+| blosc2-zstd9-bitshuffle | 6 | 2.32 | 1.72 to 4.62 | 21 | 904 |
+| blosc2-zstd6-bitshuffle | 6 | 2.17 | 1.55 to 4.27 | 285 | 979 |
+| blosc2-zstd1-bytedelta | 6 | 2.17 | 1.66 to 3.66 | 643 | 1,006 |
+| gzip-4 | 6 | 1.81 | 1.49 to 3.66 | 54 | 240 |
 
 Single channels (benchcompress) (3 recordings).
 
@@ -325,6 +400,31 @@ Order-0 entropy bounds (compression ratio of an ideal memoryless coder).
 | buzsaki-fcamk3-32 | 1.40 | 2.20 | 2.24 |
 | xiao-ephys77-32 | 1.51 | 2.18 | 2.24 |
 | froemke-v118-16 | 1.53 | 2.24 | 2.30 |
+| ucl-al031-20191202-ap | 1.82 | 2.31 | 2.37 |
+| ucl-al031-20200804-ap | 1.81 | 2.31 | 2.36 |
+| ucl-al032-20191121-ap | 1.70 | 2.13 | 2.17 |
+| ucl-al032-20200603-ap | 1.88 | 2.36 | 2.40 |
+| ucl-al036-20200214-ap | 1.94 | 2.36 | 2.40 |
+| ucl-al036-20200805-ap | 1.85 | 2.36 | 2.40 |
+| steinmetz-motion1-np2-ap | 1.73 | 2.42 | 2.47 |
+| steinmetz-motion2-np2-ap | 1.62 | 2.42 | 2.46 |
+| steinmetz-motion3-np2-ap | 1.92 | 2.52 | 2.60 |
+| xiao-260330-ap | 2.84 | 3.45 | 3.62 |
+| xiao-260330second-ap | 2.55 | 3.46 | 3.63 |
+| xiao-260402-ap | 3.07 | 3.66 | 3.82 |
+| xiao-260402-mpoa2-ap | 2.59 | 3.92 | 4.14 |
+| xiao-260408-ap | 2.68 | 2.68 | 2.94 |
+| xiao-260416-ap | 2.88 | 3.53 | 3.63 |
+| mohapatra-m489-ap | 2.12 | 3.70 | 3.89 |
+| mohapatra-m511-ap | 2.08 | 3.69 | 3.82 |
+| mohapatra-m536-ap | 1.97 | 3.86 | 3.99 |
+| mohapatra-m537-ap | 2.14 | 3.88 | 4.02 |
+| mohapatra-m540-ap | 2.02 | 3.74 | 3.85 |
+| mohapatra-m541-ap | 2.02 | 3.68 | 3.81 |
+| mohapatra-m542-ap | 2.46 | 3.71 | 3.85 |
+| mohapatra-m588-ap | 2.30 | 3.32 | 3.37 |
+| mohapatra-m601-ap | 2.10 | 3.50 | 3.61 |
+| zenodo-14449576-np2 | 3.75 | 6.12 | 7.33 |
 | ecephys-000409-ch101 | 2.66 | 3.18 | 3.19 |
 | ecephys-000876-ch45 | 2.09 | 3.55 | 3.61 |
 | ecephys-001290-ch0 | 3.62 | 3.83 | 3.95 |

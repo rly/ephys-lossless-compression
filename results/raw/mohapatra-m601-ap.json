@@ -1,0 +1,1068 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazig": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  }
+ },
+ "rows": [
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 159236441,
+   "encode_s": 5.7038864167407155,
+   "decode_s": 1.019607332535088,
+   "timestamp": 1798610761.386624,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 105539064,
+   "encode_s": 1.3091268744319677,
+   "decode_s": 0.2015108340419829,
+   "timestamp": 1798610764.541971,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 99061727,
+   "encode_s": 14.268609958235174,
+   "decode_s": 0.2809741240926087,
+   "timestamp": 1798610779.475832,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 83620714,
+   "encode_s": 1.7306035007350147,
+   "decode_s": 0.4647729597054422,
+   "timestamp": 1798610783.9721432,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 68297418,
+   "encode_s": 0.4632862899452448,
+   "decode_s": 0.3846997916698456,
+   "timestamp": 1798610785.783374,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 119089144,
+   "encode_s": 0.14563087467104197,
+   "decode_s": 0.0777026261202991,
+   "timestamp": 1798610786.356454,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66395729,
+   "encode_s": 0.15334287658333778,
+   "decode_s": 0.07703491672873497,
+   "timestamp": 1798610786.9351301,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66395729,
+   "encode_s": 0.14531612349674106,
+   "decode_s": 0.07711562654003501,
+   "timestamp": 1798610788.191349,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66945705,
+   "encode_s": 0.16418341640383005,
+   "decode_s": 0.0935187479481101,
+   "timestamp": 1798610788.894034,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 127624193,
+   "encode_s": 1.8217879990115762,
+   "decode_s": 0.1725294589996338,
+   "timestamp": 1798610793.065204,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66039602,
+   "encode_s": 1.5077080423943698,
+   "decode_s": 0.28280408354476094,
+   "timestamp": 1798610796.7883892,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65498931,
+   "encode_s": 1.622988997027278,
+   "decode_s": 0.2859822488389909,
+   "timestamp": 1798610800.749705,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 69761844,
+   "encode_s": 4.28795220842585,
+   "decode_s": 3.0041723768226802,
+   "timestamp": 1798610815.4880471,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 86816075,
+   "encode_s": 26.172822792083025,
+   "decode_s": 0.96512670814991,
+   "timestamp": 1798610842.796824,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63409464,
+   "encode_s": 6.744711497798562,
+   "decode_s": 3.1231525815092027,
+   "timestamp": 1798610855.919497,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 60783390,
+   "encode_s": 13.05646795919165,
+   "decode_s": 2.6230178773403168,
+   "timestamp": 1798610874.355576,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 152189450,
+   "encode_s": 4.4524432509206235,
+   "decode_s": 0.992485667578876,
+   "timestamp": 1798610885.46156,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 105651941,
+   "encode_s": 1.0719177490100265,
+   "decode_s": 0.20236641680821776,
+   "timestamp": 1798610888.135829,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 99339455,
+   "encode_s": 8.93944558314979,
+   "decode_s": 0.27910471009090543,
+   "timestamp": 1798610897.756074,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 83616785,
+   "encode_s": 1.6111701247282326,
+   "decode_s": 0.44641745975241065,
+   "timestamp": 1798610901.996991,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 69438618,
+   "encode_s": 0.4735918319784105,
+   "decode_s": 0.3885058737359941,
+   "timestamp": 1798610903.839395,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 119821201,
+   "encode_s": 0.14861062541604042,
+   "decode_s": 0.08633412420749664,
+   "timestamp": 1798610904.4584801,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67068964,
+   "encode_s": 0.15361912362277508,
+   "decode_s": 0.07742875115945935,
+   "timestamp": 1798610905.055702,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67068964,
+   "encode_s": 0.14530687453225255,
+   "decode_s": 0.0770268333144486,
+   "timestamp": 1798610906.404188,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67478329,
+   "encode_s": 0.16387749975547194,
+   "decode_s": 0.09337674919515848,
+   "timestamp": 1798610907.1374679,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 118101477,
+   "encode_s": 1.8420073753222823,
+   "decode_s": 0.1779990396462381,
+   "timestamp": 1798610911.4036322,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66599574,
+   "encode_s": 1.5202337088994682,
+   "decode_s": 0.28173125023022294,
+   "timestamp": 1798610915.18592,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66166611,
+   "encode_s": 1.631447124760598,
+   "decode_s": 0.2854130822233856,
+   "timestamp": 1798610919.1798,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67372336,
+   "encode_s": 4.373084624763578,
+   "decode_s": 3.041480456944555,
+   "timestamp": 1798610934.1986072,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 87862554,
+   "encode_s": 26.28869591699913,
+   "decode_s": 0.9819102082401514,
+   "timestamp": 1798610961.653347,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64179177,
+   "encode_s": 6.799278874881566,
+   "decode_s": 3.1658161687664688,
+   "timestamp": 1798610974.935806,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 61069431,
+   "encode_s": 12.890460710506886,
+   "decode_s": 2.623379667289555,
+   "timestamp": 1798610993.2077289,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 153285374,
+   "encode_s": 4.652044876012951,
+   "decode_s": 1.0204476658254862,
+   "timestamp": 1798611004.772949,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 106940640,
+   "encode_s": 1.2450598371215165,
+   "decode_s": 0.21536449994891882,
+   "timestamp": 1798611007.842774,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 99944271,
+   "encode_s": 11.937793709803373,
+   "decode_s": 0.29180762311443686,
+   "timestamp": 1798611020.505941,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 84136814,
+   "encode_s": 1.5999567080289125,
+   "decode_s": 0.4516097093001008,
+   "timestamp": 1798611024.767463,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 69410186,
+   "encode_s": 0.4644002905115485,
+   "decode_s": 0.380298251286149,
+   "timestamp": 1798611026.6101918,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 119240987,
+   "encode_s": 0.16078962432220578,
+   "decode_s": 0.0920571661554277,
+   "timestamp": 1798611027.251733,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67401794,
+   "encode_s": 0.16615683399140835,
+   "decode_s": 0.08773712487891316,
+   "timestamp": 1798611027.901929,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67401794,
+   "encode_s": 0.16259225085377693,
+   "decode_s": 0.0900459997355938,
+   "timestamp": 1798611029.379355,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67840539,
+   "encode_s": 0.17856908310204744,
+   "decode_s": 0.10485879145562649,
+   "timestamp": 1798611030.192321,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 119592459,
+   "encode_s": 1.8903181236237288,
+   "decode_s": 0.18057091534137726,
+   "timestamp": 1798611034.5774121,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67028380,
+   "encode_s": 1.5625567911192775,
+   "decode_s": 0.29574166936799884,
+   "timestamp": 1798611038.516599,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66567818,
+   "encode_s": 1.6428059986792505,
+   "decode_s": 0.2980418330989778,
+   "timestamp": 1798611042.5842729,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67865560,
+   "encode_s": 4.409481333103031,
+   "decode_s": 3.041687750723213,
+   "timestamp": 1798611057.70945,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 88447992,
+   "encode_s": 26.35397670790553,
+   "decode_s": 0.982095125131309,
+   "timestamp": 1798611085.2395709,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64569259,
+   "encode_s": 6.788958168588579,
+   "decode_s": 3.193930081091821,
+   "timestamp": 1798611098.560535,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 61437697,
+   "encode_s": 12.850668538827449,
+   "decode_s": 2.632403370924294,
+   "timestamp": 1798611116.821603,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67063521,
+   "encode_s": 0.18071116646751761,
+   "decode_s": 0.14127195859327912,
+   "timestamp": 1798611118.0084548,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66377203,
+   "encode_s": 0.20141054037958384,
+   "decode_s": 0.12694462342187762,
+   "timestamp": 1798611118.862816,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65977497,
+   "encode_s": 0.44725062791258097,
+   "decode_s": 0.21891187271103263,
+   "timestamp": 1798611120.3689768,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67647147,
+   "encode_s": 0.18720395863056183,
+   "decode_s": 0.14501254260540009,
+   "timestamp": 1798611121.2275221,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66962379,
+   "encode_s": 0.20925537403672934,
+   "decode_s": 0.11700704088434577,
+   "timestamp": 1798611122.047084,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66558264,
+   "encode_s": 0.45830737287178636,
+   "decode_s": 0.19317449955269694,
+   "timestamp": 1798611123.5043561,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67923956,
+   "encode_s": 0.1787311672233045,
+   "decode_s": 0.13946228986606002,
+   "timestamp": 1798611124.320804,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67381081,
+   "encode_s": 0.20629929192364216,
+   "decode_s": 0.1206910009495914,
+   "timestamp": 1798611125.143784,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66970985,
+   "encode_s": 0.4576921663247049,
+   "decode_s": 0.19624275201931596,
+   "timestamp": 1798611126.646132,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1-nosplit",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 66395729,
+   "encode_s": 0.14935766626149416,
+   "decode_s": 0.07712600100785494,
+   "timestamp": 1798610787.571399,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-nosplit",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67068964,
+   "encode_s": 0.15129324980080128,
+   "decode_s": 0.07763266749680042,
+   "timestamp": 1798610905.739012,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "mohapatra-m601-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-nosplit",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 67401794,
+   "encode_s": 0.16488462407141924,
+   "decode_s": 0.08856620686128736,
+   "timestamp": 1798611028.621998,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  }
+ ]
+}

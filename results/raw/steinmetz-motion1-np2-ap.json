@@ -1,0 +1,1068 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazig": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  }
+ },
+ "rows": [
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 176731787,
+   "encode_s": 7.017294042278081,
+   "decode_s": 1.1369370818138123,
+   "timestamp": 1798604326.469128,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 142751587,
+   "encode_s": 0.7481704582460225,
+   "decode_s": 0.17603066517040133,
+   "timestamp": 1798604328.438942,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 127557839,
+   "encode_s": 10.825461582746357,
+   "decode_s": 0.27448162715882063,
+   "timestamp": 1798604339.9130712,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 112583548,
+   "encode_s": 1.6616727937944233,
+   "decode_s": 0.3884692909196019,
+   "timestamp": 1798604344.118206,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 103700473,
+   "encode_s": 0.5456478339619935,
+   "decode_s": 0.44555295910686255,
+   "timestamp": 1798604346.209168,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 128514115,
+   "encode_s": 0.27828166726976633,
+   "decode_s": 0.13525370601564646,
+   "timestamp": 1798604347.132628,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95999321,
+   "encode_s": 0.16844812547788024,
+   "decode_s": 0.13997541554272175,
+   "timestamp": 1798604347.8510442,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95999321,
+   "encode_s": 0.16151554230600595,
+   "decode_s": 0.1401462103240192,
+   "timestamp": 1798604349.3716962,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 97871655,
+   "encode_s": 0.18052120879292488,
+   "decode_s": 0.15861095767468214,
+   "timestamp": 1798604350.229265,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 149312621,
+   "encode_s": 1.9346167910844088,
+   "decode_s": 0.2025802512653172,
+   "timestamp": 1798604354.6665611,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95517500,
+   "encode_s": 1.7160047506913543,
+   "decode_s": 0.28117216704413295,
+   "timestamp": 1798604358.783363,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95025131,
+   "encode_s": 2.270737500395626,
+   "decode_s": 0.2852010829374194,
+   "timestamp": 1798604364.018344,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95651178,
+   "encode_s": 4.042737043462694,
+   "decode_s": 2.837707292288542,
+   "timestamp": 1798604377.9150531,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 124315700,
+   "encode_s": 18.625208707991987,
+   "decode_s": 1.0801396248862147,
+   "timestamp": 1798604397.776288,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 92659091,
+   "encode_s": 8.091670000459999,
+   "decode_s": 4.772048166953027,
+   "timestamp": 1798604415.570514,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 91399842,
+   "encode_s": 14.190850418061018,
+   "decode_s": 4.258077041711658,
+   "timestamp": 1798604438.423787,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 176174201,
+   "encode_s": 7.109664123505354,
+   "decode_s": 1.1451261672191322,
+   "timestamp": 1798604447.987247,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 143776191,
+   "encode_s": 0.7169643347151577,
+   "decode_s": 0.18895066576078534,
+   "timestamp": 1798604449.922626,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 128065242,
+   "encode_s": 10.867295540869236,
+   "decode_s": 0.26342629082500935,
+   "timestamp": 1798604461.423331,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 113761407,
+   "encode_s": 1.6840907507576048,
+   "decode_s": 0.3965630424208939,
+   "timestamp": 1798604465.701704,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 104641737,
+   "encode_s": 0.5488934591412544,
+   "decode_s": 0.4467742471024394,
+   "timestamp": 1798604467.831717,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 129004728,
+   "encode_s": 0.2852680846117437,
+   "decode_s": 0.14048570720478892,
+   "timestamp": 1798604468.794284,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96629017,
+   "encode_s": 0.16743379412218928,
+   "decode_s": 0.1398311243392527,
+   "timestamp": 1798604469.52212,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96629017,
+   "encode_s": 0.1625422495417297,
+   "decode_s": 0.14017604105174541,
+   "timestamp": 1798604471.080959,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 98396364,
+   "encode_s": 0.17774995928630233,
+   "decode_s": 0.15738008404150605,
+   "timestamp": 1798604471.920066,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 149139375,
+   "encode_s": 1.9499840000644326,
+   "decode_s": 0.2000367916189134,
+   "timestamp": 1798604476.393187,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96028378,
+   "encode_s": 1.8311650813557208,
+   "decode_s": 0.2837477484717965,
+   "timestamp": 1798604480.785169,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95543592,
+   "encode_s": 2.302849668543786,
+   "decode_s": 0.28471700102090836,
+   "timestamp": 1798604486.094466,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96259532,
+   "encode_s": 4.036809791345149,
+   "decode_s": 2.842994749546051,
+   "timestamp": 1798604500.006678,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 125082280,
+   "encode_s": 18.475091791246086,
+   "decode_s": 1.115317374933511,
+   "timestamp": 1798604519.773694,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 93503156,
+   "encode_s": 8.160953416954726,
+   "decode_s": 4.843578834552318,
+   "timestamp": 1798604537.255934,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 91944099,
+   "encode_s": 14.221838544588536,
+   "decode_s": 4.301739790476859,
+   "timestamp": 1798604560.243478,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 176241100,
+   "encode_s": 7.113629872910678,
+   "decode_s": 1.1446868726052344,
+   "timestamp": 1798604569.808504,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 143550348,
+   "encode_s": 0.7309847087599337,
+   "decode_s": 0.19028891576454043,
+   "timestamp": 1798604571.777528,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 128074600,
+   "encode_s": 10.922356293536723,
+   "decode_s": 0.26369225047528744,
+   "timestamp": 1798604583.341131,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 113894587,
+   "encode_s": 1.7047397480346262,
+   "decode_s": 0.3920493316836655,
+   "timestamp": 1798604587.677682,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 104686824,
+   "encode_s": 0.5547576234675944,
+   "decode_s": 0.4541295003145933,
+   "timestamp": 1798604589.824619,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 128940317,
+   "encode_s": 0.28512570820748806,
+   "decode_s": 0.1400206694379449,
+   "timestamp": 1798604590.78741,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96725359,
+   "encode_s": 0.1678226231597364,
+   "decode_s": 0.13773162616416812,
+   "timestamp": 1798604591.51073,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96725359,
+   "encode_s": 0.1586497095413506,
+   "decode_s": 0.13808791525661945,
+   "timestamp": 1798604593.054285,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 98476486,
+   "encode_s": 0.17765753949061036,
+   "decode_s": 0.15496345795691013,
+   "timestamp": 1798604593.89587,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 148977064,
+   "encode_s": 2.0407755416817963,
+   "decode_s": 0.1975412480533123,
+   "timestamp": 1798604598.562779,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96108692,
+   "encode_s": 1.8393663335591555,
+   "decode_s": 0.2814784971997142,
+   "timestamp": 1798604602.9561212,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95630806,
+   "encode_s": 2.384796289727092,
+   "decode_s": 0.28599779307842255,
+   "timestamp": 1798604608.450547,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96374340,
+   "encode_s": 4.08342145755887,
+   "decode_s": 2.8542234585620463,
+   "timestamp": 1798604622.4906921,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 125202047,
+   "encode_s": 18.498074166942388,
+   "decode_s": 1.1035245000384748,
+   "timestamp": 1798604642.251768,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 93585085,
+   "encode_s": 8.161995499394834,
+   "decode_s": 4.87182146217674,
+   "timestamp": 1798604659.835378,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 92030142,
+   "encode_s": 14.268773541320115,
+   "decode_s": 4.310830500908196,
+   "timestamp": 1798604682.9074,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95987501,
+   "encode_s": 0.1492332904599607,
+   "decode_s": 0.1577825411222875,
+   "timestamp": 1798604684.122386,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96023404,
+   "encode_s": 0.2064429991878569,
+   "decode_s": 0.15435433480888605,
+   "timestamp": 1798604685.0222878,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95734036,
+   "encode_s": 0.4608776681125164,
+   "decode_s": 0.2460791259072721,
+   "timestamp": 1798604686.6089191,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96546746,
+   "encode_s": 0.15360937314108014,
+   "decode_s": 0.1585212079808116,
+   "timestamp": 1798604687.4239411,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96575294,
+   "encode_s": 0.21027099806815386,
+   "decode_s": 0.15459737461060286,
+   "timestamp": 1798604688.3161979,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96304213,
+   "encode_s": 0.4490957926027477,
+   "decode_s": 0.2449527084827423,
+   "timestamp": 1798604689.858536,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96657032,
+   "encode_s": 0.15448670787736773,
+   "decode_s": 0.15809595957398415,
+   "timestamp": 1798604690.661202,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96671093,
+   "encode_s": 0.21010691486299038,
+   "decode_s": 0.15456841699779034,
+   "timestamp": 1798604691.552897,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96402442,
+   "encode_s": 0.45557525055482984,
+   "decode_s": 0.24527070904150605,
+   "timestamp": 1798604693.1296551,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1-nosplit",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95999321,
+   "encode_s": 0.1629767483100295,
+   "decode_s": 0.1401861677877605,
+   "timestamp": 1798604348.61444,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-nosplit",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96629017,
+   "encode_s": 0.16243779053911567,
+   "decode_s": 0.1400368344038725,
+   "timestamp": 1798604470.2955,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "steinmetz-motion1-np2-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-nosplit",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 96725359,
+   "encode_s": 0.16228612512350082,
+   "decode_s": 0.13806374836713076,
+   "timestamp": 1798604592.287542,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  }
+ ]
+}
