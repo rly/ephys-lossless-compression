@@ -290,7 +290,7 @@ band = "ap"
 rate = 30000.0
 probe = "Neuropixels 1.0 (NP1010)"
 lab = "Massachusetts General Hospital"
-notes = "CC0. Human cortex, recorded during surgery (Paulk et al., 2022). The part number is from the SpikeGLX metadata of the same recording on Zenodo (5899237), and 2,000 samples that were compared with that file are identical."
+notes = "CC0. Human cortex, recorded during surgery (Paulk et al., 2022). The part number is from the SpikeGLX metadata of the same recording on Zenodo (5899237), and 2,000 samples that were compared with that file are identical. The first segment differs from the other two: its codes run from -512 to 510, theirs from about -112 to 134."
 
 [[recording]]
 id = "giocomo-npi3-ap"
@@ -302,7 +302,7 @@ band = "ap"
 rate = 30000.0
 probe = "Neuropixels 1.0"
 lab = "Giocomo"
-notes = "CC BY 4.0. Mouse. The part number of the probe is not in the file."
+notes = "CC BY 4.0. Mouse. The dandiset holds files for benchmarks of reading from the cloud, and this file names the Giocomo lab. The part number of the probe is not in the file."
 
 [[recording]]
 id = "mvmnda-m388-ap"

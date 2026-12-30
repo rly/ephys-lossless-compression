@@ -10,7 +10,7 @@ The code, the analyses, the results page and the draft were written with Claude 
 
 ## What is measured
 
-- **Recordings.** 84 series from 19 dandisets, the Allen Brain Observatory's Neuropixels raw data (Visual Coding, Visual Behavior and Dynamic Gating), the open data of the Allen Institute for Neural Dynamics (AIND), the AIND ephys compression benchmark data (the recordings of Buccino et al., 2023, from AIND and the International Brain Laboratory), two datasets on figshare and one on Zenodo: Neuropixels 1.0, Ultra, Opto and 2.0 probes (AP and LF bands), and silicon and polymer probes recorded with Intan and SpikeGadgets systems (16 to 512 channels, 20 to 30 kHz), plus downsampled LFP. In addition, the three raw single-channel arrays of [benchcompress](https://concept-collection.github.io/benchcompress/) (DANDI 000409, 000876 and 001290) are summarized as a group of their own. All are listed, with asset IDs and series paths, in [datasets.toml](datasets.toml).
+- **Recordings.** 91 series from 24 dandisets, the Allen Brain Observatory's Neuropixels raw data (Visual Coding, Visual Behavior and Dynamic Gating), the open data of the Allen Institute for Neural Dynamics (AIND), the AIND ephys compression benchmark data (the recordings of Buccino et al., 2023, from AIND and the International Brain Laboratory), two datasets on figshare and two on Zenodo: Neuropixels 1.0, Ultra, Opto and 2.0 probes (AP and LF bands), and silicon and polymer probes recorded with Intan and SpikeGadgets systems (16 to 512 channels, 20 to 30 kHz), plus downsampled LFP. In addition, the three raw single-channel arrays of [benchcompress](https://concept-collection.github.io/benchcompress/) (DANDI 000409, 000876 and 001290) are summarized as a group of their own. All are listed, with asset IDs and series paths, in [datasets.toml](datasets.toml).
 - **Segments.** Three segments of each recording, at 20%, 50% and 80% of its length, 10 seconds long (20 seconds for LF and LFP series). Only these byte ranges are downloaded.
 - **Chunks.** Each segment is split into chunks of one second of all channels, the unit that each codec compresses, as in an HDF5 or Zarr dataset chunked by time.
 - **benchcompress arrays.** Each is the first 500,000 samples of one channel, compressed as a single chunk as in benchcompress, so its ratios can be compared with benchcompress results of the same name.
@@ -37,7 +37,7 @@ git -C ../deltazig worktree add --detach ../deltazig-column-groups 54380af && ma
 pip install -e .
 pytest tests
 
-python -m elc.extract          # streams the segments into data/ (about 44 GB); ELC_DATA sets another directory
+python -m elc.extract          # streams the segments into data/ (about 49 GB); ELC_DATA sets another directory
 python -m elc.run              # results/raw/<recording>.json
 
 # commands that use the library of the column-groups branch at 54380af, with the wrapper that fits it
