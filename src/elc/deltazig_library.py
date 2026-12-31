@@ -1,6 +1,6 @@
 """Builds of the deltazig C library, loaded side by side in one process and called with ctypes.
 
-`elc.deltazig_c` wraps the one build whose results are published in results/raw. The classes here load any build of the
+`elc.deltazig_c` wraps one build at a time, for the results in results/raw. The classes here load any build of the
 repository's main branch since commit 3bea207, whose encoding options have the difference axis and the Haar axes, or of
 its pull request 13, which adds value maps, a predictor and checksums.
 """
