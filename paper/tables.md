@@ -17,7 +17,7 @@ Table 1. Recordings.
 | giocomo-npi3-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000717 |
 | mvmnda-m388-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000876 |
 | trautmann-c-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 NHP | 384 | 30000 | DANDI 001282 |
-| movshon-l11104-ap | Neuropixels 1.0 AP band | Neuropixels (subtype not stated) | 384 | 30000 | DANDI 001290 |
+| movshon-l11104-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001290 |
 | steinmetz-motion1-np1-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 (PRB_1_4_0480_1_C) | 384 | 30000 | Figshare 14024495 |
 | sharf-organoid60-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 (PRB_1_4_0480_1) | 384 | 30000 | Zenodo 6578989 |
 | mohapatra-m509-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
@@ -95,7 +95,7 @@ Table 1. Recordings.
 | zenodo-14449576-np2 | Not as acquired | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | Zenodo 14449576 |
 | ecephys-000409-ch101 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 000409 |
 | ecephys-000876-ch45 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 000876 |
-| ecephys-001290-ch0 | Single channels (benchcompress) | Neuropixels (subtype not stated) | 1 | 30000 | DANDI 001290 |
+| ecephys-001290-ch0 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 001290 |
 
 Neuropixels 1.0 AP band (18 recordings).
 

@@ -326,7 +326,7 @@ band = "ap"
 rate = 30000.0
 probe = "Neuropixels 1.0 NHP"
 lab = "Shadlen and Churchland"
-notes = "CC BY 4.0. Macaque, recorded by Trautmann with the Shadlen and Churchland labs. The file gives probe type 1030."
+notes = "CC BY 4.0. Rhesus macaque, recorded by Eric Trautmann with the Shadlen and Churchland labs during a deep insertion of the probe (Windolf et al., 2025, https://doi.org/10.1038/s41592-025-02614-5, Fig. 4 and Supplementary Fig. 5). The file gives probe type 1030."
 
 [[recording]]
 id = "movshon-l11104-ap"
@@ -336,9 +336,9 @@ asset = "78c99d23-da88-4ecd-9086-c488a126eac5"
 series = "acquisition/ElectricalSeriesAPImec"
 band = "ap"
 rate = 30000.0
-probe = "Neuropixels (subtype not stated)"
+probe = "Neuropixels 1.0"
 lab = "Movshon"
-notes = "CC BY 4.0. Pig-tailed macaque, recorded in 2018. The file does not name the version of the probe; the 10-bit codes, the step of 2.34 µV and the timing of the converters are those of Neuropixels 1.0. Channel 0 of this file is also the benchcompress array ecephys-001290-ch0."
+notes = "CC BY 4.0. Primary visual cortex of a pig-tailed macaque (Macaca nemestrina), anesthetized and paralyzed, recorded by RT Raghavan in the Movshon lab at New York University in 2018. The area is from the session description in the file, and the preparation from Windolf et al. (2025, https://doi.org/10.1038/s41592-025-02614-5), who used the recording in their Extended Data Fig. 3. The file calls the probe a Neuropixels probe of unknown subtype. The paper cites Jun et al. (2017), who describe Neuropixels 1.0, for it, and the 10-bit codes, the step of 2.34 µV and the timing of the converters agree with that. Channel 0 of this file is also the benchcompress array ecephys-001290-ch0."
 
 [[recording]]
 id = "steinmetz-motion1-np1-ap"
@@ -1186,11 +1186,11 @@ asset = "78c99d23-da88-4ecd-9086-c488a126eac5"
 series = "acquisition/ElectricalSeriesAPImec"
 band = "ap"
 rate = 30000.0
-probe = "Neuropixels (subtype not stated)"
+probe = "Neuropixels 1.0"
 lab = "Movshon lab"
 start = 0
 samples = 500000
 channel_range = [0, 1]
 whole_segment = true
 group = "Single channels (benchcompress)"
-notes = "benchcompress dataset ecephys-001290-ch0: the first 500,000 samples of channel 0. Pig-tailed macaque."
+notes = "benchcompress dataset ecephys-001290-ch0: the first 500,000 samples of channel 0 of the recording movshon-l11104-ap, whose notes give the source of the probe version."
