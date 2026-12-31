@@ -14,7 +14,7 @@
    "mtscomp": "1.0.2",
    "muxpred": "0.1.0",
    "deltazig (C library)": {
-    "deltazig_commit": "5e2a820",
+    "deltazig_commit": "24a4517",
     "libzstd": "1.6.0"
    }
   }
@@ -349,6 +349,26 @@
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "ecephys-001290-ch0",
+   "position": 0.0,
+   "codec": "deltazig-pr13",
+   "chunks": 1,
+   "chunk_shape": [
+    500000,
+    1
+   ],
+   "raw_bytes": 1000000,
+   "compressed_bytes": 265654,
+   "encode_s": 0.004246708005666733,
+   "decode_s": 0.0008320002816617489,
+   "timestamp": 1798703467.129874,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "24a4517",
     "libzstd": "1.6.0"
    }
   }
