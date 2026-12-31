@@ -66,6 +66,29 @@ python scripts/scan_dandi.py   # results/dandi_scan.csv and .jsonl, a census of 
 python scripts/readme_figures.py  # figures of the page's explanation, for the deltazig repository's docs and muxpred's README
 ```
 
+The scripts below measure [pull request 13](https://github.com/NeurodataWithoutBorders/deltazig/pull/13) of the deltazig repository, which adds value maps, prediction and checksums to the format, against the commit of the main branch before it. The results behind that pull request are in the files that they name.
+
+```bash
+git -C ../deltazig fetch origin pull/13/head
+git -C ../deltazig worktree add --detach ../deltazig-main 3bea207 && make -C ../deltazig-main/c
+git -C ../deltazig worktree add --detach ../deltazig-pr13 FETCH_HEAD && make -C ../deltazig-pr13/c
+LIBRARIES="../deltazig-main/c/build/libdeltazig.dylib ../deltazig-pr13/c/build/libdeltazig.dylib"  # .so on Linux
+
+python scripts/library_ratios.py $LIBRARIES  # results/library_ratios.csv, ratios on every segment, each decoded and compared; streams the segments that are not in data/
+python scripts/library_ratios.py --summarize results/library_ratios.csv  # its tables again
+python scripts/chunk_timing.py $LIBRARIES --recordings $(cat scripts/timed_recordings.txt)  # results/chunk_timing.csv, speeds on 18 chunks of one second, against pcodec
+python scripts/chunk_timing.py $LIBRARIES --recordings $(cat scripts/timed_recordings.txt) --channels 64 80 96 112 --rounds 7 --out results/chunk_timing_few_channels.csv
+pip install -e ".[images]"
+python scripts/fetch_images.py  # excerpts of elevation, satellite and climate data, into data/images (about 520 MB)
+python scripts/image_compression.py $LIBRARIES  # results/image_compression.csv, ratios and speeds on them
+pip install zstandard xxhash
+python scripts/format_figures.py --deltazig ../deltazig-pr13  # figures of value maps and prediction for the deltazig repository's docs
+```
+
+In `results/library_ratios.csv`, the 62 recordings with `new_commit` b70c6a3 were measured by an earlier version of the script, and the other 32 by this one with commit 24a4517. The C library of the two commits differs in one comment, and 15 segments measured with both have the same sizes. `results/chunk_timing.csv`, `results/chunk_timing_few_channels.csv` and `results/image_compression.csv` are from one cloud virtual machine with an Intel Xeon processor.
+
+`results/chunk_timing_m1.csv` has the speeds on an Apple M1 Pro, of commit c92330e of that pull request. They were measured by an earlier version of `scripts/chunk_timing.py` with the same chunks and options, in two runs of 3 rounds with all channels and of 5 with fewer.
+
 `scripts/readme_figures.py` takes screenshots of docs/index.html with headless Chrome (set `CHROME` to its path outside macOS) and writes light and dark PNGs to `../deltazig/docs` and `../muxpred/docs`.
 
 `notebooks/not_as_acquired.ipynb` shows, for five of the six series in the "Not as acquired" group, which software wrote the stored values, the line of code that changed them, and the pattern that the change left in the values. It reads the extracted segments and the files' metadata from DANDI, and is run with `jupyter execute --inplace notebooks/not_as_acquired.ipynb`. `notebooks/rescaled_codes.ipynb` shows the same for the twenty AIND and Allen recordings in the "Neuropixels 1.0 AP band, rescaled" and "Neuropixels 2.0, rescaled" groups and the five Allen recordings in the "Neuropixels LF band, rescaled" group, whose values were rescaled without merging any two codes, and is run in the same way. `notebooks/open_ephys_np2_scale.ipynb` documents a Neuropixels 2.0 recording that was measured and then left out of the benchmark, because its values were stored with the step of a 14-bit probe although the probe has a 12-bit converter. It downloads what it needs.

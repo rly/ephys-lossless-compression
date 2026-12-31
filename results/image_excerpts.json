@@ -1,0 +1,173 @@
+{
+ "dem-alps": {
+  "source": "NASADEM_HGT_n45e007",
+  "shape": [
+   1,
+   2048,
+   2048
+  ],
+  "sha256": "f1671a65c286219e44a1f6a8bf71f8fbf0aae708c544663a2057a1ddd71582de"
+ },
+ "dem-iowa": {
+  "source": "NASADEM_HGT_n42w094",
+  "shape": [
+   1,
+   2048,
+   2048
+  ],
+  "sha256": "28af9c11ecf70ba6261cdbe6c7a60f7a268c2eb41876c63dcc1b4057f0e44031"
+ },
+ "era5-t2m": {
+  "source": "date-variable-single_level/2020/01/01/2m_temperature/surface.nc",
+  "shape": [
+   24,
+   721,
+   1440
+  ],
+  "sha256": "c351a15bdfda009c96b71e17727ff996ae32d849cdc79648d03176ae1162e89b"
+ },
+ "era5-u10": {
+  "source": "date-variable-single_level/2020/01/01/10m_u_component_of_wind/surface.nc",
+  "shape": [
+   24,
+   721,
+   1440
+  ],
+  "sha256": "6d453870127d6dbd6fc5269137c79738cf0188bdcc1c7b0ca5e746c57a60388c"
+ },
+ "era5-z500": {
+  "source": "date-variable-pressure_level/2020/01/01/geopotential/500.nc",
+  "shape": [
+   24,
+   721,
+   1440
+  ],
+  "sha256": "dae6c44377f7a3a150e9cb7c1bdd0d2f9b7296e1455732342f1fe9b256ffc39e"
+ },
+ "goes-blue": {
+  "source": "ABI-L2-CMIPM/2024/170/18/OR_ABI-L2-CMIPM1-M6C01_G16_s20241701800291_e20241701800348_c20241701800403.nc",
+  "shape": [
+   1,
+   1000,
+   1000
+  ],
+  "sha256": "06104828d386737cb7e6f03b1932d942f96cccf865815627854fe7e8ac3f1be6"
+ },
+ "goes-ir-disk": {
+  "source": "ABI-L2-CMIPF/2024/170/18/OR_ABI-L2-CMIPF-M6C13_G16_s20241701800215_e20241701809535_c20241701810006.nc",
+  "shape": [
+   1,
+   1808,
+   1808
+  ],
+  "sha256": "6b6ead40dd5c1f6ef5b48c6a3044a609ea5202cf90b809f3822bd259728eeff2"
+ },
+ "goes-ir-time": {
+  "source": "GOES-16 CMIPM, mesoscale 1, band 13, 2024 day 170, 17 to 19 UTC, 179 images",
+  "shape": [
+   179,
+   500,
+   500
+  ],
+  "sha256": "ff77ec4e92513d0c26632e16211814a295f1829245203ae3a633e61c3b6a4861"
+ },
+ "hls-B04": {
+  "source": "HLS.S30.T15TVG.2023224T170859.v2.0 B04",
+  "shape": [
+   1,
+   2048,
+   2048
+  ],
+  "sha256": "2c2c3948966ce978f20b752f9845b5bced46128c2070070e09e653416c0ea483"
+ },
+ "hls-B08": {
+  "source": "HLS.S30.T15TVG.2023224T170859.v2.0 B08",
+  "shape": [
+   1,
+   2048,
+   2048
+  ],
+  "sha256": "77ba55915fc7da61ddcad3dbdd322a2411fd58ade44e0a5ae44c8721e8c04973"
+ },
+ "hls-B11": {
+  "source": "HLS.S30.T15TVG.2023224T170859.v2.0 B11",
+  "shape": [
+   1,
+   2048,
+   2048
+  ],
+  "sha256": "6d3bad8ab8aacc0bac8f6e672f941b422764a7efd2b7a55fc03a49fd928c9f47"
+ },
+ "hls-red-time": {
+  "source": "HLS S30 v2.0, tile T15TVG, B04, 97 dates of 2023",
+  "shape": [
+   97,
+   512,
+   512
+  ],
+  "sha256": "68e730b2f842f3da4919afa0ec33f8ec39d733869e5277f5dc4856d609e60f0e"
+ },
+ "modis-ndvi": {
+  "source": "MYD13Q1.A2023185.h11v04.061.2023214063237",
+  "shape": [
+   1,
+   2048,
+   2048
+  ],
+  "sha256": "1ff47995456b71f9fd50513ae67196e46fedc8a6d84f52be0556370fda825464"
+ },
+ "modis-ndvi-time": {
+  "source": "MODIS 13Q1 v6.1, tile h11v04, NDVI, 189 dates of 2020 to 2023",
+  "shape": [
+   189,
+   512,
+   512
+  ],
+  "sha256": "76db6e839fef9077122a8aabbc6f3f9d119a6ef28735e798fa799ae0bf4b2862"
+ },
+ "s1-vv": {
+  "source": "S1D_IW_GRDH_1SDV_20261225T001306_20261225T001333_006054_00BB82 vv",
+  "shape": [
+   1,
+   2048,
+   2048
+  ],
+  "sha256": "91c2d82cf113ba98dcd2425f949c350e938dc4e1af9e171816c62fe3006d42d2"
+ },
+ "s2-B04": {
+  "source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/15/T/VG/2023/9/S2A_15TVG_20230903_0_L2A/B04.tif",
+  "shape": [
+   1,
+   3072,
+   3072
+  ],
+  "sha256": "f358688d75de3871b54155ca04ac641e918b39ea14bef654034784baaa1f7461"
+ },
+ "s2-B08": {
+  "source": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/15/T/VG/2023/9/S2A_15TVG_20230903_0_L2A/B08.tif",
+  "shape": [
+   1,
+   3072,
+   3072
+  ],
+  "sha256": "e30293e667b1777105549a457f5a549bb6d59f50fc08dc7740b92f2d87cb66e1"
+ },
+ "sst": {
+  "source": "OISST v2.1, 2023-06-15",
+  "shape": [
+   1,
+   720,
+   1440
+  ],
+  "sha256": "7ac415543daf5821a0ec99d837680a40f3d39b697d7bf8034511aab34a0d3cce"
+ },
+ "sst-time": {
+  "source": "OISST v2.1, 365 days of 2023, central Pacific",
+  "shape": [
+   365,
+   256,
+   256
+  ],
+  "sha256": "149985f369cb2b09531f4b36f8219c601681d0bf1f40341a8dff9cf127825411"
+ }
+}

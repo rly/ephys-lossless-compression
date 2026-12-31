@@ -24,6 +24,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest"]
+images = ["netCDF4", "rasterio"]
 
 [project.urls]
 Repository = "https://github.com/rly/ephys-lossless-compression"
