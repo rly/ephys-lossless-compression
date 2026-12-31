@@ -15,6 +15,7 @@
 
 ## Codecs
 
+- [ ] When pull request 13 of deltazig (value maps and prediction) is merged or its encoder changes, measure the new commit on all recordings, replace deltazig-pr13, and describe the additions on the page and in the draft, which cover only deltazig-v0.1.
 - [ ] FLAC and other audio codecs (OptimFROG, MPEG-4 ALS) for reference.
 - [ ] The ITU-T T.261 / ISO/IEC 23003-8 codec, which DANDI's compression-comparisons-t261-study evaluated in lossy mode; check whether it has a lossless mode and add it.
 - [ ] Zarr v3 codec pipelines (for example `numcodecs` Delta + Blosc2) as they would be written by a Zarr user.
