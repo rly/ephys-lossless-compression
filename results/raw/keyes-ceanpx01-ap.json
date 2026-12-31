@@ -14,7 +14,7 @@
    "mtscomp": "1.0.2",
    "muxpred": "0.1.0",
    "deltazig (C library)": {
-    "deltazig_commit": "5e2a820",
+    "deltazig_commit": "24a4517",
     "libzstd": "1.6.0"
    }
   }
@@ -1061,6 +1061,66 @@
    "timestamp_source": "run",
    "library": {
     "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.2,
+   "codec": "deltazig-pr13",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65859059,
+   "encode_s": 1.1825443753041327,
+   "decode_s": 0.16691045742481947,
+   "timestamp": 1798703096.225472,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "24a4517",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.5,
+   "codec": "deltazig-pr13",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65748909,
+   "encode_s": 1.1799041237682104,
+   "decode_s": 0.16652912693098187,
+   "timestamp": 1798703099.147468,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "24a4517",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "keyes-ceanpx01-ap",
+   "position": 0.8,
+   "codec": "deltazig-pr13",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65538146,
+   "encode_s": 1.1546765849925578,
+   "decode_s": 0.1699690418317914,
+   "timestamp": 1798703102.0209439,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "24a4517",
     "libzstd": "1.6.0"
    }
   }

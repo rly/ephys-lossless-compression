@@ -10,8 +10,8 @@ since the epoch, with timestamp_source "run"). Rows measured before run.py recor
 commit that first stored their values, with timestamp_source "git commit"; the measurement came before that commit.
 Rows of the deltazig C library also record the commit that the library was built from and the version of libzstd
 (library), because the environment of a file is that of its latest run, and the library can differ between runs.
-With no --codecs, codecs that the installed libraries cannot run (the deltazig-groups configurations, without a build
-of the deltazig column-groups branch) are skipped.
+With no --codecs, codecs that the installed libraries cannot run (of the deltazig configurations, those that the
+build named by DELTAZIG_LIBRARY does not support) are skipped.
 """
 import argparse
 import json

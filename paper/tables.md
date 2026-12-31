@@ -101,6 +101,7 @@ Neuropixels 1.0 AP band (18 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
+| deltazig-pr13 | 18 | 3.89 | 3.39 to 4.67 | 221 | 1,154 |
 | muxpred-np1 | 18 | 3.87 | 3.34 to 4.41 | 18 | 90 |
 | muxpred-perchannel | 18 | 3.56 | 2.12 to 4.36 | 34 | 75 |
 | deltazig-groups-64ch | 18 | 3.55 | 2.76 to 4.08 | 1,133 | 1,997 |
@@ -127,6 +128,7 @@ Neuropixels 2.0 (25 recordings).
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-np1 | 25 | 3.24 | 2.38 to 4.25 | 17 | 89 |
+| deltazig-pr13 | 25 | 3.22 | 2.35 to 4.25 | 249 | 1,223 |
 | muxpred-perchannel | 25 | 3.08 | 2.16 to 4.12 | 33 | 72 |
 | deltazig-v0.1 | 25 | 2.99 | 2.28 to 3.82 | 1,326 | 2,255 |
 | deltazig-v0.1-nosplit | 25 | 2.99 | 2.28 to 3.82 | 1,361 | 2,253 |
@@ -152,6 +154,7 @@ Wideband, other probes (8 recordings).
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-perchannel | 8 | 2.21 | 1.95 to 3.26 | 28 | 42 |
+| deltazig-pr13 | 8 | 2.17 | 1.94 to 3.17 | 259 | 1,046 |
 | wavpack-3 | 8 | 2.17 | 1.93 to 3.09 | 51 | 82 |
 | pcodec-12-cm | 8 | 2.17 | 1.93 to 3.14 | 52 | 801 |
 | pcodec-8-cm | 8 | 2.16 | 1.93 to 3.12 | 109 | 827 |
@@ -175,6 +178,7 @@ Neuropixels LF band (4 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
+| deltazig-pr13 | 4 | 5.10 | 4.63 to 5.64 | 27 | 1,136 |
 | muxpred-np1 | 4 | 4.94 | 4.43 to 5.63 | 18 | 80 |
 | deltazig-v0.1 | 4 | 4.72 | 4.15 to 5.15 | 552 | 2,145 |
 | deltazig-v0.1-nosplit | 4 | 4.72 | 4.15 to 5.15 | 571 | 2,126 |
@@ -200,6 +204,7 @@ LFP, other probes (5 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
+| deltazig-pr13 | 5 | 2.14 | 1.84 to 2.49 | 22 | 1,018 |
 | deltazig-v0.1 | 5 | 2.11 | 1.81 to 2.49 | 453 | 1,295 |
 | deltazig-v0.1-mode1 | 5 | 2.11 | 1.81 to 2.49 | 654 | 1,304 |
 | wavpack-3 | 5 | 2.08 | 1.75 to 2.36 | 33 | 77 |
@@ -224,6 +229,7 @@ Neuropixels 1.0 AP band, rescaled (9 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
+| deltazig-pr13 | 9 | 3.72 | 3.12 to 3.98 | 217 | 1,197 |
 | pcodec-12-cm | 9 | 3.18 | 2.63 to 3.55 | 120 | 775 |
 | pcodec-8-cm | 9 | 3.14 | 2.54 to 3.54 | 126 | 783 |
 | deltazig-v0.1 | 9 | 2.83 | 2.01 to 3.56 | 680 | 1,394 |
@@ -249,6 +255,7 @@ Neuropixels 2.0, rescaled (11 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
+| deltazig-pr13 | 11 | 2.77 | 2.45 to 3.95 | 193 | 938 |
 | pcodec-12-cm | 11 | 2.37 | 2.07 to 3.49 | 83 | 771 |
 | pcodec-8-cm | 11 | 2.32 | 2.01 to 3.48 | 103 | 781 |
 | muxpred-np1 | 11 | 2.23 | 1.88 to 4.02 | 16 | 44 |
@@ -274,6 +281,7 @@ Neuropixels LF band, rescaled (5 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
+| deltazig-pr13 | 5 | 4.22 | 3.97 to 4.61 | 25 | 1,008 |
 | pcodec-12-cm | 5 | 2.96 | 2.72 to 3.31 | 114 | 840 |
 | pcodec-8-cm | 5 | 2.88 | 2.62 to 3.24 | 119 | 857 |
 | deltazig-v0.1 | 5 | 2.36 | 2.09 to 2.73 | 308 | 1,107 |
@@ -300,6 +308,7 @@ Not as acquired (6 recordings).
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-np1 | 2 | 3.45 | 2.16 to 8.54 | 18 | 66 |
+| deltazig-pr13 | 6 | 3.24 | 2.54 to 6.57 | 252 | 1,360 |
 | deltazig-groups-16ch | 6 | 3.17 | 2.56 to 5.71 | 858 | 1,393 |
 | deltazig-groups-64ch | 6 | 3.16 | 2.55 to 5.67 | 1,150 | 1,623 |
 | deltazig-v0.1 | 6 | 3.16 | 2.54 to 5.74 | 1,120 | 1,681 |
@@ -325,6 +334,7 @@ Single channels (benchcompress) (3 recordings).
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-perchannel | 3 | 3.55 | 3.19 to 3.94 | 8 | 49 |
+| deltazig-pr13 | 3 | 3.50 | 3.26 to 3.76 | 223 | 1,202 |
 | pcodec-12-cm | 3 | 3.50 | 3.18 to 3.82 | 133 | 1,047 |
 | pcodec-8-tm | 3 | 3.49 | 3.17 to 3.81 | 133 | 1,051 |
 | pcodec-8-cm | 3 | 3.49 | 3.17 to 3.81 | 139 | 1,065 |

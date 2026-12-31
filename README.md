@@ -17,11 +17,11 @@ The code, the analyses, the results page and the draft were written with Claude 
 - **Lossless check.** Every decoded chunk is compared with the original, and all bytes that a decoder needs are counted.
 - **Speed.** Encoding and decoding on one thread, in memory, in MB (10^6 bytes) of uncompressed data per second.
 
-The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle, one-channel blocks, bytedelta) through the chunk library of [blosc2-deltazig](https://github.com/rly/blosc2-deltazig), which calls c-blosc2 the way the HDF5-Blosc2 filter does, the deltazig format (version 0.1, a draft) through its C library from [deltazig](https://github.com/NeurodataWithoutBorders/deltazig), the same format with column groups of fewer than all channels (a proposed extension, built from the specification's `column-groups` branch), pcodec in time-major and channel-major order, WavPack as used by the Allen Institute, mtscomp as used by the International Brain Laboratory, and [muxpred](https://github.com/rly/muxpred).
+The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle, one-channel blocks, bytedelta) through the chunk library of [blosc2-deltazig](https://github.com/rly/blosc2-deltazig), which calls c-blosc2 the way the HDF5-Blosc2 filter does, the deltazig format (version 0.1, a draft) through its C library from [deltazig](https://github.com/NeurodataWithoutBorders/deltazig), the same format with the value maps and the prediction of its [pull request 13](https://github.com/NeurodataWithoutBorders/deltazig/pull/13), which is open and may change (`deltazig-pr13`), the format with column groups of fewer than all channels (a proposed extension, built from the specification's `column-groups` branch), pcodec in time-major and channel-major order, WavPack as used by the Allen Institute, mtscomp as used by the International Brain Laboratory, and [muxpred](https://github.com/rly/muxpred).
 
 ## Running it
 
-blosc2-deltazig (for the Blosc2 configurations), the deltazig C library and muxpred are C libraries built from their own repositories. blosc2-deltazig and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the deltazig C library on macOS on Apple silicon and, in its repository's continuous integration, on Linux on x86-64 (in 64-bit and 32-bit builds). The deltazig configurations were measured with commit 5e2a820 of the deltazig repository's main branch, and the configurations named deltazig-groups with commit 54380af of its `column-groups` branch, which also provides the region decoding of `scripts/subset_reads.py`. Later commits of both branches changed the C interface, so build the measured commits. Commit 54380af has column groups but no split, and the wrapper in `src/elc` has passed the split to that branch since 54e7ebc, so commands that use the 54380af library need the wrapper from 81f56a0, as shown below. Each row of the results records the commit. Without `--codecs`, `elc.run` skips the deltazig-groups configurations unless `DELTAZIG_LIBRARY` names a build of that branch, and it refuses a library that is older than its source files, because the commit recorded for it would be wrong. All timings are from macOS on Apple silicon.
+blosc2-deltazig (for the Blosc2 configurations), the deltazig C library and muxpred are C libraries built from their own repositories. blosc2-deltazig and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the deltazig C library on macOS on Apple silicon and, in its repository's continuous integration, on Linux on x86-64 (in 64-bit and 32-bit builds). The deltazig-v0.1 configurations were measured with commit 5e2a820 of the deltazig repository's main branch, deltazig-pr13 with commit 24a4517 of its pull request 13 (the C library at commit 8f83402 of that pull request is identical), and the configurations named deltazig-groups with commit 54380af of its `column-groups` branch, which also provides the region decoding of `scripts/subset_reads.py`. Later commits of both branches changed the C interface, so build the measured commits. Commit 54380af has column groups but no split, and the wrapper in `src/elc` has passed the split to that branch since 54e7ebc, so commands that use the 54380af library need the wrapper from 81f56a0, as shown below. Each row of the results records the commit. Without `--codecs`, `elc.run` runs the deltazig configurations that the library named by `DELTAZIG_LIBRARY` supports (deltazig-v0.1, deltazig-pr13 or deltazig-groups) and skips the others, and it refuses a library that is older than its source files, because the commit recorded for it would be wrong. All timings are from macOS on Apple silicon.
 
 ```bash
 conda env create -f environment.yml
@@ -34,11 +34,16 @@ git clone https://github.com/NeurodataWithoutBorders/deltazig ../deltazig
 git -C ../deltazig checkout 5e2a820  # the measured commit, whose C interface the wrapper in src/elc expects
 make -C ../deltazig/c          # libzstd is found with pkg-config; DELTAZIG_LIBRARY names the library if it is elsewhere
 git -C ../deltazig worktree add --detach ../deltazig-column-groups 54380af && make -C ../deltazig-column-groups/c  # the measured commit of the column-groups branch
+git -C ../deltazig fetch origin pull/13/head && git -C ../deltazig worktree add --detach ../deltazig-pr13 24a4517 && make -C ../deltazig-pr13/c  # the measured commit of pull request 13
 pip install -e .
 pytest tests
 
 python -m elc.extract          # streams the segments into data/ (about 49 GB); ELC_DATA sets another directory
 python -m elc.run              # results/raw/<recording>.json
+
+# commands that use the library of pull request 13
+DELTAZIG_LIBRARY=../deltazig-pr13/c/build/libdeltazig.dylib pytest tests  # deltazig-pr13
+DELTAZIG_LIBRARY=../deltazig-pr13/c/build/libdeltazig.dylib python -m elc.run --codecs deltazig-pr13
 
 # commands that use the library of the column-groups branch at 54380af, with the wrapper that fits it
 git checkout 81f56a0 -- src/elc/codecs.py src/elc/deltazig_c.py
