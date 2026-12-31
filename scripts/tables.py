@@ -39,7 +39,7 @@ def write_tables():
                 src = "Allen Brain Observatory (AWS)"
             elif "figshare.com" in r["url"]:
                 src = FIGSHARE[r["lab"]]
-            elif "zenodo.org/api/records/" in r["url"]:
+            elif "zenodo.org/" in r["url"] and "/records/" in r["url"]:
                 src = f"Zenodo {r['url'].split('/records/')[1].split('/')[0]}"
             else:
                 raise ValueError(f"{r['id']}: no source label for {r['url']}")

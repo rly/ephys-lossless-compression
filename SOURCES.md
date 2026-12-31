@@ -6,7 +6,7 @@ This file lists where more raw recordings (AP band or wideband, sampled at 15 kH
 
 | Source | Datasets with raw high-rate data | Notes |
 |---|---|---|
-| DANDI | 96 dandisets with a candidate series (rate of 15 kHz or more, at least 2 channels); 47 int16 dandisets are not yet in the benchmark | From `scripts/scan_dandi.py`, results in `results/dandi_scan.csv` |
+| DANDI | 96 dandisets with a candidate series (rate of 15 kHz or more, at least 2 channels); 43 int16 dandisets are not yet in the benchmark | From `scripts/scan_dandi.py`, results in `results/dandi_scan.csv` |
 | AIND `aind-open-data` bucket | about 1,150 raw sessions | Six sessions are in the benchmark. In the streams that were opened, the values had been rescaled before storage (see the notes in `datasets.toml` and TODO.md). Excerpts of five more sessions (625749, 634568, 634569, 634571 and 595262) are in the benchmark from the AIND ephys compression benchmark data, which hold the values that Open Ephys wrote. |
 | AIND ephys compression benchmark data (`aind-benchmark-data/ephys-compression`) | 16 recordings and 2 simulations | The recordings of Buccino et al. (2023), all 16 in the benchmark: four IBL Neuropixels 1.0 AP-band excerpts with the 10-bit codes, and four Neuropixels 1.0 AP-band and eight Neuropixels 2.0 single-shank excerpts from AIND with the values that Open Ephys wrote. Each is an uncompressed int16 file, so any segment can be read with a range request. The two MEArec files are simulated. |
 | Allen `allen-brain-observatory` bucket | about 150 Visual Behavior Neuropixels and 65 Dynamic Gating raw sessions | The AP band of one session of each, and the LF band of two Visual Behavior sessions, are in the benchmark. In the AP-band files that were opened, the values are 10-bit codes in units of 0.195 µV, so consecutive values differ by about 12.02, and they were not re-referenced. The LF-band files of the benchmark, from these Visual Behavior sessions and three Visual Coding sessions, have a grid of the same kind with a step of about 24.04, truncated toward zero (`notebooks/rescaled_codes.ipynb`, section 6). Whether all sessions are stored in this way has not been checked. |
@@ -44,7 +44,7 @@ Grouped by what they would add. "Raw" was checked from file headers or documenta
 - Chen et al. 2022, GIN 10.12751/g-node.i20kyh: macaque V1 and V4 resting state, 16 Utah arrays (1024 channels) on 8 Cerebus systems, `.ns6` at 30 kHz, CC BY 4.0.
 - Brochier et al. 2018 reach to grasp, GIN 10.12751/g-node.f83565: macaque motor cortex, 96-channel Utah array, `.ns5` and `.ns6`. The header of monkey N reports a 250 Hz low-pass, which contradicts the paper, so its spectrum should be checked.
 - Studeničová et al. 2026, GIN 10.12751/g-node.xg19b5: macaque and human V1, 2,477 NIX files (raw broadband inferred from file names, unverified).
-- Paulk et al. 2022 human Neuropixels, Zenodo 5899237 (also Dryad and DANDI 000397): SpikeGLX AP at 30 kHz, CC0. The `*_aligned_0.bin` files are motion interpolated and not raw.
+- Paulk et al. 2022 human Neuropixels, Zenodo 5899237 (also Dryad and DANDI 000397): SpikeGLX AP at 30 kHz, CC0. One recording (Pt01, from DANDI) is in `datasets.toml`. The `*_aligned_0.bin` files are motion interpolated and not raw.
 - Chung et al. 2022 human Neuropixels (UCSF), Dryad 10.7272/Q6ST7N3B: 8 participants, 283 GB, Dryad login.
 - Human lateral occipital cortex, Utah arrays, figshare 28319411 (225 GB, deflate zips) and figshare 30311629 (19.5 GB, separate `.ns6` files, CC BY 4.0).
 - O'Doherty and Sabes broadband (monkey Indy), Zenodo (for example 1302833): macaque M1, 96-channel Utah array, TDT at 24.4 kHz in NWB 1.0.6. The stored values lie on a grid of 0.305 µV steps, which suggests that the TDT floating-point samples were requantized when the files were written, so these values are probably not as acquired (the conversion code has not been traced).
@@ -52,14 +52,14 @@ Grouped by what they would add. "Raw" was checked from file headers or documenta
 
 **Other Neuropixels probes and species**
 
-- Steinmetz et al. 2021 imposed motion, figshare 10.6084/m9.figshare.14024495: mouse, Neuropixels 1.0 and 2.0 recorded at the same time, SpikeGLX, 195 GB, CC BY 4.0. The three Neuropixels 2.0 files are in `datasets.toml`; the three Neuropixels 1.0 files recorded beside them are not.
+- Steinmetz et al. 2021 imposed motion, figshare 10.6084/m9.figshare.14024495: mouse, Neuropixels 1.0 and 2.0 recorded at the same time, SpikeGLX, 195 GB, CC BY 4.0. The three Neuropixels 2.0 files are in `datasets.toml`, and so is the first of the three Neuropixels 1.0 files recorded beside them. The other two are not.
 - UCL chronic Neuropixels 2.0, figshare 24411841: 86 tar files, 1.5 TB, CC BY-NC-SA 4.0. Six sessions, two from each of the three mice, are in `datasets.toml`. The probes are test-phase versions with a 14-bit converter. figshare answers HTTP 429 to several requests at once.
 - Figshare 33416962 (head direction cells in head-fixed mice, chronic four-shank Neuropixels 2.0 according to the preprint): not usable here, because its five pickle files hold 17 GB in total for many sessions, too little for raw recordings, and the arrays at the start of the larger files belong to pandas tables and not to a raw signal.
-- Stringer et al. 2019 eight probes, UCL RDR 10.5522/04/21828975: Neuropixels 1.0 `.cbin`, 1.6 TB in tar files, CC0.
+- Stringer et al. 2019 eight probes, UCL RDR 10.5522/04/21828975: Neuropixels 1.0 `.cbin`, 1.6 TB in tar files, CC0. The file of the first probe in the one archive that was checked is named `ap_CAR.cbin`, so the recordings are probably common-average referenced. The data were not read.
 - SpikeInterface training dataset, Zenodo 20726062: mouse MEC, Neuropixels 2.0 (NP2013) through Open Ephys, plus tetrodes, CC BY 4.0. The Neuropixels recording was measured and then left out of the benchmark on December 30, 2026, because its scale does not match its probe. The settings name a 12-bit four-shank probe (the record page calls it a single-shank probe), and the codes have the noise and the pattern of rare codes of 12-bit probes, but the values were stored with the step of a 14-bit probe (0.763 µV per code), so the stored voltages appear to be about four times too small. Open Ephys's Neuropixels plugin 0.6.4, which wrote the file, scales every Neuropixels 2.0 probe as a 14-bit probe. The codes themselves are intact. With the right scale, the stored integers would lie about four times further apart, so the compression ratios of the file as stored do not represent either kind of recording. Without it, the mean ratio of the group "Neuropixels 2.0, rescaled" is up to 2.5% lower, depending on the codec (2.16 instead of 2.21 for deltazig, 2.37 instead of 2.41 for pcodec at level 12), and the order of the five codecs with the highest means does not change. The evidence, and the results that were left out, are in `notebooks/open_ephys_np2_scale.ipynb`. This has not been confirmed with the authors of the dataset.
 - Kremkow lab, Zenodo 6850116: mouse superior colliculus, Neuropixels 1.0 through Open Ephys, CC BY 4.0, 3.5 GB.
 - Open Ephys Neuropixels on Zenodo: 15310703 (cerebellum with licking artifacts) and 14449576 (Neuropixels 2.0, band-pass filtered before storage, in `datasets.toml`).
-- FINCHPIX, gin.g-node.org/Colorenz/FINCHPIX: zebra finch LMAN and Area X during song, Neuropixels 1.0, 7 birds, CC BY-NC-SA 4.0. One file may be truncated.
+- FINCHPIX, gin.g-node.org/Colorenz/FINCHPIX: zebra finch LMAN and Area X during song, Neuropixels 1.0, 7 birds, CC BY-NC-SA 4.0. One file may be truncated. The segment of bird o11y3 that was read holds the codes of the converter, but the server sends files only from the start and cut the download off, and the license does not allow commercial use, so the dataset is not in `datasets.toml`.
 - Zebra finch sleep, gin.g-node.org/E4-Leblois/npx_sleep_2024: Neuropixels 1.0, CC BY 4.0.
 - Neuroseeker 1440-channel CMOS probe, EBRAINS (search.kg.ebrains.eu/instances/73bb52d7-d217-4da1-98f8-d81e10063499): rat, about 134 GB per session.
 
@@ -76,7 +76,7 @@ Grouped by what they would add. "Raw" was checked from file headers or documenta
 
 **In vitro and high-density arrays**
 
-- Sharf et al. 2022 human organoids, Zenodo 6578989: MaxOne (about 1,000 routed electrodes) at 20 kHz, CC0.
+- Sharf et al. 2022 human organoids, Zenodo 6578989: MaxOne (about 1,000 routed electrodes) at 20 kHz, and Neuropixels 1.0 at 30 kHz (SpikeGLX), CC0. One Neuropixels recording is in `datasets.toml`.
 - CASCADE-MEA, Zenodo 19161615: rat cultures on MCS MEA2100 (24-bit), Cortical Labs CL1 and MaxOne organoids, CC BY 4.0.
 - BioCam hippocampal-cortical slices, Zenodo 13284452 and 10620559, and 3Brain cultures, GIN 10.12751/g-node.9sypk7: 4,096 channels at 13.6 kHz (below the 15 kHz cut, but a distinct case of 12-bit data).
 - Mouse retina with electrical stimulation, GIN 10.12751/g-node.0blveb: MCS CMOS-MEA `.cmcr`.
@@ -84,5 +84,6 @@ Grouped by what they would add. "Raw" was checked from file headers or documenta
 **Rejected**
 
 - Recordings that are filtered or downsampled before storage: Yger et al. 2018 retina (Zenodo 1205233, high-pass at 100 Hz), Bougou et al. 2025 (EBRAINS, multi-unit activity above 750 Hz), Trumpis et al. 2019 (4 kHz), and Steinmetz's Phase 3 sample (UCL RDR 25232962), whose full file is common-average referenced.
+- Neuropixels 1.0 files on DANDI whose values are not the codes of the converter: 000363 (one file read: the median across channels is 0 at 88% of the samples, and almost no power is left below 150 Hz, so the signal was filtered and re-referenced) and 001788 (two files read: the values are about 12 apart, as Open Ephys writes them).
 - Datasets with only sorted spikes or derived data: UnitRefine (figshare 28282799), the zebra finch Neuropixels set on GIN (sq844j), and several Zenodo and figshare entries.
 - Datasets whose stated raw files are missing: the linguistic single-neuron dataset (Scientific Data s41597-025-05839-3), whose OSF project 26sgq has no raw folder.

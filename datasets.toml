@@ -277,6 +277,95 @@ raw = false
 group = "Neuropixels LF band, rescaled"
 notes = "Visual Behavior Neuropixels, session 1053709239, probe 1053852963. Values are the 10-bit converter codes multiplied by about 24 and truncated toward zero, as in allen-vc-715093703-lf, and most channels cross zero, so their values lie on two grids one unit apart (notebooks/rescaled_codes.ipynb, section 6)."
 
+# Neuropixels 1.0 recordings from seven more sources. They were chosen before any codec was run on them, one file per
+# source (on DANDI the largest file in results/dandi_scan.csv, elsewhere the first archive).
+
+[[recording]]
+id = "paulk-pt01-ap"
+source = "dandi"
+dandiset = "000397"
+asset = "439d20a0-ce52-44c7-8383-4d607940e95f"
+series = "acquisition/ElectricalSeriesRaw"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0 (NP1010)"
+lab = "Massachusetts General Hospital"
+notes = "CC0. Human cortex, recorded during surgery (Paulk et al., 2022). The part number is from the SpikeGLX metadata of the same recording on Zenodo (5899237), and 2,000 samples that were compared with that file are identical. The first segment differs from the other two: its codes run from -512 to 510, theirs from about -112 to 134."
+
+[[recording]]
+id = "giocomo-npi3-ap"
+source = "dandi"
+dandiset = "000717"
+asset = "df0e074e-3509-4b03-908e-2a1303072707"
+series = "acquisition/ElectricalSeries"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "Giocomo"
+notes = "CC BY 4.0. Mouse. The dandiset holds files for benchmarks of reading from the cloud, and this file names the Giocomo lab. The part number of the probe is not in the file."
+
+[[recording]]
+id = "mvmnda-m388-ap"
+source = "dandi"
+dandiset = "000876"
+asset = "7e1de06d-d478-40e2-9b64-9dd04eafaa4c"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "not stated"
+notes = "CC BY 4.0. Mouse. The signal is strong below 50 Hz, so the high-pass filter of the probe was probably off. Channel 45 of this file is also the benchcompress array ecephys-000876-ch45."
+
+[[recording]]
+id = "trautmann-c-ap"
+source = "dandi"
+dandiset = "001282"
+asset = "9fcbfb9d-cffe-49a8-aa1b-2c9ea87566e6"
+series = "acquisition/ElectricalSeriesAP"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0 NHP"
+lab = "Shadlen and Churchland"
+notes = "CC BY 4.0. Rhesus macaque, recorded by Eric Trautmann with the Shadlen and Churchland labs during a deep insertion of the probe (Windolf et al., 2025, https://doi.org/10.1038/s41592-025-02614-5, Fig. 4 and Supplementary Fig. 5). The file gives probe type 1030."
+
+[[recording]]
+id = "movshon-l11104-ap"
+source = "dandi"
+dandiset = "001290"
+asset = "78c99d23-da88-4ecd-9086-c488a126eac5"
+series = "acquisition/ElectricalSeriesAPImec"
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0"
+lab = "Movshon"
+notes = "CC BY 4.0. Primary visual cortex of a pig-tailed macaque (Macaca nemestrina), anesthetized and paralyzed, recorded by RT Raghavan in the Movshon lab at New York University in 2018. The area is from the session description in the file, and the preparation from Windolf et al. (2025, https://doi.org/10.1038/s41592-025-02614-5), who used the recording in their Extended Data Fig. 3. The file calls the probe a Neuropixels probe of unknown subtype. The paper cites Jun et al. (2017), who describe Neuropixels 1.0, for it, and the 10-bit codes, the step of 2.34 µV and the timing of the converters agree with that. Channel 0 of this file is also the benchcompress array ecephys-001290-ch0."
+
+[[recording]]
+id = "steinmetz-motion1-np1-ap"
+source = "zip"
+url = "https://ndownloader.figshare.com/files/26476589"
+member = "dataset1/p1_g0_t0.imec0.ap.bin"
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0 (PRB_1_4_0480_1_C)"
+lab = "Steinmetz"
+notes = "Figshare 14024495, CC BY 4.0, dataset1.zip. The Neuropixels 1.0 probe recorded at the same time as steinmetz-motion1-np2-ap. The member is deflated, so extraction streams about 80% of it."
+
+[[recording]]
+id = "sharf-organoid60-ap"
+source = "zip"
+url = "https://zenodo.org/records/6578989/files/Neuropixels_Organoid_6mo_60div.zip"
+member = "Neuropixels_Organoid_6mo_60div/Organoid_6mo.imec.ap.bin"
+channels = 385
+channel_range = [0, 384]
+band = "ap"
+rate = 30000.0
+probe = "Neuropixels 1.0 (PRB_1_4_0480_1)"
+lab = "Sharf"
+notes = "Zenodo 6578989, CC0. Human brain organoid (Sharf et al., 2022), written by SpikeGLX. The member is deflated, so extraction streams about 80% of it."
+
 # Allen Institute for Neural Dynamics (aind-open-data and the AIND ephys compression benchmark data) and Allen Brain
 # Observatory raw data. The values of all of these were rescaled before storage without merging codes (see the notes),
 # and they are reported in groups of their own, whose names end in "rescaled".
@@ -1097,11 +1186,11 @@ asset = "78c99d23-da88-4ecd-9086-c488a126eac5"
 series = "acquisition/ElectricalSeriesAPImec"
 band = "ap"
 rate = 30000.0
-probe = "Neuropixels (subtype not stated)"
+probe = "Neuropixels 1.0"
 lab = "Movshon lab"
 start = 0
 samples = 500000
 channel_range = [0, 1]
 whole_segment = true
 group = "Single channels (benchcompress)"
-notes = "benchcompress dataset ecephys-001290-ch0: the first 500,000 samples of channel 0. Pig-tailed macaque."
+notes = "benchcompress dataset ecephys-001290-ch0: the first 500,000 samples of channel 0 of the recording movshon-l11104-ap, whose notes give the source of the probe version."

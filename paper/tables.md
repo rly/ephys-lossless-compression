@@ -13,6 +13,13 @@ Table 1. Recordings.
 | keyes-ceanpx01-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001203 |
 | lemerre-147463-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000473 |
 | dwiel-np07-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001765 |
+| paulk-pt01-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 (NP1010) | 384 | 30000 | DANDI 000397 |
+| giocomo-npi3-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000717 |
+| mvmnda-m388-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 000876 |
+| trautmann-c-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 NHP | 384 | 30000 | DANDI 001282 |
+| movshon-l11104-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 | 384 | 30000 | DANDI 001290 |
+| steinmetz-motion1-np1-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 (PRB_1_4_0480_1_C) | 384 | 30000 | Figshare 14024495 |
+| sharf-organoid60-ap | Neuropixels 1.0 AP band | Neuropixels 1.0 (PRB_1_4_0480_1) | 384 | 30000 | Zenodo 6578989 |
 | mohapatra-m509-ap | Neuropixels 2.0 | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | DANDI 001470 |
 | ucl-al031-20191202-ap | Neuropixels 2.0 | Neuropixels 2.0 single-shank (PRB2_1_2_0640_0) | 384 | 30000 | UCL Research Data Repository 24411841 |
 | ucl-al031-20200804-ap | Neuropixels 2.0 | Neuropixels 2.0 single-shank (PRB2_1_2_0640_0) | 384 | 30000 | UCL Research Data Repository 24411841 |
@@ -88,32 +95,32 @@ Table 1. Recordings.
 | zenodo-14449576-np2 | Not as acquired | Neuropixels 2.0 four-shank (NP2014) | 384 | 30000 | Zenodo 14449576 |
 | ecephys-000409-ch101 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 000409 |
 | ecephys-000876-ch45 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 000876 |
-| ecephys-001290-ch0 | Single channels (benchcompress) | Neuropixels (subtype not stated) | 1 | 30000 | DANDI 001290 |
+| ecephys-001290-ch0 | Single channels (benchcompress) | Neuropixels 1.0 | 1 | 30000 | DANDI 001290 |
 
-Neuropixels 1.0 AP band (11 recordings).
+Neuropixels 1.0 AP band (18 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| muxpred-np1 | 11 | 3.78 | 3.34 to 4.19 | 18 | 89 |
-| deltazig-v0.1 | 11 | 3.47 | 2.79 to 3.90 | 1,180 | 2,461 |
-| deltazig-v0.1-nosplit | 11 | 3.47 | 2.79 to 3.90 | 1,300 | 2,763 |
-| deltazig-groups-64ch | 11 | 3.46 | 2.76 to 3.90 | 1,134 | 1,964 |
-| deltazig-groups-16ch | 11 | 3.45 | 2.69 to 3.90 | 724 | 1,607 |
-| deltazig-v0.1-mode1 | 11 | 3.44 | 2.79 to 3.83 | 1,183 | 2,236 |
-| muxpred-perchannel | 11 | 3.43 | 2.12 to 4.14 | 34 | 72 |
-| wavpack-3 | 11 | 3.42 | 2.56 to 3.85 | 50 | 74 |
-| pcodec-12-cm | 11 | 3.35 | 2.08 to 3.97 | 138 | 773 |
-| pcodec-8-cm | 11 | 3.34 | 2.07 to 3.95 | 144 | 781 |
-| deltazig-groups-1ch | 11 | 3.32 | 2.02 to 3.98 | 486 | 1,201 |
-| deltazig-v0.1-mode0 | 11 | 3.29 | 2.06 to 3.90 | 1,264 | 2,622 |
-| blosc2-zstd1-bytedelta-1ch | 11 | 2.90 | 1.75 to 3.51 | 390 | 518 |
-| blosc2-zstd6-bitshuffle-1ch | 11 | 2.76 | 1.91 to 3.36 | 181 | 527 |
-| mtscomp | 11 | 2.51 | 1.58 to 3.04 | 9 | 236 |
-| pcodec-8-tm | 11 | 2.51 | 2.32 to 2.75 | 136 | 1,273 |
-| blosc2-zstd9-bitshuffle | 11 | 2.47 | 2.28 to 2.75 | 32 | 967 |
-| blosc2-zstd6-bitshuffle | 11 | 2.35 | 2.21 to 2.54 | 352 | 1,186 |
-| blosc2-zstd1-bytedelta | 11 | 2.04 | 1.93 to 2.30 | 661 | 841 |
-| gzip-4 | 11 | 1.95 | 1.68 to 2.17 | 68 | 336 |
+| muxpred-np1 | 18 | 3.87 | 3.34 to 4.41 | 18 | 90 |
+| muxpred-perchannel | 18 | 3.56 | 2.12 to 4.36 | 34 | 75 |
+| deltazig-groups-64ch | 18 | 3.55 | 2.76 to 4.08 | 1,133 | 1,997 |
+| deltazig-v0.1 | 18 | 3.55 | 2.79 to 4.10 | 1,193 | 2,483 |
+| deltazig-v0.1-nosplit | 18 | 3.55 | 2.79 to 4.10 | 1,291 | 2,571 |
+| deltazig-groups-16ch | 18 | 3.55 | 2.69 to 4.09 | 790 | 1,680 |
+| deltazig-v0.1-mode1 | 18 | 3.52 | 2.79 to 3.99 | 1,171 | 2,239 |
+| wavpack-3 | 18 | 3.51 | 2.56 to 4.00 | 51 | 74 |
+| pcodec-12-cm | 18 | 3.47 | 2.08 to 4.15 | 143 | 773 |
+| pcodec-8-cm | 18 | 3.45 | 2.07 to 4.13 | 145 | 782 |
+| deltazig-groups-1ch | 18 | 3.44 | 2.02 to 4.11 | 488 | 1,202 |
+| deltazig-v0.1-mode0 | 18 | 3.40 | 2.06 to 4.10 | 1,271 | 2,614 |
+| blosc2-zstd1-bytedelta-1ch | 18 | 3.04 | 1.75 to 3.73 | 404 | 528 |
+| blosc2-zstd6-bitshuffle-1ch | 18 | 2.85 | 1.91 to 3.38 | 182 | 530 |
+| mtscomp | 18 | 2.60 | 1.58 to 3.11 | 9 | 238 |
+| pcodec-8-tm | 18 | 2.51 | 2.32 to 2.75 | 139 | 1,275 |
+| blosc2-zstd9-bitshuffle | 18 | 2.51 | 2.28 to 2.75 | 30 | 964 |
+| blosc2-zstd6-bitshuffle | 18 | 2.38 | 2.21 to 2.54 | 348 | 1,182 |
+| blosc2-zstd1-bytedelta | 18 | 2.06 | 1.93 to 2.31 | 662 | 853 |
+| gzip-4 | 18 | 1.96 | 1.68 to 2.17 | 69 | 336 |
 
 Neuropixels 2.0 (25 recordings).
 
@@ -363,6 +370,13 @@ Order-0 entropy bounds (compression ratio of an ideal memoryless coder).
 | allen-vc-737581020-lf | 2.83 | 3.36 | 1.92 |
 | allen-vbn-1044385384-lf | 2.30 | 3.09 | 1.79 |
 | allen-vbn-1053709239-lf | 2.34 | 2.72 | 1.69 |
+| paulk-pt01-ap | 3.28 | 3.28 | 3.48 |
+| giocomo-npi3-ap | 3.24 | 3.69 | 3.75 |
+| mvmnda-m388-ap | 2.34 | 3.94 | 4.00 |
+| trautmann-c-ap | 3.42 | 3.62 | 3.71 |
+| movshon-l11104-ap | 3.60 | 3.74 | 3.86 |
+| steinmetz-motion1-np1-ap | 3.28 | 3.80 | 3.88 |
+| sharf-organoid60-ap | 4.29 | 4.17 | 4.38 |
 | aind-682745-np1-ap | 2.95 | 3.22 | 3.30 |
 | aind-741753-ultra-ap | 3.20 | 3.57 | 3.64 |
 | aind-790025-opto-ap | 2.60 | 3.32 | 3.41 |

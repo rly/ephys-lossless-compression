@@ -1,0 +1,1068 @@
+{
+ "environment": {
+  "python": "3.12.16",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "cpu": "Apple M1 Pro",
+  "packages": {
+   "numpy": "2.5.5",
+   "h5py": "3.16.0",
+   "hdf5plugin": "7.1.0",
+   "blosc2-deltazig": "0.1.0",
+   "numcodecs": "0.17.1",
+   "pcodec": "1.1.0",
+   "wavpack-numcodecs": "0.3.3",
+   "mtscomp": "1.0.2",
+   "muxpred": "0.1.0",
+   "deltazig (C library)": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  }
+ },
+ "rows": [
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 116219253,
+   "encode_s": 3.3603928755037487,
+   "decode_s": 0.6665542898699641,
+   "timestamp": 1798656642.292944,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95161237,
+   "encode_s": 0.644002290442586,
+   "decode_s": 0.18711995938792825,
+   "timestamp": 1798656644.082755,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 91308823,
+   "encode_s": 7.641710458789021,
+   "decode_s": 0.2260579583235085,
+   "timestamp": 1798656652.2750762,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 77889334,
+   "encode_s": 1.3024099166505039,
+   "decode_s": 0.43623224878683686,
+   "timestamp": 1798656655.8690019,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 71824892,
+   "encode_s": 0.5684860404580832,
+   "decode_s": 0.435397207736969,
+   "timestamp": 1798656657.996608,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 113350706,
+   "encode_s": 0.3329694182612002,
+   "decode_s": 0.2601922061294317,
+   "timestamp": 1798656659.29882,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64996992,
+   "encode_s": 0.19015054032206535,
+   "decode_s": 0.08788099884986877,
+   "timestamp": 1798656659.9824371,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64996992,
+   "encode_s": 0.18131787283346057,
+   "decode_s": 0.08779062330722809,
+   "timestamp": 1798656661.4335191,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65398583,
+   "encode_s": 0.19988895719870925,
+   "decode_s": 0.10141887608915567,
+   "timestamp": 1798656662.2213812,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 91129485,
+   "encode_s": 1.5139004583470523,
+   "decode_s": 0.17998737515881658,
+   "timestamp": 1798656665.791043,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63170635,
+   "encode_s": 1.4637976647354662,
+   "decode_s": 0.2934711663983762,
+   "timestamp": 1798656669.445786,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 62893437,
+   "encode_s": 1.5182289597578347,
+   "decode_s": 0.29654221050441265,
+   "timestamp": 1798656673.205256,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64165004,
+   "encode_s": 4.551511417608708,
+   "decode_s": 3.1325234971009195,
+   "timestamp": 1798656688.749067,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 84401037,
+   "encode_s": 25.910920791793615,
+   "decode_s": 0.9750660830177367,
+   "timestamp": 1798656715.7937799,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 61870895,
+   "encode_s": 6.733933792915195,
+   "decode_s": 3.2073266245424747,
+   "timestamp": 1798656729.07887,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 59842091,
+   "encode_s": 12.758792250882834,
+   "decode_s": 2.6761765833944082,
+   "timestamp": 1798656747.3277178,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 115819648,
+   "encode_s": 3.345759956166148,
+   "decode_s": 0.6761552905663848,
+   "timestamp": 1798656755.574931,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 95025327,
+   "encode_s": 0.6510807895101607,
+   "decode_s": 0.1925372895784676,
+   "timestamp": 1798656757.39922,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 91120938,
+   "encode_s": 8.073640039656311,
+   "decode_s": 0.2329640411771834,
+   "timestamp": 1798656766.071856,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 77450779,
+   "encode_s": 1.2887808321975172,
+   "decode_s": 0.4319107076153159,
+   "timestamp": 1798656769.659734,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 71657762,
+   "encode_s": 0.5739132929593325,
+   "decode_s": 0.4345577908679843,
+   "timestamp": 1798656771.8180218,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 113300338,
+   "encode_s": 0.3374589537270367,
+   "decode_s": 0.26124674966558814,
+   "timestamp": 1798656773.163782,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64923630,
+   "encode_s": 0.18969953944906592,
+   "decode_s": 0.08886528946459293,
+   "timestamp": 1798656773.858318,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64871710,
+   "encode_s": 0.1825679992325604,
+   "decode_s": 0.09004666702821851,
+   "timestamp": 1798656775.391401,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65499203,
+   "encode_s": 0.2021664180792868,
+   "decode_s": 0.10313962679356337,
+   "timestamp": 1798656776.23442,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 90901129,
+   "encode_s": 1.6073603318072855,
+   "decode_s": 0.18128879321739078,
+   "timestamp": 1798656780.044665,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63112306,
+   "encode_s": 1.472634666133672,
+   "decode_s": 0.29330845596268773,
+   "timestamp": 1798656783.726178,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 62835965,
+   "encode_s": 1.5374569562263787,
+   "decode_s": 0.29725804133340716,
+   "timestamp": 1798656787.553609,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64152166,
+   "encode_s": 4.594254666008055,
+   "decode_s": 3.148375834338367,
+   "timestamp": 1798656803.2689862,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 84260865,
+   "encode_s": 25.835183166898787,
+   "decode_s": 0.9571990831755102,
+   "timestamp": 1798656830.2641852,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 61765885,
+   "encode_s": 6.715613169595599,
+   "decode_s": 3.204105415381491,
+   "timestamp": 1798656843.557188,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 59934295,
+   "encode_s": 12.750543414615095,
+   "decode_s": 2.6711253309622407,
+   "timestamp": 1798656861.810198,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "gzip-4",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 115889598,
+   "encode_s": 3.357686584815383,
+   "decode_s": 0.672951458953321,
+   "timestamp": 1798656870.101492,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 94920991,
+   "encode_s": 0.6583067900501192,
+   "decode_s": 0.19378554169088602,
+   "timestamp": 1798656871.9606369,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd9-bitshuffle",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 90966193,
+   "encode_s": 8.39135383348912,
+   "decode_s": 0.23342546122148633,
+   "timestamp": 1798656880.967829,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd6-bitshuffle-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 77201833,
+   "encode_s": 1.2804716653190553,
+   "decode_s": 0.42888483218848705,
+   "timestamp": 1798656884.609996,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 71636085,
+   "encode_s": 0.557364790700376,
+   "decode_s": 0.4206357905641198,
+   "timestamp": 1798656886.733133,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "blosc2-zstd1-bytedelta",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 113420491,
+   "encode_s": 0.3383333347737789,
+   "decode_s": 0.2630040841177106,
+   "timestamp": 1798656888.092385,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64945160,
+   "encode_s": 0.18945570616051555,
+   "decode_s": 0.08738012704998255,
+   "timestamp": 1798656888.798613,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-mode0",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64945160,
+   "encode_s": 0.17902091797441244,
+   "decode_s": 0.08724374882876873,
+   "timestamp": 1798656890.3715992,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-mode1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 65585407,
+   "encode_s": 0.19910824857652187,
+   "decode_s": 0.1034766249358654,
+   "timestamp": 1798656891.216609,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-tm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 90922831,
+   "encode_s": 1.6170770432800055,
+   "decode_s": 0.179451874922961,
+   "timestamp": 1798656895.050657,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "pcodec-8-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63189822,
+   "encode_s": 1.5404763324186206,
+   "decode_s": 0.2935985019430518,
+   "timestamp": 1798656898.9248571,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "pcodec-12-cm",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 62905724,
+   "encode_s": 1.6050385003909469,
+   "decode_s": 0.2973714144900441,
+   "timestamp": 1798656902.938592,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "wavpack-3",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64141598,
+   "encode_s": 4.608387250453234,
+   "decode_s": 3.1340220822021365,
+   "timestamp": 1798656918.624042,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "mtscomp",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 84297031,
+   "encode_s": 25.816801291890442,
+   "decode_s": 0.9621817907318473,
+   "timestamp": 1798656945.605385,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "muxpred-perchannel",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 61770246,
+   "encode_s": 6.726292125415057,
+   "decode_s": 3.204003999941051,
+   "timestamp": 1798656958.933398,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "muxpred-np1",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 59971653,
+   "encode_s": 12.789123543538153,
+   "decode_s": 2.6798738329671323,
+   "timestamp": 1798656977.2493498,
+   "timestamp_source": "run"
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64094449,
+   "encode_s": 0.2065557511523366,
+   "decode_s": 0.10102154267951846,
+   "timestamp": 1798656978.434297,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63828521,
+   "encode_s": 0.25913204019889235,
+   "decode_s": 0.10830028913915157,
+   "timestamp": 1798656979.3655198,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63519299,
+   "encode_s": 0.4886412504129112,
+   "decode_s": 0.19251133175566792,
+   "timestamp": 1798656980.89359,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64280378,
+   "encode_s": 0.2191067081876099,
+   "decode_s": 0.10930070700123906,
+   "timestamp": 1798656981.7459059,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64135514,
+   "encode_s": 0.2987404176965356,
+   "decode_s": 0.1301338723860681,
+   "timestamp": 1798656982.784029,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63479863,
+   "encode_s": 0.4818601654842496,
+   "decode_s": 0.19321974972262979,
+   "timestamp": 1798656984.315092,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-64ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64079408,
+   "encode_s": 0.21020883414894342,
+   "decode_s": 0.10256745712831616,
+   "timestamp": 1798656985.136069,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-16ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64004918,
+   "encode_s": 0.28707487415522337,
+   "decode_s": 0.12112670671194792,
+   "timestamp": 1798656986.133018,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "deltazig-groups-1ch",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 63553074,
+   "encode_s": 0.4928618329577148,
+   "decode_s": 0.1934100417420268,
+   "timestamp": 1798656987.678446,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "54380af",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.2,
+   "codec": "deltazig-v0.1-nosplit",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64996992,
+   "encode_s": 0.18629599921405315,
+   "decode_s": 0.0876476657576859,
+   "timestamp": 1798656660.717669,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.5,
+   "codec": "deltazig-v0.1-nosplit",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64923630,
+   "encode_s": 0.18579125171527267,
+   "decode_s": 0.08888845751062036,
+   "timestamp": 1798656774.624901,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "giocomo-npi3-ap",
+   "position": 0.8,
+   "codec": "deltazig-v0.1-nosplit",
+   "chunks": 10,
+   "chunk_shape": [
+    30000,
+    384
+   ],
+   "raw_bytes": 230400000,
+   "compressed_bytes": 64945160,
+   "encode_s": 0.1855520005337894,
+   "decode_s": 0.08780954219400883,
+   "timestamp": 1798656889.5957031,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "5e2a820",
+    "libzstd": "1.6.0"
+   }
+  }
+ ]
+}
