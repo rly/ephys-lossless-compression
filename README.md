@@ -90,6 +90,8 @@ python scripts/format_figures.py --deltazig ../deltazig-pr13  # figures of value
 
 In `results/library_ratios.csv`, the 62 recordings with `new_commit` b70c6a3 were measured by an earlier version of the script, and the other 32 by this one with commit 24a4517. The C library of the two commits differs in one comment, and 15 segments measured with both have the same sizes. `results/chunk_timing.csv`, `results/chunk_timing_few_channels.csv` and `results/image_compression.csv` are from one cloud virtual machine with an Intel Xeon processor.
 
+`results/library_ratios_default.csv` and `results/chunk_timing_default.csv` are from the same scripts with commit 2164d3b of that pull request, whose default options leave out the predictor and use a value map only if it saves 10%. Their columns and rows named `no_predictor` are the default options. The first has the 36 recordings whose chunks had value maps at commit 24a4517 without a predictor, because the chunks of the other 58 do not change.
+
 `results/chunk_timing_m1.csv` has the speeds on an Apple M1 Pro, of commit c92330e of that pull request. They were measured by an earlier version of `scripts/chunk_timing.py` with the same chunks and options, in two runs of 3 rounds with all channels and of 5 with fewer.
 
 `scripts/readme_figures.py` takes screenshots of docs/index.html with headless Chrome (set `CHROME` to its path outside macOS) and writes light and dark PNGs to `../deltazig/docs` and `../muxpred/docs`.
