@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 
 CODES = {np.dtype("uint16"): 0x01, np.dtype("int16"): 0x11}
-TRIAL = -1  # the default of the mode, the split, the value map and the predictor
+TRIAL = -1  # of the mode, the split, the value map and the predictor: the encoder chooses for each chunk
 OFF = 0
 ON = 1  # of the predictor: mode 2 in every tile
 FIND = 65535  # slot_first: the encoder finds it
@@ -39,7 +39,7 @@ def commit(path):
 
 
 class Library:
-    """One build with one set of options, which are the recommended ones except for the predictor and the checksum."""
+    """One build with one set of options, which are its defaults except for the predictor and the checksum."""
 
     def __init__(self, path, predictor=TRIAL, checksum=OFF):
         self.lib = ctypes.CDLL(str(Path(path).resolve()))

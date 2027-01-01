@@ -152,7 +152,7 @@ def signal_terms(predictor, reference, codes, residuals, channel):
 
 def predict_data(library, reference):
     x = load(RANKS_RECORDING)
-    chunk = library.encode(x)
+    chunk = library.encode(x, predictor=-1)  # DZ_PREDICTOR_TRIAL
     header = reference.parse_header(chunk)
     modes = {entry.mode for entry in reference.parse_directory(chunk, header)}
     value_map, predictor = reference.parse_sections(chunk, header)
