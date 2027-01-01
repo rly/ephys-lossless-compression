@@ -102,7 +102,7 @@ def deltazig_pr13_codec(prediction=False):
     """The format with the additions of pull request 13 of the deltazig repository, with its encoder's defaults, or with
     the prediction that a writer turns on."""
     text = ("the deltazig format with the changes proposed in pull request 13 of its repository, which is open and may "
-            "change, through the C library at commit c532b73, ")
+            "change, through the C library at commit 6cd01a3, ")
     if prediction:
         text += ("with prediction turned on: each value is predicted from nearby channels and earlier samples (mode 2), "
                  "and value maps close the gaps between the values that a channel uses, each where the encoder's trials "

@@ -101,13 +101,13 @@ Neuropixels 1.0 AP band (18 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| deltazig-pr13-prediction | 18 | 3.89 | 3.39 to 4.67 | 224 | 1,165 |
+| deltazig-pr13-prediction | 18 | 3.89 | 3.39 to 4.67 | 220 | 1,164 |
 | muxpred-np1 | 18 | 3.87 | 3.34 to 4.41 | 18 | 90 |
 | muxpred-perchannel | 18 | 3.56 | 2.12 to 4.36 | 34 | 75 |
 | deltazig-groups-64ch | 18 | 3.55 | 2.76 to 4.08 | 1,133 | 1,997 |
 | deltazig-v0.1 | 18 | 3.55 | 2.79 to 4.10 | 1,193 | 2,483 |
 | deltazig-v0.1-nosplit | 18 | 3.55 | 2.79 to 4.10 | 1,291 | 2,571 |
-| deltazig-pr13 | 18 | 3.55 | 2.79 to 4.10 | 753 | 2,488 |
+| deltazig-pr13 | 18 | 3.55 | 2.79 to 4.10 | 1,125 | 2,503 |
 | deltazig-groups-16ch | 18 | 3.55 | 2.69 to 4.09 | 790 | 1,680 |
 | deltazig-v0.1-mode1 | 18 | 3.52 | 2.79 to 3.99 | 1,171 | 2,239 |
 | wavpack-3 | 18 | 3.51 | 2.56 to 4.00 | 51 | 74 |
@@ -129,11 +129,11 @@ Neuropixels 2.0 (25 recordings).
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-np1 | 25 | 3.24 | 2.38 to 4.25 | 17 | 89 |
-| deltazig-pr13-prediction | 25 | 3.22 | 2.35 to 4.25 | 249 | 1,228 |
+| deltazig-pr13-prediction | 25 | 3.22 | 2.35 to 4.25 | 241 | 1,200 |
 | muxpred-perchannel | 25 | 3.08 | 2.16 to 4.12 | 33 | 72 |
 | deltazig-v0.1 | 25 | 2.99 | 2.28 to 3.82 | 1,326 | 2,255 |
 | deltazig-v0.1-nosplit | 25 | 2.99 | 2.28 to 3.82 | 1,361 | 2,253 |
-| deltazig-pr13 | 25 | 2.99 | 2.28 to 3.82 | 1,024 | 2,243 |
+| deltazig-pr13 | 25 | 2.99 | 2.28 to 3.82 | 1,182 | 2,201 |
 | deltazig-groups-16ch | 25 | 2.99 | 2.27 to 3.81 | 1,031 | 1,507 |
 | deltazig-groups-64ch | 25 | 2.98 | 2.28 to 3.81 | 1,427 | 1,624 |
 | pcodec-12-cm | 25 | 2.98 | 2.12 to 3.88 | 140 | 778 |
@@ -156,12 +156,12 @@ Wideband, other probes (8 recordings).
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-perchannel | 8 | 2.21 | 1.95 to 3.26 | 28 | 42 |
-| deltazig-pr13-prediction | 8 | 2.17 | 1.94 to 3.17 | 269 | 1,048 |
+| deltazig-pr13-prediction | 8 | 2.17 | 1.94 to 3.17 | 264 | 1,049 |
 | wavpack-3 | 8 | 2.17 | 1.93 to 3.09 | 51 | 82 |
 | pcodec-12-cm | 8 | 2.17 | 1.93 to 3.14 | 52 | 801 |
 | pcodec-8-cm | 8 | 2.16 | 1.93 to 3.12 | 109 | 827 |
 | deltazig-v0.1 | 8 | 2.16 | 1.92 to 3.10 | 778 | 1,237 |
-| deltazig-pr13 | 8 | 2.16 | 1.92 to 3.10 | 519 | 1,256 |
+| deltazig-pr13 | 8 | 2.16 | 1.92 to 3.10 | 565 | 1,250 |
 | deltazig-v0.1-mode0 | 8 | 2.15 | 1.92 to 3.10 | 871 | 1,345 |
 | deltazig-groups-64ch | 8 | 2.12 | 1.81 to 3.10 | 880 | 1,324 |
 | deltazig-v0.1-nosplit | 8 | 2.12 | 1.81 to 3.10 | 867 | 1,342 |
@@ -181,11 +181,11 @@ Neuropixels LF band (4 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| deltazig-pr13-prediction | 4 | 5.10 | 4.63 to 5.64 | 27 | 1,148 |
+| deltazig-pr13-prediction | 4 | 5.10 | 4.63 to 5.64 | 27 | 1,143 |
 | muxpred-np1 | 4 | 4.94 | 4.43 to 5.63 | 18 | 80 |
 | deltazig-v0.1 | 4 | 4.72 | 4.15 to 5.15 | 552 | 2,145 |
 | deltazig-v0.1-nosplit | 4 | 4.72 | 4.15 to 5.15 | 571 | 2,126 |
-| deltazig-pr13 | 4 | 4.72 | 4.15 to 5.15 | 180 | 2,162 |
+| deltazig-pr13 | 4 | 4.72 | 4.15 to 5.15 | 530 | 2,136 |
 | deltazig-v0.1-mode1 | 4 | 4.69 | 4.15 to 5.11 | 709 | 2,088 |
 | deltazig-groups-64ch | 4 | 4.63 | 4.12 to 5.05 | 609 | 1,698 |
 | deltazig-groups-16ch | 4 | 4.58 | 4.08 to 5.12 | 601 | 1,402 |
@@ -208,10 +208,10 @@ LFP, other probes (5 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| deltazig-pr13-prediction | 5 | 2.14 | 1.84 to 2.49 | 23 | 1,029 |
+| deltazig-pr13-prediction | 5 | 2.14 | 1.84 to 2.49 | 23 | 1,022 |
 | deltazig-v0.1 | 5 | 2.11 | 1.81 to 2.49 | 453 | 1,295 |
 | deltazig-v0.1-mode1 | 5 | 2.11 | 1.81 to 2.49 | 654 | 1,304 |
-| deltazig-pr13 | 5 | 2.11 | 1.81 to 2.49 | 346 | 1,244 |
+| deltazig-pr13 | 5 | 2.11 | 1.81 to 2.49 | 311 | 1,280 |
 | wavpack-3 | 5 | 2.08 | 1.75 to 2.36 | 33 | 77 |
 | deltazig-groups-64ch | 5 | 2.06 | 1.69 to 2.49 | 635 | 1,288 |
 | deltazig-v0.1-nosplit | 5 | 2.06 | 1.69 to 2.49 | 525 | 1,276 |
@@ -234,8 +234,8 @@ Neuropixels 1.0 AP band, rescaled (9 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| deltazig-pr13-prediction | 9 | 3.72 | 3.12 to 3.98 | 220 | 1,211 |
-| deltazig-pr13 | 9 | 3.49 | 2.95 to 3.69 | 511 | 1,881 |
+| deltazig-pr13-prediction | 9 | 3.72 | 3.12 to 3.98 | 215 | 1,170 |
+| deltazig-pr13 | 9 | 3.49 | 2.95 to 3.69 | 474 | 1,825 |
 | pcodec-12-cm | 9 | 3.18 | 2.63 to 3.55 | 120 | 775 |
 | pcodec-8-cm | 9 | 3.14 | 2.54 to 3.54 | 126 | 783 |
 | deltazig-v0.1 | 9 | 2.83 | 2.01 to 3.56 | 680 | 1,394 |
@@ -261,8 +261,8 @@ Neuropixels 2.0, rescaled (11 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| deltazig-pr13-prediction | 11 | 2.77 | 2.45 to 3.95 | 194 | 898 |
-| deltazig-pr13 | 11 | 2.61 | 2.32 to 3.54 | 448 | 1,336 |
+| deltazig-pr13-prediction | 11 | 2.77 | 2.45 to 3.95 | 190 | 883 |
+| deltazig-pr13 | 11 | 2.61 | 2.32 to 3.54 | 414 | 1,316 |
 | pcodec-12-cm | 11 | 2.37 | 2.07 to 3.49 | 83 | 771 |
 | pcodec-8-cm | 11 | 2.32 | 2.01 to 3.48 | 103 | 781 |
 | muxpred-np1 | 11 | 2.23 | 1.88 to 4.02 | 16 | 44 |
@@ -288,8 +288,8 @@ Neuropixels LF band, rescaled (5 recordings).
 
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
-| deltazig-pr13-prediction | 5 | 4.22 | 3.97 to 4.61 | 25 | 1,017 |
-| deltazig-pr13 | 5 | 3.90 | 3.66 to 4.33 | 142 | 1,425 |
+| deltazig-pr13-prediction | 5 | 4.22 | 3.97 to 4.61 | 25 | 1,019 |
+| deltazig-pr13 | 5 | 3.90 | 3.66 to 4.33 | 133 | 1,421 |
 | pcodec-12-cm | 5 | 2.96 | 2.72 to 3.31 | 114 | 840 |
 | pcodec-8-cm | 5 | 2.88 | 2.62 to 3.24 | 119 | 857 |
 | deltazig-v0.1 | 5 | 2.36 | 2.09 to 2.73 | 308 | 1,107 |
@@ -316,12 +316,12 @@ Not as acquired (6 recordings).
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-np1 | 2 | 3.45 | 2.16 to 8.54 | 18 | 66 |
-| deltazig-pr13-prediction | 6 | 3.24 | 2.54 to 6.57 | 254 | 1,361 |
+| deltazig-pr13-prediction | 6 | 3.24 | 2.54 to 6.57 | 249 | 1,366 |
 | deltazig-groups-16ch | 6 | 3.17 | 2.56 to 5.71 | 858 | 1,393 |
 | deltazig-groups-64ch | 6 | 3.16 | 2.55 to 5.67 | 1,150 | 1,623 |
 | deltazig-v0.1 | 6 | 3.16 | 2.54 to 5.74 | 1,120 | 1,681 |
 | deltazig-v0.1-nosplit | 6 | 3.16 | 2.54 to 5.74 | 1,154 | 1,774 |
-| deltazig-pr13 | 6 | 3.16 | 2.54 to 5.74 | 966 | 1,743 |
+| deltazig-pr13 | 6 | 3.16 | 2.54 to 5.74 | 1,129 | 1,723 |
 | pcodec-12-cm | 6 | 3.14 | 2.60 to 6.41 | 109 | 778 |
 | muxpred-perchannel | 6 | 3.14 | 2.14 to 7.37 | 31 | 61 |
 | pcodec-8-cm | 6 | 3.11 | 2.59 to 6.38 | 125 | 787 |
@@ -343,7 +343,7 @@ Single channels (benchcompress) (3 recordings).
 | Codec | Recordings | Ratio, harmonic mean | Ratio, range | Encode (MB/s) | Decode (MB/s) |
 |---|---|---|---|---|---|
 | muxpred-perchannel | 3 | 3.55 | 3.19 to 3.94 | 8 | 49 |
-| deltazig-pr13-prediction | 3 | 3.50 | 3.26 to 3.76 | 222 | 1,138 |
+| deltazig-pr13-prediction | 3 | 3.50 | 3.26 to 3.76 | 212 | 1,176 |
 | pcodec-12-cm | 3 | 3.50 | 3.18 to 3.82 | 133 | 1,047 |
 | pcodec-8-tm | 3 | 3.49 | 3.17 to 3.81 | 133 | 1,051 |
 | pcodec-8-cm | 3 | 3.49 | 3.17 to 3.81 | 139 | 1,065 |
@@ -351,7 +351,7 @@ Single channels (benchcompress) (3 recordings).
 | deltazig-v0.1-nosplit | 3 | 3.45 | 3.14 to 3.76 | 563 | 1,214 |
 | deltazig-v0.1-mode0 | 3 | 3.45 | 3.14 to 3.76 | 457 | 1,203 |
 | deltazig-v0.1-mode1 | 3 | 3.45 | 3.14 to 3.76 | 540 | 1,203 |
-| deltazig-pr13 | 3 | 3.45 | 3.14 to 3.76 | 225 | 1,218 |
+| deltazig-pr13 | 3 | 3.45 | 3.14 to 3.76 | 486 | 1,160 |
 | deltazig-groups-64ch | 3 | 3.45 | 3.14 to 3.76 | 532 | 1,138 |
 | deltazig-groups-16ch | 3 | 3.45 | 3.14 to 3.76 | 526 | 1,119 |
 | deltazig-groups-1ch | 3 | 3.45 | 3.14 to 3.76 | 534 | 1,171 |
