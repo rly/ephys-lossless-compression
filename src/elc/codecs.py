@@ -98,17 +98,24 @@ def deltazig_format_codec(mode="trial", split="trial"):
                  params=dict(mode=mode, split=split, zstd_level=1, group_columns="all"))
 
 
-def deltazig_pr13_codec():
-    """The format with the additions of pull request 13 of the deltazig repository, with its encoder's defaults."""
-    return Codec(name="deltazig-pr13", family="deltazig",
-                 description="the deltazig format with the changes proposed in pull request 13 of its repository, which "
-                             "is open and may change, through the C library at commit 24a4517: value maps that close "
-                             "the gaps between the values that a channel uses, and prediction of each value from nearby "
-                             "channels and earlier samples (mode 2), each used where the encoder's trials show a gain, "
-                             "and otherwise as deltazig-v0.1",
-                 encode=deltazig_c.encode, decode=deltazig_c.decode, available=deltazig_c.supports_prediction,
-                 params=dict(mode="trial", split="trial", value_map="auto", predictor="trial", zstd_level=1,
-                             group_columns="all"))
+def deltazig_pr13_codec(prediction=False):
+    """The format with the additions of pull request 13 of the deltazig repository, with its encoder's defaults, or with
+    the prediction that a writer turns on."""
+    text = ("the deltazig format with the changes proposed in pull request 13 of its repository, which is open and may "
+            "change, through the C library at commit c532b73, ")
+    if prediction:
+        text += ("with prediction turned on: each value is predicted from nearby channels and earlier samples (mode 2), "
+                 "and value maps close the gaps between the values that a channel uses, each where the encoder's trials "
+                 "show a gain, and otherwise as deltazig-v0.1")
+    else:
+        text += ("with its default options: value maps close the gaps between the values that a channel uses, in chunks "
+                 "that they make at least 10% shorter in the encoder's trial, and otherwise as deltazig-v0.1")
+    predictor = deltazig_c.PREDICTOR_TRIAL if prediction else deltazig_c.PREDICTOR_OFF
+    return Codec(name="deltazig-pr13-prediction" if prediction else "deltazig-pr13", family="deltazig", description=text,
+                 encode=lambda x: deltazig_c.encode(x, predictor=predictor), decode=deltazig_c.decode,
+                 available=deltazig_c.supports_prediction,
+                 params=dict(mode="trial", split="trial", value_map="auto", predictor="trial" if prediction else "off",
+                             zstd_level=1, group_columns="all"))
 
 
 def deltazig_groups_codec(k):
@@ -210,6 +217,7 @@ def all_codecs():
         deltazig_format_codec("mode0"),
         deltazig_format_codec("mode1"),
         deltazig_pr13_codec(),
+        deltazig_pr13_codec(prediction=True),
         deltazig_groups_codec(64),
         deltazig_groups_codec(16),
         deltazig_groups_codec(1),
@@ -238,6 +246,6 @@ def select(names=None):
     if unavailable:
         raise RuntimeError(f"the installed libraries cannot run {unavailable}; the deltazig-v0.1 configurations need "
                            "a build of the deltazig repository's main branch, the deltazig-groups configurations a "
-                           "build of its column-groups branch, and deltazig-pr13 a build of its pull request 13, named "
-                           "by DELTAZIG_LIBRARY")
+                           "build of its column-groups branch, and the deltazig-pr13 configurations a build of its "
+                           "pull request 13, named by DELTAZIG_LIBRARY")
     return [by[n] for n in names]

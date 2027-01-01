@@ -24,6 +24,7 @@ MODE_TRIAL = -1
 SPLIT_NONE = 0
 SPLIT_TRIAL = -1
 VALUE_MAP_AUTO = -1
+PREDICTOR_OFF = 0
 PREDICTOR_ON = 1
 PREDICTOR_TRIAL = -1
 SLOT_FIRST_FIND = 65535
@@ -38,7 +39,7 @@ class _Options(ctypes.Structure):
                 ("slot_period", ctypes.c_uint16), ("slot_width", ctypes.c_uint16), ("slot_first", ctypes.c_uint16)]
 
 
-def _options(block_rows, mode, level, split, delta_axis=0, predictor=PREDICTOR_TRIAL):
+def _options(block_rows, mode, level, split, delta_axis=0, predictor=PREDICTOR_OFF):
     return _Options(block_rows, mode, level, 0, split, delta_axis, 0, VALUE_MAP_AUTO, predictor, 0, 0, SLOT_FIRST_FIND)
 
 
@@ -162,15 +163,20 @@ def supports_column_groups():
 
 
 def supports_prediction():
-    """Whether the library has the value maps and the predictor of pull request 13, which its encoder uses by default."""
+    """Whether the library has the value maps and the predictor of pull request 13."""
     _load()
     return _has_predictor
 
 
-def encode(x, mode=MODE_TRIAL, block_rows=0, level=1, group_columns=0, split=SPLIT_TRIAL):
+def encode(x, mode=MODE_TRIAL, block_rows=0, level=1, group_columns=0, split=SPLIT_TRIAL,
+           predictor=PREDICTOR_OFF):
     """Encodes a chunk. group_columns 0 means one column group of all channels. group_columns other than 0 needs a
-    library of the column-groups branch."""
+    library of the column-groups branch. predictor other than PREDICTOR_OFF needs a library of pull request 13, which
+    chooses a value map with every predictor option."""
     lib = _load()
+    if predictor != PREDICTOR_OFF and not supports_prediction():
+        raise RuntimeError(f"the library at {library_path()} does not support prediction; build pull request 13 of the "
+                           "deltazig repository and set DELTAZIG_LIBRARY")
     x = np.ascontiguousarray(x)
     shape = (ctypes.c_uint64 * x.ndim)(*x.shape)
     code = DTYPE_CODES[x.dtype]
@@ -187,7 +193,7 @@ def encode(x, mode=MODE_TRIAL, block_rows=0, level=1, group_columns=0, split=SPL
     if supports_column_groups():
         options = _GroupOptions(block_rows, mode, level, 0, split, group_columns)
     else:
-        options = _options(block_rows, mode, level, split)
+        options = _options(block_rows, mode, level, split, predictor=predictor)
     status = lib.dz_encode(_context, x.ctypes.data, code, x.ndim, shape, ctypes.byref(options), out, bound,
                            ctypes.byref(size))
     if status != 0:

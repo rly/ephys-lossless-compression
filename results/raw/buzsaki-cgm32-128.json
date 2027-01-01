@@ -14,7 +14,7 @@
    "mtscomp": "1.0.2",
    "muxpred": "0.1.0",
    "deltazig (C library)": {
-    "deltazig_commit": "24a4517",
+    "deltazig_commit": "c532b73",
     "libzstd": "1.6.0"
    }
   }
@@ -1026,13 +1026,33 @@
     128
    ],
    "raw_bytes": 51200000,
-   "compressed_bytes": 26621755,
-   "encode_s": 0.22375904256477952,
-   "decode_s": 0.04443387407809496,
-   "timestamp": 1798703458.453548,
+   "compressed_bytes": 26680145,
+   "encode_s": 0.1051118322648108,
+   "decode_s": 0.041354209650307894,
+   "timestamp": 1798822280.5749729,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "24a4517",
+    "deltazig_commit": "c532b73",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "buzsaki-cgm32-128",
+   "position": 0.2,
+   "codec": "deltazig-pr13-prediction",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    128
+   ],
+   "raw_bytes": 51200000,
+   "compressed_bytes": 26621755,
+   "encode_s": 0.21925571002066135,
+   "decode_s": 0.04435195866972208,
+   "timestamp": 1798822281.261166,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "c532b73",
     "libzstd": "1.6.0"
    }
   },
@@ -1046,13 +1066,33 @@
     128
    ],
    "raw_bytes": 51200000,
-   "compressed_bytes": 26405303,
-   "encode_s": 0.2173485397361219,
-   "decode_s": 0.05414545862004161,
-   "timestamp": 1798703459.171946,
+   "compressed_bytes": 26685203,
+   "encode_s": 0.09590841643512249,
+   "decode_s": 0.04030374623835087,
+   "timestamp": 1798822281.700207,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "24a4517",
+    "deltazig_commit": "c532b73",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "buzsaki-cgm32-128",
+   "position": 0.5,
+   "codec": "deltazig-pr13-prediction",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    128
+   ],
+   "raw_bytes": 51200000,
+   "compressed_bytes": 26405303,
+   "encode_s": 0.2051573316566646,
+   "decode_s": 0.053121750708669424,
+   "timestamp": 1798822282.375045,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "c532b73",
     "libzstd": "1.6.0"
    }
   },
@@ -1066,13 +1106,33 @@
     128
    ],
    "raw_bytes": 51200000,
-   "compressed_bytes": 26175061,
-   "encode_s": 0.2006461275741458,
-   "decode_s": 0.06371054193004966,
-   "timestamp": 1798703459.864299,
+   "compressed_bytes": 26668925,
+   "encode_s": 0.0875824592076242,
+   "decode_s": 0.04036128846928477,
+   "timestamp": 1798822282.777316,
    "timestamp_source": "run",
    "library": {
-    "deltazig_commit": "24a4517",
+    "deltazig_commit": "c532b73",
+    "libzstd": "1.6.0"
+   }
+  },
+  {
+   "recording": "buzsaki-cgm32-128",
+   "position": 0.8,
+   "codec": "deltazig-pr13-prediction",
+   "chunks": 10,
+   "chunk_shape": [
+    20000,
+    128
+   ],
+   "raw_bytes": 51200000,
+   "compressed_bytes": 26175061,
+   "encode_s": 0.19211104279384017,
+   "decode_s": 0.0630764584057033,
+   "timestamp": 1798822283.440429,
+   "timestamp_source": "run",
+   "library": {
+    "deltazig_commit": "c532b73",
     "libzstd": "1.6.0"
    }
   }
