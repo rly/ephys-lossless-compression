@@ -7,8 +7,8 @@
 #
 # scripts/choose_other_files.py chose the files from the listings of the archives on January 1, 2027, by a rule that looks
 # only at names, types and shapes. Where a dataset is one array, `rows` gives the part of its first axis that belongs to
-# each role. src/elc/other_data.py reads the chunks, and its docstring says how `chunk`, `run`, `fill`, `positions` and
-# `max_fill` select them. results/other_chunks.csv records what was read.
+# each role. src/elc/other_data.py reads the chunks, and its docstring says how `chunk`, `run`, `fill`, `extent`,
+# `positions` and `max_fill` select them. results/other_chunks.csv records what was read.
 #
 # `delta_axis` is the axis of the chunk along which differences are taken, set by the kind of data: time in time series
 # and movies, bands in hyperspectral data, depth in volumes, and rows in single images. Every other axis is a Haar axis.
@@ -40,6 +40,7 @@ url = "http://piweb.ooirsn.uw.edu/das/data/Optasense/NorthCable/TransmitFiber/No
 role = "test"
 url = "http://piweb.ooirsn.uw.edu/das/data/Optasense/SouthCable/TransmitFiber/South-C1-LR-95km-P1kHz-GL50m-SP2m-FS200Hz_2021-11-01T16_09_15-0700/South-C1-LR-95km-P1kHz-GL50m-SP2m-FS200Hz_2021-11-03T082114Z.h5"
 
+# Tuning and testing use different years of the same reaches. Reaches without flow hold zeros.
 [[dataset]]
 id = "nwm-streamflow"
 name = "River flow, National Water Model 3.0"
@@ -62,7 +63,7 @@ rows = [0, 192192]
 role = "test"
 rows = [192192, 385056]
 
-# One two-minute run of each of 20 subjects for each role.
+# One two-minute run of each of 20 subjects for each role. Subjects recorded at 128 Hz are passed over.
 [[dataset]]
 id = "eegmmidb"
 name = "Scalp EEG, PhysioNet motor imagery"
@@ -115,10 +116,10 @@ urls = [
   "https://physionet.org/files/eegmmidb/1.0.0/S083/S083R03.edf",
   "https://physionet.org/files/eegmmidb/1.0.0/S086/S086R03.edf",
   "https://physionet.org/files/eegmmidb/1.0.0/S089/S089R03.edf",
-  "https://physionet.org/files/eegmmidb/1.0.0/S092/S092R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S093/S093R03.edf",
   "https://physionet.org/files/eegmmidb/1.0.0/S094/S094R03.edf",
   "https://physionet.org/files/eegmmidb/1.0.0/S097/S097R03.edf",
-  "https://physionet.org/files/eegmmidb/1.0.0/S100/S100R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S101/S101R03.edf",
   "https://physionet.org/files/eegmmidb/1.0.0/S103/S103R03.edf",
   "https://physionet.org/files/eegmmidb/1.0.0/S105/S105R03.edf",
   "https://physionet.org/files/eegmmidb/1.0.0/S108/S108R03.edf",
@@ -213,7 +214,7 @@ url = "https://aind-open-data.s3.amazonaws.com/SmartSPIM_716005_2024-04-12_21-51
 role = "test"
 url = "https://aind-open-data.s3.amazonaws.com/SmartSPIM_819821_2025-11-20_18-24-05_stitched_2025-11-21_22-39-19/image_tile_fusing/OMEZarr/Ex_488_Em_525.zarr/0"
 
-# 40 images of one plate for each role.
+# 5 images of each of the 8 channels of one plate for each role.
 [[dataset]]
 id = "cell-painting"
 name = "Cell Painting, cpg0016, source 4"
@@ -228,94 +229,95 @@ read = { source = "tiff" }
 [[dataset.file]]
 role = "tune"
 urls = [
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r01c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r01c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r02c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r02c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r02c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r03c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r03c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r04c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r04c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r04c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r07c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r07c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r08c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r08c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r08c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r09c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r09c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r10c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r10c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r10c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r11c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r11c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r13c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r13c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r14c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r14c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r14c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r16c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r16c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r16c20f02p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r09c07f05p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r13c04f07p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c13f04p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r16c02f05p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r16c11f09p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c07f03p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c14f01p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c22f09p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r08c22f06p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r13c09f08p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r04c17f04p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c03f04p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r13c08f06p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c20f09p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r16c17f04p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r01c05f02p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r03c22f03p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c17f09p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r10c19f03p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c04f02p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r03c04f08p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r03c05f02p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c09f05p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r09c02f06p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r09c24f05p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c10f02p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c05f08p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c12f09p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c06f08p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c20f01p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r03c02f02p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c10f08p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r07c19f05p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r11c20f03p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r14c10f04p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r01c19f01p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c10f07p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c24f09p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c22f08p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c13f06p01-ch8sk1fk1fl1.tiff",
 ]
 
 [[dataset.file]]
 role = "test"
 urls = [
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r01c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r01c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r02c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r02c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r02c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r03c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r03c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r04c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r04c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r04c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r05c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r05c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r06c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r06c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r06c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r07c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r07c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r08c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r08c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r08c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r09c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r09c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r10c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r10c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r10c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r11c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r11c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r13c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r13c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c20f02p01-ch7sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r15c05f08p01-ch2sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r15c15f04p01-ch5sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r16c01f01p01-ch1sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r16c10f06p01-ch4sk1fk1fl1.tiff",
-  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r16c20f02p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r01c03f01p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r03c03f08p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r05c09f07p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r06c12f09p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r15c20f03p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r01c10f05p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r08c03f09p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c01f06p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c19f03p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r16c09f08p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r03c18f02p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r07c02f05p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r10c14f02p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c16f08p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r13c07f03p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r05c18f03p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r08c17f03p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r11c01f07p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c05f07p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c08f05p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r04c18f05p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r08c17f07p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r11c09f02p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r11c16f02p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r15c20f06p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r02c07f04p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r03c07f06p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r09c19f01p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r10c05f04p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c22f09p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r02c22f01p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r10c22f02p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c03f07p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c17f02p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r15c05f01p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r05c05f01p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r05c21f09p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r06c17f02p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r11c05f02p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r15c02f01p01-ch8sk1fk1fl1.tiff",
 ]
 
-# A HeLa cell for tuning and mouse brain tissue (nucleus accumbens) for testing.
+# A HeLa cell for tuning and mouse brain tissue (nucleus accumbens) for testing. Outside the
+# imaged tissue, the HeLa volume holds the value 170 and the brain volume 0.
 [[dataset]]
 id = "openorganelle"
 name = "Electron microscopy (FIB-SEM), OpenOrganelle"
@@ -333,6 +335,7 @@ read = { source = "zarr" }
 [[dataset.file]]
 role = "tune"
 url = "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0"
+fill = 170
 
 [[dataset.file]]
 role = "test"
@@ -377,7 +380,8 @@ read = { source = "zarr", url = "https://ome-zarr-scivis.s3.amazonaws.com/v0.4/9
 [[dataset.file]]
 role = "test"
 
-# 30 sectors of each of 3 full-disk scans for each role. The fill value marks pixels outside the disk of the Earth.
+# 30 sectors of each of 3 full-disk scans for each role. Tuning and testing use the same sectors and hours, on other days.
+# The fill value marks pixels outside the disk of the Earth.
 [[dataset]]
 id = "himawari"
 name = "Infrared weather images (10.4 um), Himawari-9"
@@ -628,7 +632,8 @@ role = "test"
 url = "https://dataverse.csuc.cat/api/access/datafile/107748"
 path = "EO1H1980182017066110K3_0.242_256_1024_2_1_0.raw"
 
-# The fill value marks land.
+# Tuning and testing use different years of the same places. The fill value marks land. `extent` leaves out the
+# northernmost row of chunks (from 72 degrees north), where most of the sea is under ice and has one constant value.
 [[dataset]]
 id = "mur-sst"
 name = "Sea surface temperature, MUR 1 km"
@@ -641,6 +646,7 @@ delta_axis = 0
 chunk = [5, 1799, 3600]
 run = 1
 fill = -32768
+extent = [6443, 16191, 36000]
 read = { source = "zarr", url = "https://mur-sst.s3.us-west-2.amazonaws.com/zarr-v1/analysed_sst" }
 
 [[dataset.file]]

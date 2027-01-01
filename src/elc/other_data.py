@@ -2,8 +2,9 @@
 
     python -m elc.other_data [dataset ids ...]
 
-Saves each chunk as data/other/<dataset>/<role>-<number>.npy (in ELC_DATA, if it is set), and writes one row for each
-run of chunks to results/other_chunks.csv, with the SHA-256 of their values. Nothing is compressed.
+Saves each chunk as data/other/<dataset>/<role>-<number>.npy (in ELC_DATA, if it is set), and compares what it read,
+including the SHA-256 of the values, with the rows of the dataset in results/other_chunks.csv. There is one row for each
+run of chunks. A difference is an error, unless --record is given, which writes the rows. Nothing is compressed.
 
 Besides the packages of the benchmark it needs tifffile and imagecodecs.
 
@@ -11,7 +12,8 @@ A file is divided into whole chunks of the shape given in other_datasets.toml. A
 of `run` chunks, in row-major order, starts at the chunk whose index is floor(p * n) on every axis of n chunks, or
 earlier if the run would pass the end of the array. A chunk in which more than `max_fill` of the values are the
 dataset's fill value is passed over, and the run goes on with the next one. A file that is a single chunk is used
-whole, or left out if it has too many fill values.
+whole, or left out if it has too many fill values. `extent` gives the length of each axis that is used, from its start.
+A file can have a `fill` of its own.
 """
 import argparse
 import csv
@@ -38,7 +40,7 @@ from . import extract, manifest
 MANIFEST = manifest.REPO / "other_datasets.toml"
 RECORD = manifest.REPO / "results" / "other_chunks.csv"
 COLUMNS = ["dataset", "role", "file", "position", "first_chunk", "last_chunk", "chunks", "passed_over", "chunk_shape",
-           "dtype", "bytes", "min", "max", "fill_fraction", "sha256"]
+           "dtype", "bytes", "min", "max", "fill_fraction", "most_common", "sha256"]
 
 
 class Remote:
@@ -204,13 +206,29 @@ def run_starts(grid, positions, run):
     return [max(0, min(int(np.ravel_multi_index([int(p * n) for n in grid], grid)), total - run)) for p in positions]
 
 
-def runs(array, chunk, positions, run, fill, max_fill, rows=None):
-    """(position, [(chunk index, values)], chunks passed over) for each position. `rows` limits the first axis.
-    A chunk of None is the whole array."""
-    first, last = rows or (0, array.shape[0])
+def most_common_share(values):
+    return float(np.unique(values, return_counts=True)[1].max() / values.size)
+
+
+def check_record(dataset_id, old, new):
+    """Raise an error if the rows just read differ from the recorded ones."""
+    new = [{k: str(v) for k, v in row.items()} for row in new]
+    for before, after in zip(old, new):
+        if changed := [k for k in COLUMNS if before[k] != after[k]]:
+            raise ValueError(f"{dataset_id}: {after['role']} {after['file']} at {after['position'] or 'start'} differs "
+                             f"from {RECORD.name} in {', '.join(changed)}")
+    if len(old) != len(new):
+        raise ValueError(f"{dataset_id}: {len(new)} runs of chunks were read, and {RECORD.name} has {len(old)}")
+
+
+def runs(array, chunk, positions, run, fill, max_fill, rows=None, extent=None):
+    """(position, [(chunk index, values)], chunks passed over) for each position. `rows` limits the first axis, and
+    `extent` the length of every axis. A chunk of None is the whole array."""
+    shape = extent or array.shape
+    first, last = rows or (0, shape[0])
     if chunk is None:
         chunk, positions, run = array.shape, [0.0], 1
-    grid = [(last - first) // chunk[0]] + [n // c for n, c in zip(array.shape[1:], chunk[1:])]
+    grid = [(last - first) // chunk[0]] + [n // c for n, c in zip(shape[1:], chunk[1:])]
     total, used = int(np.prod(grid)), set()
     if total < 1:
         raise ValueError(f"no whole chunk of {chunk} in {array.shape}")
@@ -237,12 +255,12 @@ def extract_dataset(dataset, defaults):
     for old in out_dir.glob("*.npy"):
         old.unlink()
     rows, number = [], {"tune": 0, "test": 0}
-    chunk, fill = dataset.get("chunk"), dataset.get("fill")
+    chunk = dataset.get("chunk")
     for role, file in files(dataset):
         array = OPEN[file["source"]](file)
-        name = file.get("path") or file["url"]
+        name, fill = file.get("path") or file["url"], file.get("fill", dataset.get("fill"))
         for position, taken, passed in runs(array, chunk, defaults["positions"], dataset.get("run", 1), fill,
-                                            defaults["max_fill"], file.get("rows")):
+                                            defaults["max_fill"], file.get("rows"), dataset.get("extent")):
             if chunk is not None and len(taken) < dataset.get("run", 1):
                 raise ValueError(f"{dataset['id']}: {name} has too few chunks at {position}")
             if not taken:
@@ -264,6 +282,7 @@ def extract_dataset(dataset, defaults):
                 chunks=len(taken), chunk_shape=" ".join(map(str, squeezed.shape)), dtype=dataset["dtype"],
                 bytes=sum(v.nbytes for _, v in taken), min=min(int(v.min()) for _, v in taken),
                 max=max(int(v.max()) for _, v in taken), fill_fraction=round(filled / size, 4),
+                most_common=round(max(most_common_share(v) for _, v in taken), 4),
                 sha256=digest.hexdigest()))
     for role in ("tune", "test"):
         mine = [r for r in rows if r["role"] == role]
@@ -276,6 +295,7 @@ def extract_dataset(dataset, defaults):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("ids", nargs="*", help="dataset ids (default: all)")
+    parser.add_argument("--record", action="store_true", help="write the rows, without comparing them")
     args = parser.parse_args(argv)
     defaults, datasets = load()
     known = [d["id"] for d in datasets]
@@ -285,17 +305,21 @@ def main(argv=None):
     for dataset in datasets:
         if args.ids and dataset["id"] not in args.ids:
             continue
+        recorded = []
+        if RECORD.exists():
+            with open(RECORD, newline="") as f:
+                recorded = list(csv.DictReader(f))
         try:
             new = extract_dataset(dataset, defaults)
+            if not args.record:
+                check_record(dataset["id"], [r for r in recorded if r["dataset"] == dataset["id"]], new)
         except Exception as e:  # noqa: BLE001  (report and continue with the other datasets)
             print(f"{dataset['id']}: FAILED: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
             failed.append(dataset["id"])
             continue
-        old = []
-        if RECORD.exists():
-            with open(RECORD, newline="") as f:
-                old = [r for r in csv.DictReader(f) if r["dataset"] != dataset["id"]]
-        table = sorted(old + new, key=lambda r: known.index(r["dataset"]))
+        if not args.record:
+            continue
+        table = sorted([r for r in recorded if r["dataset"] != dataset["id"]] + new, key=lambda r: known.index(r["dataset"]))
         with open(RECORD, "w", newline="") as f:
             writer = csv.DictWriter(f, COLUMNS, lineterminator="\n")
             writer.writeheader()

@@ -28,3 +28,13 @@ def test_runs_pass_over_fill_and_never_repeat_a_chunk(rows):
     for index, values in (pair for _, taken, _ in out for pair in taken):
         i, j = first + 2 * index[0], 3 * index[1]
         assert (values == a[i:i + 2, j:j + 3]).all() and values.all()
+
+
+def test_data_that_changed_since_they_were_recorded_are_refused():
+    """A file replaced in its archive would otherwise give published results on data that were never listed."""
+    row = {k: "1" for k in other_data.COLUMNS}
+    other_data.check_record("x", [row], [{**row, "chunks": 1}])
+    with pytest.raises(ValueError, match="sha256"):
+        other_data.check_record("x", [row], [{**row, "sha256": "2"}])
+    with pytest.raises(ValueError, match="2 runs"):
+        other_data.check_record("x", [row], [row, row])

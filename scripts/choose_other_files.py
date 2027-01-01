@@ -6,11 +6,13 @@ The choice looks at names, types and shapes only, never at a compressed size. Th
 by name. The files for tuning come from the first half of the list and the files for testing from the second half. The
 files of a reserved dataset, which is used for testing only, come from the whole list. k files are taken at the
 positions (i + 0.5) / k of their part of the list, for i from 0 to k - 1. If a file at such a position turns out not to
-be eligible once it is opened, the next one in the list is taken.
+be eligible once it is opened, the next one in the list is taken. The images of a Cell Painting plate are the exception
+(see cell_painting).
 
 The archives grow, so a later run can print other files than those in other_datasets.toml, which is the list that
 counts. Datasets that are one array (National Water Model, MUR, Pancreas-CT and MOLA) have no files to choose.
 """
+import hashlib
 import json
 import re
 import sys
@@ -103,8 +105,14 @@ def ooi_das():
 
 
 def eegmmidb():
-    subjects = [f"S{i:03d}" for i in range(1, 110)]
-    return halves([f"https://physionet.org/files/eegmmidb/1.0.0/{s}/{s}R03.edf" for s in subjects], 20)
+    """Run 3 of subjects recorded at 160 Hz. A few recordings are at 128 Hz."""
+    def at_160_hz(subject):
+        url = f"https://physionet.org/files/eegmmidb/1.0.0/{subject}/{subject}R03.edf"
+        r = HTTP.get(url, headers={"Range": "bytes=0-32767"}, timeout=60)
+        r.raise_for_status()
+        seconds, n = float(r.content[244:252]), int(r.content[252:256])
+        return url if int(r.content[256 + 216 * n:264 + 216 * n]) / seconds == 160 else None
+    return halves([f"S{i:03d}" for i in range(1, 110)], 20, at_160_hz)
 
 
 def demand():
@@ -138,10 +146,18 @@ def smartspim():
 
 
 def cell_painting():
-    """One plate of source 4 for each role, and 40 images of it."""
+    """One plate of source 4 for each role, and 5 images of each of its 8 channels.
+
+    Evenly spaced names repeat a few columns, fields and channels, because they line up with the layout of the plate. So
+    the images taken from a channel are those whose names have the lowest SHA-256.
+    """
     def images(plate):
         keys = [k for k in s3("cellpainting-gallery", plate + "Images/", "")[1] if k.endswith(".tiff")]
-        return dict(plate=plate, images=spaced(keys, 40)) if keys else None
+        channels = [[k for k in keys if f"-ch{c}sk" in k] for c in range(1, 9)]
+        if not all(channels):
+            return None
+        return dict(plate=plate, images=[k for names in channels for k in
+                                         sorted(sorted(names, key=lambda k: hashlib.sha256(k.encode()).digest())[:5])])
     batches = s3("cellpainting-gallery", "cpg0016-jump/source_4/images/")[0]
     plates = [p for b in batches for p in s3("cellpainting-gallery", b + "images/")[0]]
     return halves(plates, 1, images)
