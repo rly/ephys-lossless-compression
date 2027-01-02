@@ -231,15 +231,26 @@ def extract_zip(rec: manifest.Recording):
             yield pos, s, (n_rows, c), np.frombuffer(bytes(seg), dtype="<i2").reshape(-1, c)[:, c0:c1], common
 
 
+SOURCES = {"dandi": extract_dandi, "s3": extract_s3, "zarr": extract_zarr, "cbin": extract_cbin, "zip": extract_zip}
+
+
+def segments(rec: manifest.Recording):
+    """The position and the int16 values of each segment, from data/ if all are there, else streamed and not saved."""
+    if all(p.exists() for p in rec.segment_paths()):
+        for pos in rec.positions:
+            yield pos, np.load(rec.segment_path(pos), allow_pickle=False)
+        return
+    for pos, _, _, x, _ in SOURCES[rec.source](rec):
+        yield pos, np.ascontiguousarray(x, dtype=np.int16)
+
+
 def extract(rec: manifest.Recording, force: bool = False):
     paths = rec.segment_paths()
     if not force and all(p.exists() for p in paths):
         print(f"{rec.id}: already extracted", flush=True)
         return
     paths[0].parent.mkdir(parents=True, exist_ok=True)
-    gen = {"dandi": extract_dandi, "s3": extract_s3, "zarr": extract_zarr, "cbin": extract_cbin,
-           "zip": extract_zip}[rec.source](rec)
-    for pos, start, full_shape, x, info in gen:
+    for pos, start, full_shape, x, info in SOURCES[rec.source](rec):
         t0 = time.time()
         x = np.ascontiguousarray(x, dtype=np.int16)
         path = rec.segment_path(pos)

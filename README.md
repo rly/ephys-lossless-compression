@@ -4,7 +4,7 @@ A benchmark of lossless compression codecs for raw multichannel extracellular el
 
 Results are shown on a single page, https://rly.github.io/ephys-lossless-compression/ (built from [docs/index.html](docs/index.html)), and are in `results/`. A first draft of a paper is in [paper/draft.md](paper/draft.md), open work is in [TODO.md](TODO.md), and ideas that were tried, with the scripts that tried them, are in [explored/README.md](explored/README.md).
 
-This is preliminary work from December 2026 that has not been reviewed by anyone other than the author, and the results will change as recordings and codecs are added. All timings are from one laptop.
+This is preliminary work from December 2026 and January 2027 that has not been reviewed by anyone other than the author, and the results will change as recordings and codecs are added. All timings are from one laptop.
 
 The code, the analyses, the results page and the draft were written with Claude Opus 5.5 and Claude Opus 5.6 (Anthropic), AI models, under the direction of Ryan Ly.
 
@@ -17,11 +17,11 @@ The code, the analyses, the results page and the draft were written with Claude 
 - **Lossless check.** Every decoded chunk is compared with the original, and all bytes that a decoder needs are counted.
 - **Speed.** Encoding and decoding on one thread, in memory, in MB (10^6 bytes) of uncompressed data per second.
 
-The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle, one-channel blocks, bytedelta) through the chunk library of [blosc2-deltazig](https://github.com/rly/blosc2-deltazig), which calls c-blosc2 the way the HDF5-Blosc2 filter does, the deltazig format (version 0.1, a draft) through its C library from [deltazig](https://github.com/NeurodataWithoutBorders/deltazig), the same format with the value maps and the prediction of its [pull request 13](https://github.com/NeurodataWithoutBorders/deltazig/pull/13), which is open and may change (`deltazig-pr13`), the format with column groups of fewer than all channels (a proposed extension, built from the specification's `column-groups` branch), pcodec in time-major and channel-major order, WavPack as used by the Allen Institute, mtscomp as used by the International Brain Laboratory, and [muxpred](https://github.com/rly/muxpred).
+The codecs are listed in `src/elc/codecs.py`: gzip, Blosc2 (zstd with bitshuffle, one-channel blocks, bytedelta) through the chunk library of [blosc2-deltazig](https://github.com/rly/blosc2-deltazig), which calls c-blosc2 the way the HDF5-Blosc2 filter does, the deltazig format (version 0.1, a draft) through its C library from [deltazig](https://github.com/NeurodataWithoutBorders/deltazig), the same format with the value maps and the prediction of its [pull request 13](https://github.com/NeurodataWithoutBorders/deltazig/pull/13), which is open and may change (`deltazig-pr13` with its default options, and `deltazig-pr13-prediction` with prediction turned on), the format with column groups of fewer than all channels (a proposed extension, built from the specification's `column-groups` branch), pcodec in time-major and channel-major order, WavPack as used by the Allen Institute, mtscomp as used by the International Brain Laboratory, and [muxpred](https://github.com/rly/muxpred).
 
 ## Running it
 
-blosc2-deltazig (for the Blosc2 configurations), the deltazig C library and muxpred are C libraries built from their own repositories. blosc2-deltazig and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the deltazig C library on macOS on Apple silicon and, in its repository's continuous integration, on Linux on x86-64 (in 64-bit and 32-bit builds). The deltazig-v0.1 configurations were measured with commit 5e2a820 of the deltazig repository's main branch, deltazig-pr13 with commit 24a4517 of its pull request 13 (the C library at commit 8f83402 of that pull request is identical), and the configurations named deltazig-groups with commit 54380af of its `column-groups` branch, which also provides the region decoding of `scripts/subset_reads.py`. Later commits of both branches changed the C interface, so build the measured commits. Commit 54380af has column groups but no split, and the wrapper in `src/elc` has passed the split to that branch since 54e7ebc, so commands that use the 54380af library need the wrapper from 81f56a0, as shown below. Each row of the results records the commit. Without `--codecs`, `elc.run` runs the deltazig configurations that the library named by `DELTAZIG_LIBRARY` supports (deltazig-v0.1, deltazig-pr13 or deltazig-groups) and skips the others, and it refuses a library that is older than its source files, because the commit recorded for it would be wrong. All timings are from macOS on Apple silicon.
+blosc2-deltazig (for the Blosc2 configurations), the deltazig C library and muxpred are C libraries built from their own repositories. blosc2-deltazig and muxpred have been built and tested on macOS on Apple silicon and on Linux (on arm64, and on x86-64 under emulation), and the deltazig C library on macOS on Apple silicon and, in its repository's continuous integration, on Linux on x86-64 (in 64-bit and 32-bit builds). The deltazig-v0.1 configurations were measured with commit 5e2a820 of the deltazig repository's main branch, the deltazig-pr13 configurations with commit 6cd01a3 of its pull request 13, and the configurations named deltazig-groups with commit 54380af of its `column-groups` branch, which also provides the region decoding of `scripts/subset_reads.py`. Later commits of both branches changed the C interface, so build the measured commits. Commit 54380af has column groups but no split, and the wrapper in `src/elc` has passed the split to that branch since 54e7ebc, so commands that use the 54380af library need the wrapper from 81f56a0, as shown below. Each row of the results records the commit. Without `--codecs`, `elc.run` runs the deltazig configurations that the library named by `DELTAZIG_LIBRARY` supports (deltazig-v0.1, deltazig-pr13 or deltazig-groups) and skips the others, and it refuses a library that is older than its source files, because the commit recorded for it would be wrong. All timings are from macOS on Apple silicon, except the files from a cloud machine that are named below.
 
 ```bash
 conda env create -f environment.yml
@@ -34,7 +34,7 @@ git clone https://github.com/NeurodataWithoutBorders/deltazig ../deltazig
 git -C ../deltazig checkout 5e2a820  # the measured commit, whose C interface the wrapper in src/elc expects
 make -C ../deltazig/c          # libzstd is found with pkg-config; DELTAZIG_LIBRARY names the library if it is elsewhere
 git -C ../deltazig worktree add --detach ../deltazig-column-groups 54380af && make -C ../deltazig-column-groups/c  # the measured commit of the column-groups branch
-git -C ../deltazig fetch origin pull/13/head && git -C ../deltazig worktree add --detach ../deltazig-pr13 24a4517 && make -C ../deltazig-pr13/c  # the measured commit of pull request 13
+git -C ../deltazig fetch origin pull/13/head && git -C ../deltazig worktree add --detach ../deltazig-pr13 6cd01a3 && make -C ../deltazig-pr13/c  # the measured commit of pull request 13
 pip install -e .
 pytest tests
 
@@ -42,8 +42,8 @@ python -m elc.extract          # streams the segments into data/ (about 49 GB); 
 python -m elc.run              # results/raw/<recording>.json
 
 # commands that use the library of pull request 13
-DELTAZIG_LIBRARY=../deltazig-pr13/c/build/libdeltazig.dylib pytest tests  # deltazig-pr13
-DELTAZIG_LIBRARY=../deltazig-pr13/c/build/libdeltazig.dylib python -m elc.run --codecs deltazig-pr13
+DELTAZIG_LIBRARY=../deltazig-pr13/c/build/libdeltazig.dylib pytest tests  # the deltazig-pr13 configurations
+DELTAZIG_LIBRARY=../deltazig-pr13/c/build/libdeltazig.dylib python -m elc.run --codecs deltazig-pr13 deltazig-pr13-prediction
 
 # commands that use the library of the column-groups branch at 54380af, with the wrapper that fits it
 git checkout 81f56a0 -- src/elc/codecs.py src/elc/deltazig_c.py
@@ -70,6 +70,30 @@ python scripts/sprintz/run.py <dir>/spz_cli  # results/sprintz.csv, Sprintz's co
 python scripts/scan_dandi.py   # results/dandi_scan.csv and .jsonl, a census of raw recordings on DANDI (slow)
 python scripts/readme_figures.py  # figures of the page's explanation, for the deltazig repository's docs and muxpred's README
 ```
+
+The scripts below measure [pull request 13](https://github.com/NeurodataWithoutBorders/deltazig/pull/13) of the deltazig repository, which adds value maps, prediction and checksums to the format, against the commit of the main branch before it. The results behind that pull request are in the files that they name. They were measured with commit 24a4517 of it, which used the predictor by default and ranks for smaller savings, and not with the later commit of the deltazig-pr13 configurations.
+
+```bash
+git -C ../deltazig worktree add --detach ../deltazig-main 3bea207 && make -C ../deltazig-main/c
+git -C ../deltazig worktree add --detach ../deltazig-pr13-24a4517 24a4517 && make -C ../deltazig-pr13-24a4517/c
+LIBRARIES="../deltazig-main/c/build/libdeltazig.dylib ../deltazig-pr13-24a4517/c/build/libdeltazig.dylib"  # .so on Linux
+
+python scripts/library_ratios.py $LIBRARIES  # results/library_ratios.csv, ratios on every segment, each decoded and compared; streams the segments that are not in data/
+python scripts/library_ratios.py --summarize results/library_ratios.csv  # its tables again
+python scripts/chunk_timing.py $LIBRARIES --recordings $(cat scripts/timed_recordings.txt)  # results/chunk_timing.csv, speeds on 18 chunks of one second, against pcodec
+python scripts/chunk_timing.py $LIBRARIES --recordings $(cat scripts/timed_recordings.txt) --channels 64 80 96 112 --rounds 7 --out results/chunk_timing_few_channels.csv
+pip install -e ".[images]"
+python scripts/fetch_images.py  # excerpts of elevation, satellite and climate data, into data/images (about 520 MB)
+python scripts/image_compression.py $LIBRARIES  # results/image_compression.csv, ratios and speeds on them
+pip install zstandard xxhash
+python scripts/format_figures.py --deltazig ../deltazig-pr13-24a4517  # figures of value maps and prediction, into docs/ of that worktree; needs headless Chrome (CHROME)
+```
+
+In `results/library_ratios.csv`, the 62 recordings with `new_commit` b70c6a3 were measured by an earlier version of the script, and the other 32 by this one with commit 24a4517. The C library of the two commits differs in one comment, and 15 segments measured with both have the same sizes. `results/chunk_timing.csv`, `results/chunk_timing_few_channels.csv` and `results/image_compression.csv` are from one cloud virtual machine with an Intel Xeon processor.
+
+`results/library_ratios_default.csv` and `results/chunk_timing_default.csv` are from the same scripts with later commits of that pull request (2164d3b and 07d8c71), whose default options leave out the predictor and use a value map only if it saves 10%. Their columns and rows named `no_predictor` are the default options. The first has the 36 recordings whose chunks had value maps at commit 24a4517 without a predictor, because the chunks of the other 58 do not change. Commit 07d8c71 finds the value maps faster and gives the same sizes, and its C library is that of 6cd01a3. To measure them again, name the library of ../deltazig-pr13 and another file with `--out`.
+
+`results/chunk_timing_m1.csv` has the speeds on an Apple M1 Pro, of commit c92330e of that pull request. They were measured by an earlier version of `scripts/chunk_timing.py` with the same chunks and options, in two runs of 3 rounds with all channels and of 5 with fewer.
 
 `scripts/readme_figures.py` takes screenshots of docs/index.html with headless Chrome (set `CHROME` to its path outside macOS) and writes light and dark PNGs to `../deltazig/docs` and `../muxpred/docs`.
 
