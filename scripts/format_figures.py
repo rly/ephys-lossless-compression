@@ -12,6 +12,9 @@ is decoded and compared with its values. The reference decoder of the clone read
 from the encoded chunk, and computes the codes and the residuals that are shown. Build the library first with
 `make -C ../deltazig/c`, or set DELTAZIG_LIBRARY. It needs numpy, zstandard and xxhash, and Chrome (set CHROME to the
 executable if it is not in the default macOS location).
+
+The clone is at commit 24a4517 of pull request 13 of the deltazig repository. Since commit 2164d3b, the library uses ranks
+only if they save 10%, which is more than they save on the recording of the first figure, and the script then stops.
 """
 import argparse
 import ctypes

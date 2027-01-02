@@ -2,10 +2,10 @@
 
 From each segment, the one-second chunk that starts 5 seconds into it is encoded and decoded by the base build, by the
 new build with its value maps and predictor, the same with checksums, without its predictor (the default of the library
-since commit 64ea12f) and with the predictor in every tile, and by
-pcodec at level 12 on the values of each channel together. The configurations take turns within each round, and every
-decoded chunk is compared with the input. The times of pcodec include its transpose. With --channels N, only channels
-96 to 95 + N are used, as a stand-in for chunks of fewer channels.
+since commit 64ea12f) and with the predictor in every tile, and by pcodec at level 12 on the values of each channel
+together. The configurations take turns within each round, and every decoded chunk is compared with the input. The times
+of pcodec include its transpose. With --channels N, only channels 96 to 95 + N are used, as a stand-in for chunks of
+fewer channels.
 
 Usage: python scripts/chunk_timing.py BASE_LIBRARY NEW_LIBRARY [--recordings ID ...] [--positions 0.5 ...]
            [--channels N ...] [--rounds 5] [--out results/chunk_timing.csv]

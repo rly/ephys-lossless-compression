@@ -2,9 +2,8 @@
 
 Each segment is cut into the benchmark's chunks. Every chunk is encoded by the base build, by the new build with
 its value maps and predictor, and by the new build without its predictor (the default of the library since commit
-64ea12f), and is decoded and compared with the input. A
-segment that `python -m elc.extract` has saved is read from data/. Any other is streamed from its archive, kept in
-memory only, and dropped. The sizes for pcodec are the published ones in results/raw.
+64ea12f), and is decoded and compared with the input. A segment that `python -m elc.extract` has saved is read from
+data/. Any other is streamed from its archive, kept in memory only, and dropped. The sizes for pcodec are the published ones in results/raw.
 
 Usage: python scripts/library_ratios.py BASE_LIBRARY NEW_LIBRARY [--recordings ID ...]
            [--out results/library_ratios.csv]
