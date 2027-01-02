@@ -12,6 +12,7 @@ The code, the analyses, the results page and the draft were written with Claude 
 
 - **Recordings.** 91 series from 24 dandisets, the Allen Brain Observatory's Neuropixels raw data (Visual Coding, Visual Behavior and Dynamic Gating), the open data of the Allen Institute for Neural Dynamics (AIND), the AIND ephys compression benchmark data (the recordings of Buccino et al., 2023, from AIND and the International Brain Laboratory), two datasets on figshare and two on Zenodo: Neuropixels 1.0, Ultra, Opto and 2.0 probes (AP and LF bands), and silicon and polymer probes recorded with Intan and SpikeGadgets systems (16 to 512 channels, 20 to 30 kHz), plus downsampled LFP. In addition, the three raw single-channel arrays of [benchcompress](https://concept-collection.github.io/benchcompress/) (DANDI 000409, 000876 and 001290) are summarized as a group of their own. All are listed, with asset IDs and series paths, in [datasets.toml](datasets.toml).
 - **Segments.** Three segments of each recording, at 20%, 50% and 80% of its length, 10 seconds long (20 seconds for LF and LFP series). Only these byte ranges are downloaded.
+- **Held-out recordings.** [heldout_datasets.toml](heldout_datasets.toml) lists 33 recordings on which no codec of this benchmark has been run. They are kept to test the encoder of deltazig pull request 13 once its settings are final, and are not part of the results.
 - **Chunks.** Each segment is split into chunks of one second of all channels, the unit that each codec compresses, as in an HDF5 or Zarr dataset chunked by time.
 - **benchcompress arrays.** Each is the first 500,000 samples of one channel, compressed as a single chunk as in benchcompress, so its ratios can be compared with benchcompress results of the same name.
 - **Lossless check.** Every decoded chunk is compared with the original, and all bytes that a decoder needs are counted.
@@ -68,6 +69,8 @@ python scripts/library_timing.py <base>/libdeltazig.dylib <new>/libdeltazig.dyli
 scripts/sprintz/build.sh <dir>  # builds Sprintz's x86_64 size tool from the authors' code (Rosetta 2 on Apple silicon)
 python scripts/sprintz/run.py <dir>/spz_cli  # results/sprintz.csv, Sprintz's compressed sizes (no timings)
 python scripts/scan_dandi.py   # results/dandi_scan.csv and .jsonl, a census of raw recordings on DANDI (slow)
+python scripts/choose_heldout.py  # prints the recordings of heldout_datasets.toml, chosen by a seeded rule from the archives
+python scripts/check_heldout.py   # reads the segments of heldout_datasets.toml and compares them with results/heldout_segments.csv (slow)
 python scripts/readme_figures.py  # figures of the page's explanation, for the deltazig repository's docs and muxpred's README
 ```
 

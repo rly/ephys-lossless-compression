@@ -1,0 +1,512 @@
+# Electrophysiology recordings that are held out to test the encoder of deltazig pull request 13 (value maps and prediction),
+# whose settings were chosen on many of the recordings in datasets.toml. The format is that of datasets.toml. The list and
+# the segments were fixed on January 2, 2027, before any of these recordings was compressed.
+#
+# They are compressed once, for the published results, after the settings of that pull request are final. All results are
+# reported, and none may be used to change a setting. If a setting is changed after they were seen, they no longer count
+# as unseen, and new ones have to be chosen.
+#
+# scripts/choose_heldout.py chose the recordings by a seeded rule that looks at types, lengths, animals and labs, and never
+# at a compressed size or at the quality of a recording. `positions` are drawn with the same seed.
+# results/heldout_segments.csv describes the values of each segment and gives their SHA-256, and scripts/check_heldout.py
+# reads them again and compares. With ELC_MANIFEST=heldout_datasets.toml, the commands of elc use this list.
+#
+# `license` is what the source states. `raw = false` marks values that were rescaled before storage, without giving two
+# stored codes the same value.
+
+[defaults]
+positions = [0.2, 0.5, 0.8]
+seconds = { ap = 10, wideband = 10, lf = 20 }
+
+# Neuropixels 1.0 AP band, as acquired. The five IBL labs are the ones without a recording in datasets.toml. They share
+# equipment and protocol, so they are less independent than five other labs.
+
+[[recording]]
+id = "ibl-angelaki-ap"
+source = "dandi"
+dandiset = "000409"
+asset = "a6b4104b-506c-4347-82c6-a7f48f34e194"
+path = "sub-NYU-39/sub-NYU-39_ses-fa1f26a1-eb49-4b24-917e-19f02a18ac61_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeriesProbe01AP"
+rate = 30000.25
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "IBL, Angelaki"
+positions = [0.24, 0.54, 0.8]
+
+[[recording]]
+id = "ibl-dan-ap"
+source = "dandi"
+dandiset = "000409"
+asset = "746b464a-06fe-46ab-b255-a528633f3faf"
+path = "sub-DY-018/sub-DY-018_ses-e8b4fda3-7fe4-4706-8ec2-91036cfee6bd_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeriesProbe01AP"
+rate = 30000.19
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "IBL, Dan"
+positions = [0.1, 0.49, 0.86]
+
+[[recording]]
+id = "ibl-hausser-ap"
+source = "dandi"
+dandiset = "000409"
+asset = "c03de62f-01af-4e4b-b42c-6c350c9ed5b5"
+path = "sub-PL050/sub-PL050_ses-6ab9d98c-b1e9-4574-b8fe-b9eec88097e0_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeriesProbe00AP"
+rate = 29997.0
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "IBL, Hausser"
+positions = [0.27, 0.44, 0.7]
+
+[[recording]]
+id = "ibl-mainen-ap"
+source = "dandi"
+dandiset = "000409"
+asset = "af445e51-e796-4d01-b043-2894c1083816"
+path = "sub-ZFM-01592/sub-ZFM-01592_ses-746d1902-fa59-4cab-b0aa-013be36060d5_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeriesProbe01AP"
+rate = 30000.28
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "IBL, Mainen"
+positions = [0.09, 0.59, 0.94]
+
+[[recording]]
+id = "ibl-witten-ap"
+source = "dandi"
+dandiset = "000409"
+asset = "bcb5117f-cddd-4550-8197-b6aac2f7e161"
+path = "sub-ibl-witten-29/sub-ibl-witten-29_ses-72028382-a869-4745-bacf-cb8789e16953_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeriesProbe00AP"
+rate = 30000.18
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "IBL, Witten"
+positions = [0.07, 0.57, 0.81]
+
+[[recording]]
+id = "petersen-np1-ap"
+source = "dandi"
+dandiset = "001530"
+asset = "42d8f406-02a5-425a-b082-167d74a826ea"
+path = "Electrophysiology/nwb-behaviour-processed-raw/PG082/sub-PG082_ses-20221120T182616-processed-behavior-raw.nwb"
+series = "acquisition/ElectricalSeriesAP_imec2"
+rate = 30000.2
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "Petersen"
+positions = [0.24, 0.59, 0.79]
+notes = "130 of the 384 channels are stored."
+
+[[recording]]
+id = "carlen-np1-ap"
+source = "dandi"
+dandiset = "001260"
+asset = "22f6b674-b776-4cfb-9614-f26111ad279d"
+path = "sub-PL062/sub-PL062_ses-PL062-20200420-probe0_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeriesAPImec0"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "Carlén"
+positions = [0.11, 0.4, 0.76]
+notes = "The lab of lemerre-147463-ap. Another animal."
+
+[[recording]]
+id = "jazayeri-ppc-ap"
+source = "dandi"
+dandiset = "001275"
+asset = "2bce7163-2c41-47d6-b0a6-065081d821a0"
+path = "sub-mahler/sub-mahler_ses-03122021_ecephys.nwb"
+series = "acquisition/ElectricalSeriesAP"
+rate = 29999.98
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "Jazayeri"
+positions = [0.11, 0.44, 0.83]
+notes = "Macaque, posterior parietal cortex. The lab of jazayeri-perle-ap. Another animal."
+
+# Neuropixels 2.0, as acquired. The one new source that was found, with one recording from each of its three mice.
+
+[[recording]]
+id = "churchland-jc131-np2-ap"
+source = "dandi"
+dandiset = "002178"
+asset = "942c7fd7-31b1-4de3-8565-848b4d8a3bb3"
+path = "sub-JC131/sub-JC131_ses-20231004T174000_probe-20403312753_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeries"
+rate = 30000.16
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 2.0"
+lab = "Churchland (UCLA)"
+positions = [0.22, 0.44, 0.88]
+notes = "383 channels are stored."
+
+[[recording]]
+id = "churchland-jc164-np2-ap"
+source = "dandi"
+dandiset = "002178"
+asset = "074d455c-7e93-4d02-a694-d05f8e13c04a"
+path = "sub-JC164/sub-JC164_ses-20240509T192415_probe-22420007284_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeries"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 2.0"
+lab = "Churchland (UCLA)"
+positions = [0.14, 0.57, 0.75]
+
+[[recording]]
+id = "churchland-mm029-np2-ap"
+source = "dandi"
+dandiset = "002178"
+asset = "ef9046dd-4060-4717-ab1e-acd907f249d5"
+path = "sub-MM029/sub-MM029_ses-20250807T162457_probe-23299105761_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeries"
+rate = 30000.07
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 2.0"
+lab = "Churchland (UCLA)"
+positions = [0.21, 0.45, 0.94]
+notes = "Four channels are constant."
+
+# Neuropixels 1.0 AP band, rescaled
+
+[[recording]]
+id = "aind-held-np1-ap"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_841308_2026-05-11_13-40-46/ecephys/ecephys_compressed/experiment1_Record%20Node%20106%23Neuropix-PXI-116.ProbeE-AP.zarr/traces_seg0"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels 1.0 AP band, rescaled"
+positions = [0.13, 0.43, 0.95]
+
+[[recording]]
+id = "aind-held-np1400-ap"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_839479_2026-09-21_14-23-42/ecephys/ecephys_compressed/experiment1_Record%20Node%20103%23Neuropix-PXI-100.ProbeB-AP.zarr/traces_seg0"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels Opto (NP1400)"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels 1.0 AP band, rescaled"
+positions = [0.27, 0.46, 0.9]
+notes = "The settings of the session call the probe a Neuropixels Opto with part number NP1400. The Opto probe of datasets.toml is an NP1300."
+
+[[recording]]
+id = "allen-held-vbn-ap"
+source = "s3"
+url = "https://allen-brain-observatory.s3.amazonaws.com/visual-behavior-neuropixels/raw-data/1065449881/1065764271/spike_band.dat"
+channels = 384
+rate = 30000.0
+license = "Allen Institute Terms of Use"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "Allen Institute"
+raw = false
+group = "Neuropixels 1.0 AP band, rescaled"
+positions = [0.16, 0.41, 0.93]
+
+[[recording]]
+id = "allen-held-dg-ap"
+source = "s3"
+url = "https://allen-brain-observatory.s3.amazonaws.com/dynamic-gating/raw-data/1204636084/probeE/ap_band.dat"
+channels = 384
+rate = 30000.0
+license = "Allen Institute Terms of Use"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "Allen Institute"
+raw = false
+group = "Neuropixels 1.0 AP band, rescaled"
+positions = [0.21, 0.58, 0.81]
+notes = "Another session than allen-dg-1187475832-ap. The files do not name the animal."
+
+[[recording]]
+id = "kremkow-np1-ap"
+source = "zip"
+url = "https://zenodo.org/api/records/6850116/files/2019-07-18_13-16-40.zip/content"
+channels = 384
+rate = 30000.0
+license = "CC-BY-4.0"
+member = "2019-07-18_13-16-40/experiment1/recording1/continuous/Neuropix-PXI-100.0/continuous.dat"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "Kremkow"
+raw = false
+group = "Neuropixels 1.0 AP band, rescaled"
+positions = [0.29, 0.53, 0.89]
+notes = "Written by an early version of the Open Ephys plugin (0.4.4.1) in whole microvolts, so the codes are multiplied by about 2.34 and rounded. 278 s long. The member is deflated, so reading streams about 90% of it."
+
+[[recording]]
+id = "amsterdam-np1-ap"
+source = "zip"
+url = "https://zenodo.org/api/records/15577658/files/Electrophysiology.zip/content"
+channels = 384
+rate = 30000.0
+license = "CC-BY-4.0"
+member = "2024-08-18_19-19-06/Record Node 103/experiment1/recording1/continuous/Neuropix-PXI-100.ProbeA-AP/continuous.dat"
+band = "ap"
+probe = "Neuropixels 1.0 (PRB_1_4_0480_1_C)"
+lab = "University of Amsterdam"
+raw = false
+group = "Neuropixels 1.0 AP band, rescaled"
+positions = [0.02, 0.1, 0.14]
+notes = "Open Ephys values in units of 0.195 µV, codes about 12 apart. The member is deflated, so reading streams everything before the last segment (about 3 GB). The segments are therefore drawn from the first fifth of the recording."
+
+[[recording]]
+id = "emanuel-np1-ap"
+source = "dandi"
+dandiset = "001788"
+asset = "c6c0a8ce-b9f1-40de-acb2-573e19e1d88f"
+path = "sub-BPV5/sub-BPV5_ses-250915-BPV5-day2_ecephys.nwb"
+series = "acquisition/ElectricalSeries"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 1.0"
+lab = "Emanuel"
+raw = false
+group = "Neuropixels 1.0 AP band, rescaled"
+positions = [0.21, 0.45, 0.87]
+notes = "Open Ephys values, codes about 12 apart."
+
+# Neuropixels 2.0, rescaled
+
+[[recording]]
+id = "aind-held-np2010"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_795025_2025-08-07_11-19-20/ecephys/ecephys_compressed/experiment1_Record%20Node%20104%23Neuropix-PXI-100.ProbeA.zarr/traces_seg0"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 2.0 four-shank (NP2010)"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels 2.0, rescaled"
+positions = [0.18, 0.47, 0.94]
+
+[[recording]]
+id = "aind-held-np2014"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_837749_2026-04-03_14-57-52/ecephys/ecephys_compressed/experiment1_Record%20Node%20101%23Neuropix-PXI-100.ProbeA.zarr/traces_seg0"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 2.0 four-shank (NP2014)"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels 2.0, rescaled"
+positions = [0.27, 0.59, 0.83]
+notes = "Codes about 16 apart, unlike the other recordings of AIND here, which were divided before storage. One or more channels reach the limit of the converter (±30768)."
+
+[[recording]]
+id = "aind-held-np2021"
+source = "zarr"
+url = "https://aind-open-data.s3.amazonaws.com/ecephys_872548_2026-09-30_14-08-00/ecephys/ecephys_compressed/experiment3_Record%20Node%20103%23Neuropix-PXI-111.ProbeA-2.zarr/traces_seg0"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 2.0 Quad Base (NP2021)"
+lab = "Allen Institute for Neural Dynamics"
+raw = false
+group = "Neuropixels 2.0, rescaled"
+positions = [0.23, 0.6, 0.92]
+
+[[recording]]
+id = "shen-np2"
+source = "dandi"
+dandiset = "001428"
+asset = "5b3f0174-f5ae-46eb-be1f-b1c28eef30e4"
+path = "sub-Aged-mice/sub-Aged-mice_ses-before_ecephys.nwb"
+series = "acquisition/ElectricalSeries"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "ap"
+probe = "Neuropixels 2.0"
+lab = "Shen"
+raw = false
+group = "Neuropixels 2.0, rescaled"
+positions = [0.26, 0.51, 0.88]
+notes = "The file does not name the probe. Codes about 4 apart in units of 0.195 µV and a strong signal below 100 Hz agree with Neuropixels 2.0 through Open Ephys."
+
+# Neuropixels LF band. The first three are as acquired, and come from files whose AP band is listed above.
+
+[[recording]]
+id = "ibl-angelaki-lf"
+source = "dandi"
+dandiset = "000409"
+asset = "a6b4104b-506c-4347-82c6-a7f48f34e194"
+path = "sub-NYU-39/sub-NYU-39_ses-fa1f26a1-eb49-4b24-917e-19f02a18ac61_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeriesProbe00LF"
+rate = 2500.02
+license = "CC-BY-4.0"
+band = "lf"
+probe = "Neuropixels 1.0"
+lab = "IBL, Angelaki"
+positions = [0.14, 0.47, 0.94]
+
+[[recording]]
+id = "ibl-witten-lf"
+source = "dandi"
+dandiset = "000409"
+asset = "bcb5117f-cddd-4550-8197-b6aac2f7e161"
+path = "sub-ibl-witten-29/sub-ibl-witten-29_ses-72028382-a869-4745-bacf-cb8789e16953_desc-raw_ecephys.nwb"
+series = "acquisition/ElectricalSeriesProbe00LF"
+rate = 2500.02
+license = "CC-BY-4.0"
+band = "lf"
+probe = "Neuropixels 1.0"
+lab = "IBL, Witten"
+positions = [0.08, 0.47, 0.71]
+
+[[recording]]
+id = "petersen-np1-lf"
+source = "dandi"
+dandiset = "001530"
+asset = "42d8f406-02a5-425a-b082-167d74a826ea"
+path = "Electrophysiology/nwb-behaviour-processed-raw/PG082/sub-PG082_ses-20221120T182616-processed-behavior-raw.nwb"
+series = "acquisition/ElectricalSeriesLF_imec0"
+rate = 2500.02
+license = "CC-BY-4.0"
+band = "lf"
+probe = "Neuropixels 1.0"
+lab = "Petersen"
+positions = [0.1, 0.59, 0.77]
+
+[[recording]]
+id = "allen-held-vbn-lf"
+source = "s3"
+url = "https://allen-brain-observatory.s3.amazonaws.com/visual-behavior-neuropixels/raw-data/1065449881/1065764269/lfp_band.dat"
+channels = 384
+rate = 2500.0
+license = "Allen Institute Terms of Use"
+band = "lf"
+probe = "Neuropixels 1.0"
+lab = "Allen Institute"
+raw = false
+group = "Neuropixels LF band, rescaled"
+positions = [0.22, 0.59, 0.83]
+
+[[recording]]
+id = "kremkow-v1-lf"
+source = "s3"
+url = "https://zenodo.org/api/records/13858180/files/continuous_tang.dat/content"
+channels = 384
+rate = 2500.0
+license = "CC-BY-4.0"
+band = "lf"
+probe = "Neuropixels 1.0"
+lab = "Kremkow"
+raw = false
+group = "Neuropixels LF band, rescaled"
+positions = [0.13, 0.47, 0.77]
+notes = "The values are the 10-bit codes multiplied by about 24. The record gives no sampling rate. 2500 Hz is assumed, because that step is the one of the LF band."
+
+# Wideband, other probes. Five of the nine eligible labs that have no recording in datasets.toml, in the order of the
+# seed, and one recording whose values were rescaled. The other four (Peyrache 000939, Chestek 000953, Yang 001640, Wood and
+# Dudchenko 001699) are left unseen for a later test.
+
+[[recording]]
+id = "nolan-wideband"
+source = "dandi"
+dandiset = "000943"
+asset = "7d15f83a-4103-4518-b144-66d5dd795d32"
+path = "sub-M1/sub-M1_ses-M1-D18-2020-08-26-16-13-11_ecephys.nwb"
+series = "acquisition/ElectricalSeries"
+rate = 30000.0
+license = "CC0-1.0"
+band = "wideband"
+probe = "tetrodes"
+lab = "Nolan"
+positions = [0.25, 0.6, 0.94]
+
+[[recording]]
+id = "rodgers-wideband"
+source = "dandi"
+dandiset = "000231"
+asset = "3de39f7f-0883-425e-b99f-bece7450cac2"
+path = "sub-245CR/sub-245CR_ses-20200330T141057_behavior+ecephys+image.nwb"
+series = "acquisition/extracellular array recording"
+rate = 29999.99
+license = "CC0-1.0"
+band = "wideband"
+probe = "Cambridge NeuroTech H3 (Open Ephys)"
+lab = "Rodgers"
+positions = [0.28, 0.41, 0.9]
+
+[[recording]]
+id = "nelson-wideband"
+source = "dandi"
+dandiset = "001177"
+asset = "a945490b-0774-4b62-b6e8-93fb9b4944fc"
+path = "sub-C3-2/sub-C3-2_ses-PPXopenField-C3-2-day2_ecephys.nwb"
+series = "acquisition/ElectricalSeries1"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "wideband"
+probe = "not stated"
+lab = "Nelson"
+positions = [0.15, 0.48, 0.8]
+
+[[recording]]
+id = "lin-wideband"
+source = "dandi"
+dandiset = "001955"
+asset = "488fcb7e-f520-4ea8-bb94-e39c81170bac"
+path = "sub-chronic-DAT-2598-H8/sub-chronic-DAT-2598-H8_ses-2024-04-19-12-00-43_ecephys.nwb"
+series = "acquisition/Ephys_experiment1_recording1"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "wideband"
+probe = "not stated (Open Ephys)"
+lab = "Leibniz Institute for Neurobiology"
+positions = [0.27, 0.49, 0.87]
+
+[[recording]]
+id = "schneider-wideband"
+source = "dandi"
+dandiset = "001259"
+asset = "8132c1d6-ee73-4794-85cb-3b103ae5f685"
+path = "sub-m71/sub-m71_ses-231031_behavior+ecephys+image.nwb"
+series = "acquisition/ElectricalSeries"
+rate = 30000.0
+license = "CC-BY-4.0"
+band = "wideband"
+probe = "Masmanidis 128AxN silicon probe"
+lab = "Schneider"
+positions = [0.29, 0.5, 0.91]
+
+[[recording]]
+id = "tye-wideband"
+source = "dandi"
+dandiset = "001749"
+asset = "d395132e-8f1f-4f50-852e-de4386de1b3e"
+path = "sub-20200121-BLA1-1-1v3/sub-20200121-BLA1-1-1v3_ses-20200121T145500_behavior+ecephys+image.nwb"
+series = "acquisition/ElectricalSeries"
+rate = 20000.0
+license = "CC-BY-4.0"
+band = "wideband"
+probe = "not stated"
+lab = "Tye"
+raw = false
+positions = [0.28, 0.58, 0.74]
+notes = "Every value is a multiple of 16. The lab of keyes-ceanpx01-ap. Another animal."
