@@ -7,8 +7,8 @@
 #
 # scripts/choose_other_files.py chose the files from the listings of the archives on January 1, 2027, by a rule that looks
 # only at names, types and shapes. Where a dataset is one array, `rows` gives the part of its first axis that belongs to
-# each role. src/elc/other_data.py reads the chunks, and its docstring says how `chunk`, `run`, `fill`, `extent`,
-# `positions` and `max_fill` select them. results/other_chunks.csv records what was read.
+# each role. src/elc/other_data.py reads the chunks, and its docstring says how `chunk`, `run`, `fill`, `min_median`,
+# `extent`, `positions` and `max_fill` select them. results/other_chunks.csv records what was read.
 #
 # `delta_axis` is the axis of the chunk along which differences are taken, set by the kind of data: time in time series
 # and movies, bands in hyperspectral data, depth in volumes, and rows in single images. Every other axis is a Haar axis.
@@ -192,6 +192,11 @@ asset = "de71098b-238e-4657-8891-b36088a91a94"
 path = "sub-U/sub-U_ses-20230323T110437_ophys.nwb"
 
 # The first channel by name of each brain. Chunks of zeros lie outside the stitched tiles.
+# `min_median` requires tissue: at least half of the values of a chunk reach the level that separates tissue from what
+# lies around it in that brain. Without it, the ratio would mostly measure the noise of the background, which is below
+# about 60. The level was set by eye on low-resolution copies of the brains, before any compression. In the tuning brain,
+# a band along one edge reaches about 130 and most tissue is above 150. The testing brain is brighter: the blur around the
+# tissue reaches about 250 and most tissue is above 300.
 [[dataset]]
 id = "smartspim"
 name = "Light-sheet mouse brain, AIND SmartSPIM"
@@ -209,10 +214,12 @@ read = { source = "zarr", ndim = 3 }
 [[dataset.file]]
 role = "tune"
 url = "https://aind-open-data.s3.amazonaws.com/SmartSPIM_716005_2024-04-12_21-51-26_stitched_2024-04-13_22-56-46/image_tile_fusing/OMEZarr/Ex_488_Em_525.zarr/0"
+min_median = 150
 
 [[dataset.file]]
 role = "test"
 url = "https://aind-open-data.s3.amazonaws.com/SmartSPIM_819821_2025-11-20_18-24-05_stitched_2025-11-21_22-39-19/image_tile_fusing/OMEZarr/Ex_488_Em_525.zarr/0"
+min_median = 300
 
 # 5 images of each of the 8 channels of one plate for each role.
 [[dataset]]

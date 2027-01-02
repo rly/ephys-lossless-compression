@@ -6,14 +6,14 @@ Saves each chunk as data/other/<dataset>/<role>-<number>.npy (in ELC_DATA, if it
 including the SHA-256 of the values, with the rows of the dataset in results/other_chunks.csv. There is one row for each
 run of chunks. A difference is an error, unless --record is given, which writes the rows. Nothing is compressed.
 
-Besides the packages of the benchmark it needs tifffile and imagecodecs.
+It needs the packages of the extra `other` (pip install -e '.[other]').
 
 A file is divided into whole chunks of the shape given in other_datasets.toml. At each position p of [defaults], a run
 of `run` chunks, in row-major order, starts at the chunk whose index is floor(p * n) on every axis of n chunks, or
 earlier if the run would pass the end of the array. A chunk in which more than `max_fill` of the values are the
 dataset's fill value is passed over, and the run goes on with the next one. A file that is a single chunk is used
 whole, or left out if it has too many fill values. `extent` gives the length of each axis that is used, from its start.
-A file can have a `fill` of its own.
+A file can have a `fill` of its own. A chunk whose median is below the `min_median` of its file is passed over too.
 """
 import argparse
 import csv
@@ -221,7 +221,7 @@ def check_record(dataset_id, old, new):
         raise ValueError(f"{dataset_id}: {len(new)} runs of chunks were read, and {RECORD.name} has {len(old)}")
 
 
-def runs(array, chunk, positions, run, fill, max_fill, rows=None, extent=None):
+def runs(array, chunk, positions, run, fill, max_fill, rows=None, extent=None, min_median=None):
     """(position, [(chunk index, values)], chunks passed over) for each position. `rows` limits the first axis, and
     `extent` the length of every axis. A chunk of None is the whole array."""
     shape = extent or array.shape
@@ -241,7 +241,8 @@ def runs(array, chunk, positions, run, fill, max_fill, rows=None, extent=None):
                 continue
             origin = (first + index[0] * chunk[0],) + tuple(i * c for i, c in zip(index[1:], chunk[1:]))
             values = np.ascontiguousarray(array.read(tuple(slice(o, o + c) for o, c in zip(origin, chunk))))
-            if fill is not None and np.count_nonzero(values == fill) > max_fill * values.size:
+            mostly_fill = fill is not None and np.count_nonzero(values == fill) > max_fill * values.size
+            if mostly_fill or (min_median is not None and np.median(values) < min_median):
                 passed += 1
                 continue
             used.add(index)
@@ -260,7 +261,8 @@ def extract_dataset(dataset, defaults):
         array = OPEN[file["source"]](file)
         name, fill = file.get("path") or file["url"], file.get("fill", dataset.get("fill"))
         for position, taken, passed in runs(array, chunk, defaults["positions"], dataset.get("run", 1), fill,
-                                            defaults["max_fill"], file.get("rows"), dataset.get("extent")):
+                                            defaults["max_fill"], file.get("rows"), dataset.get("extent"),
+                                            file.get("min_median")):
             if chunk is not None and len(taken) < dataset.get("run", 1):
                 raise ValueError(f"{dataset['id']}: {name} has too few chunks at {position}")
             if not taken:

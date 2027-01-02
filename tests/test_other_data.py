@@ -30,6 +30,13 @@ def test_runs_pass_over_fill_and_never_repeat_a_chunk(rows):
         assert (values == a[i:i + 2, j:j + 3]).all() and values.all()
 
 
+def test_runs_pass_over_chunks_with_a_low_median():
+    """Background around a brain would otherwise stand in for tissue."""
+    a = np.array([[5, 5, 200], [5, 150, 200], [100, 100, 0]])
+    (_, taken, passed), = other_data.runs(other_data.in_memory(a), [1, 3], [0.0], 2, 0, 0.5, min_median=100)
+    assert [index for index, _ in taken] == [(1, 0), (2, 0)] and passed == 1
+
+
 def test_data_that_changed_since_they_were_recorded_are_refused():
     """A file replaced in its archive would otherwise give published results on data that were never listed."""
     row = {k: "1" for k in other_data.COLUMNS}
