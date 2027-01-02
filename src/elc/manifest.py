@@ -1,11 +1,14 @@
-"""The recordings listed in datasets.toml and the local paths of their segments."""
+"""The recordings listed in datasets.toml and the local paths of their segments.
+
+ELC_MANIFEST names another list in the same format, such as heldout_datasets.toml.
+"""
 import os
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-MANIFEST = REPO / "datasets.toml"
+MANIFEST = Path(os.environ.get("ELC_MANIFEST", REPO / "datasets.toml"))
 
 
 def data_dir() -> Path:
