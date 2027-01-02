@@ -1,0 +1,700 @@
+# The datasets outside electrophysiology (issue 10), their files for tuning and for testing, and the chunks taken from
+# each file. The list is fixed before any of these data are compressed.
+#
+# role = "tune": may be used to decide which parts of the deltazig format stay, and to tune encoders.
+# role = "test": compressed once, for the published results, after the format has been trimmed. Its results must not be
+#   used to change a codec. A dataset with no "tune" file is reserved for testing.
+#
+# scripts/choose_other_files.py chose the files from the listings of the archives on January 1, 2027, by a rule that looks
+# only at names, types and shapes. Where a dataset is one array, `rows` gives the part of its first axis that belongs to
+# each role. src/elc/other_data.py reads the chunks, and its docstring says how `chunk`, `run`, `fill`, `min_median`,
+# `extent`, `positions` and `max_fill` select them. results/other_chunks.csv records what was read.
+#
+# `delta_axis` is the axis of the chunk along which differences are taken, set by the kind of data: time in time series
+# and movies, bands in hyperspectral data, depth in volumes, and rows in single images. Every other axis is a Haar axis.
+# `axes` names the axes of a chunk. A dataset without `chunk` uses each file whole, as one chunk.
+
+[defaults]
+positions = [0.2, 0.5, 0.8]
+max_fill = 0.5
+
+# Tuning and testing use different cables. Each file is downloaded whole (about 0.8 GB).
+[[dataset]]
+id = "ooi-das"
+name = "Seafloor fiber sensing (DAS), OOI cable"
+field = "time series"
+license = "OOI data policy"
+page = "http://piweb.ooirsn.uw.edu/das/data/Optasense/"
+dtype = "<i4"
+axes = ["channel", "time"]
+delta_axis = 1
+chunk = [510, 128]
+run = 256
+read = { source = "hdf5", series = "Acquisition/Raw[0]/RawData" }
+
+[[dataset.file]]
+role = "tune"
+url = "http://piweb.ooirsn.uw.edu/das/data/Optasense/NorthCable/TransmitFiber/North-C1-LR-P1kHz-GL50m-Sp2m-FS200Hz_2021-11-03T15_06_51-0700/North-C1-LR-P1kHz-GL50m-Sp2m-FS200Hz_2021-11-04T180702Z.h5"
+
+[[dataset.file]]
+role = "test"
+url = "http://piweb.ooirsn.uw.edu/das/data/Optasense/SouthCable/TransmitFiber/South-C1-LR-95km-P1kHz-GL50m-SP2m-FS200Hz_2021-11-01T16_09_15-0700/South-C1-LR-95km-P1kHz-GL50m-SP2m-FS200Hz_2021-11-03T082114Z.h5"
+
+# Tuning and testing use different years of the same reaches. Reaches without flow hold zeros.
+[[dataset]]
+id = "nwm-streamflow"
+name = "River flow, National Water Model 3.0"
+field = "time series"
+license = "no restrictions"
+page = "https://registry.opendata.aws/nwm-archive/"
+dtype = "<i4"
+axes = ["time", "river reach"]
+delta_axis = 0
+chunk = [672, 30000]
+run = 1
+fill = -999900
+read = { source = "zarr", url = "https://noaa-nwm-retrospective-3-0-pds.s3.amazonaws.com/CONUS/zarr/chrtout.zarr/streamflow" }
+
+[[dataset.file]]
+role = "tune"
+rows = [0, 192192]
+
+[[dataset.file]]
+role = "test"
+rows = [192192, 385056]
+
+# One two-minute run of each of 20 subjects for each role. Subjects recorded at 128 Hz are passed over.
+[[dataset]]
+id = "eegmmidb"
+name = "Scalp EEG, PhysioNet motor imagery"
+field = "time series"
+license = "ODC-By 1.0"
+page = "https://physionet.org/content/eegmmidb/1.0.0/"
+dtype = "<i2"
+axes = ["time", "channel"]
+delta_axis = 0
+read = { source = "edf" }
+
+[[dataset.file]]
+role = "tune"
+urls = [
+  "https://physionet.org/files/eegmmidb/1.0.0/S002/S002R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S005/S005R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S007/S007R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S010/S010R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S013/S013R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S015/S015R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S018/S018R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S021/S021R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S023/S023R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S026/S026R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S029/S029R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S032/S032R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S034/S034R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S037/S037R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S040/S040R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S042/S042R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S045/S045R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S048/S048R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S050/S050R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S053/S053R03.edf",
+]
+
+[[dataset.file]]
+role = "test"
+urls = [
+  "https://physionet.org/files/eegmmidb/1.0.0/S056/S056R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S059/S059R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S061/S061R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S064/S064R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S067/S067R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S070/S070R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S072/S072R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S075/S075R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S078/S078R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S081/S081R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S083/S083R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S086/S086R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S089/S089R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S093/S093R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S094/S094R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S097/S097R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S101/S101R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S103/S103R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S105/S105R03.edf",
+  "https://physionet.org/files/eegmmidb/1.0.0/S108/S108R03.edf",
+]
+
+[[dataset]]
+id = "demand"
+name = "16-microphone noise, DEMAND"
+field = "time series"
+license = "CC BY 4.0"
+page = "https://zenodo.org/records/1227121"
+dtype = "<i2"
+axes = ["time", "microphone"]
+delta_axis = 0
+chunk = [480000, 16]
+run = 2
+read = { source = "wav-zip" }
+
+[[dataset.file]]
+role = "test"
+urls = [
+  "https://zenodo.org/api/records/1227121/files/NPARK_48k.zip/content",
+  "https://zenodo.org/api/records/1227121/files/SPSQUARE_48k.zip/content",
+]
+
+[[dataset]]
+id = "dandi-000951"
+name = "Two-photon movie, fruit fly, DANDI 000951"
+field = "microscopy"
+license = "CC BY 4.0"
+page = "https://dandiarchive.org/dandiset/000951"
+dtype = "<i2"
+axes = ["time", "y", "x"]
+delta_axis = 0
+chunk = [76, 256, 256]
+run = 4
+read = { source = "dandi", series = "acquisition/TwoPhotonSeries" }
+
+[[dataset.file]]
+role = "tune"
+asset = "fe0ac315-c0b9-4334-bfab-a12f7f0037d7"
+path = "sub-210627/sub-210627_ses-20210627T000000_image+ophys.nwb"
+
+[[dataset.file]]
+role = "test"
+asset = "102f3866-c46c-46f8-af94-3a769313e7df"
+path = "sub-210830/sub-210830_ses-20210830T000000_obj-1wf1wds_image+ophys.nwb"
+
+[[dataset]]
+id = "dandi-001174"
+name = "One-photon movie, macaque, DANDI 001174"
+field = "microscopy"
+license = "CC BY 4.0"
+page = "https://dandiarchive.org/dandiset/001174"
+dtype = "<u2"
+axes = ["time", "y", "x"]
+delta_axis = 0
+chunk = [16, 1280, 800]
+run = 1
+read = { source = "dandi", series = "acquisition/OnePhotonSeries" }
+
+[[dataset.file]]
+role = "test"
+asset = "95c7a2aa-6800-46d4-96dc-32d40f8d93e5"
+path = "sub-F/sub-F_ses-20240312T101306_ophys.nwb"
+
+[[dataset.file]]
+role = "test"
+asset = "de71098b-238e-4657-8891-b36088a91a94"
+path = "sub-U/sub-U_ses-20230323T110437_ophys.nwb"
+
+# The first channel by name of each brain. Chunks of zeros lie outside the stitched tiles.
+# `min_median` requires tissue: at least half of the values of a chunk reach the level that separates tissue from what
+# lies around it in that brain. Without it, the ratio would mostly measure the noise of the background, which is below
+# about 60. The level was set by eye on low-resolution copies of the brains, before any compression. In the tuning brain,
+# a band along one edge reaches about 130 and most tissue is above 150. The testing brain is brighter: the blur around the
+# tissue reaches about 250 and most tissue is above 300.
+[[dataset]]
+id = "smartspim"
+name = "Light-sheet mouse brain, AIND SmartSPIM"
+field = "microscopy"
+license = "CC BY 4.0"
+page = "https://registry.opendata.aws/allen-nd-open-data/"
+dtype = "<u2"
+axes = ["z", "y", "x"]
+delta_axis = 0
+chunk = [128, 128, 128]
+run = 16
+fill = 0
+read = { source = "zarr", ndim = 3 }
+
+[[dataset.file]]
+role = "tune"
+url = "https://aind-open-data.s3.amazonaws.com/SmartSPIM_716005_2024-04-12_21-51-26_stitched_2024-04-13_22-56-46/image_tile_fusing/OMEZarr/Ex_488_Em_525.zarr/0"
+min_median = 150
+
+[[dataset.file]]
+role = "test"
+url = "https://aind-open-data.s3.amazonaws.com/SmartSPIM_819821_2025-11-20_18-24-05_stitched_2025-11-21_22-39-19/image_tile_fusing/OMEZarr/Ex_488_Em_525.zarr/0"
+min_median = 300
+
+# 5 images of each of the 8 channels of one plate for each role.
+[[dataset]]
+id = "cell-painting"
+name = "Cell Painting, cpg0016, source 4"
+field = "microscopy"
+license = "CC0"
+page = "https://registry.opendata.aws/cellpainting-gallery/"
+dtype = "<u2"
+axes = ["y", "x"]
+delta_axis = 0
+read = { source = "tiff" }
+
+[[dataset.file]]
+role = "tune"
+urls = [
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r09c07f05p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r13c04f07p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c13f04p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r16c02f05p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r16c11f09p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c07f03p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c14f01p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c22f09p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r08c22f06p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r13c09f08p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r04c17f04p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c03f04p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r13c08f06p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c20f09p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r16c17f04p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r01c05f02p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r03c22f03p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c17f09p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r10c19f03p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c04f02p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r03c04f08p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r03c05f02p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c09f05p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r09c02f06p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r09c24f05p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c10f02p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c05f08p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c12f09p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c06f08p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c20f01p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r03c02f02p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c10f08p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r07c19f05p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r11c20f03p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r14c10f04p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r01c19f01p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r05c10f07p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r06c24f09p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r12c22f08p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_05_31_Batch2/images/BR00121543__2021-05-11T07_57_41-Measurement1/Images/r15c13f06p01-ch8sk1fk1fl1.tiff",
+]
+
+[[dataset.file]]
+role = "test"
+urls = [
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r01c03f01p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r03c03f08p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r05c09f07p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r06c12f09p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r15c20f03p01-ch1sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r01c10f05p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r08c03f09p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c01f06p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c19f03p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r16c09f08p01-ch2sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r03c18f02p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r07c02f05p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r10c14f02p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c16f08p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r13c07f03p01-ch3sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r05c18f03p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r08c17f03p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r11c01f07p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c05f07p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c08f05p01-ch4sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r04c18f05p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r08c17f07p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r11c09f02p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r11c16f02p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r15c20f06p01-ch5sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r02c07f04p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r03c07f06p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r09c19f01p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r10c05f04p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c22f09p01-ch6sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r02c22f01p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r10c22f02p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r12c03f07p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r14c17f02p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r15c05f01p01-ch7sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r05c05f01p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r05c21f09p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r06c17f02p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r11c05f02p01-ch8sk1fk1fl1.tiff",
+  "https://cellpainting-gallery.s3.amazonaws.com/cpg0016-jump/source_4/images/2021_08_02_Batch10/images/BR00126390__2021-09-08T16_04_30-Measurement3/Images/r15c02f01p01-ch8sk1fk1fl1.tiff",
+]
+
+# A HeLa cell for tuning and mouse brain tissue (nucleus accumbens) for testing. Outside the
+# imaged tissue, the HeLa volume holds the value 170 and the brain volume 0.
+[[dataset]]
+id = "openorganelle"
+name = "Electron microscopy (FIB-SEM), OpenOrganelle"
+field = "microscopy"
+license = "CC BY 4.0"
+page = "https://registry.opendata.aws/janelia-cosem/"
+dtype = "|u1"
+axes = ["z", "y", "x"]
+delta_axis = 0
+chunk = [128, 128, 128]
+run = 32
+fill = 0
+read = { source = "zarr" }
+
+[[dataset.file]]
+role = "tune"
+url = "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_hela-2/jrc_hela-2.zarr/recon-1/em/fibsem-uint8/s0"
+fill = 170
+
+[[dataset.file]]
+role = "test"
+url = "https://janelia-cosem-datasets.s3.amazonaws.com/jrc_mus-nacc-1/jrc_mus-nacc-1.zarr/recon-1/em/fibsem-uint8/s0"
+
+[[dataset]]
+id = "ds004044"
+name = "Functional MRI, OpenNeuro ds004044"
+field = "medical imaging"
+license = "CC0"
+page = "https://openneuro.org/datasets/ds004044"
+dtype = "<i2"
+axes = ["time", "slice", "y", "x"]
+delta_axis = 0
+chunk = [232, 8, 100, 100]
+run = 1
+read = { source = "nifti" }
+
+[[dataset.file]]
+role = "tune"
+url = "https://s3.amazonaws.com/openneuro.org/ds004044/sub-17/ses-1/func/sub-17_ses-1_task-motor_run-01_bold.nii.gz"
+
+[[dataset.file]]
+role = "test"
+url = "https://s3.amazonaws.com/openneuro.org/ds004044/sub-52/ses-1/func/sub-52_ses-1_task-motor_run-01_bold.nii.gz"
+
+# One patient, in the copy of the Open SciVis Datasets. Its metadata calls the axes z, y and x, but the slices of the
+# scanner lie along the last one.
+[[dataset]]
+id = "pancreas-ct"
+name = "Abdominal CT, Pancreas-CT"
+field = "medical imaging"
+license = "CC BY 3.0"
+page = "https://www.cancerimagingarchive.net/collection/pancreas-ct/"
+dtype = "<i2"
+axes = ["y", "x", "slice"]
+delta_axis = 2
+chunk = [96, 96, 96]
+run = 6
+read = { source = "zarr", url = "https://ome-zarr-scivis.s3.amazonaws.com/v0.4/96x0/pancreas.ome.zarr/scale0/pancreas" }
+
+[[dataset.file]]
+role = "test"
+
+# 30 sectors of each of 3 full-disk scans for each role. Tuning and testing use the same sectors and hours, on other days.
+# The fill value marks pixels outside the disk of the Earth.
+[[dataset]]
+id = "himawari"
+name = "Infrared weather images (10.4 um), Himawari-9"
+field = "Earth and planets"
+license = "JMA data, distributed freely by NOAA"
+page = "https://registry.opendata.aws/noaa-himawari/"
+dtype = "<i2"
+axes = ["y", "x"]
+delta_axis = 0
+fill = -1076
+read = { source = "hdf5", series = "Sectorized_CMI" }
+
+[[dataset.file]]
+role = "tune"
+urls = [
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T002_GH9_s20231190300000_c20231190307220.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T005_GH9_s20231190300000_c20231190307220.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T008_GH9_s20231190300000_c20231190307260.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T011_GH9_s20231190300000_c20231190307260.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T014_GH9_s20231190300000_c20231190307260.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T017_GH9_s20231190300000_c20231190307260.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T020_GH9_s20231190300000_c20231190307260.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T023_GH9_s20231190300000_c20231190307260.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T025_GH9_s20231190300000_c20231190307270.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T028_GH9_s20231190300000_c20231190307270.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T031_GH9_s20231190300000_c20231190307270.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T034_GH9_s20231190300000_c20231190307270.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T037_GH9_s20231190300000_c20231190307270.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T040_GH9_s20231190300000_c20231190307270.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T043_GH9_s20231190300000_c20231190307270.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T046_GH9_s20231190300000_c20231190307370.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T049_GH9_s20231190300000_c20231190307370.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T052_GH9_s20231190300000_c20231190307370.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T055_GH9_s20231190300000_c20231190309310.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T058_GH9_s20231190300000_c20231190309310.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T061_GH9_s20231190300000_c20231190309310.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T064_GH9_s20231190300000_c20231190309310.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T067_GH9_s20231190300000_c20231190309330.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T069_GH9_s20231190300000_c20231190309330.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T072_GH9_s20231190300000_c20231190309330.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T075_GH9_s20231190300000_c20231190310000.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T078_GH9_s20231190300000_c20231190310000.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T081_GH9_s20231190300000_c20231190310000.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T084_GH9_s20231190300000_c20231190310360.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/04/29/0300/OR_HFD-020-B12-M1C13-T087_GH9_s20231190300000_c20231190310360.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T002_GH9_s20233551100000_c20233551107250.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T005_GH9_s20233551100000_c20233551107250.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T008_GH9_s20233551100000_c20233551107260.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T011_GH9_s20233551100000_c20233551107260.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T014_GH9_s20233551100000_c20233551107260.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T017_GH9_s20233551100000_c20233551107280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T020_GH9_s20233551100000_c20233551107280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T023_GH9_s20233551100000_c20233551107280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T025_GH9_s20233551100000_c20233551107280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T028_GH9_s20233551100000_c20233551107280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T031_GH9_s20233551100000_c20233551107280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T034_GH9_s20233551100000_c20233551107280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T037_GH9_s20233551100000_c20233551107290.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T040_GH9_s20233551100000_c20233551107290.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T043_GH9_s20233551100000_c20233551107290.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T046_GH9_s20233551100000_c20233551107400.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T049_GH9_s20233551100000_c20233551107400.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T052_GH9_s20233551100000_c20233551107400.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T055_GH9_s20233551100000_c20233551109220.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T058_GH9_s20233551100000_c20233551109220.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T061_GH9_s20233551100000_c20233551109220.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T064_GH9_s20233551100000_c20233551109220.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T067_GH9_s20233551100000_c20233551109240.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T069_GH9_s20233551100000_c20233551109240.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T072_GH9_s20233551100000_c20233551109240.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T075_GH9_s20233551100000_c20233551109570.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T078_GH9_s20233551100000_c20233551109570.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T081_GH9_s20233551100000_c20233551109570.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T084_GH9_s20233551100000_c20233551110320.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2023/12/21/1100/OR_HFD-020-B12-M1C13-T087_GH9_s20233551100000_c20233551110320.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T002_GH9_s20242261900000_c20242261908110.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T005_GH9_s20242261900000_c20242261908110.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T008_GH9_s20242261900000_c20242261908110.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T011_GH9_s20242261900000_c20242261908110.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T014_GH9_s20242261900000_c20242261908110.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T017_GH9_s20242261900000_c20242261908080.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T020_GH9_s20242261900000_c20242261908080.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T023_GH9_s20242261900000_c20242261908080.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T025_GH9_s20242261900000_c20242261908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T028_GH9_s20242261900000_c20242261908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T031_GH9_s20242261900000_c20242261908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T034_GH9_s20242261900000_c20242261908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T037_GH9_s20242261900000_c20242261908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T040_GH9_s20242261900000_c20242261908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T043_GH9_s20242261900000_c20242261908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T046_GH9_s20242261900000_c20242261908090.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T049_GH9_s20242261900000_c20242261908090.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T052_GH9_s20242261900000_c20242261908090.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T055_GH9_s20242261900000_c20242261909480.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T058_GH9_s20242261900000_c20242261909480.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T061_GH9_s20242261900000_c20242261909480.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T064_GH9_s20242261900000_c20242261909480.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T067_GH9_s20242261900000_c20242261909560.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T069_GH9_s20242261900000_c20242261909560.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T072_GH9_s20242261900000_c20242261909560.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T075_GH9_s20242261900000_c20242261910330.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T078_GH9_s20242261900000_c20242261910330.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T081_GH9_s20242261900000_c20242261910330.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T084_GH9_s20242261900000_c20242261910570.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2024/08/13/1900/OR_HFD-020-B12-M1C13-T087_GH9_s20242261900000_c20242261910570.nc",
+]
+
+[[dataset.file]]
+role = "test"
+urls = [
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T002_GH9_s20250960300000_c20250960308060.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T005_GH9_s20250960300000_c20250960308060.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T008_GH9_s20250960300000_c20250960308060.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T011_GH9_s20250960300000_c20250960308060.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T014_GH9_s20250960300000_c20250960308060.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T017_GH9_s20250960300000_c20250960308060.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T020_GH9_s20250960300000_c20250960308060.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T023_GH9_s20250960300000_c20250960308060.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T025_GH9_s20250960300000_c20250960308070.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T028_GH9_s20250960300000_c20250960308070.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T031_GH9_s20250960300000_c20250960308070.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T034_GH9_s20250960300000_c20250960308070.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T037_GH9_s20250960300000_c20250960308070.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T040_GH9_s20250960300000_c20250960308070.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T043_GH9_s20250960300000_c20250960308070.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T046_GH9_s20250960300000_c20250960308070.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T049_GH9_s20250960300000_c20250960308070.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T052_GH9_s20250960300000_c20250960308070.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T055_GH9_s20250960300000_c20250960309470.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T058_GH9_s20250960300000_c20250960309470.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T061_GH9_s20250960300000_c20250960309470.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T064_GH9_s20250960300000_c20250960309470.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T067_GH9_s20250960300000_c20250960309470.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T069_GH9_s20250960300000_c20250960309470.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T072_GH9_s20250960300000_c20250960309470.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T075_GH9_s20250960300000_c20250960310050.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T078_GH9_s20250960300000_c20250960310050.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T081_GH9_s20250960300000_c20250960310050.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T084_GH9_s20250960300000_c20250960310350.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2025/04/06/0300/OR_HFD-020-B12-M1C13-T087_GH9_s20250960300000_c20250960310350.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T002_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T005_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T008_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T011_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T014_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T017_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T020_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T023_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T025_GH9_s20260121100000_c20260121108140.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T028_GH9_s20260121100000_c20260121108140.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T031_GH9_s20260121100000_c20260121108140.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T034_GH9_s20260121100000_c20260121108140.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T037_GH9_s20260121100000_c20260121108240.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T040_GH9_s20260121100000_c20260121108240.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T043_GH9_s20260121100000_c20260121108240.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T046_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T049_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T052_GH9_s20260121100000_c20260121108200.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T055_GH9_s20260121100000_c20260121109490.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T058_GH9_s20260121100000_c20260121109490.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T061_GH9_s20260121100000_c20260121109490.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T064_GH9_s20260121100000_c20260121109490.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T067_GH9_s20260121100000_c20260121109490.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T069_GH9_s20260121100000_c20260121109490.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T072_GH9_s20260121100000_c20260121109490.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T075_GH9_s20260121100000_c20260121110030.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T078_GH9_s20260121100000_c20260121110030.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T081_GH9_s20260121100000_c20260121110030.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T084_GH9_s20260121100000_c20260121110370.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/01/12/1100/OR_HFD-020-B12-M1C13-T087_GH9_s20260121100000_c20260121110370.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T002_GH9_s20262481900000_c20262481908280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T005_GH9_s20262481900000_c20262481908280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T008_GH9_s20262481900000_c20262481908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T011_GH9_s20262481900000_c20262481908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T014_GH9_s20262481900000_c20262481908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T017_GH9_s20262481900000_c20262481908280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T020_GH9_s20262481900000_c20262481908280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T023_GH9_s20262481900000_c20262481908280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T025_GH9_s20262481900000_c20262481908280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T028_GH9_s20262481900000_c20262481908280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T031_GH9_s20262481900000_c20262481908280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T034_GH9_s20262481900000_c20262481908280.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T037_GH9_s20262481900000_c20262481908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T040_GH9_s20262481900000_c20262481908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T043_GH9_s20262481900000_c20262481908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T046_GH9_s20262481900000_c20262481908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T049_GH9_s20262481900000_c20262481908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T052_GH9_s20262481900000_c20262481908130.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T055_GH9_s20262481900000_c20262481909500.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T058_GH9_s20262481900000_c20262481909500.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T061_GH9_s20262481900000_c20262481909500.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T064_GH9_s20262481900000_c20262481909500.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T067_GH9_s20262481900000_c20262481909530.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T069_GH9_s20262481900000_c20262481909530.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T072_GH9_s20262481900000_c20262481909530.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T075_GH9_s20262481900000_c20262481910270.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T078_GH9_s20262481900000_c20262481910270.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T081_GH9_s20262481900000_c20262481910270.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T084_GH9_s20262481900000_c20262481911020.nc",
+  "https://noaa-himawari9.s3.amazonaws.com/AHI-L2-FLDK-ISatSS/2026/09/05/1900/OR_HFD-020-B12-M1C13-T087_GH9_s20262481900000_c20262481911020.nc",
+]
+
+# The first axis of the file holds the bands. Its length of 1 is dropped from a chunk.
+[[dataset]]
+id = "landsat8"
+name = "Landsat 8 level 1"
+field = "Earth and planets"
+license = "CC0"
+page = "https://doi.org/10.34810/DATA1514"
+dtype = "<u2"
+axes = ["y", "x"]
+delta_axis = 0
+chunk = [1, 512, 512]
+run = 64
+fill = 0
+read = { source = "raw", stored_dtype = "<u2", shape = [7, 4096, 4096] }
+
+[[dataset.file]]
+role = "tune"
+url = "https://dataverse.csuc.cat/api/access/datafile/107756"
+path = "LC08_L1GT_007020_20160608_20170324_01_T2_b1-7.7_4096_4096_2_1_0.raw"
+
+[[dataset.file]]
+role = "test"
+url = "https://dataverse.csuc.cat/api/access/datafile/107764"
+path = "LC08_L1GT_175025_20140204_20170426_01_T2_b1-7.7_4096_4096_2_1_0.raw"
+
+[[dataset]]
+id = "hyperion"
+name = "Hyperspectral images, Hyperion level 1"
+field = "Earth and planets"
+license = "CC0"
+page = "https://doi.org/10.34810/DATA1513"
+dtype = "<u2"
+axes = ["band", "y", "x"]
+delta_axis = 0
+chunk = [242, 64, 256]
+run = 4
+read = { source = "raw", stored_dtype = "<u2", shape = [242, 1024, 256] }
+
+[[dataset.file]]
+role = "tune"
+url = "https://dataverse.csuc.cat/api/access/datafile/107749"
+path = "EO1H1070332017063110K8_4.242_256_1024_2_1_0.raw"
+
+[[dataset.file]]
+role = "test"
+url = "https://dataverse.csuc.cat/api/access/datafile/107748"
+path = "EO1H1980182017066110K3_0.242_256_1024_2_1_0.raw"
+
+# Tuning and testing use different years of the same places. The fill value marks land. `extent` leaves out the
+# northernmost row of chunks (from 72 degrees north), where most of the sea is under ice and has one constant value.
+[[dataset]]
+id = "mur-sst"
+name = "Sea surface temperature, MUR 1 km"
+field = "Earth and planets"
+license = "no restrictions"
+page = "https://registry.opendata.aws/mur/"
+dtype = "<i2"
+axes = ["time", "latitude", "longitude"]
+delta_axis = 0
+chunk = [5, 1799, 3600]
+run = 1
+fill = -32768
+extent = [6443, 16191, 36000]
+read = { source = "zarr", url = "https://mur-sst.s3.us-west-2.amazonaws.com/zarr-v1/analysed_sst" }
+
+[[dataset.file]]
+role = "tune"
+rows = [0, 3220]
+
+[[dataset.file]]
+role = "test"
+rows = [3220, 6440]
+
+[[dataset]]
+id = "mola"
+name = "Elevation of Mars, MOLA"
+field = "Earth and planets"
+license = "CC0"
+page = "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m"
+dtype = "<i2"
+axes = ["y", "x"]
+delta_axis = 0
+chunk = [512, 512]
+run = 64
+read = { source = "raw", url = "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars_MGS_MOLA_DEM_mosaic_global_463m.tif", stored_dtype = "<i2", shape = [23040, 46080], offset = 184973 }
+
+[[dataset.file]]
+role = "test"
+
+# One integration of one detector for each exposure.
+[[dataset]]
+id = "jwst-nircam"
+name = "JWST raw exposures, NIRCam"
+field = "astronomy"
+license = "public domain, attribution in papers"
+page = "https://registry.opendata.aws/mast-jwst/"
+dtype = "<u2"
+axes = ["readout", "y", "x"]
+delta_axis = 0
+read = { source = "fits" }
+
+[[dataset.file]]
+role = "test"
+urls = [
+  "https://stpubdata.s3.amazonaws.com/jwst/public/jw02180/jw02180010001/jw02180010001_02201_00001_nrca1_uncal.fits",
+  "https://stpubdata.s3.amazonaws.com/jwst/public/jw07565/jw07565005001/jw07565005001_02101_00001_nrca1_uncal.fits",
+]
