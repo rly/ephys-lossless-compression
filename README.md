@@ -101,6 +101,43 @@ In `results/library_ratios.csv`, the 62 recordings with `new_commit` b70c6a3 wer
 
 `elc.extract` takes recording IDs as arguments, and `elc.run` takes `--recordings` and `--codecs`, to run a subset.
 
+## Decoding within a preprocessing pass
+
+`scripts/preprocessing_pass.py` times one SpikeInterface pass (band-pass filter, global median reference and whitening, in float32, on one thread) over 15 s of each of four Neuropixels AP recordings, with the chunks stored in HDF5 files. No HDF5 filter of deltazig exists, so every codec is read in the same way, by direct chunk reads followed by decoding in Python's process. Reading gzip in this way took within 1% of the time of reading it through h5py. The files were in the operating system's cache, and the output was discarded. The table has the ranges over the four recordings of the medians of five rounds.
+
+| Codec | Share of the pass spent on decoding | Share with a cache of three chunks |
+|---|---|---|
+| gzip 4 | 20% to 30% | 8% to 13% |
+| pcodec 12 | 10% | 4% |
+| deltazig pull request 13, default | 4% to 6% | 1% to 2% |
+| deltazig pull request 13, with prediction | 7% to 8% | 2% to 3% |
+
+With prediction, the pass took 2% to 3% longer than with deltazig's default options, and about 1% longer with the cache. The filter needs samples on both sides of each window of one second, so each window touches three chunks, and HDF5's default chunk cache is smaller than one of these chunks. Each chunk is therefore decoded about three times, unless the reader keeps the last chunks. The shares were the same within 1 percentage point with eight passes running at once (`results/preprocessing_pass_parallel.csv`, two recordings). The pass took about 0.8 s per second of recording. A faster pass, such as one on a GPU, would spend a larger share on decoding, and the later steps of spike sorting are not included.
+
+```bash
+pip install spikeinterface  # 0.106.2 was used, in an environment of its own
+DELTAZIG_LIBRARY=../deltazig-pr13/c/build/libdeltazig.dylib python scripts/preprocessing_pass.py --workdir <dir> --check-h5py  # results/preprocessing_pass.csv
+python scripts/preprocessing_pass.py --summarize results/preprocessing_pass.csv
+```
+
+For `results/preprocessing_pass_parallel.csv`, eight copies of the script ran at once with `--rounds 2` and `--seed` 10 to 17, each on one recording and with its own `--workdir` and `--out`. Both files were measured with commit 8263cea of pull request 13.
+
+## How much the timings vary
+
+`scripts/timing_variation.py` measures three codecs on eight recordings 16 times, each time in a new process and in a shuffled order, with the procedure of `elc.run`. deltazig-pr13 is measured under two names in each repeat. The table has the differences between two measurements of the same codec on the same data, as the 95th percentile and the largest over all pairs of repeats.
+
+| Compared | Encoding: 95th percentile | Encoding: largest | Decoding: 95th percentile | Decoding: largest |
+|---|---|---|---|---|
+| One AP recording (4 recordings) | 7% | 12% | 9% | 16% |
+| One other recording (2 LF band, 1 LFP, 1 wideband) | 29% | 91% | 1% | 3% |
+| Mean over the 8 recordings | 5% | 10% | 2% | 3% |
+
+The large differences in encoding are from xiao-ephys77-lfp, whose chunks are 64 kB. Without it, no encoding speed differed by more than 12%. Measuring two codecs right after each other did not remove the differences: on the AP band, the two names of deltazig-pr13 still differed by up to 12% in decoding. Keeping the shortest of three repeats did not remove them either. On one AP recording, a difference in speed of less than about 15% from single runs is therefore not reliable. A difference in the mean over eight recordings is reliable from about 3% in decoding and 10% in encoding.
+
+```bash
+DELTAZIG_LIBRARY=../deltazig-pr13/c/build/libdeltazig.dylib python scripts/timing_variation.py  # results/timing_variation.csv
+```
+
 ## Results format
 
 `results/raw/<recording>.json` has one row per segment and codec, with raw and compressed bytes, encode and decode seconds, and the time at which the row was measured, and the machine and package versions. Rows of the deltazig C library also record the commit that the library was built from (with `-dirty` if its source files differed from that commit) and the version of libzstd (`library`), because a file's versions are those of its latest run. Rows measured before the harness recorded times carry the time of the git commit that first stored their values (`timestamp_source` is `"git commit"` for these and `"run"` for the others), and the measurement came before that commit. `results/summary.json` has the per-recording totals and the per-group summaries that the page shows. `results/benchcompress.json` holds the same results as records in the format of [benchcompress](https://github.com/concept-collection/benchcompress), one per recording and codec, with sizes and times per chunk, and the time at which the last segment of the record was measured. `results/subset_reads.csv` has the time to read 1, 16, 64 or all channels of one segment from HDF5 files written with gzip, through h5py, and with the deltazig format in column groups of all, 64, 16 or 1 channels, by decoding whole chunks and by decoding only the tiles that hold the channels. `results/block_length.csv` has the deltazig format's compressed size and encode and decode seconds for each recording with tiles of 250 to 8000 samples, whole chunks, 256 KiB to 4 MiB, and the length that the specification recommends, each spanning all channels, with the length of the last tile of each chunk.
