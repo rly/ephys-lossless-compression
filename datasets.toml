@@ -380,7 +380,7 @@ probe = "Neuropixels 1.0"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
 group = "Neuropixels 1.0 AP band, rescaled"
-notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 17 (5.9%) of the values in each channel's range never occur. Recorded for OpenScope."
+notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). The division stored no two values of a channel as the same value. About one in 17 (5.9%) of the values in each channel's range never occur, almost all of them because the codes were multiplied by a factor of about 1.063 and rounded before Open Ephys scaled them. The gain calibration of the probe is the likely cause but was not confirmed (notebooks/rescaled_codes.ipynb, section 2.1). Recorded for OpenScope."
 
 [[recording]]
 id = "aind-741753-ultra-ap"
@@ -392,7 +392,7 @@ probe = "Neuropixels Ultra (NP1110)"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
 group = "Neuropixels 1.0 AP band, rescaled"
-notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so about one in 30 (3.4%) of the values in each channel's range never occur."
+notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). The division stored no two values of a channel as the same value. About one in 30 (3.4%) of the values in each channel's range never occur, almost all of them because the codes were multiplied by a factor of about 1.037 and rounded before Open Ephys scaled them. The gain calibration of the probe is the likely cause but was not confirmed (notebooks/rescaled_codes.ipynb, section 2.1)."
 
 [[recording]]
 id = "aind-790025-opto-ap"
@@ -404,7 +404,7 @@ probe = "Neuropixels Opto (NP1300)"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
 group = "Neuropixels 1.0 AP band, rescaled"
-notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). No two codes share a stored value, but the divisor is slightly smaller than the step between codes, so only 0.05% of the values in each channel's range never occur."
+notes = "Written by AIND's pipeline with SpikeInterface: an integer offset was subtracted from each channel of the Open Ephys values (units of 0.195 µV), and the result was divided by 12 and rounded (two ScaleRecording steps in the provenance in the array's .zattrs). The division stored no two values of a channel as the same value, and only 0.05% of the values in each channel's range never occur. Whether a gain calibration merged some codes before Open Ephys received them was not determined (notebooks/rescaled_codes.ipynb, section 2.1)."
 
 [[recording]]
 id = "aind-890751-np2004"
@@ -453,7 +453,7 @@ probe = "Neuropixels 1.0"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
 group = "Neuropixels 1.0 AP band, rescaled"
-notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 625749_2022-08-03_15-15-06, probe A, a 30-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 625749_2022-08-03_15-15-06, probe A, a 30-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are 10-bit codes multiplied by about 12.02 and rounded, and the rescaling stored no two codes as the same value. About 5% of the codes in each channel's range are skipped at regular intervals, as if the codes had been multiplied by a factor of 1.054 and rounded first (notebooks/rescaled_codes.ipynb, section 2.1). These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
 
 [[recording]]
 id = "aind-634568-np1-ap"
@@ -466,7 +466,7 @@ probe = "Neuropixels 1.0"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
 group = "Neuropixels 1.0 AP band, rescaled"
-notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634568_2022-08-05_15-59-46, probe A, a 29-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634568_2022-08-05_15-59-46, probe A, a 29-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are 10-bit codes multiplied by about 12.02 and rounded, and the rescaling stored no two codes as the same value. About 5% of the codes in each channel's range are skipped at regular intervals, as if the codes had been multiplied by a factor of 1.054 and rounded first (notebooks/rescaled_codes.ipynb, section 2.1). These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
 
 [[recording]]
 id = "aind-634569-np1-ap"
@@ -479,7 +479,7 @@ probe = "Neuropixels 1.0"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
 group = "Neuropixels 1.0 AP band, rescaled"
-notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634569_2022-08-09_16-14-38, probe A, a 29-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634569_2022-08-09_16-14-38, probe A, a 29-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are 10-bit codes multiplied by about 12.02 and rounded, and the rescaling stored no two codes as the same value. About 5% of the codes in each channel's range are skipped at regular intervals, as if the codes had been multiplied by a factor of 1.054 and rounded first (notebooks/rescaled_codes.ipynb, section 2.1). These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
 
 [[recording]]
 id = "aind-634571-np1-ap"
@@ -492,7 +492,7 @@ probe = "Neuropixels 1.0"
 lab = "Allen Institute for Neural Dynamics"
 raw = false
 group = "Neuropixels 1.0 AP band, rescaled"
-notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634571_2022-08-04_14-27-05, probe A, a 30-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are the 10-bit codes multiplied by about 12.02 and rounded, and no two codes share a value. These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
+notes = "From the AIND ephys compression benchmark data on AWS (aind-benchmark-data/ephys-compression), the recordings of Buccino et al. (2023). Session 634571_2022-08-04_14-27-05, probe A, a 30-minute excerpt of the AP band that SpikeInterface wrote from the Open Ephys files as int16 with no other processing (provenance.json in the same folder). Probe A is a Neuropixels 1.0 probe (PRB_1_2_0480_2 in the session's Open Ephys settings.xml in aind-open-data). The values are those that Open Ephys wrote, in units of 0.195 µV: occurring values of a channel differ by 12 or 13 (a mean step of 12.02, or 2.34 µV, measured on the segments), so they are 10-bit codes multiplied by about 12.02 and rounded, and the rescaling stored no two codes as the same value. About 5% of the codes in each channel's range are skipped at regular intervals, as if the codes had been multiplied by a factor of 1.054 and rounded first (notebooks/rescaled_codes.ipynb, section 2.1). These are the Open Ephys values from which AIND's pipeline computed the stored values of the other AIND recordings in this group."
 
 [[recording]]
 id = "aind-595262-np2"
